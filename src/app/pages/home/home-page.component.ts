@@ -2,6 +2,7 @@ import { Component } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { HomeHeroComponent } from '../home-hero/home-hero.component';
 import { HeaderComponent } from '../../../../libs/shared/ui/header/header.component';
+import { Router } from '@angular/router';
 
 @Component({
   selector: 'app-home-page',
@@ -9,4 +10,10 @@ import { HeaderComponent } from '../../../../libs/shared/ui/header/header.compon
   templateUrl: './home-page.component.html',
   styleUrl: './home-page.component.scss',
 })
-export class HomePageComponent {}
+export class HomePageComponent {
+  constructor(private router: Router) {}
+
+  goToLogin() {
+    this.router.navigate(['/login']);
+  }
+}
