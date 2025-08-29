@@ -23,7 +23,7 @@
 <!-- Auth Buttons Template -->
 <ng-template #authTpl>
   <div class="auth-buttons-header">
-    <button class="login">تسجيل دخول</button>
+    <button (click)="goToLogin()" class="login">تسجيل دخول</button>
     <button class="signup">تسجيل جديد</button>
   </div>
 </ng-template>
