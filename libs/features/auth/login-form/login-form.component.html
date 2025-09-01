@@ -2,55 +2,67 @@
   <img src="/images/bg-form.png" class="bg-bacground" alt="bg" />
 
   <div class="login-card">
-    <div class="card-header">
-
-      <button class="back-btn" aria-label="رجوع">
-        <img src="/icons/arrow-right.svg" alt="رجوع" />
-      </button>
-      <h2>مرحباً بك في منصة دوّر</h2>
-      <p>فضلاً قم بتسجيل الدخول للمتابعة</p>
-    </div>
-
-    <div class="card-body">
-      <div class="illustration">
-        <img src="/svgs/Group.svg" alt="توضيح تسجيل الدخول" />
+    <form [formGroup]="loginForm" (ngSubmit)="submit()">
+      <div class="card-header">
+        <button class="back-btn" aria-label="رجوع">
+          <img src="/icons/arrow-right.svg" alt="رجوع" />
+        </button>
+        <h2>مرحباً بك في منصة دوّر</h2>
+        <p>فضلاً قم بتسجيل الدخول للمتابعة</p>
       </div>
 
-      <div class="form-area">
-     <div class="form-group">
-  <label for="email">البريد الإلكتروني</label>
-  <div class="input-wrapper">
-    <input id="email" type="email"  />
-    <img src="/icons/sms.svg" alt="SMS icon" class="input-icon" />
-  </div>
-</div>
+      <div class="card-body">
+        <div class="illustration">
+          <img src="/svgs/Group.svg" alt="توضيح تسجيل الدخول" />
+        </div>
 
-<div class="form-group">
-  <label for="password">كلمة المرور</label>
-  <div class="input-wrapper">
-    <input id="password" type="password"/>
-    <img src="/icons/eye.svg" alt="Show/Hide password" class="input-icon eye-icon" />
-  </div>
-</div>
-
-
-        <div class="form-controls">
-          <div class="buttons">
-            <button class="btn primary">تسجيل الدخول</button>
-            <button class="btn secondary">إنشاء حساب</button>
+        <div class="form-area">
+          <div class="form-group">
+            <label for="email">البريد الإلكتروني</label>
+            <div class="input-wrapper">
+              <input
+                id="email"
+                type="email"
+                formControlName="email"
+              />
+              <img src="/icons/sms.svg" alt="SMS icon" class="input-icon" />
+            </div>
           </div>
 
-          <div class="extras">
-            <div class="forgot">
-              <a href="#">هل نسيت كلمة المرور؟</a>
+          <div class="form-group">
+            <label for="password">كلمة المرور</label>
+            <div class="input-wrapper">
+              <input
+                id="password"
+                type="password"
+                formControlName="password"
+              />
+              <img
+                src="/icons/eye.svg"
+                alt="Show/Hide password"
+                class="input-icon eye-icon"
+              />
             </div>
-            <div class="remember">
-              <label for="remember">تذكرني </label>
-              <input type="checkbox" id="remember" />
+          </div>
+
+          <div class="form-controls">
+            <div class="buttons">
+              <button class="btn primary" type="submit">تسجيل الدخول</button>
+              <button class="btn secondary">إنشاء حساب</button>
+            </div>
+
+            <div class="extras">
+              <div class="forgot">
+                <a href="#">هل نسيت كلمة المرور؟</a>
+              </div>
+              <div class="remember">
+                <label for="remember">تذكرني </label>
+                <input type="checkbox" id="remember" />
+              </div>
             </div>
           </div>
         </div>
       </div>
-    </div>
+    </form>
   </div>
 </div>
