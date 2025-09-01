@@ -63,4 +63,8 @@ private redirectByRoles(roles: { roleName: string }[]) {
   }
 }
 
+
+  goToHome() {
+    this.router.navigate(['']);
+  }
 }
