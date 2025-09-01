@@ -1,4 +1,4 @@
-@import '../../../../src/variables.scss';
+@use 'src/variables.scss' as *;
 
 .login-page {
   display: flex;
@@ -149,7 +149,7 @@
         overflow: hidden;
         align-items: end;
         margin-right: 30px;
-        margin-top: -90px;
+        margin-top: -30px;
 
         .form-group {
           display: flex;
@@ -300,3 +300,4 @@
     }
   }
 }
+
