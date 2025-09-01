@@ -17,4 +17,8 @@ export class HomePageComponent {
   goToLogin() {
     this.router.navigate(['/login']);
   }
+
+  goToRegister() {
+    this.router.navigate(['/register']);
+  }
 }
