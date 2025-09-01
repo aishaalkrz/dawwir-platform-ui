@@ -9,10 +9,16 @@ export interface LoginRequest {
   password: string;
 }
 
-export interface LoginResponse {
+export interface LoginData {
   userId: number;
   fullName: string;
   email: string;
   token: string;
   roles: Role[];
+}
+
+export interface LoginResponse {
+  success: boolean;
+  message: string;
+  data: LoginData;
 }

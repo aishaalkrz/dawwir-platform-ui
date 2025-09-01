@@ -1,28 +1,66 @@
+/* eslint-disable @angular-eslint/prefer-inject */
 import { Component } from '@angular/core';
-import { CommonModule } from '@angular/common';
-import { FormBuilder, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
 import { Router } from '@angular/router';
+import { FormBuilder, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
+import { AuthService } from '../../../data-access/auth/auth.service';
+import { LoginRequest } from '../../../data-access/auth/auth.models';
+import { CommonModule } from '@angular/common';
 
 @Component({
   selector: 'app-login-form',
-  imports: [CommonModule ,ReactiveFormsModule ],
   templateUrl: './login-form.component.html',
-  styleUrl: './login-form.component.scss',
-  standalone : true
+  styleUrls: ['./login-form.component.scss'],
+  imports :[CommonModule ,ReactiveFormsModule]
 })
 export class LoginFormComponent {
-
   loginForm: FormGroup;
-  loading = false;
-  errorMessage = '';
+  errorMessage: string | null = null;
 
   constructor(
     private fb: FormBuilder,
-    private router: Router,
+    private authService: AuthService,
+    private router: Router
   ) {
     this.loginForm = this.fb.group({
       email: ['', [Validators.required, Validators.email]],
-      password: ['', Validators.required]
+      password: ['', [Validators.required]]
     });
   }
+
+  submit() {
+  if (this.loginForm.invalid) return;
+
+  const request: LoginRequest = this.loginForm.value;
+  console.log('Sending login request', request);
+
+  this.authService.login(request).subscribe({
+    next: (res) => {
+      console.log('Login successful', res);
+
+      // حفظ التوكن والصلاحيات
+      this.authService.setToken(res.data!.token);
+      this.authService.setRoles(res.data!.roles);
+
+      // توجيه حسب الصلاحيات
+      this.redirectByRoles(res.data!.roles);
+    },
+    error: (err) => this.errorMessage = err.error?.message || 'Login failed'
+  });
+}
+
+// دالة التوجيه
+private redirectByRoles(roles: { roleName: string }[]) {
+  const roleNames = roles.map(r => r.roleName);
+
+  if (roleNames.includes('Admin')) {
+    this.router.navigate(['/admin/dashboard']);
+  } else if (roleNames.includes('Owner')) {
+    this.router.navigate(['/company/dashboard']);
+  } else if (roleNames.includes('User')) {
+    this.router.navigate(['/user/dashboard']); 
+  } else {
+    this.router.navigate(['']);
+  }
+}
+
 }
