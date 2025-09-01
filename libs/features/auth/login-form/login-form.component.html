@@ -4,7 +4,7 @@
   <div class="login-card">
     <form [formGroup]="loginForm" (ngSubmit)="submit()">
       <div class="card-header">
-        <button class="back-btn" aria-label="رجوع">
+        <button (click)="goToHome()" class="back-btn" aria-label="رجوع">
           <img src="/icons/arrow-right.svg" alt="رجوع" />
         </button>
         <h2>مرحباً بك في منصة دوّر</h2>
