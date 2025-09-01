@@ -1,6 +1,7 @@
+/* eslint-disable @angular-eslint/prefer-inject */
 import { Component } from '@angular/core';
 import { CommonModule } from '@angular/common';
-import { HomeHeroComponent } from '../home-hero/home-hero.component';
+import { HomeHeroComponent } from './home-hero/home-hero.component';
 import { HeaderComponent } from '../../../../libs/shared/ui/header/header.component';
 import { Router } from '@angular/router';
 
