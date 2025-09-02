@@ -92,7 +92,7 @@
                 margin-top: -5px;
                 font-size: 26px;
                 font-weight: 700;
-                color: $primary-color;
+                color: $deep-blue-color;
                 text-align: center;
             }
         }
@@ -107,61 +107,61 @@
             padding: 1rem 2rem;
             margin-top: -40px;
 
-           .option-card {
-  flex: 1;
-  max-width: 300px;
-  max-height: 290px;
-  padding: 1.5rem;
-  border-radius: 16px;
-  background: $white-color;
-  border: 1px solid rgba(255, 255, 255, 0.2);
-  display: flex;
-  flex-direction: column;
-  align-items: center; // ✅ الايقونة بالوسط
-  transition: transform 0.3s ease, box-shadow 0.3s ease;
+            .option-card {
+                flex: 1;
+                max-width: 300px;
+                max-height: 290px;
+                padding: 1.5rem;
+                border-radius: 16px;
+                background: $white-color;
+                border: 1px solid rgba(255, 255, 255, 0.2);
+                display: flex;
+                flex-direction: column;
+                align-items: center; // ✅ الايقونة بالوسط
+                transition: transform 0.3s ease, box-shadow 0.3s ease;
 
-  &:hover {
-    transform: translateY(-6px);
-    box-shadow: 0 6px 16px rgba(0, 0, 0, 0.25);
-  }
+                &:hover {
+                    transform: translateY(-6px);
+                    box-shadow: 0 6px 16px rgba(0, 0, 0, 0.25);
+                }
 
-  .icon {
-    width: 60px;
-    height: 60px;
-    margin-bottom: 1rem;
+                .icon {
+                    width: 60px;
+                    height: 60px;
+                    margin-bottom: 1rem;
 
-    img {
-      width: 100%;
-      height: 100%;
-    }
-  }
+                    img {
+                        width: 100%;
+                        height: 100%;
+                    }
+                }
 
-  
-  ul {
-    text-align: right; // ✅ النصوص لليمين
-    align-self: stretch; // ✅ ياخذ عرض الكرت
-     direction: rtl;   
-  }
 
-  h4 {
-    font-size: 18px;
-    font-weight: 700;
-    margin-bottom: 0.8rem;
-    color: $thirdy-color;
-  }
+                h4,ul {
+                    text-align: right; // ✅ النصوص لليمين
+                    align-self: stretch; // ✅ ياخذ عرض الكرت
+                    direction: rtl;
+                }
 
-  ul {
-    padding: 10px;
-    margin: 0;
+                h4 {
+                    font-size: 17px;
+                    font-weight: 700;
+                    margin-bottom: 0.8rem;
+                    color: $dark-blue-color;
+                }
 
-    li {
-      font-size: 17px;
-      color: $black-color;
-      margin: 0.4rem 0;
-      
-    }
-  }
-}
+                ul {
+                    padding: 10px;
+                    margin: 0;
+
+                    li {
+                        font-size: 17px;
+                        color: $black-color;
+                        margin: 0.4rem 0;
+
+                    }
+                }
+            }
 
         }
 

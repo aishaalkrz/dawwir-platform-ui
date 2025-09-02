@@ -1,3 +1,5 @@
+<!-- eslint-disable @angular-eslint/template/interactive-supports-focus -->
+<!-- eslint-disable @angular-eslint/template/click-events-have-key-events -->
 <div class="login-page">
   <img src="/images/bg-form.png" class="bg-bacground" alt="bg" />
 
@@ -14,7 +16,7 @@
     <!-- ✅ الكروت -->
     <div class="options">
       <!-- كارد 1 -->
-      <div class="option-card">
+      <div class="option-card" (click)="goToUserRegister()">
         <div class="icon">
           <img src="/icons/user.svg" alt="باحث عن عمل" />
         </div>
@@ -26,7 +28,7 @@
       </div>
 
       <!-- كارد 2 -->
-      <div class="option-card">
+      <div class="option-card" (click)="goToCompanyRegister()">
         <div class="icon">
           <img src="/icons/company.svg" alt="شركة" />
         </div>

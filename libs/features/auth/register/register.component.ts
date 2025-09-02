@@ -15,4 +15,11 @@ export class RegisterComponent {
   goToHome() {
     this.router.navigate(['']);
   }
+
+   goToUserRegister() {
+    this.router.navigate(['/user-register']);
+  }
+   goToCompanyRegister() {
+    this.router.navigate(['/company-register']);
+  }
 }

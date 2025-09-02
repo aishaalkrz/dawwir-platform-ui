@@ -1,7 +1,7 @@
 import { Component } from '@angular/core';
 
 @Component({
-  selector: 'app-user-register-form.component',
+  selector: 'app-user-register-form',
   imports: [],
   templateUrl: './user-register-form.component.html',
   styleUrl: './user-register-form.component.scss',
