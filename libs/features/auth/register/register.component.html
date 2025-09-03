@@ -1,1 +1,43 @@
-<p>register.component works!</p>
+<!-- eslint-disable @angular-eslint/template/interactive-supports-focus -->
+<!-- eslint-disable @angular-eslint/template/click-events-have-key-events -->
+<div class="login-page">
+  <img src="/images/bg-form.png" class="bg-bacground" alt="bg" />
+
+  <div class="login-card">
+    <div class="card-header">
+      <button (click)="goToHome()" class="back-btn" aria-label="رجوع">
+        <img src="/icons/arrow-right.svg" alt="رجوع" />
+      </button>
+      <h2>ربط المواهب بالفرص</h2>
+      <p>.انضم إلى آلاف المتخصصين والشركات الذين يبنون مستقبلهم معاً</p>
+      <h3>اختر مسارك للبدء</h3>
+    </div>
+
+    <!-- ✅ الكروت -->
+    <div class="options">
+      <!-- كارد 1 -->
+      <div class="option-card" (click)="goToUserRegister()">
+        <div class="icon">
+          <img src="/icons/user.svg" alt="باحث عن عمل" />
+        </div>
+        <h4>باحث عن عمل</h4>
+        <ul>
+          <li>الوصول إلى آلاف الفرص الوظيفية المتاحة</li>
+          <li>توصيات وظيفية شخصية ورؤى مهنية متقدمة</li>
+        </ul>
+      </div>
+
+      <!-- كارد 2 -->
+      <div class="option-card" (click)="goToCompanyRegister()">
+        <div class="icon">
+          <img src="/icons/company.svg" alt="شركة" />
+        </div>
+        <h4>شركة / مسؤؤل توظيف</h4>
+        <ul>
+          <li>نشر الوظائف والوصول إلى المرشحين المؤهلين</li>
+          <li>أدوات متقدمة لفرز وإدارة المرشحين</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</div>
