@@ -1,0 +1,66 @@
+<div class="login-page">
+  <img src="/images/bg-form.png" class="bg-bacground" alt="bg" />
+
+  <div class="login-card">
+    <div class="card-header">
+      <button (click)="goToRegister()" class="back-btn" aria-label="رجوع">
+        <img src="/icons/arrow-right.svg" alt="رجوع" />
+      </button>
+      <h2>مرحبًا بك في منصة دوّر</h2>
+      <p>قم بانشاء حساب خاص بك</p>
+    </div>
+
+    <div class="content">
+      <form class="form-area">
+        <div class="form-row">
+          <div class="form-group">
+            <label for="fullName">الاسم الكامل</label>
+            <div class="input-wrapper">
+              <input id="fullName" type="text" formControlName="fullName" />
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="email">البريد الإلكتروني</label>
+            <div class="input-wrapper">
+              <input id="email" type="email" formControlName="email" />
+              <img src="/icons/sms.svg" class="input-icon" alt="Email Icon" />
+            </div>
+          </div>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label for="nationalNumber">الرقم الوطني</label>
+            <div class="input-wrapper">
+              <input id="nationalNumber" type="text" formControlName="nationalNumber" />
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="password">كلمة المرور</label>
+            <div class="input-wrapper">
+              <input id="password" type="password" formControlName="password" />
+              <img src="/icons/eye.svg" class="input-icon password-toggle" alt="Show/Hide Password" />
+            </div>
+          </div>
+        </div>
+
+   <div class="form-row full-width">
+  <div class="form-group">
+    <label for="confirmPassword">تأكيد كلمة المرور</label>
+    <div class="input-wrapper">
+      <input id="confirmPassword" type="password" formControlName="confirmPassword" />
+      <img src="/icons/eye.svg" class="input-icon password-toggle" alt="Show/Hide Password" />
+    </div>
+  </div>
+</div>
+
+<div class="form-controls full-width">
+  <button class="btn primary" type="submit">إنشاء حساب</button>
+</div>
+
+      </form>
+    </div>
+  </div>
+</div>
