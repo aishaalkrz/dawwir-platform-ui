@@ -1,3 +1,4 @@
+/* eslint-disable @typescript-eslint/no-inferrable-types */
 /* eslint-disable @angular-eslint/prefer-inject */
 import { Component } from '@angular/core';
 import { Router } from '@angular/router';
@@ -20,6 +21,8 @@ import { CommonModule } from '@angular/common';
 export class LoginFormComponent {
   loginForm: FormGroup;
   errorMessage: string | null = null;
+  showPassword: boolean = false;
+  rememberMe: boolean = false; // ✅ تذكرني
 
   constructor(
     private fb: FormBuilder,
@@ -32,29 +35,25 @@ export class LoginFormComponent {
     });
   }
 
-  submit() {
+  togglePasswordVisibility() {
+    this.showPassword = !this.showPassword;
+  }
 
+  submit() {
     this.loginForm.markAllAsTouched();
 
-    if (!this.loginForm.dirty) {
-      this.loginForm.markAllAsTouched(); // يضمن ظهور الأخطاء أسفل كل حقل
-    }
-
-    if (this.loginForm.invalid) {
+    if (!this.loginForm.dirty || this.loginForm.invalid) {
       this.loginForm.markAllAsTouched();
       return;
     }
+
     const request: LoginRequest = this.loginForm.value;
     console.log('Sending login request', request);
 
-    this.authService.login(request).subscribe({
+    // تمرير خيار rememberMe إلى خدمة AuthService
+    this.authService.login(request, this.rememberMe).subscribe({
       next: (res) => {
         console.log('Login successful', res);
-        // حفظ التوكن والصلاحيات
-        this.authService.setToken(res.data!.token);
-        this.authService.setRoles(res.data!.roles);
-
-        // توجيه حسب الصلاحيات
         this.redirectByRoles(res.data!.roles);
       },
       error: (err) => {
@@ -64,7 +63,6 @@ export class LoginFormComponent {
     });
   }
 
-  // دالة التوجيه
   private redirectByRoles(roles: { roleName: string }[]) {
     const roleNames = roles.map((r) => r.roleName);
 
@@ -82,6 +80,7 @@ export class LoginFormComponent {
   goToHome() {
     this.router.navigate(['']);
   }
+
   goToForgetPasswordPage() {
     this.router.navigate(['/forget-password']);
   }

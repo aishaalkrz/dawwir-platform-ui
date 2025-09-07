@@ -48,13 +48,19 @@
           <div class="form-group">
             <label for="password">كلمة المرور</label>
             <div class="input-wrapper">
-              <input id="password" type="password" formControlName="password" />
+              <input
+                id="password"
+                [type]="showPassword ? 'text' : 'password'"
+                formControlName="password"
+              />
               <img
-                src="/icons/eye.svg"
+                [src]="showPassword ? '/icons/eye.svg' : '/icons/eye-off.svg'"
                 alt="Show/Hide password"
                 class="input-icon eye-icon"
+                (click)="togglePasswordVisibility()"
               />
             </div>
+
             <div
               class="error"
               *ngIf="
@@ -76,7 +82,7 @@
 
             <div class="extras">
               <div class="forgot">
-                <a (click)="goToForgetPasswordPage()" >هل نسيت كلمة المرور؟</a>
+                <a (click)="goToForgetPasswordPage()">هل نسيت كلمة المرور؟</a>
               </div>
               <div class="remember">
                 <label for="remember">تذكرني </label>

@@ -1,5 +1,7 @@
 @use 'src/variables.scss' as *;
 
+
+
 .login-page {
   display: flex;
   justify-content: center;
@@ -185,6 +187,14 @@
           .input-wrapper {
             position: relative;
             max-width: 544px;
+            input:-webkit-autofill,
+            input:-webkit-autofill:hover,
+            input:-webkit-autofill:focus,
+            input:-webkit-autofill:active {
+              -webkit-box-shadow: 0 0 0px 1000px transparent inset !important;
+              -webkit-text-fill-color: #ffffff !important; // نص أبيض
+              transition: background-color 5000s ease-in-out 0s;
+            }
 
             input {
               width: 446px;
@@ -199,10 +209,11 @@
               text-align: right;
               transition: 0.3s;
               box-sizing: border-box;
+              
 
               &:focus {
                 border-color: $primary-color;
-                background: rgba($white-color, 0.25);
+                background: rgba($white-color, 0.1);
               }
             }
 
@@ -211,7 +222,7 @@
               left: 12px;
               top: 50%;
               transform: translateY(-50%);
-              width: 20px;
+              width: 25px;
               height: 20px;
               cursor: pointer;
             }
