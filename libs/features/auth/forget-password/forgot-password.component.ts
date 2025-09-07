@@ -6,4 +6,4 @@ import { Component } from '@angular/core';
   templateUrl: './forgot-password.component.html',
   styleUrl: './forgot-password.component.scss',
 })
-export class ForgotPassword {}
+export class ForgotPasswordComponent {}
