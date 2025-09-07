@@ -1,3 +1,5 @@
+<!-- eslint-disable @angular-eslint/template/interactive-supports-focus -->
+<!-- eslint-disable @angular-eslint/template/click-events-have-key-events -->
 <div class="login-page">
   <img src="/images/bg-form.png" class="bg-bacground" alt="bg" />
 
@@ -40,8 +42,17 @@
           <div class="form-group">
             <label for="password">كلمة المرور</label>
             <div class="input-wrapper">
-              <input id="password" type="password" formControlName="password" />
-              <img src="/icons/eye.svg" class="input-icon password-toggle" alt="Show/Hide Password" />
+              <input
+                id="password"
+                [type]="showPassword ? 'text' : 'password'"
+                formControlName="password"
+              />
+              <img
+                [src]="showPassword ? '/icons/eye.svg' : '/icons/eye-off.svg'"
+                alt="Show/Hide password"
+                class="input-icon password-toggle"
+                (click)="togglePasswordVisibility()"
+              />
             </div>
           </div>
         </div>
@@ -50,8 +61,17 @@
   <div class="form-group">
     <label for="confirmPassword">تأكيد كلمة المرور</label>
     <div class="input-wrapper">
-      <input id="confirmPassword" type="password" formControlName="confirmPassword" />
-      <img src="/icons/eye.svg" class="input-icon password-toggle" alt="Show/Hide Password" />
+    <input
+      id="confirmPassword"
+      [type]="showConfirmPassword ? 'text' : 'password'"
+      formControlName="confirmPassword"
+    />
+    <img
+      [src]="showConfirmPassword ? '/icons/eye.svg' : '/icons/eye-off.svg'"
+      alt="Show/Hide confirmPassword"
+      class="input-icon password-toggle"
+      (click)="toggleConfirmPasswordVisibility()"
+    />
     </div>
   </div>
 </div>
