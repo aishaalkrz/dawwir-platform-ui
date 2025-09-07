@@ -84,4 +84,8 @@ export class LoginFormComponent {
   goToForgetPasswordPage() {
     this.router.navigate(['/forget-password']);
   }
+
+    goToRegister() {
+    this.router.navigate(['/register']);
+  }
 }
