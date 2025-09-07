@@ -7,7 +7,7 @@ import { CompanyDashboardComponent } from './pages/company-dashboard/company-das
 import { RegisterComponent } from 'libs/features/auth/register/register.component';
 import { CompanyRegisterFormComponent } from 'libs/features/auth/register/company-register/company-register-form.component';
 import { UserRegisterFormComponent } from 'libs/features/auth/register/user-register/user-register-form.component';
-
+import { ForgotPasswordComponent } from 'libs/features/auth/forget-password/forgot-password.component';
 
 export const appRoutes: Route[] = [
 
@@ -18,5 +18,6 @@ export const appRoutes: Route[] = [
       { path: 'admin/dashboard', component: AdminDashboardComponent },
       { path: 'company/dashboard', component: CompanyDashboardComponent },
       { path: 'user-register', component: UserRegisterFormComponent },
-      { path: 'company-register', component: CompanyRegisterFormComponent }
+      { path: 'company-register', component: CompanyRegisterFormComponent },
+      { path: 'forget-password', component: ForgotPasswordComponent },
 ];

@@ -1,3 +1,5 @@
+<!-- eslint-disable @angular-eslint/template/click-events-have-key-events -->
+<!-- eslint-disable @angular-eslint/template/interactive-supports-focus -->
 <div class="login-page">
   <img src="/images/bg-form.png" class="bg-bacground" alt="bg" />
 
@@ -17,31 +19,52 @@
         </div>
 
         <div class="form-area">
+          <div class="form-error" *ngIf="errorMessage">
+            {{ errorMessage }}
+          </div>
+
           <div class="form-group">
             <label for="email">البريد الإلكتروني</label>
             <div class="input-wrapper">
-              <input
-                id="email"
-                type="email"
-                formControlName="email"
-              />
+              <input id="email" type="email" formControlName="email" />
               <img src="/icons/sms.svg" alt="SMS icon" class="input-icon" />
+            </div>
+            <div
+              class="error"
+              *ngIf="
+                loginForm.get('email')?.touched &&
+                loginForm.get('email')?.invalid
+              "
+            >
+              <span *ngIf="loginForm.get('email')?.hasError('required')"
+                >الرجاء إدخال البريد الإلكتروني</span
+              >
+              <span *ngIf="loginForm.get('email')?.hasError('email')"
+                >البريد الإلكتروني غير صالح</span
+              >
             </div>
           </div>
 
           <div class="form-group">
             <label for="password">كلمة المرور</label>
             <div class="input-wrapper">
-              <input
-                id="password"
-                type="password"
-                formControlName="password"
-              />
+              <input id="password" type="password" formControlName="password" />
               <img
                 src="/icons/eye.svg"
                 alt="Show/Hide password"
                 class="input-icon eye-icon"
               />
+            </div>
+            <div
+              class="error"
+              *ngIf="
+                loginForm.get('password')?.touched &&
+                loginForm.get('password')?.invalid
+              "
+            >
+              <span *ngIf="loginForm.get('password')?.hasError('required')"
+                >الرجاء إدخال كلمة المرور</span
+              >
             </div>
           </div>
 
@@ -53,7 +76,7 @@
 
             <div class="extras">
               <div class="forgot">
-                <a href="#">هل نسيت كلمة المرور؟</a>
+                <a (click)="goToForgetPasswordPage()" >هل نسيت كلمة المرور؟</a>
               </div>
               <div class="remember">
                 <label for="remember">تذكرني </label>

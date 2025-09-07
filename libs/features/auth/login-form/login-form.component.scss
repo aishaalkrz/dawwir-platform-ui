@@ -106,7 +106,7 @@
       h2 {
         font-size: 46px;
         font-weight: 700;
-        margin-top: 40px;
+        margin-top: 30px;
         color: $primary-color;
         text-align: center;
       }
@@ -145,16 +145,21 @@
         display: flex;
         flex-direction: column;
         justify-content: center;
-        gap: 1rem;
+        gap: 15px;
         overflow: hidden;
         align-items: end;
         margin-right: 30px;
         margin-top: -30px;
 
+        .form-error {
+          font-weight: 500;
+        }
+
+
         .form-group {
           display: flex;
           flex-direction: column;
-          gap: 0.5rem;
+          gap: 0.6rem;
 
           label {
             font-size: 16px;
@@ -162,6 +167,20 @@
             color: $primary-color;
             text-align: right;
           }
+
+          .error {
+            color: #a91100;
+            font-size: 12px;
+
+          }
+
+          .server-error {
+            color: #a91100;
+            font-size: 12px;
+            text-align: center;
+
+          }
+
 
           .input-wrapper {
             position: relative;
@@ -300,4 +319,3 @@
     }
   }
 }
-
