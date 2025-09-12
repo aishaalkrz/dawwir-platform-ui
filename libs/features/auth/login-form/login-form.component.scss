@@ -330,3 +330,107 @@
     }
   }
 }
+
+
+
+/*==================CSS Responsive Login=======================*/
+@media (max-width: 768px) {
+  .login-page {
+    padding: 1rem;
+
+    .login-card {
+      width: 100%;
+      height: auto;
+      border-radius: 16px;
+      padding: 2rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+
+      .card-header {
+        .back-btn {
+          right: 0.2rem;
+          top: 1rem;
+          transform: none;
+          margin-bottom: 0.5rem;
+          img {
+            width: 32px; /* تصغير زر الرجوع */
+            height: 32px;
+          }
+        }
+
+        h2 {
+          font-size: 28px; /* تصغير حجم العنوان */
+          text-align: center;
+        }
+
+        p {
+          font-size: 14px; /* تصغير الفقرة */
+          text-align: center;
+        }
+      }
+
+      .card-body {
+        flex-direction: column;
+        align-items: center;
+        gap: 1rem;
+
+        .illustration {
+          display: none; /* إخفاء الصورة بجانب الفورم فقط */
+        }
+
+        .form-area {
+          width: 100%;
+          max-width: 400px;
+          margin: 0 auto;
+          display: flex;
+          flex-direction: column;
+          gap: 1rem;
+          align-items: stretch;
+
+          .form-group {
+            .input-wrapper {
+              input {
+                width: 100%;
+              }
+
+              .input-icon {
+                left: 10px;
+              }
+            }
+          }
+
+          .form-controls {
+            .buttons {
+              width: 100%;
+              flex-direction: column;
+              gap: 12px;
+
+              button {
+                width: 100%;
+                font-size: 16px;
+                padding: 0.7rem 0;
+              }
+            }
+
+            .extras {
+              display: flex; 
+              flex-direction: row-reverse; 
+              align-items: center;
+              gap: 16px; 
+              width: 100%;
+
+              .forgot,
+              .remember {
+                width: auto; 
+                text-align: left; 
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}
+
