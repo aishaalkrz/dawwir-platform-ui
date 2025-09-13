@@ -65,4 +65,12 @@ export class AuthService {
       map(() => '.تم إرسال رابط إعادة التعيين إلى بريدك الإلكتروني')
     );
   }
+
+  resetPassword(token: string, newPassword: string) {
+  const url = `${this.apiUrl}/reset-password`;
+  return this.http.post<{ message?: string; code?: string }>(url, { token, newPassword })
+    .pipe(
+      map(() => '.تم تعيين كلمة المرور بنجاح')
+    );
+}
 }

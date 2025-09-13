@@ -46,6 +46,7 @@ export class NotificationService {
       closeButton: true,
       progressBar: true,
       enableHtml: true,
+      
       ...options
     });
   }
