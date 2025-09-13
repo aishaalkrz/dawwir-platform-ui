@@ -70,7 +70,7 @@ export class AuthService {
   const url = `${this.apiUrl}/reset-password`;
   return this.http.post<{ message?: string; code?: string }>(url, { token, newPassword })
     .pipe(
-      map(() => 'تم تعيين كلمة المرور بنجاح.')
+      map(() => '.تم تعيين كلمة المرور بنجاح')
     );
 }
 }
