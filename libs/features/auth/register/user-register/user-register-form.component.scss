@@ -140,18 +140,25 @@
               text-align: right;
             }
 
-            /* حاوية الـ input: تأخذ كامل عرض المجموعة */
             .input-wrapper {
+            input:-webkit-autofill,
+            input:-webkit-autofill:hover,
+            input:-webkit-autofill:focus,
+            input:-webkit-autofill:active {
+              -webkit-box-shadow: 0 0 0px 1000px transparent inset !important;
+              -webkit-text-fill-color: #ffffff !important; 
+              transition: background-color 5000s ease-in-out 0s;
+            }
+
               position: relative;
               width: 100%;
               display: flex;
-              justify-content: flex-end; /* يجعل الـ input ملتصق باليمين (لـ RTL) */
+              justify-content: flex-end; 
 
               input {
-                width: 100%; /* الافتراضي للـ two-column inputs */
+                width: 100%;
                 max-width: 100%;
                 height: 45px;
-                /* padding: top right bottom left => نمنح مساحة على اليسار للأيقونة */
                 padding: 0 1rem 0 2.8rem;
                 border-radius: 8px;
                 border: 1px solid rgba($white-color, 0.5);
@@ -168,7 +175,7 @@
                 }
               }
 
-              /* الأيقونة داخل الحاوية — إفتراضياً على اليسار (Arabic layout) */
+              
               .input-icon {
                 position: absolute;
                 left: 0.8rem;
@@ -180,16 +187,11 @@
                 pointer-events: auto;
               }
             }
-          } /* .form-group */
+          } 
 
-          /* ----------------------------------------------------------------
-             صف كامل (مثال: .form-row.full-width)
-             - نجعل العناصر ملتصقة باليمين
-             - نجعل الـ input يملأ العرض تمامًا (100%)
-             ----------------------------------------------------------------*/
           &.full-width {
             flex-direction: column;
-            align-items: flex-end; /* يضع الحقول ملتصقة إلى اليمين (RTL) */
+            align-items: flex-end; 
             width: 100%;
 
             .form-group {
@@ -200,19 +202,19 @@
                 width: 100%;
 
                 input {
-                  width: 100%; /* هنا الـ confirm password يصبح 100% */
+                  width: 100%; 
                 }
               }
             }
-          } /* &.full-width */
-        } /* .form-row */
+          } 
+        } 
 
-        /* زر الإنشاء */
+        
         .form-controls {
           width: 100%;
           margin-top: 1rem;
           display: flex;
-          justify-content: center; /* يوسّط لو تريد، لكن الزر نفسه سيكون block بعرض 100% */
+          justify-content: center; 
 
           &.full-width {
             width: 100%;
@@ -243,7 +245,7 @@
   } /* .login-card */
 } /* .login-page */
 
-/* ---------- Responsive: كل شيء full width على الشاشات الصغيرة ---------- */
+
 @media (max-width: 768px) {
   .login-page {
     .login-card {
