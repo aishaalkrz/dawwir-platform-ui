@@ -98,6 +98,7 @@ button, input, select, textarea {
   }
 }
 
+
 /* ======================= القائمة ======================= */
 ul.menu-header {
   display: flex;
@@ -154,23 +155,120 @@ ul.menu-header {
   }
 }
 
+/*======================تنسيقات الموبايل======================*/
+/* زر الهامبرغر مخفي في الكمبيوتر */
+.hamburger {
+  display: none;
+  font-size: 28px;
+  cursor: pointer;
+  color: #007bff;
+  background: none;
+  border: none;
+}
+
+/* القائمة المنسدلة للموبايل */
+.mobile-menu {
+  display: none;
+  position: absolute;
+  top: 100%;
+  left: 0;
+  width: 100%;
+  background: #fff;
+  border-top: 1px solid #ccc;
+  z-index: 999;
+  padding: 16px;
+
+  .mobile-menu-content {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    text-align: center;
+  }
+
+  .mobile-menu.open{
+    display: block;
+  }
+
 /* ======================= Responsive ======================= */
+
+
 @media (max-width: 768px) {
-  .site-header {
-    flex-direction: column;
-    align-items: flex-start;
-    padding: 12px 16px;
+  /* نخفي القوائم العادية */
+  .menu-container.desktop,
+  .auth-container.desktop {
+    display: none;
   }
 
-  ul.menu-header {
-    flex-direction: column;
-    gap: 8px;
-    width: 100%;
+  /* نظهر زر الهامبرغر */
+  .hamburger.mobile {
+    display: block;
+    order: 2; /* على اليسار */
   }
 
-  .auth-buttons-header {
+  /* اللوغو يبقى على اليمين */
+  .logo-container {
+    order: 1;
+  }
+}
+}
+
+/* الوضع العادي (كمبيوتر) */
+.desktop {
+  display: flex;
+}
+.mobile {
+  display: none;
+}
+
+/* عند الموبايل */
+@media (max-width: 768px) {
+  .desktop {
+    display: none !important; /* نخفي القوائم العادية */
+  }
+  .mobile {
+    display: block !important; /* نظهر زر الهامبرغر */
+  }
+
+  .logo-container {
+    order: 1; /* اللوغو على اليمين */
+  }
+
+  .hamburger {
+    order: 2; /* زر القائمة على اليسار */
+    font-size: 28px;
+    cursor: pointer;
+  }
+
+  .mobile-menu {
+    display: none;
+    flex-direction: column;
+    background: #fff;
+    width: 100%;
+    padding: 16px;
+    border-top: 1px solid #ccc;
+    position: absolute;
+    top: 100%;
+    right: 0;
+    text-align: center;
+    z-index: 99;
+  }
+  .mobile-menu.open {
+    display: flex; 
+  }
+
+  .mobile-menu ul.menu-header {
     flex-direction: column;
     gap: 8px;
-    width: 100%;
+    list-style: none;
+    padding: 0;
+    margin: 0;
+  }
+
+  .mobile-menu .auth-buttons-header {
+    flex-direction: column;
+    gap: 8px;
+    margin-top: 12px;
+    width: 180px;
+    margin: 0 auto;
   }
 }

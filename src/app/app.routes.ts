@@ -8,6 +8,7 @@ import { RegisterComponent } from 'libs/features/auth/register/register.componen
 import { CompanyRegisterFormComponent } from 'libs/features/auth/register/company-register/company-register-form.component';
 import { UserRegisterFormComponent } from 'libs/features/auth/register/user-register/user-register-form.component';
 import { ForgotPasswordComponent } from 'libs/features/auth/forget-password/forgot-password.component';
+import { ResetPasswordComponent } from 'libs/features/auth/reset-password/reset-password.component';
 
 export const appRoutes: Route[] = [
 
@@ -20,4 +21,5 @@ export const appRoutes: Route[] = [
       { path: 'user-register', component: UserRegisterFormComponent },
       { path: 'company-register', component: CompanyRegisterFormComponent },
       { path: 'forget-password', component: ForgotPasswordComponent },
+      { path: 'reset-password', component: ResetPasswordComponent },
 ];
