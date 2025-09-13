@@ -62,7 +62,7 @@ export class AuthService {
     const url = `${this.apiUrl}/forgot-password`;
 
     return this.http.post<ForgotPasswordResponse>(url, body).pipe(
-      map(() => 'تم إرسال رابط إعادة التعيين إلى بريدك الإلكتروني.')
+      map(() => '.تم إرسال رابط إعادة التعيين إلى بريدك الإلكتروني')
     );
   }
 }

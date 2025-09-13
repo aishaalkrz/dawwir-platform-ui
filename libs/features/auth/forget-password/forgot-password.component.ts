@@ -70,7 +70,7 @@ export class ForgotPasswordComponent implements OnInit, OnDestroy {
     this.auth.forgotPassword(email).subscribe({
       next: (msg) => {
         this.loading.set(false);
-        this.notify.success(msg || 'تم إرسال رابط إعادة التعيين.', 'تم الإرسال'); // Toast نجاح
+        this.notify.success(msg || '.تم إرسال رابط إعادة التعيين', 'تم الإرسال'); // Toast نجاح
       },
       error: (err) => {
         this.loading.set(false);
@@ -101,15 +101,15 @@ export class ForgotPasswordComponent implements OnInit, OnDestroy {
 
         // غير حقلية: حساب غير مفعّل أو شبكة/خادم → Toast واضح
         if (status === 400 && code === 'USER_INACTIVE') {
-          this.notify.error('هذا الحساب غير مفعّل.', 'خطأ');
+          this.notify.error('.هذا الحساب غير مفعّل', 'خطأ');
           return;
         }
         if (status === 0) {
-          this.notify.error('تعذّر الاتصال بالخادم. تحقّق من العنوان والشهادة.', 'خطأ شبكة');
+          this.notify.error('.تعذّر الاتصال بالخادم. تحقّق من العنوان والشهادة', 'خطأ شبكة');
           return;
         }
 
-        this.notify.error(serverMsg || 'تعذّر معالجة الطلب. حاول مجددًا.', 'خطأ');
+        this.notify.error(serverMsg || '.تعذّر معالجة الطلب. حاول مجددًا', 'خطأ');
       },
     });
   }
