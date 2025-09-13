@@ -57,7 +57,7 @@ export class ForgotPasswordComponent implements OnInit, OnDestroy {
   }
 
   onSubmit() {
-    // رسائل الحقل فقط، بلا Toast
+
     if (this.form.invalid) {
       this.form.markAllAsTouched();
       this.focusEmail();
