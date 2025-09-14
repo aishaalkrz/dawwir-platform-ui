@@ -11,7 +11,7 @@ import { ForgotPasswordComponent } from 'libs/features/auth/forget-password/forg
 import { ResetPasswordComponent } from 'libs/features/auth/reset-password/reset-password.component';
 import { AboutPlatformComponent } from './pages/home/about-platform/about-platform.component';
 import { SearchJobComponent } from './pages/home/search-job/search-job.component';
-import { LastedJobsComponent } from './pages/home/lasted-jobs/lasted-jobs.component';
+import { LatestJobsComponent } from './pages/home/latest-jobs/latest-jobs.component';
 import { ContactUsComponent } from './pages/home/contact-us/contact-us.component';
 
 export const appRoutes: Route[] = [
@@ -28,7 +28,7 @@ export const appRoutes: Route[] = [
       { path: 'reset-password', component: ResetPasswordComponent },
       { path: 'about-platform', component: AboutPlatformComponent },
       { path: 'search-job', component: SearchJobComponent },
-      { path: 'lasted-jobs', component: LastedJobsComponent },
+      { path: 'lasted-jobs', component: LatestJobsComponent },
       { path: 'contact-us', component: ContactUsComponent },
       
 ];

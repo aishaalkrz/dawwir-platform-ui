@@ -5,13 +5,13 @@ import { HomeHeroComponent } from './home-hero/home-hero.component';
 import { HeaderComponent } from '../../../../libs/shared/ui/header/header.component';
 import { Router } from '@angular/router';
 import { SearchJobComponent } from './search-job/search-job.component';
-import { LastedJobsComponent } from './lasted-jobs/lasted-jobs.component';
+import { LatestJobsComponent } from './latest-jobs/latest-jobs.component';
 import { AboutPlatformComponent } from './about-platform/about-platform.component';
 import { ContactUsComponent } from './contact-us/contact-us.component';
 
 @Component({
   selector: 'app-home-page',
-  imports: [CommonModule , HomeHeroComponent , HeaderComponent , SearchJobComponent,LastedJobsComponent , AboutPlatformComponent,ContactUsComponent],
+  imports: [CommonModule , HomeHeroComponent , HeaderComponent , SearchJobComponent,LatestJobsComponent , AboutPlatformComponent,ContactUsComponent],
   templateUrl: './home-page.component.html',
   styleUrl: './home-page.component.scss',
 })
