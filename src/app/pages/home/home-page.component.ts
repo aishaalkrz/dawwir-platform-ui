@@ -29,7 +29,7 @@ export class HomePageComponent {
     this.router.navigate(['/register']);
   }
   goToLastedJob() {
-    this.router.navigate(['/lasted-jobs']);
+    this.router.navigate(['/latest-jobs']);
   }
 
   goToSearchJob() {

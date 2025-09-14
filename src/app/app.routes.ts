@@ -28,7 +28,7 @@ export const appRoutes: Route[] = [
       { path: 'reset-password', component: ResetPasswordComponent },
       { path: 'about-platform', component: AboutPlatformComponent },
       { path: 'search-job', component: SearchJobComponent },
-      { path: 'lasted-jobs', component: LatestJobsComponent },
+      { path: 'latest-jobs', component: LatestJobsComponent },
       { path: 'contact-us', component: ContactUsComponent },
       
 ];
