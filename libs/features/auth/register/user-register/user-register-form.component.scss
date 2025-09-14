@@ -110,7 +110,7 @@
       padding: 2rem 0;
 
       .form-area {
-        margin-top: -30px;
+        margin-top: -40px;
         width: 100%;            /* مهم: نفس الحاوية للـ inputs و الـ button */
         display: flex;
         flex-direction: column;
@@ -187,6 +187,11 @@
                 cursor: pointer;
                 pointer-events: auto;
               }
+            }
+            .field-error {
+              color: $error-color;
+              font-size: 12px;
+              margin-top: 2px;
             }
           } 
 

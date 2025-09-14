@@ -33,3 +33,10 @@ export interface ResetPasswordRequest
 { token: string; newPassword: string; }
 export interface ResetPasswordResponse 
 { message: string; }
+
+export interface RegisterUserRequest {
+  fullName: string;
+  email: string;
+  nationalNumber: string;
+  password: string;
+}

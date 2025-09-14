@@ -1,7 +1,7 @@
 import { Injectable, inject } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
 import { Observable, BehaviorSubject, tap, map } from 'rxjs';
-import { ForgotPasswordRequest, ForgotPasswordResponse, LoginRequest, LoginResponse, Role } from './auth.models';
+import { ForgotPasswordRequest, ForgotPasswordResponse, LoginRequest, LoginResponse, RegisterUserRequest, Role } from './auth.models';
 
 @Injectable({ providedIn: 'root' })
 export class AuthService {
@@ -28,7 +28,12 @@ export class AuthService {
       })
     );
   }
-
+  registerUser(payload: RegisterUserRequest): Observable<string> {
+    return this.http
+      .post<{ message?: string }>(`${this.apiUrl}/register-user`, payload)
+      .pipe(map((r) => r?.message ?? 'تم إنشاء الحساب بنجاح.'));
+  }
+  
   logout(): void {
     localStorage.removeItem('authToken'); localStorage.removeItem('roles');
     sessionStorage.removeItem('authToken'); sessionStorage.removeItem('roles');
