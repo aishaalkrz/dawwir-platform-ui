@@ -1,1 +1,57 @@
-<p>contact-us.component works!</p>
+<section class="contact-us" aria-labelledby="cu-title">
+    <div class="contact-us__grid">
+      <!-- عن دُوّر -->
+      <div class="contact-us__col contact-us__about">
+        <h3 id="cu-title" class="contact-us__heading">عن دُوّر</h3>
+        <p class="contact-us__text">
+          منصة تربط أصحاب العمل بالباحثين عن فرص العمل لتسهيل عملية
+          التوظيف في مختلف المجالات
+        </p>
+      </div>
+  
+      <!-- خدمات دُوّر -->
+      <nav class="contact-us__col">
+        <h3 class="contact-us__heading">خدمات دُوّر</h3>
+        <ul class="contact-us__links">
+          <li>- أفضل المحترفين</li>
+          <li>- انشر وظيفة</li>
+          <li>- وظّف محترفين</li>
+        </ul>
+      </nav>
+  
+      <!-- روابط سريعة -->
+      <nav class="contact-us__col">
+        <h3 class="contact-us__heading">روابط سريعة</h3>
+        <ul class="contact-us__links">
+          <li>- الوظائف</li>
+          <li>- عن المنصة</li>
+          <li>- تسجيل الدخول</li>
+        </ul>
+      </nav>
+  
+      <!-- الاشتراك بالقائمة البريدية -->
+      <div class="contact-us__col contact-us__newsletter">
+        <h3 class="contact-us__heading">الاشتراك بالقائمة البريدية</h3>
+  
+        <!-- فورم شكلي فقط (بدون ربط TS) -->
+        <form class="newsletter__form" action="#" method="post">
+          <input
+            type="email"
+            class="newsletter__input"
+            placeholder="ادخل البريد الالكتروني"
+            required
+          />
+          <button type="button" class="newsletter__btn">انضم الآن</button>
+        </form>
+      </div>
+    </div>
+  
+    <!-- الأيقونات أسفل اليسار -->
+    <div class="contact-us__social">
+      <a href="#" aria-label="X"><img src="/icons/x.svg" alt="X" /></a>
+      <a href="#" aria-label="Facebook"><img src="/icons/facebook.svg" alt="Facebook" /></a>
+      <a href="#" aria-label="Instagram"><img src="/icons/insta.svg" alt="Instagram" /></a>
+      <a href="#" aria-label="Website"><img src="/icons/globe.svg" alt="Website" /></a>
+    </div>
+  </section>
+  
