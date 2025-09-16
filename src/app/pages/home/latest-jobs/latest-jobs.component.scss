@@ -1,0 +1,230 @@
+.jobs-section {
+  background-color: #eaf3fa;
+  padding: 20px;
+  direction: rtl;
+  text-align: center;
+  font-family: "Tajawal", sans-serif;
+}
+
+.section-title{
+  color: #0034A7;
+  margin-bottom: 2rem;
+}
+
+.job-title {
+  display: inline-block;
+  width: auto;
+  font-size: 24px;
+  font-weight: bold;
+  background: linear-gradient(
+  #06A3E1 25%, 
+  #1B57AB 86%
+);
+  background:  #EFF7FF; 
+  border:1px solid #E0EFFF;
+  padding: 5px 10px;
+  border-radius: 5px;
+  font-size: 13px;
+}
+
+.jobs-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap:4rem;
+}
+
+@media(max-width :768px){
+  .jobs-grid{
+    grid-template-columns: 1fr; //كارد واحد لكل صف في الشاشات الصغيرة
+     justify-items: center; /* يجعل الكارد يتوسط الشاشة */
+  }
+}
+
+.job-card {
+  position: relative;
+  background: #FFFFFF;
+  width: 300px;
+  min-height: 380px;
+  border-radius: 6px;
+  border: 1px solid #e1e2e5;
+  padding: 15px;
+  box-shadow: 0 2px 4px #020c3c;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden; /* لتجنب خروج الخلفية خارج الحواف */
+}
+
+.job-header {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 10px;
+  margin-top: 5px;
+  font-size: 6px;
+}
+
+.salary {
+  color: #079fdf;
+  font-weight: 500;
+  font-size: 16px;
+}
+
+.status {
+  padding: 3px 8px;
+  border-radius: 5px;
+  color: #fff;
+  font-size: 12px;
+}
+
+.status.available {
+  background-color: #28a745; /* أخضر */
+}
+
+.status.unavailable {
+  background-color: #a91100; /* أحمر */
+}
+
+.title-wrapper{
+  position: relative; /* يجعل الـ absolute داخلها بالنسبة للعنوان */
+  display: inline-block; /* ليتناسب حجم العنصر مع العنوان فقط */
+  margin-top: 2rem;
+}
+
+.latest-icon-right {
+  position: absolute;
+  top: -20px;      /* فوق العنوان بقليل */
+  right: 20px;    /* على زاوية العنوان اليمنى */
+  width: 30px;     /* حجم صغير */
+  height: auto;
+  transform: rotate(-10deg); /* مائل */
+  z-index: 10;
+}
+
+.job-title {
+  font-size: 18px;
+  color: #007bff;
+  margin-top: 0.5rem;
+  margin-bottom: 10px;
+}
+
+.job-detailsLocation{
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 2rem;
+  flex-wrap: wrap;
+  margin-top: 20px;
+  margin-bottom: 10px;
+}
+
+.jop-location,.job-companyName{
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.job-location {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  margin-bottom: 5px;
+  background: #f5f5f5;
+  padding: 5px 10px;
+  border-radius: 5px;
+  font-size: 13px;
+}
+
+.flag {
+  width: 20px;
+  height: auto;
+}
+
+.job-companyName{
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  margin-bottom: 5px;
+  background: #f5f5f5;
+  padding: 5px 10px;
+  border-radius: 5px;
+  font-size: 13px;
+}
+
+.company{
+  width: 20px;
+  height: auto;
+}
+
+.job-info {
+  display: flex;
+  justify-content: space-evenly;
+  margin-bottom: 10px;
+  margin-top: 20px;
+}
+
+.job-info span {
+  background: #f5f5f5;
+  padding: 5px 10px;
+  border-radius: 5px;
+  font-size: 13px;
+}
+
+.deadline {
+  color: #a91100;
+  font-size: 13px;
+  margin-bottom: 10px;
+  margin-top: 20px;
+}
+
+.details-btn {
+  background-color: #0034A7;
+  color: #fff;
+  border: none;
+  padding: 8px 12px;
+  border-radius: 5px;
+  font-size: 14px;
+  cursor: pointer;
+  transition: background 0.3s ease;
+  margin-top: 20px;
+}
+
+.details-btn:hover {
+  background-color: #0056b3;
+}
+
+.more-button {
+  margin-top: 20px;
+}
+
+.more-button button {
+  background-color: #007bff;
+  color: #fff;
+  padding: 10px 20px;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 14px;
+}
+
+.more-button button:hover {
+  background-color: #0056b3;
+}
+
+.latest-bg-grid {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  object-fit:fill; /* تغطي الكارد بالكامل */
+  z-index: 0;       /* خلف كل المحتوى */
+}
+
+/* باقي العناصر مثل .job-header, .title-wrapper, .job-info يجب أن يكون z-index أعلى */
+.job-header,
+.title-wrapper,
+.job-detailsLocation,
+.job-info,
+.details-btn {
+  position: relative;
+  z-index: 1; /* للتأكد أنها تظهر فوق الخلفية */
+}
