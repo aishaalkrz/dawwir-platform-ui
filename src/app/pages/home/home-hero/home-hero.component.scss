@@ -148,3 +148,83 @@
     }
   }
 }
+
+
+/*======================CSS Responsive========================*/
+/*  الموبايل */
+@media (max-width: 768px) {
+  .hero {
+    flex-direction: column; /* المحتوى يصبح عمودي */
+    padding: 48px 16px; 
+
+    &__content {
+      max-width: 100%;
+      text-align: center;
+      padding: 0;
+
+      .hero__title {
+        font-size: 32px; /* تصغير الخط */
+        line-height: 1.5;
+        margin-bottom: 16px;
+
+        .highlight {
+          .hero__underline {
+            display: none; 
+          }
+        }
+      }
+
+      .hero__subtitle {
+        font-size: 16px;
+        margin-top: 16px;
+        margin-bottom: 24px;
+      }
+
+      .hero__actions {
+        justify-content: center; 
+        flex-direction: column; 
+        gap: 12px;
+
+        .hero__cta,
+        .hero__secondary {
+          width: 100%;
+          max-width: 260px; /* عرض مناسب للأزرار */
+          margin: 0 auto;
+        }
+      }
+    }
+
+    /*  نخفي الصورة بالكامل  */
+    .hero__image,
+    .hero__circle-big,
+    .hero__circle-small {
+      display: none;
+    }
+  }
+}
+
+/*  التابلت */
+@media (min-width: 769px) and (max-width: 1024px) {
+  .hero {
+    padding: 64px 24px;
+
+    &__content {
+      max-width: 60%;
+
+      .hero__title {
+        font-size: 48px;
+      }
+      .hero__subtitle {
+        font-size: 18px;
+      }
+    }
+
+    .hero__image {
+      max-width: 40%;
+      .hero__person {
+        max-width: 400px;
+      }
+    }
+  }
+}
+

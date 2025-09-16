@@ -1,7 +1,7 @@
 import { Component } from '@angular/core';
 
 @Component({
-  selector: 'app-search-job.component',
+  selector: 'app-search-job',
   imports: [],
   templateUrl: './search-job.component.html',
   styleUrl: './search-job.component.scss',

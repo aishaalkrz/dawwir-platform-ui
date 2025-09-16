@@ -1,3 +1,7 @@
+<!-- user-register-form.component.html -->
+<!-- eslint-disable @angular-eslint/template/interactive-supports-focus -->
+<!-- eslint-disable @angular-eslint/template/click-events-have-key-events -->
+
 <div class="login-page">
   <img src="/images/bg-form.png" class="bg-bacground" alt="bg" />
 
@@ -7,16 +11,28 @@
         <img src="/icons/arrow-right.svg" alt="رجوع" />
       </button>
       <h2>مرحبًا بك في منصة دوّر</h2>
-      <p>قم بانشاء حساب خاص بك</p>
+      <p>قم بإنشاء حساب خاص بك</p>
     </div>
 
     <div class="content">
-      <form class="form-area">
+      <form class="form-area" [formGroup]="form" (ngSubmit)="onSubmit()">
         <div class="form-row">
           <div class="form-group">
             <label for="fullName">الاسم الكامل</label>
             <div class="input-wrapper">
               <input id="fullName" type="text" formControlName="fullName" />
+            </div>
+            <div
+              class="field-error"
+              *ngIf="fullNameCtrl.touched && fullNameCtrl.hasError('required')"
+            >
+              .يرجى إدخال الاسم الكامل
+            </div>
+            <div
+              class="field-error"
+              *ngIf="fullNameCtrl.touched && fullNameCtrl.hasError('minlength')"
+            >
+              .الاسم يجب ألا يقل عن 10 أحرف
             </div>
           </div>
 
@@ -26,6 +42,30 @@
               <input id="email" type="email" formControlName="email" />
               <img src="/icons/sms.svg" class="input-icon" alt="Email Icon" />
             </div>
+            <div
+              class="field-error"
+              *ngIf="emailCtrl.touched && emailCtrl.hasError('required')"
+            >
+              .يرجى إدخال البريد الإلكتروني
+            </div>
+            <div
+              class="field-error"
+              *ngIf="emailCtrl.touched && emailCtrl.hasError('email')"
+            >
+              .صيغة البريد الإلكتروني غير صحيحة
+            </div>
+            <div
+              class="field-error"
+              *ngIf="emailCtrl.touched && emailCtrl.hasError('domain')"
+            >
+              .يجب أن يكون البريد الإلكتروني على Gmail
+            </div>
+            <div
+              class="field-error"
+              *ngIf="emailCtrl.touched && emailCtrl.hasError('taken')"
+            >
+              هذا البريد مسجّل مسبقًا.
+            </div>
           </div>
         </div>
 
@@ -33,33 +73,102 @@
           <div class="form-group">
             <label for="nationalNumber">الرقم الوطني</label>
             <div class="input-wrapper">
-              <input id="nationalNumber" type="text" formControlName="nationalNumber" />
+              <input
+                id="nationalNumber"
+                type="text"
+                inputmode="numeric"
+                formControlName="nationalNumber"
+              />
+            </div>
+            <div
+              class="field-error"
+              *ngIf="nationalCtrl.touched && nationalCtrl.hasError('required')"
+            >
+              .يرجى إدخال الرقم الوطني
+            </div>
+            <div
+              class="field-error"
+              *ngIf="nationalCtrl.touched && nationalCtrl.hasError('taken')"
+            >
+              .هذا الرقم الوطني مسجّل مسبقًا
+            </div>
+            <div
+              class="field-error"
+              *ngIf="nationalCtrl.touched && nationalCtrl.hasError('pattern')"
+            >
+              .يجب أن يكون الرقم الوطني مكوّنًا من 10 أرقام على الأقل
             </div>
           </div>
 
           <div class="form-group">
             <label for="password">كلمة المرور</label>
             <div class="input-wrapper">
-              <input id="password" type="password" formControlName="password" />
-              <img src="/icons/eye.svg" class="input-icon password-toggle" alt="Show/Hide Password" />
+              <input
+                id="password"
+                [type]="showPassword ? 'text' : 'password'"
+                formControlName="password"
+              />
+              <img
+                [src]="showPassword ? '/icons/eye.svg' : '/icons/eye-off.svg'"
+                alt="إظهار/إخفاء كلمة المرور"
+                class="input-icon password-toggle"
+                (click)="togglePasswordVisibility()"
+              />
+            </div>
+            <div
+              class="field-error"
+              *ngIf="passwordCtrl.touched && passwordCtrl.hasError('required')"
+            >
+              .يرجى إدخال كلمة المرور
+            </div>
+            <div
+              class="field-error"
+              *ngIf="passwordCtrl.touched && passwordCtrl.hasError('pattern')"
+            >
+              كلمة المرور ضعيفة. يجب أن تحتوي على حروف كبيرة وصغيرة ورقم ورمز
+              وطول 8
             </div>
           </div>
         </div>
 
-   <div class="form-row full-width">
-  <div class="form-group">
-    <label for="confirmPassword">تأكيد كلمة المرور</label>
-    <div class="input-wrapper">
-      <input id="confirmPassword" type="password" formControlName="confirmPassword" />
-      <img src="/icons/eye.svg" class="input-icon password-toggle" alt="Show/Hide Password" />
-    </div>
-  </div>
-</div>
+        <div class="form-row full-width">
+          <div class="form-group">
+            <label for="confirmPassword">تأكيد كلمة المرور</label>
+            <div class="input-wrapper">
+              <input
+                id="confirmPassword"
+                [type]="showConfirmPassword ? 'text' : 'password'"
+                formControlName="confirmPassword"
+              />
+              <img
+                [src]="
+                  showConfirmPassword ? '/icons/eye.svg' : '/icons/eye-off.svg'
+                "
+                alt="إظهار/إخفاء تأكيد كلمة المرور"
+                class="input-icon password-toggle"
+                (click)="toggleConfirmPasswordVisibility()"
+              />
+            </div>
+            <div
+              class="field-error"
+              *ngIf="confirmCtrl.touched && confirmCtrl.hasError('required')"
+            >
+              يرجى إدخال تأكيد كلمة المرور.
+            </div>
+            <div
+              class="field-error"
+              *ngIf="form.touched && form.hasError('passwordMismatch')"
+            >
+              كلمتا المرور غير متطابقتين.
+            </div>
+          </div>
+        </div>
 
-<div class="form-controls full-width">
-  <button class="btn primary" type="submit">إنشاء حساب</button>
-</div>
-
+        <div class="form-controls full-width">
+          <button class="btn primary" type="submit" [disabled]="loading()">
+            {{ loading() ? 'جارٍ إنشاء الحساب…' : 'إنشاء حساب' }}
+          </button>
+        </div>
       </form>
     </div>
   </div>

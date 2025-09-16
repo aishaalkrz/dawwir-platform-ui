@@ -4,13 +4,22 @@
     <ng-container *ngTemplateOutlet="logoTemplate"></ng-container>
   </div>
 
-  <!-- Navigation -->
-  <div class="menu-container">
+  <!-- Navigation desktop -->
+  <div class="menu-container desktop">
     <ng-container *ngTemplateOutlet="menuTemplate"></ng-container>
   </div>
 
-  <!-- Auth Buttons -->
-  <div class="auth-container">
+  <!-- Auth Buttons desktop -->
+  <div class="auth-container desktop">
+    <ng-container *ngTemplateOutlet="authTemplate"></ng-container>
+  </div>
+
+  <!-- زر الهامبرغر للموبايل -->
+  <div class="hamburger mobile" (click)="toggleMenu()">☰</div>
+
+  <!-- القائمة المنسدلة للموبايل -->
+  <div class="mobile-menu" [class.open]="menuOpen">
+    <ng-container *ngTemplateOutlet="menuTemplate"></ng-container>
     <ng-container *ngTemplateOutlet="authTemplate"></ng-container>
   </div>
 </header>

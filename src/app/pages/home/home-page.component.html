@@ -1,3 +1,5 @@
+<!-- eslint-disable @angular-eslint/template/interactive-supports-focus -->
+<!-- eslint-disable @angular-eslint/template/click-events-have-key-events -->
 <app-header
   [logoTemplate]="logoTpl"
   [menuTemplate]="menuTpl"
@@ -12,11 +14,10 @@
 <!-- Menu Template -->
 <ng-template #menuTpl>
   <ul class="menu-header">
-    <li>تبحث عن عمل ؟</li>
-    <li>صاحب عمل ؟</li>
-    <li>عن منصة دوّر</li>
-    <li>الوظائف المميزة</li>
-    <li>تواصل معنا</li>
+    <li (click)="scrollTo('search-job-sec')">تبحث عن عمل ؟</li>
+    <li (click)="scrollTo('latest-jobs-sec')">الوظائف المميزة</li>
+    <li (click)="scrollTo('about-platform-sec')">عن منصة دوّر</li>
+    <li (click)="scrollTo('contact-us-sec')">تواصل معنا</li>
   </ul>
 </ng-template>
 
@@ -32,3 +33,20 @@
 
 
 <app-home-hero></app-home-hero>
+
+<section id="search-job-sec">
+  <app-search-job></app-search-job>
+</section>
+
+<section id="latest-jobs-sec">
+  <app-latest-jobs></app-latest-jobs>
+</section>
+
+
+<section id="about-platform-sec">
+  <app-about-platform></app-about-platform> 
+</section>
+
+<section id="contact-us-sec">
+  <app-contact-us></app-contact-us>
+</section>
