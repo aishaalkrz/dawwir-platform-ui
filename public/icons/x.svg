@@ -1,3 +1,3 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-  <path d="M3 3l18 18M21 3L3 21"></path>
+<svg width="32" height="30" viewBox="0 0 32 30" fill="none" xmlns="http://www.w3.org/2000/svg">
+<path d="M25.2013 1.44128H30.108L19.388 12.9288L32 28.5575H22.1253L14.392 19.0775L5.54133 28.5575H0.632L12.0987 16.27L0 1.44253H10.1253L17.116 10.1075L25.2013 1.44128ZM23.48 25.805H26.1987L8.648 4.05003H5.73067L23.48 25.805Z" fill="white"/>
 </svg>

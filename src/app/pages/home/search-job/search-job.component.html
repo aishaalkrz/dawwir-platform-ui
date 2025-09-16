@@ -1,17 +1,23 @@
 <section class="search-job" aria-labelledby="sj-title">
-    <div class="search-job__wrap">
-      <h2 id="sj-title" class="search-job__title">وظيفتك المثالية بانتظارك!</h2>
-  
-      <!-- شريط البحث-->
-      <div class="search-job__bar" role="search">
-        <input
-          type="text"
-          class="search-job__input"
-          placeholder="اكتب مسمى وظيفي"
-          aria-label="اكتب مسمى وظيفي"
-        />
-        <button type="button" class="search-job__btn">ابحث الآن</button>
-      </div>
+  <div class="search-job__wrap">
+    <!-- خلفية الشبكة -->
+    <div class="search-job__grid-bg" aria-hidden="true">
+      <!-- إذا عندك ملف grid.svg -->
+      <img src="/svgs/grid.svg" alt="" />
+      <!-- أو يمكنك نسخ كود SVG مباشرة هنا بدل <img> -->
     </div>
-  </section>
-  
+
+    <h2 id="sj-title" class="search-job__title">وظيفتك المثالية بانتظارك!</h2>
+
+    <!-- شريط البحث -->
+    <div class="search-job__bar" role="search">
+      <input
+        type="text"
+        class="search-job__input"
+        placeholder="اكتب مسمى وظيفي"
+        aria-label="اكتب مسمى وظيفي"
+      />
+      <button type="button" class="search-job__btn">ابحث الآن</button>
+    </div>
+  </div>
+</section>

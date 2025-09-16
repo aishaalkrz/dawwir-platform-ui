@@ -87,7 +87,7 @@
     padding: 0 22px;
     border: 0;
     border-radius: 14px;
-    background: $primary-gradient; /* من متغيّراتك */
+    background: $secondry-light-color; /* من متغيّراتك */
     color: $white-color;
     font-size: 16px;
     font-weight: 800;
@@ -128,7 +128,7 @@
       &:active { transform: translateY(1px); }
     }
   }
-  
+
     /* ===== تجاوب ===== */
     @media (max-width: 1024px) {
       &__grid {
