@@ -37,6 +37,8 @@
   .jobs-grid{
     grid-template-columns: 1fr; //كارد واحد لكل صف في الشاشات الصغيرة
      justify-items: center; /* يجعل الكارد يتوسط الشاشة */
+
+      transition: transform 0.3s ease,box-shadow 0.3s ease;
   }
 }
 
@@ -48,10 +50,18 @@
   border-radius: 6px;
   border: 1px solid #e1e2e5;
   padding: 15px;
-  box-shadow: 0 2px 4px #020c3c;
+  box-shadow: 0 2px 4px #0615607d;
   display: flex;
   flex-direction: column;
   overflow: hidden; /* لتجنب خروج الخلفية خارج الحواف */
+
+  /*اضافة انتقال سلس*/
+  transition: transform 0.3s ease,box-shadow 0.3s ease;
+}
+
+.job-card:hover{
+  transform: translateY(-8px);/*رفع الكارد للاعلى*/
+  box-shadow: 0 8px 16px rgba(6,21,96,0.3); /*تكبير الظل*/
 }
 
 .job-header {
