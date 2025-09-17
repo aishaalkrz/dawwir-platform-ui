@@ -1,21 +1,8 @@
+/* eslint-disable @angular-eslint/prefer-inject */
 /* eslint-disable @typescript-eslint/no-inferrable-types */
 import { CommonModule } from '@angular/common';
 import { Component, HostListener, OnInit } from '@angular/core';
-
-
-interface JobSummaryDto {
-  jobId: number;
-  title: string;
-  companyName: string;
-  locationCity?: string;
-  jobType: string;
-  experienceLevel: string;
-  jobStatus: string;
-  postedAt: Date;
-  salaryMin?: number;
-  salaryMax?: number;
-  isRemote: boolean;
-}
+import { JobsService, JobSummaryDto } from 'src/app/services/latest-jobs.service';
 
 @Component({
   selector: 'app-latest-jobs',
@@ -26,155 +13,74 @@ interface JobSummaryDto {
 })
 export class LatestJobsComponent implements OnInit {
   jobs: JobSummaryDto[] = [];
-  visibleJobsCount:number = 3; //عدد الكروت الظاهرة افتراضيا
+  visibleJobsCount: number = 3; // عدد الكروت الافتراضي
   isSmallScreen: boolean = false;
 
+  loading = false;
+  error?: string;
+
+  constructor(private jobsService: JobsService) {}
+
   ngOnInit(): void {
-    // محاكاة بيانات من الـ API
-    this.jobs = [
-      {
-        jobId: 1,
-        title: 'UI/UX Designer',
-        companyName: 'Prootech Agency ',
-        locationCity: 'سوريا',
-        jobType: 'دوام كامل',
-        experienceLevel: 'التصميم',
-        jobStatus: 'متاح', 
-        postedAt: new Date(),
-        salaryMin: 1500,
-        salaryMax: 600,
-        isRemote: true
-      },
-     
-      {
-        jobId: 2,
-        title: 'UI/UX Designer',
-        companyName: 'Prootech Agency',
-        locationCity: 'سوريا',
-        jobType: 'دوام كامل',
-        experienceLevel: 'التصميم',
-        jobStatus: 'غير متاحة',
-        postedAt: new Date(),
-        salaryMin: 1500,
-        salaryMax: 300,
-        isRemote: false
-      },
-      {
-        jobId: 3,
-        title: 'UI/UX Designer',
-        companyName: 'شركة ما',
-        locationCity: 'سوريا',
-        jobType: 'دوام كامل',
-        experienceLevel: 'التصميم',
-        jobStatus: 'غير متاحة',
-        postedAt: new Date(),
-        salaryMin: 1500,
-        salaryMax: 1500,
-        isRemote: false
-      },
-      {
-        jobId: 4,
-        title: 'UI/UX Designer',
-        companyName: 'شركة ما',
-        locationCity: 'سوريا',
-        jobType: 'دوام كامل',
-        experienceLevel: 'التصميم',
-        jobStatus: 'غير متاحة',
-        postedAt: new Date(),
-        salaryMin: 1500,
-        salaryMax: 1500,
-        isRemote: true
-      },
-      {
-        jobId: 5,
-        title: 'UI/UX Designer',
-        companyName: 'شركة ما',
-        locationCity: 'سوريا',
-        jobType: 'دوام كامل',
-        experienceLevel: 'التصميم',
-        jobStatus: 'غير متاحة',
-        postedAt: new Date(),
-        salaryMin: 1500,
-        salaryMax: 1500,
-        isRemote: false
-      },
-      {
-        jobId: 6,
-        title: 'UI/UX Designer',
-        companyName: 'شركة ما',
-        locationCity: 'سوريا',
-        jobType: 'دوام كامل',
-        experienceLevel: 'التصميم',
-        jobStatus: 'غير متاحة',
-        postedAt: new Date(),
-        salaryMin: 1500,
-        salaryMax: 1500,
-        isRemote: false
-      },
-      {
-        jobId: 7,
-        title: 'UI/UX Designer',
-        companyName: 'Prootech Agency',
-        locationCity: 'سوريا',
-        jobType: 'دوام كامل',
-        experienceLevel: 'التصميم',
-        jobStatus: 'غير متاحة',
-        postedAt: new Date(),
-        salaryMin: 1500,
-        salaryMax: 300,
-        isRemote: false
-      },
-      {
-        jobId: 8,
-        title: 'UI/UX Designer',
-        companyName: 'Prootech Agency',
-        locationCity: 'سوريا',
-        jobType: 'دوام كامل',
-        experienceLevel: 'التصميم',
-        jobStatus: 'غير متاحة',
-        postedAt: new Date(),
-        salaryMin: 1500,
-        salaryMax: 300,
-        isRemote: false
-      },
-      {
-        jobId: 9,
-        title: 'UI/UX Designer',
-        companyName: 'Prootech Agency',
-        locationCity: 'سوريا',
-        jobType: 'دوام كامل',
-        experienceLevel: 'التصميم',
-        jobStatus: 'غير متاحة',
-        postedAt: new Date(),
-        salaryMin: 1500,
-        salaryMax: 300,
-        isRemote: false
-      },
-    ];
+    this.fetchLatest();
     this.checkScreenSize();
   }
 
-  @HostListener('window:resize', ['$event'])
-  onResize(): void {
+  private fetchLatest(): void {
+    this.loading = true;
+    this.error = undefined;
+
+    this.jobsService.getLatest(20).subscribe({
+      next: (data) => {
+        // تحويل الحالة للعرض بالعربية + ترتيب الراتب (تحسّبًا لو انقلب min/max)
+        this.jobs = data.map(j => ({
+          ...j,
+          jobStatus: this.translateStatus(j.jobStatus),
+          // لاحظ أن postedAt من النوع string (لو بدك Date استخدم new Date(j.postedAt))
+          salaryMin: this.ensureMin(j.salaryMin, j.salaryMax).min,
+          salaryMax: this.ensureMin(j.salaryMin, j.salaryMax).max
+        }));
+
+        this.checkScreenSize();
+        this.loading = false;
+      },
+      error: (err) => {
+        console.error(err);
+        this.error = 'حدث خطأ أثناء جلب أحدث الوظائف.';
+        this.loading = false;
+      }
+    });
+  }
+
+  private translateStatus(status: string): string {
+    // backend يعيد Open/Closed/Draft — نعرض عربي
+    switch ((status || '').toLowerCase()) {
+      case 'open': return 'متاح';
+      case 'closed': return 'غير متاحة';
+      case 'draft': return 'مسودة';
+      default: return status || 'متاح';
+    }
+  }
+
+  private ensureMin(min?: number, max?: number): { min?: number; max?: number } {
+    if (min == null || max == null) return { min, max };
+    return min <= max ? { min, max } : { min: max, max: min };
+  }
+
+  @HostListener('window:resize') onResize(): void {
     this.checkScreenSize();
   }
 
   checkScreenSize() {
     this.isSmallScreen = window.innerWidth <= 768;
-    if (this.isSmallScreen) {
-      this.visibleJobsCount = 3; // عند الشاشات الصغيرة يظهر 3 كروت
-    } else {
-      this.visibleJobsCount = this.jobs.length; // على الشاشات الكبيرة تظهر كل الكروت
-    }
+    this.visibleJobsCount = this.isSmallScreen ? 3 : this.jobs.length;
   }
 
-
-  get visibleJobs():JobSummaryDto[]{
-    return this.jobs.slice(0,this.visibleJobsCount);
+  get visibleJobs(): JobSummaryDto[] {
+    return this.jobs.slice(0, this.visibleJobsCount);
   }
 
-  showMore():void{
-    this.visibleJobsCount=this.jobs.length; //عرض كل الوظائف عند الضغط على زر المزيد
+  showMore(): void {
+    this.visibleJobsCount = this.jobs.length;
   }
-
 }
