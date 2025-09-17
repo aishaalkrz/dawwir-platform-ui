@@ -1,3 +1,4 @@
+/* eslint-disable @typescript-eslint/no-inferrable-types */
 import { CommonModule } from '@angular/common';
 import { Component, HostListener, OnInit } from '@angular/core';
 
@@ -25,7 +26,7 @@ interface JobSummaryDto {
 })
 export class LatestJobsComponent implements OnInit {
   jobs: JobSummaryDto[] = [];
-  visibleJobsCount:number=3; //عدد الكروت الظاهرة افتراضيا
+  visibleJobsCount:number = 3; //عدد الكروت الظاهرة افتراضيا
   isSmallScreen: boolean = false;
 
   ngOnInit(): void {
