@@ -6,7 +6,7 @@ import { HeaderComponent } from '../../../../libs/shared/ui/header/header.compon
 import { Router } from '@angular/router';
 import { SearchJobComponent } from './search-job/search-job.component';
 import { LatestJobsComponent } from './latest-jobs/latest-jobs.component';
-import { StatisticsComponent } from './about-platform/statistics-platform.component';
+import { StatisticsComponent } from './statistics-platform/statistics-platform.component';
 import { ContactUsComponent } from './contact-us/contact-us.component';
 
 @Component({
