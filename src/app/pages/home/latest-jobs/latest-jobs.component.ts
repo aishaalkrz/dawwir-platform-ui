@@ -136,19 +136,6 @@ export class LatestJobsComponent implements OnInit {
         salaryMax: 300,
         isRemote: false
       },
-      {
-        jobId: 9,
-        title: 'UI/UX Designer',
-        companyName: 'Prootech Agency',
-        locationCity: 'سوريا',
-        jobType: 'دوام كامل',
-        experienceLevel: 'التصميم',
-        jobStatus: 'غير متاحة',
-        postedAt: new Date(),
-        salaryMin: 1500,
-        salaryMax: 300,
-        isRemote: false
-      },
     ];
     this.checkScreenSize();
   }
