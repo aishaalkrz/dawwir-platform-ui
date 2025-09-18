@@ -2,7 +2,8 @@
 /* eslint-disable @typescript-eslint/no-inferrable-types */
 import { CommonModule } from '@angular/common';
 import { Component, HostListener, OnInit } from '@angular/core';
-import { JobsService, JobSummaryDto } from 'src/app/services/latest-jobs.service';
+import { JobSummaryDto } from '../../../../../libs/models/latest-jobs.model';
+import { JobsService } from '../../../../../libs/data-access/services/latest-jobs.service';
 
 @Component({
   selector: 'app-latest-jobs',

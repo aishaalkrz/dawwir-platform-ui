@@ -2,28 +2,10 @@ import { Injectable, inject } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
 import { map } from 'rxjs/operators';
 import { Observable } from 'rxjs';
-import { environment } from '../../environments/environment';
+import { environment } from '../../../src/environments/environment';
+import { ApiResponse, JobSummaryDto } from 'libs/models/latest-jobs.model';
 
-export interface ApiResponse<T> {
-  success: boolean;
-  message: string;
-  data: T;
-}
 
-// نتقيّد بالحقول الموجودة فقط
-export interface JobSummaryDto {
-  jobId: number;
-  title: string;
-  companyName: string;
-  locationCity?: string;
-  jobType: string;
-  experienceLevel: string;
-  jobStatus: string;
-  postedAt: string;      // ISO string كافي للـ date pipe
-  salaryMin?: number;
-  salaryMax?: number;
-  isRemote: boolean;
-}
 
 @Injectable({ providedIn: 'root' })
 export class JobsService {
