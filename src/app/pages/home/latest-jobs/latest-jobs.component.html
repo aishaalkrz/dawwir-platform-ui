@@ -1,1 +1,66 @@
-<p>featured-jobs.component works!</p>
+<div class="jobs-section">
+  <h2 class="section-title">أحدث الوظائف</h2>
+
+  <div class="jobs-grid">
+    <div class="job-card" *ngFor="let job of visibleJobs">
+        <!--الشبكة خلف العناصر-->
+  <img src="/svgs/Patternjob.svg" alt="pattern-background grid" class="latest-bg-grid">
+
+
+      <div class="job-header">
+        <span class="salary">{{ job.salaryMin | number }} - {{job.salaryMax | number}} دولار أمريكي</span>
+        <span class="status" [class.available]="job.jobStatus==='متاح'"
+              [class.unavailable]="job.jobStatus!=='متاح'">
+          {{job.jobStatus}}
+        </span>
+      </div>
+      
+      <div class="title-wrapper">
+  <h3 class="job-title">{{ job.title }}</h3>
+  <!--الايقونة فوق العناوان-->
+  <img src="/icons/Pattern.svg" alt="pattern-icon" class="latest-icon-right">
+</div>
+
+
+
+      <div class="job-detailsLocation">
+        <div class="job-location">
+        <img src="/icons/Asia.svg"
+             alt="Country flag" class="flag" />
+        <span>{{job.locationCity}}</span>
+        </div>
+        <div class="job-companyName">
+          <img src="/icons/Group.svg" alt="company name"
+          class="company">
+          <span>{{job.companyName}} </span>
+        </div>
+      </div>
+      
+
+      <div class="job-info">
+        <span class="job-type">{{job.jobType}}</span>
+        <span class="job-remote"
+        [ngClass]="{'remote':job.isRemote,'office':!job.isRemote}"
+        >{{job.isRemote? 'مكتبي ' : 'عن بعد'}}</span>
+        <span class="experience">{{job.experienceLevel}}</span>
+      </div>
+
+      <p class="deadline">
+        <ng-container *ngIf="job.jobStatus==='متاح'; else expired">
+          ينتهي التسجيل 02/30 الساعة 4:00 توقيت UST
+        </ng-container>
+        <ng-template #expired>
+          انتهى وقت التقديم على الوظيفة
+        </ng-template>
+      </p>
+      <button class="details-btn">مشاهدة التفاصيل</button>
+    </div>
+  </div>
+
+  <!-- يظهر زر المزيد فقط على الشاشات الصغيرة إذا لم تظهر كل الكروت -->
+<div class="more-button" *ngIf="isSmallScreen && visibleJobsCount < jobs.length">
+  <button (click)="showMore()">المزيد</button>
+</div>
+</div>
+
+
