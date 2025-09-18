@@ -1,9 +1,11 @@
+/* eslint-disable @typescript-eslint/adjacent-overload-signatures */
 /* eslint-disable @angular-eslint/prefer-inject */
 /* eslint-disable @typescript-eslint/no-inferrable-types */
 import { CommonModule } from '@angular/common';
-import { Component, HostListener, OnInit } from '@angular/core';
-import { JobSummaryDto } from '../../../../../libs/models/latest-jobs.model';
-import { JobsService } from '../../../../../libs/data-access/services/latest-jobs.service';
+import { Component, HostListener, Input, OnChanges, OnInit, SimpleChanges } from '@angular/core';
+import { JobSummaryDto } from 'libs/models/latest-jobs.model';
+import { JobSearchDto } from 'libs/models/search-jobs.model';
+import { JobsService } from 'libs/data-access/services/latest-jobs.service';
 
 @Component({
   selector: 'app-latest-jobs',
@@ -12,9 +14,11 @@ import { JobsService } from '../../../../../libs/data-access/services/latest-job
   templateUrl: './latest-jobs.component.html',
   styleUrls: ['./latest-jobs.component.scss'],
 })
-export class LatestJobsComponent implements OnInit {
+export class LatestJobsComponent implements OnInit, OnChanges {
+  @Input() criteria?: JobSearchDto;   
+
   jobs: JobSummaryDto[] = [];
-  visibleJobsCount: number = 3; // عدد الكروت الافتراضي
+  visibleJobsCount: number = 3;
   isSmallScreen: boolean = false;
 
   loading = false;
@@ -26,14 +30,25 @@ export class LatestJobsComponent implements OnInit {
     this.fetchLatest();
     this.checkScreenSize();
   }
+ ngOnChanges(changes: SimpleChanges): void {
+  if (changes['criteria']) {
+    if (this.isEmptyCriteria(this.criteria)) {
+      this.fetchLatest();         
+    } else {
+      this.fetchSearch(this.criteria!);
+    }
+  }
+}
+
+private isEmptyCriteria(c?: JobSearchDto): boolean {
+  if (!c) return true;
+  return !c.keyword && !c.city && !c.jobType && c.minSalary == null && c.isRemote == null;
+}
 
   private fetchLatest(): void {
-    this.loading = true;
-    this.error = undefined;
-
+    this.loading = true; this.error = undefined;
     this.jobsService.getLatest(20).subscribe({
       next: (data) => {
-        // ترجمة القيم للعرض بالعربية + ترتيب الراتب (لو min/max مقلوبة)
         this.jobs = (data ?? []).map(j => {
           const fixed = this.ensureMin(j.salaryMin, j.salaryMax);
           return {
@@ -41,12 +56,10 @@ export class LatestJobsComponent implements OnInit {
             jobStatus: this.translateStatus(j.jobStatus),
             jobType: this.translateJobType(j.jobType),
             experienceLevel: this.translateExperience(j.experienceLevel),
-            // postedAt مذكورة كسلسلة في الواجهة؛ الأنابيب تقبل string ISO عادي
             salaryMin: fixed.min,
             salaryMax: fixed.max,
           };
         });
-
         this.checkScreenSize();
         this.loading = false;
       },
@@ -54,7 +67,34 @@ export class LatestJobsComponent implements OnInit {
         console.error(err);
         this.error = 'حدث خطأ أثناء جلب أحدث الوظائف.';
         this.loading = false;
+      }
+    });
+  }
+
+  private fetchSearch(c: JobSearchDto): void {
+    this.loading = true; this.error = undefined;
+    this.jobsService.searchJobs(c).subscribe({
+      next: (data) => {
+        this.jobs = (data ?? []).map(j => {
+          const fixed = this.ensureMin(j.salaryMin, j.salaryMax);
+          return {
+            ...j,
+            jobStatus: this.translateStatus(j.jobStatus),
+            jobType: this.translateJobType(j.jobType),
+            experienceLevel: this.translateExperience(j.experienceLevel),
+            salaryMin: fixed.min,
+            salaryMax: fixed.max,
+          };
+        });
+        // في وضع البحث: اعرض كل النتائج على الشاشات الكبيرة، وأول 3 على الصغيرة
+        this.visibleJobsCount = this.isSmallScreen ? Math.min(3, this.jobs.length) : this.jobs.length;
+        this.loading = false;
       },
+      error: (err) => {
+        console.error(err);
+        this.error = 'حدث خطأ أثناء البحث عن الوظائف.';
+        this.loading = false;
+      }
     });
   }
 
@@ -69,7 +109,6 @@ export class LatestJobsComponent implements OnInit {
       default: return status || 'متاح';
     }
   }
-
   private translateJobType(t: string): string {
     switch ((t || '').toLowerCase()) {
       case 'full-time': return 'دوام كامل';
@@ -79,7 +118,6 @@ export class LatestJobsComponent implements OnInit {
       default: return t || '';
     }
   }
-
   private translateExperience(x: string): string {
     switch ((x || '').toLowerCase()) {
       case 'entry': return 'Junior';
@@ -89,29 +127,19 @@ export class LatestJobsComponent implements OnInit {
       default: return x || 'Any';
     }
   }
-
   private ensureMin(min?: number, max?: number): { min?: number; max?: number } {
     if (min == null || max == null) return { min, max };
     return min <= max ? { min, max } : { min: max, max: min };
   }
 
-  @HostListener('window:resize') onResize(): void {
-    this.checkScreenSize();
-  }
-
+  @HostListener('window:resize') onResize(): void { this.checkScreenSize(); }
   checkScreenSize() {
     this.isSmallScreen = window.innerWidth <= 768;
     this.visibleJobsCount = this.isSmallScreen ? Math.min(3, this.jobs.length) : this.jobs.length;
   }
-
-  get visibleJobs(): JobSummaryDto[] {
-    return this.jobs.slice(0, this.visibleJobsCount);
-  }
-
-  showMore(): void {
-    // على الشاشات الصغيرة: أظهر كل شيء
-    this.visibleJobsCount = this.jobs.length;
-  }
-
+  get visibleJobs(): JobSummaryDto[] { return this.jobs.slice(0, this.visibleJobsCount); }
+  showMore(): void { this.visibleJobsCount = this.jobs.length; }
   trackByJobId = (_: number, item: JobSummaryDto) => item.jobId;
+
+ 
 }

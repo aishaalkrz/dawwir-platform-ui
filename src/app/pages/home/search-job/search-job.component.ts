@@ -1,9 +1,40 @@
-import { Component } from '@angular/core';
+/* eslint-disable @angular-eslint/no-output-native */
+import { Component, EventEmitter, Output } from '@angular/core';
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';
+import { JobSearchDto } from 'libs/models/search-jobs.model';
 
 @Component({
   selector: 'app-search-job',
-  imports: [],
+  standalone: true,
+  imports: [CommonModule, FormsModule],
   templateUrl: './search-job.component.html',
   styleUrl: './search-job.component.scss',
 })
-export class SearchJobComponent {}
+export class SearchJobComponent {
+  @Output() search = new EventEmitter<JobSearchDto>();
+
+  keyword = '';
+
+  // ⬅︎ يرسل بحث عند الضغط/إنتر
+  onSearch(): void {
+    const criteria: JobSearchDto = {
+      keyword: this.keyword.trim() || undefined,
+    };
+    this.search.emit(criteria);
+  }
+
+  // ⬅︎ لو المستخدم مسح كل النص، نرجّع أحدث الوظائف فورًا
+  onKeywordChange(value: string): void {
+    this.keyword = value;
+    if (!this.keyword.trim()) {
+      this.search.emit({}); // criteria فارغة = ريست
+    }
+  }
+
+  // زر المسح (اختياري)
+  clear(): void {
+    this.keyword = '';
+    this.search.emit({}); // ريست مباشرة
+  }
+}
