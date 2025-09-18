@@ -6,11 +6,12 @@ import { Component, HostListener, Input, OnChanges, OnInit, SimpleChanges } from
 import { JobSummaryDto } from 'libs/models/latest-jobs.model';
 import { JobSearchDto } from 'libs/models/search-jobs.model';
 import { JobsService } from 'libs/data-access/services/latest-jobs.service';
+import { RouterModule } from '@angular/router';
 
 @Component({
   selector: 'app-latest-jobs',
   standalone: true,
-  imports: [CommonModule],
+  imports: [CommonModule ,RouterModule],
   templateUrl: './latest-jobs.component.html',
   styleUrls: ['./latest-jobs.component.scss'],
 })

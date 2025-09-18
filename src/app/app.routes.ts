@@ -13,6 +13,7 @@ import { StatisticsComponent } from './pages/home/statistics-platform/statistics
 import { SearchJobComponent } from './pages/home/search-job/search-job.component';
 import { LatestJobsComponent } from './pages/home/latest-jobs/latest-jobs.component';
 import { ContactUsComponent } from './pages/home/contact-us/contact-us.component';
+import { authGuard } from '../../libs/data-access/auth/auth.guard';
 
 export const appRoutes: Route[] = [
 
@@ -30,5 +31,11 @@ export const appRoutes: Route[] = [
       { path: 'search-job', component: SearchJobComponent },
       { path: 'latest-jobs', component: LatestJobsComponent },
       { path: 'contact-us', component: ContactUsComponent },
+      // {
+      // path: 'jobs/:id',
+      // canActivate: [authGuard],
+      // loadComponent: () =>
+      //        import('./login').then(m => m.JobDetailsComponent),
+      // },
       
 ];
