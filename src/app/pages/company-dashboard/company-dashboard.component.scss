@@ -1,0 +1,530 @@
+@use '../../../variables' as *;
+
+/* أحجام الأقسام */
+:host {
+  --header-h: 80px;
+  --hero-h: 500px;
+  --features-h: 260px;
+  --pricing-h: 450px;
+  --hiring-h: 260px;
+  --footer-h: 280px;
+}
+
+/* قاعدة مشتركة لكل الأقسام */
+.cd-sec {
+  display: block;
+}
+
+/* ====== HERO ====== */
+.cd-hero {
+  background: linear-gradient(180deg, #f7fbff 0%, #eef6ff 100%);
+  display: grid;
+  place-items: center;
+  position: relative;
+
+  .cd-hero__container {
+    width: min(1120px, 96%);
+    display: grid;
+    grid-template-columns: 1fr 1fr; /* يمين: نص | يسار: رسومات */
+    align-items: center;
+    gap: 24px;
+    height: var(--hero-h);
+    direction: rtl; /* النصوص باليمين */
+  }
+
+  /* النصوص */
+  .cd-hero__copy {
+    position: absolute;
+    text-align: right;
+    top: 10px;
+    order: 1;
+    .cd-hero__title {
+      margin-top: 110px;
+      margin-right: -150px;
+      font-weight: 800;
+      font-size: clamp(20px, 2.6vw, 32px);
+      color: $light-blue-color;
+    }
+    .cd-hero__subtitle {
+      margin-right: -150px;
+      line-height: 1.9;
+      font-size: clamp(14px, 1.6vw, 18px);
+      color: $secondry-light-color;
+    }
+  }
+
+  /* زر */
+  .cd-btn {
+    margin-top: 70px;
+    margin-right: -150px;
+    justify-content: center;
+    padding: 10px 30px;
+    border-radius: 10px;
+    border: 1px solid transparent;
+    font-weight: 700;
+    cursor: pointer;
+  }
+  .cd-btn-primary {
+    background: $primary-gradient;
+    color: #fff;
+    &:hover { filter: brightness(0.95); }
+  }
+
+  /* الرسومات */
+  .cd-hero__art {
+    position: relative;
+    height: 100%;
+    min-height: 300px;
+    order: 2;
+  }
+  .art { position: absolute; pointer-events: none; user-select: none; }
+
+  .art--network { top: 20px; left: -700px; width: 48%; opacity: .40; }
+  .art--computer { top: 90px; left: -650px; width: 75%; filter: drop-shadow(0 26px 36px rgba(0,0,0,0.18)); }
+  .art--search { bottom: 100px; left: -690px; width: 35%;  }
+
+  /* زخارف أكبر */
+  .art--triangle { left: 104%; bottom: 16%; width: 20px; }
+  .art--circle { left: 14%; top: 60%; width: 42px; }
+  .art--circle2 { left: 60%; top: 16%; width: 30px; }
+}
+
+/* ====== FEATURES ====== */
+/* =====  FEATURES BAND  ===== */
+.cd-features {
+  min-height: var(--features-h);
+  background: $secondry-color;
+  color: #fff;
+
+  .features-wrap {
+    position: relative;
+    width: min(980px, 92%);
+    margin: 0 auto;
+    text-align: center;
+    padding: 36px 16px;          /* يضمن وجود مساحة فوق/تحت */
+  }
+  /* العنوان، النص، الزر */
+  .f-title { margin: 30px 0 10px; font-size: 24px; font-weight: 800; }
+  .f-text  { margin: 0 0 18px; font-size: 16px; opacity: .9; line-height: 1.9; }
+  .f-btn   { background: #fff; color: $dark-blue-color; border-radius: 10px; padding: 10px 20px; border: 0; width: 150px; font-size: 15px; }
+
+  /*أيقونات وخلفية الشبكة  */
+  .f-art { position: absolute; opacity: .0; }
+
+  /* الشبكة خلف النص في الوسط  */
+  .f-network { top: 10px; left: 50%; transform: translateX(-50%); width: 55%; opacity: .60; }
+
+  /* أعلى اليسار */
+  .f-circles { top: 40px; left: 24px; width: 30px; opacity: .8; }
+
+  /* مثلث صغير  */
+  .f-tri-r { top: 22px; left: 55%; width: 20px; transform: translateX(-20%); opacity: .8; }
+  /* مثلث صغير تحت النص */
+  .f-tri-l { bottom: 60px; left: 37%; width: 10px; opacity: .85; }
+
+  /* نجمة  */
+  .f-star { right: 300px; bottom: 65px; width: 10px; opacity: .95; }
+
+  /* دائرة صغيرة  */
+  .f-circle3 { top: 30px; right: 24px; width: 18px; opacity: .9; }
+}
+
+/* ====== PRICING ====== */
+/* ===== 4) PRICING (مبسّط وواضح) ===== */
+.cd-pricing {
+  min-height: var(--pricing-h);
+  background: #f5f8fd;
+
+  .pricing-wrap {
+    position: relative;
+    width: min(1120px, 96%);
+    margin: 0 auto;
+    text-align: center;
+    padding: 24px 12px;
+  }
+  .p-title { margin: 0 0 18px; font-size: 24px; font-weight: 800; color: $dark-blue-color; }
+
+  /* شبكة البطاقات */
+  .cards {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 18px;
+  }
+
+  /* شكل البطاقة */
+  .card {
+    background: #fff;
+    border-radius: 16px;
+    padding: 18px;
+    text-align: center;
+    box-shadow: 0 6px 20px rgba(17,40,73,.08);
+    position: relative;
+    cursor: pointer;
+  
+    /* أنيميشن سلس */
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
+  
+    &:hover { 
+      transform: scale(1.05);
+      box-shadow: 0 10px 28px rgba(17,40,73,.15);
+    }
+    
+  }
+  .card-title { text-align: right; font-size: 18px; font-weight: 800; color: $dark-blue-color; }
+  .card-text  { text-align: right; font-size: 14px; color: #000000; line-height: 1.9; }
+
+  .card-btn { background: $primary-gradient; color: #fff; border-radius: 10px; padding: 10px 18px; border: 0; width: 80%; margin: 40px auto; }
+
+  /* البادج المائل على يسار أعلى البطاقة */
+  .badge {
+    position: absolute;
+    top: 3px;
+    left: 0;
+    transform: rotate(-35deg);
+    display: inline-block;
+    padding: 10px 20px;
+    color: #fff;
+    font-weight: 800;
+    border-radius: 6px;
+    font-size: 12px;
+  }
+  .card-note {
+    text-align: right;
+    font-size: 13px;
+    font-weight: 600;
+  }
+  
+  .note-red   { color: #e63946; }
+  .note-green { color: #2a9d8f; }
+  .badge-red   { background: #ff5b5b; }
+  .badge-green { background: #3ccf9b; }
+/* زخارف القسم */
+.p-art { position: absolute; }
+.p-circle2 { top: 20px; right: 200px; width: 30px; }   
+.p-circle3 { top: 40px; left: 0px; width: 20px; }   
+.p-circle  { bottom: 20px; left: -25px; width: 30px; } 
+.p-tri     { bottom: -20px; right: 250px; width: 26px; }
+}
+
+
+/* ===== 5) HIRING TYPES ===== */
+
+#hiring-types-sec {
+  background: $dark-blue-color; 
+  color: #fff;
+  position: relative; /* مهم لإضافة العناصر المطلقة لاحقاً */
+  min-height: 260px;
+  padding: 36px 0;
+}
+#hiring-types-sec,
+.contact-us {
+  position: relative;
+  overflow: hidden;   /* وليس overflow-x فقط */
+}
+/* الشبكة بالمنتصف */
+#hiring-types-sec .h-net {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 480px;     /* غيّر القيمة للحجم المناسب */
+  opacity: 0.50;    /* شفافية خفيفة */
+  z-index: 0;       /* خلف المحتوى */
+}
+/* النجمة فوق الشبكة بالمنتصف */
+#hiring-types-sec .h-star-c {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 20px;      /* حجم النجمة */
+  z-index: 1;       /* فوق الشبكة */
+}
+/* النجمة يمين بالمنتصف */
+.h-star-r {
+  top: 50%;        
+  right: 200px;    
+  width: 18px;
+  opacity: .9;
+  position: absolute;
+}
+
+/* الدائرة أعلى يمين */
+.h-circ-r {
+  top: 60px;      
+  right: 210px;  
+  width: 20px;
+  opacity: .8;
+  position: absolute;
+}
+
+/* المثلث أعلى يمين */
+.h-tri-r {
+  top: 20px;       
+  right: 70px;    
+  width: 16px;
+  opacity: .8;
+  position: absolute;
+}
+
+/* الصندوق */
+.h-right .h-box {
+  position: absolute;
+  top: 30%;     
+  right: 28%;    
+  width: 150px;
+  padding: 12px;
+  border: 1px solid rgba(255, 255, 255, 0.5);
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.05);
+}
+
+/* اليد بجانب الصندوق من اليسار */
+.h-right .h-hand {
+  position: absolute;
+  top: 33%;           /* قريب من الصندوق */
+  right: calc(21.8% + 260px + 10px); /* الصندوق + مسافة صغيرة */
+  width: 100px;
+}
+
+.h-list li {
+  list-style: none;
+  display: flex;          /* أيقونة + نص بجانب بعض */
+  justify-content: flex-end; /* النص على اليمين والأيقونة بجانبه */
+  margin: 8px 0;          /* مسافة بين العناصر */
+  color: #fff;            /* النص أبيض */
+  font-size: 16px;
+}
+.h-list li img {
+  width: 20px;            /* حجم الأيقونة */
+  height: 20px;
+  margin-left: 8px;       /* مسافة صغيرة بين الأيقونة والنص */
+}
+.hh-title {
+  font-size: 18px;
+  font-weight: 700;
+  color: #fff;
+  /* للتحكم بالموضع */
+  text-align: right;   /* يمين – غيّرها إلى center أو left حسب الحاجة */
+  position: relative;
+  top: -40px;           /* تتحكم بالارتفاع */
+  right: 28%;            /* تتحكم بالإزاحة لليمين */
+}
+/*________________________جهة اليسار_________________________________*/
+/* الصندوق */
+.h-left .h-box {
+  position: absolute;
+  top: 30%;     
+  left: 28%;       /* بدّل right إلى left */
+  width: 150px;
+  padding: 12px;
+  border: 1px solid rgba(255, 255, 255, 0.5);
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.05);
+}
+
+/* اليد بجانب الصندوق من اليمين */
+.h-left .h-hand {
+  position: absolute;
+  top: 33%;        
+  left: calc(21.8% + 260px + 10px); /* الصندوق + مسافة صغيرة */
+  width: 100px;
+}
+
+/* العناصر داخل القائمة */
+.h-left .h-list li {
+  list-style: none;
+  display: flex;          /* أيقونة + نص بجانب بعض */
+  justify-content: flex-end; /* النص على اليمين والأيقونة بجانبه */
+  margin: 8px 0;          /* مسافة بين العناصر */
+  color: #fff;            /* النص أبيض */
+  font-size: 14px;
+}
+
+
+.h-left .h-list li img {
+  width: 20px;            /* حجم الأيقونة */
+  height: 20px;
+  margin-left: 8px; 
+}
+
+
+/* العنوان */
+.h-left .h-title {
+  font-size: 18px;
+  font-weight: 700;
+  color: #fff;
+  text-align: left;   /* يسار */
+  position: relative;
+  top: -3px;        /* للتحكم بالارتفاع */
+  left: 28%;          /* تتحكم بالإزاحة لليسار */
+}
+
+/* ====== FOOTER ====== */
+.contact-us {
+  direction: rtl;
+  position: relative;
+  padding: 40px 24px 72px;
+  background: $secondry-color;   // #1B57AA
+  color: $white-color;
+
+  /* شبكة الأعمدة */
+  &__grid {
+    max-width: 1180px;
+    margin-inline: auto;
+    display: grid;
+    grid-template-columns: 1.1fr 1fr 1fr 1.2fr;
+    gap: 56px;
+    align-items: start;
+  }
+
+  /* العناوين */
+  &__heading {
+    margin: 0 0 14px;
+    font-weight: 700;
+    font-size: clamp(18px, 2.4vw, 24px);
+    color: $white-color;
+  }
+
+  &__text {
+    margin: 0;
+    font-size: 16px;
+    line-height: 1.9;
+    color: rgba($white-color, 0.9);
+    max-width: 34ch;
+  }
+
+  &__links {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: grid;
+    gap: 14px;
+
+    li {
+      color: $white-color;
+      font-size: 16px;
+      line-height: 1.9;
+      white-space: nowrap;
+    }
+  }
+
+  /* فورم الاشتراك */
+  .newsletter__form {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-top: 10px;
+    flex-wrap: nowrap;
+  }
+
+  .newsletter__input {
+    flex: 1 1 320px;
+    max-width: 420px;
+    height: 56px;
+    padding: 0 18px;
+    border: 0;
+    outline: 0;
+    border-radius: 14px;
+    background: rgba($white-color, 0.18);
+    color: rgba($white-color, 0.92);
+    caret-color: $white-color;
+    font-size: 16px;
+    box-shadow:
+      0 6px 18px rgba($black-color, 0.08),
+      0 2px 8px rgba($deep-blue-color, 0.15);
+
+    &::placeholder {
+      color: rgba($white-color, 0.75);
+      opacity: 1;
+      font-weight: 400;
+    }
+  }
+
+  .newsletter__btn {
+    height: 56px;
+    padding: 0 22px;
+    border: 0;
+    border-radius: 14px;
+    background: $secondry-light-color;
+    color: $white-color;
+    font-size: 16px;
+    font-weight: 800;
+    cursor: pointer;
+    white-space: nowrap;
+    box-shadow: 0 10px 22px rgba($light-blue-color, 0.35);
+    transition: filter 0.2s ease, transform 0.06s ease;
+
+    &:hover { filter: brightness(1.05); }
+    &:active { transform: translateY(1px); }
+  }
+
+  /* أيقونات السوشيال */
+  &__social {
+    position: absolute;
+    inset-inline-start: clamp(16px, 6vw, 48px);
+    inset-block-end: 16px;
+    display: inline-flex;
+    gap: 16px;
+
+    a {
+      display: grid;
+      place-items: center;
+      border: none;
+      background: transparent;
+      transition: transform 0.06s ease, opacity 0.2s ease;
+
+      img {
+        width: 20px;
+        height: 20px;
+        display: block;
+        object-fit: contain;
+        opacity: 0.9;
+        filter: drop-shadow(0 1px 2px rgba($black-color, 0.2));
+      }
+
+      &:hover img { opacity: 1; }
+      &:active { transform: translateY(1px); }
+    }
+  }
+
+  /* تجاوب */
+  @media (max-width: 1024px) {
+    &__grid {
+      grid-template-columns: 1fr 1fr;
+      gap: 36px 28px;
+    }
+    &__text { max-width: none; }
+  }
+
+  @media (max-width: 640px) {
+    padding: 32px 16px 72px;
+
+    &__grid {
+      grid-template-columns: 1fr;
+      gap: 24px;
+      text-align: right;
+    }
+
+    .newsletter__form {
+      flex-direction: column;
+      align-items: stretch;
+    }
+
+    .newsletter__input,
+    .newsletter__btn {
+      width: 100%;
+      height: 52px;
+      border-radius: 12px;
+    }
+
+    &__social {
+      inset-inline-start: 16px;
+      inset-block-end: 12px;
+      gap: 12px;
+
+      a img { width: 18px; height: 18px; }
+    }
+  }
+}
+
