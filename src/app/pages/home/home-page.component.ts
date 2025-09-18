@@ -8,6 +8,7 @@ import { SearchJobComponent } from './search-job/search-job.component';
 import { LatestJobsComponent } from './latest-jobs/latest-jobs.component';
 import { StatisticsComponent } from './statistics-platform/statistics-platform.component';
 import { ContactUsComponent } from './contact-us/contact-us.component';
+import { JobSearchDto } from 'libs/models/search-jobs.model';
 
 @Component({
   selector: 'app-home-page',
@@ -49,4 +50,12 @@ export class HomePageComponent {
     const y = el.getBoundingClientRect().top + window.pageYOffset - this.headerOffset;
     window.scrollTo({ top: y, behavior: 'smooth' });
   }
+
+   currentCriteria?: JobSearchDto;
+
+  onSearch(criteria: JobSearchDto) {
+    this.currentCriteria = criteria;  // يمر للـ LatestJobs عبر @Input
+    // ممكن أيضاً scroll إلى قسم النتائج:
+    document.getElementById('latest-jobs-sec')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+}
 }

@@ -35,11 +35,11 @@
 <app-home-hero></app-home-hero>
 
 <section id="search-job-sec">
-  <app-search-job></app-search-job>
+  <app-search-job (search)="onSearch($event)"></app-search-job>
 </section>
 
 <section id="latest-jobs-sec">
-  <app-latest-jobs></app-latest-jobs>
+  <app-latest-jobs [criteria]="currentCriteria"></app-latest-jobs>
 </section>
 
 
