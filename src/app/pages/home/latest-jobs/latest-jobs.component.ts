@@ -32,14 +32,19 @@ export class LatestJobsComponent implements OnInit {
 
     this.jobsService.getLatest(20).subscribe({
       next: (data) => {
-        // تحويل الحالة للعرض بالعربية + ترتيب الراتب (تحسّبًا لو انقلب min/max)
-        this.jobs = data.map(j => ({
-          ...j,
-          jobStatus: this.translateStatus(j.jobStatus),
-          // لاحظ أن postedAt من النوع string (لو بدك Date استخدم new Date(j.postedAt))
-          salaryMin: this.ensureMin(j.salaryMin, j.salaryMax).min,
-          salaryMax: this.ensureMin(j.salaryMin, j.salaryMax).max
-        }));
+        // ترجمة القيم للعرض بالعربية + ترتيب الراتب (لو min/max مقلوبة)
+        this.jobs = (data ?? []).map(j => {
+          const fixed = this.ensureMin(j.salaryMin, j.salaryMax);
+          return {
+            ...j,
+            jobStatus: this.translateStatus(j.jobStatus),
+            jobType: this.translateJobType(j.jobType),
+            experienceLevel: this.translateExperience(j.experienceLevel),
+            // postedAt مذكورة كسلسلة في الواجهة؛ الأنابيب تقبل string ISO عادي
+            salaryMin: fixed.min,
+            salaryMax: fixed.max,
+          };
+        });
 
         this.checkScreenSize();
         this.loading = false;
@@ -48,17 +53,39 @@ export class LatestJobsComponent implements OnInit {
         console.error(err);
         this.error = 'حدث خطأ أثناء جلب أحدث الوظائف.';
         this.loading = false;
-      }
+      },
     });
   }
 
   private translateStatus(status: string): string {
-    // backend يعيد Open/Closed/Draft — نعرض عربي
     switch ((status || '').toLowerCase()) {
       case 'open': return 'متاح';
       case 'closed': return 'غير متاحة';
+      case 'paused': return 'موقوفة مؤقتاً';
+      case 'filled': return 'تم التوظيف';
+      case 'cancelled': return 'أُلغيت';
       case 'draft': return 'مسودة';
       default: return status || 'متاح';
+    }
+  }
+
+  private translateJobType(t: string): string {
+    switch ((t || '').toLowerCase()) {
+      case 'full-time': return 'دوام كامل';
+      case 'part-time': return 'دوام جزئي';
+      case 'internship': return 'تدريب';
+      case 'freelance': return 'عمل حر';
+      default: return t || '';
+    }
+  }
+
+  private translateExperience(x: string): string {
+    switch ((x || '').toLowerCase()) {
+      case 'entry': return 'Junior';
+      case 'mid': return 'Mid';
+      case 'senior': return 'Senior';
+      case 'any': return 'Any';
+      default: return x || 'Any';
     }
   }
 
@@ -73,7 +100,7 @@ export class LatestJobsComponent implements OnInit {
 
   checkScreenSize() {
     this.isSmallScreen = window.innerWidth <= 768;
-    this.visibleJobsCount = this.isSmallScreen ? 3 : this.jobs.length;
+    this.visibleJobsCount = this.isSmallScreen ? Math.min(3, this.jobs.length) : this.jobs.length;
   }
 
   get visibleJobs(): JobSummaryDto[] {
@@ -81,6 +108,9 @@ export class LatestJobsComponent implements OnInit {
   }
 
   showMore(): void {
+    // على الشاشات الصغيرة: أظهر كل شيء
     this.visibleJobsCount = this.jobs.length;
   }
+
+  trackByJobId = (_: number, item: JobSummaryDto) => item.jobId;
 }

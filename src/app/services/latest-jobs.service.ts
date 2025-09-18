@@ -2,8 +2,6 @@ import { Injectable, inject } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
 import { map } from 'rxjs/operators';
 import { Observable } from 'rxjs';
-
-// عدّل المسار حسب ملفاتك
 import { environment } from '../../environments/environment';
 
 export interface ApiResponse<T> {
@@ -12,6 +10,7 @@ export interface ApiResponse<T> {
   data: T;
 }
 
+// نتقيّد بالحقول الموجودة فقط
 export interface JobSummaryDto {
   jobId: number;
   title: string;
@@ -20,7 +19,7 @@ export interface JobSummaryDto {
   jobType: string;
   experienceLevel: string;
   jobStatus: string;
-  postedAt: string; 
+  postedAt: string;      // ISO string كافي للـ date pipe
   salaryMin?: number;
   salaryMax?: number;
   isRemote: boolean;
@@ -37,9 +36,4 @@ export class JobsService {
       .pipe(map(res => res.data ?? []));
   }
 
-//   // أمثلة لاحتياج مستقبلًا:
-//   getCompanyJobs(companyId: number) {
-//     return this.http.get<ApiResponse<JobSummaryDto[]>>(`${this.apiBase}/companies/${companyId}/jobs`)
-//       .pipe(map(res => res.data ?? []));
-//   }
 }
