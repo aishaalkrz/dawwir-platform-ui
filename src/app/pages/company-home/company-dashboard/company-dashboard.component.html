@@ -88,5 +88,81 @@
     </section>
   </aside>
 
-  <main role="main"><!-- محتواك هنا --></main>
+ <!-- شريط الأكشن + كروت الإحصائيات -->
+<section class="summary-strip" dir="rtl" aria-label="احصائيات سريعة">
+  <!-- الصف العلوي: أزرار الأكشن + الفلتر -->
+  <div class="summary-top">
+    <div class="actions">
+      <button class="btn btn-primary">
+        <img  class="badge" alt="" src="/icons/add.svg">
+   
+        إضافة موظف
+      </button>
+      <button class="btn btn-ghost">
+     
+        <img class="badge" alt="" src="/icons/add.svg">
+        إضافة وثيقة
+      </button>
+    </div>
+
+    <div class="filters">
+      <button class="date-btn" type="button" aria-haspopup="listbox">
+        <span class="date-text">Jan 01 - Jan 28</span>
+        <img class="chev" src="/icons/arrow-down.svg" alt="" />
+      </button>
+    </div>
+  </div>
+
+  <!-- شبكة الكروت -->
+  <div class="stats-grid">
+    <!-- كرت 1 -->
+    <article class="stat-card">
+      <div class="stat-icon is-pink">
+        <img src="/icons/invoice.svg" alt="" />
+      </div>
+      <div class="stat-body">
+        <div class="stat-title">الفواتير المتأخرة</div>
+        <div class="stat-value">+10000$</div>
+        <div class="stat-meta">200 فاتورة</div>
+      </div>
+    </article>
+
+    <!-- كرت 2 -->
+    <article class="stat-card">
+      <div class="stat-icon is-gold">
+        <img src="/icons/invoice.svg" alt="" />
+      </div>
+      <div class="stat-body">
+        <div class="stat-title">غير المدفوعة</div>
+        <div class="stat-value">+10000$</div>
+        <div class="stat-meta">200 فاتورة</div>
+      </div>
+    </article>
+
+    <!-- كرت 3 -->
+    <article class="stat-card">
+      <div class="stat-icon is-mint">
+        <img src="/icons/invoice.svg" alt="" />
+      </div>
+      <div class="stat-body">
+        <div class="stat-title">الفواتير المدفوعة</div>
+        <div class="stat-value">+10000$</div>
+        <div class="stat-meta">200 فاتورة</div>
+      </div>
+    </article>
+
+    <!-- كرت 4 -->
+    <article class="stat-card">
+      <div class="stat-icon is-sky">
+        <img src="/icons/employees.svg" alt="" />
+      </div>
+      <div class="stat-body">
+        <div class="stat-title">عدد الموظفين</div>
+        <div class="stat-value">+20</div>
+        <div class="stat-meta">موظف</div>
+      </div>
+    </article>
+  </div>
+</section>
+
 </div>

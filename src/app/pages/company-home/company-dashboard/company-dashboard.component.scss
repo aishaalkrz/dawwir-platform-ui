@@ -1,4 +1,3 @@
-/* نفترض أن ألوانك معرّفة في variables.scss كما ذكرتِ */
 @use '../../../../variables.scss' as *;
 
 /* ================= Header ================= */
@@ -301,6 +300,193 @@
     }
   }
 }
+
+/* ========= الحاوية العامة ========= */
+.summary-strip {
+  background: transparent;
+  padding: 12px 0;
+}
+
+/* ========= الصف العلوي (أكشن + فلاتر) ========= */
+.summary-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin: 0 8px 14px 8px;
+}
+
+/* أزرار الأكشن */
+.actions {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  height: 36px;
+  padding: 19px 20px;
+  border-radius: 10px;
+  font-size: 16px;
+  font-weight: 700;
+  border: 1px solid transparent;
+  cursor: pointer;
+  transition: background .18s ease, box-shadow .18s ease, transform .1s ease;
+  background: $white-color;
+  color: $secondry-color;
+  box-shadow: 30 2px 98px rgba(0,0,0,.04);
+
+  .badge {
+    width: 22px;
+    height: 22px;
+    border-radius: 999px;
+    display: grid;
+    place-items: center;
+    background: $secondry-color;
+    color: $white-color;
+  }
+
+  &:hover { transform: translateY(-1px); box-shadow: 0 6px 16px rgba(0,0,0,.08); }
+  &:focus-visible { outline: 2px solid $secondry-color; outline-offset: 2px; }
+}
+
+
+.btn-primary {
+  background: $white-color;
+  border-color: rgba(0,0,0,.05);
+  color: $secondry-color;
+}
+.btn-ghost {
+  background: $white-color;
+  border-color: rgba(0,0,0,.05);
+  color: $secondry-color;
+}
+
+/* فلتر التاريخ */
+.filters { display: flex; align-items: center; gap: 8px; }
+
+.date-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  height: 39px;
+  padding: 0 16px;
+  border-radius: 10px;
+  border: 1px solid rgba(0,0,0,.06);
+  background: $white-color;
+  color: $black-color;
+  cursor: pointer;
+  box-shadow: 0 2px 8px rgba(0,0,0,.03);
+  transition: background .18s ease, box-shadow .18s ease;
+
+  .date-text { font-size: 13px; font-weight: 600; }
+  .chev { width: 14px; height: 14px; opacity: .8; }
+
+  &:hover { box-shadow: 0 6px 14px rgba(0,0,0,.08); }
+  &:focus-visible { outline: 2px solid $secondry-color; outline-offset: 2px; }
+}
+
+/* ========= شبكة الكروت ========= */
+/* ========= شبكة الكروت (تبقى كما هي) ========= */
+.stats-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 16px;
+}
+
+/* ========= الكرت عمودي: أيقونة ↑ عنوان ↑ قيمة ↑ وصف ========= */
+.stat-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;       /* <-- عمودي */
+  align-items: center;          /* محاذاة للوسط */
+  justify-content: center;
+  gap: 10px;                    /* مسافة متساوية بين العناصر */
+  padding: 20px 16px;           /* زيدنا التباعد */
+  border-radius: 14px;
+  background: $white-color;
+  border: 1px solid rgba(0,0,0,.06);
+  box-shadow: 0 8px 24px rgba(0,0,0,.06);
+  text-align: center;           /* النصوص في الوسط */
+  overflow: hidden;             /* للزخرفة */
+  transition: transform .12s ease, box-shadow .18s ease;
+}
+
+
+
+.stat-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 12px 28px rgba(0,0,0,.08);
+}
+
+/* الأيقونة أعلى الكرت */
+.stat-icon {
+  width: 56px;
+  height: 56px;
+  border-radius: 12px;
+  display: grid;
+  place-items: center;
+  margin-bottom: 4px;
+}
+.stat-icon img {
+  width: 26px;
+  height: 26px;
+  display: block;
+  object-fit: contain;
+  filter: brightness(0) invert(1); /* أبيض دائمًا */
+}
+
+/* ألوان خلفية الأيقونة */
+.stat-icon.is-pink { background: rgba($red-color, .6); }
+.stat-icon.is-gold { background: rgba($light-blue-color, .6); }
+.stat-icon.is-mint { background: rgba($green-color, .6); }
+.stat-icon.is-sky  { background: rgba($secondry-light-color, .6); }
+
+/* جسم الكرت */
+.stat-body {
+  display: grid;
+  gap: 6px;
+  justify-items: center;  /* وسط أفقيًا */
+  text-align: center;
+}
+
+/* العنوان */
+.stat-title {
+  font-size: 16px;
+  font-weight: 500;
+  color: $black-color;
+  opacity: .9;
+}
+
+/* القيمة (العدد) */
+.stat-value {
+  font-size: 26px;
+  font-weight: 800;
+  color: $black-color;
+  letter-spacing: .3px;
+  direction: ltr; /* للأرقام والعملة */
+}
+
+/* الوصف السفلي */
+.stat-meta {
+  font-size: 12px;
+  font-weight: 300;
+  color: $black-color;
+}
+
+/* ====== Responsiveness (كما كانت) ====== */
+@media (max-width: 1200px) {
+  .stats-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+@media (max-width: 900px) {
+  .stats-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+}
+@media (max-width: 540px) {
+  .stats-grid { grid-template-columns: 1fr; gap: 12px; }
+}
+
 
 /* ================= Responsive ================= */
 @media (max-width: 992px) {
