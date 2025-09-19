@@ -1,8 +1,7 @@
-import { Component, signal } from '@angular/core';
+import { Component, computed, HostBinding, signal } from '@angular/core';
 import { CommonModule } from '@angular/common';
 
-type Stat = { title: string; value: string; sub: string; tone: 'primary'|'success'|'warning'|'muted' };
-type Row  = { id:number; name:string; email:string; role:string; tasks:number; status:'نشط'|'موقوف'|'قيد-المراجعة' };
+type SideState = 'expanded' | 'compact'; 
 
 @Component({
   selector: 'app-company-dashboard',
@@ -12,23 +11,25 @@ type Row  = { id:number; name:string; email:string; role:string; tasks:number; s
   styleUrls: ['./company-dashboard.component.scss'],
 })
 export class CompanyDashboardComponent {
-  range = signal({ from: '2025-01-01', to: '2025-01-28' });
+   // حالة اللوحة باستخدام Signals
+  readonly state = signal<SideState>('expanded');
 
-  stats: Stat[] = [
-    { title:'الفواتير المدفوعة',  value:'+10,000$', sub:'200 فاتورة', tone:'success' },
-    { title:'غير المدفوعة',       value:'+3,500$',  sub:'65 فاتورة',  tone:'warning' },
-    { title:'المتكررة',           value:'+1,000$',  sub:'18 فاتورة',  tone:'primary' },
-    { title:'عدد الموظفين',        value:'20+',      sub:'نشِطون',     tone:'muted' },
-  ];
+  // اتجاه RTL على مستوى الكومبوننت
+  @HostBinding('attr.dir') dir = 'rtl';
 
-  rows = signal<Row[]>(Array.from({length:10}).map((_,i)=>({
-    id:i+1, name:'أحمد الأحمد', email:'example@domain.com', role:'مسؤول',
-    tasks: 6+i, status: (i%3===0)?'نشط':(i%3===1)?'قيد-المراجعة':'موقوف'
-  })));
+  // label مناسب للوصولية يتحدّث تلقائياً مع تغيّر الحالة
+  readonly toggleAriaLabel = computed(() =>
+    this.state() === 'expanded' ? 'طي اللوحة' : 'فتح اللوحة'
+  );
 
-  sideOpen = signal(true);
+  ngOnInit(): void {
+    const saved = localStorage.getItem('side-state') as SideState | null;
+    if (saved === 'expanded' || saved === 'compact') this.state.set(saved);
+  }
 
-  addJob(){ /* this.router.navigate(['/company/dashboard/jobs/new']) */ }
-  addEmployee(){ /* open modal */ }
-  goPage(p:number){ /* pagination hook */ }
+  toggleSide(): void {
+    const next: SideState = this.state() === 'expanded' ? 'compact' : 'expanded';
+    this.state.set(next);
+    localStorage.setItem('side-state', next);
+  }
 }

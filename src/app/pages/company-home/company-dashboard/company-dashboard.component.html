@@ -1,7 +1,5 @@
-<!-- eslint-disable @angular-eslint/template/alt-text -->
 <!-- ===== Header ===== -->
-<header class="dashboard-header" dir="rtl">
-  <!-- يمين: حساب الأدمن -->
+<header class="dashboard-header" role="banner">
   <div class="header-right">
     <button class="account-btn" type="button" aria-haspopup="menu">
       <img src="/icons/arrow-down.svg" alt="" class="arrow" />
@@ -9,7 +7,6 @@
     </button>
   </div>
 
-  <!-- يسار: اللغة + الإشعارات -->
   <div class="header-left">
     <span class="lang-label">العربية</span>
     <button class="lang-btn" type="button" aria-label="تغيير اللغة">
@@ -21,45 +18,75 @@
   </div>
 </header>
 
-<aside class="control-side is-expanded" dir="rtl">
-  <!-- زر الطي/التبديل (يعمل CSS فقط؛ بدّله بالكلاس) -->
-  <button class="pin-btn" type="button" aria-label="طي/فتح اللوحة"> <img src="/icons/arrow-right.svg"></button>
+<!-- Shell يجمع السايد مع المحتوى -->
+<div class="dashboard-shell" role="region" aria-label="منطقة لوحة التحكم">
+  <aside
+    class="control-side"
+    [attr.data-state]="state()"
+    aria-label="لوحة التحكم"
+    role="complementary"
+  >
+    <!-- زر التبديل -->
+    <button
+      class="pin-btn"
+      type="button"
+      [attr.aria-label]="toggleAriaLabel()"
+      (click)="toggleSide()"
+    >
+      <img src="/icons/arrow-right.svg" alt="" />
+    </button>
 
-  <!-- العمود المضغوط (rail) يظهر فقط في وضع is-compact -->
-  <div class="side-rail">
-    <img class="avatar" src="/avatars/user.png" alt="" />
-    <nav class="rail-menu" aria-label="اختصارات">
-      <a class="rail-item active" href="#"><img src="/icons/control-g.svg" alt="" /></a>
-      <a class="rail-item" ><img src="/icons/employee.svg"   alt="" /></a>
-      <a class="rail-item" ><img src="/icons/task.svg"    alt="" /></a>
-      <a class="rail-item" ><img src="/icons/invoice.svg"   alt="" /></a>
-      <a class="rail-item" ><img src="/icons/setting.svg"alt="" /></a>
-    </nav>
-  </div>
-
-  <!-- البطاقة الموسّعة -->
-  <section class="side-card">
-    <!-- بروفايل -->
-    <header class="profile-row">
-      <div class="profile-info">
-        <strong class="name">Ahmad Alahmad</strong>
-        <span class="email">examplegmail.com</span>
-      </div>
-      <img class="avatar" src="/avatars/user.png" alt="صورة الحساب" />
-    </header>
-
-    <!-- شارة عنوان -->
-    <div class="panel-chip">
-      <span>لوحة التحكم</span>
-      <img class="ico" src="/icons/grid.svg" alt="" />
+    <!-- سكة الأيقونات (compact) -->
+    <div class="side-rail" [attr.hidden]="state() === 'expanded' ? true : null">
+      <img class="avatar" src="/icons/user.svg" alt="" />
+      <nav class="rail-menu" aria-label="اختصارات">
+        <a class="rail-item active"
+          ><img src="/icons/control-g.svg" alt=""
+        /></a>
+        <a class="rail-item"><img src="/icons/employee.svg" alt="" /></a>
+        <a class="rail-item"><img src="/icons/task.svg" alt="" /></a>
+        <a class="rail-item"><img src="/icons/invoice.svg" alt="" /></a>
+        <a class="rail-item"><img src="/icons/setting.svg" alt="" /></a>
+      </nav>
     </div>
 
-    <!-- القائمة -->
-    <nav class="side-menu" aria-label="روابط لوحة التحكم">
-      <a class="item active" href="#"><img class="ico" src="/icons/users.svg"    alt="" /> الموظفون</a>
-      <a class="item" href="#"><img class="ico" src="/icons/list.svg"            alt="" /> قائمة الوظائف</a>
-      <a class="item" href="#"><img class="ico" src="/icons/bills.svg"           alt="" /> الفواتير</a>
-      <a class="item" href="#"><img class="ico" src="/icons/settings.svg"        alt="" /> الإعدادات</a>
-    </nav>
-  </section>
-</aside>
+    <!-- البطاقة الموسّعة (expanded) -->
+    <!-- البطاقة الموسّعة: تظهر في وضع expanded -->
+    <section
+      class="side-card"
+      [attr.hidden]="state() === 'compact' ? true : null"
+    >
+      <header class="profile-row">
+        <div class="profile-info">
+          <strong class="name">Ahmad Alahmad</strong>
+          <span class="email">examplegmail.com</span>
+        </div>
+        <img class="avatar" src="/icons/user.svg" alt="صورة الحساب" />
+      </header>
+
+      <img class="divider" src="/icons/Divider.svg" alt="" />
+
+      <!-- القائمة (لوحة التحكم أول عنصر ومفعّل) -->
+      <nav class="side-menu" aria-label="روابط لوحة التحكم">
+        <a class="item active" aria-current="page">
+          <img class="ico" src="/icons/control-g.svg" alt="" />
+          لوحة التحكم
+        </a>
+        <a class="item"
+          ><img class="ico" src="/icons/employee.svg" alt="" /> الموظفون</a
+        >
+        <a class="item"
+          ><img class="ico" src="/icons/task.svg" alt="" /> قائمة الوظائف</a
+        >
+        <a class="item"
+          ><img class="ico" src="/icons/invoice.svg" alt="" /> الفواتير</a
+        >
+        <a class="item"
+          ><img class="ico" src="/icons/setting.svg" alt="" /> الإعدادات</a
+        >
+      </nav>
+    </section>
+  </aside>
+
+  <main role="main"><!-- محتواك هنا --></main>
+</div>
