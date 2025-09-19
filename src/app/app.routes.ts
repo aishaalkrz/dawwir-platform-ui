@@ -3,7 +3,7 @@ import { HomePageComponent } from './pages/home/home-page.component';
 import { LoginFormComponent } from '../../libs/features/auth/login-form/login-form.component';
 import { UserDashboardComponent } from './pages/user-dashboard/user-dashboard.component';
 import { AdminDashboardComponent } from './pages/admin-dashboard/admin-dashboard.component';
-import { CompanyDashboardComponent } from './pages/company-dashboard/company-dashboard.component';
+import { CompanyHomeComponent } from './pages/company-home/company-home.component';
 import { RegisterComponent } from 'libs/features/auth/register/register.component';
 import { CompanyRegisterFormComponent } from 'libs/features/auth/register/company-register/company-register-form.component';
 import { UserRegisterFormComponent } from 'libs/features/auth/register/user-register/user-register-form.component';
@@ -20,9 +20,9 @@ export const appRoutes: Route[] = [
       { path: '', component: HomePageComponent, title: 'Homepage' },
       { path: 'login', component: LoginFormComponent },
       { path: 'register', component: RegisterComponent },
-      { path: 'user/dashboard', component: UserDashboardComponent },
+      { path: 'user/home', component: UserDashboardComponent },
       { path: 'admin/dashboard', component: AdminDashboardComponent },
-      { path: 'company/dashboard', component: CompanyDashboardComponent },
+      { path: 'company/home', component: CompanyHomeComponent },
       { path: 'user-register', component: UserRegisterFormComponent },
       { path: 'company-register', component: CompanyRegisterFormComponent },
       { path: 'forget-password', component: ForgotPasswordComponent },
