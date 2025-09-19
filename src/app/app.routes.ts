@@ -14,28 +14,38 @@ import { SearchJobComponent } from './pages/home/search-job/search-job.component
 import { LatestJobsComponent } from './pages/home/latest-jobs/latest-jobs.component';
 import { ContactUsComponent } from './pages/home/contact-us/contact-us.component';
 import { authGuard } from '../../libs/data-access/auth/auth.guard';
+import { CompanyDashboardComponent } from './pages/company-home/company-dashboard/company-dashdoard.component';
 
 export const appRoutes: Route[] = [
-
-      { path: '', component: HomePageComponent, title: 'Homepage' },
-      { path: 'login', component: LoginFormComponent },
-      { path: 'register', component: RegisterComponent },
-      { path: 'user/home', component: UserDashboardComponent },
-      { path: 'admin/dashboard', component: AdminDashboardComponent },
-      { path: 'company/home', component: CompanyHomeComponent },
-      { path: 'user-register', component: UserRegisterFormComponent },
-      { path: 'company-register', component: CompanyRegisterFormComponent },
-      { path: 'forget-password', component: ForgotPasswordComponent },
-      { path: 'reset-password', component: ResetPasswordComponent },
-      { path: 'statistics-platform', component: StatisticsComponent },
-      { path: 'search-job', component: SearchJobComponent },
-      { path: 'latest-jobs', component: LatestJobsComponent },
-      { path: 'contact-us', component: ContactUsComponent },
-      // {
-      // path: 'jobs/:id',
-      // canActivate: [authGuard],
-      // loadComponent: () =>
-      //        import('./login').then(m => m.JobDetailsComponent),
-      // },
-      
+  { path: '', component: HomePageComponent, title: 'Homepage' },
+  { path: 'login', component: LoginFormComponent },
+  { path: 'register', component: RegisterComponent },
+  { path: 'user/home', component: UserDashboardComponent },
+  { path: 'admin/dashboard', component: AdminDashboardComponent },
+  {
+    path: 'company',
+    children: [
+      { path: 'home', component: CompanyHomeComponent, title: 'Company Home' },
+      {
+        path: 'dashboard',
+        component: CompanyDashboardComponent,
+        title: 'Company Dashboard',
+      },
+      { path: '', redirectTo: 'home', pathMatch: 'full' },
+    ],
+  },
+  { path: 'user-register', component: UserRegisterFormComponent },
+  { path: 'company-register', component: CompanyRegisterFormComponent },
+  { path: 'forget-password', component: ForgotPasswordComponent },
+  { path: 'reset-password', component: ResetPasswordComponent },
+  { path: 'statistics-platform', component: StatisticsComponent },
+  { path: 'search-job', component: SearchJobComponent },
+  { path: 'latest-jobs', component: LatestJobsComponent },
+  { path: 'contact-us', component: ContactUsComponent },
+  // {
+  // path: 'jobs/:id',
+  // canActivate: [authGuard],
+  // loadComponent: () =>
+  //        import('./login').then(m => m.JobDetailsComponent),
+  // },
 ];
