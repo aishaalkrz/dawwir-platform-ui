@@ -1,34 +1,35 @@
 <!-- ===== Header ===== -->
-<header class="dashboard-header" role="banner">
-  <div class="header-right">
-    <button class="account-btn" type="button" aria-haspopup="menu">
-      <img src="/icons/arrow-down.svg" alt="" class="arrow" />
+<header class="dashHeader" role="banner">
+  <div class="dashHeader__right">
+    <button class="dashHeader__accountBtn" type="button" aria-haspopup="menu">
+      <img src="/icons/arrow-down.svg" alt="" class="dashHeader__arrow" />
       حساب الأدمن
     </button>
   </div>
 
-  <div class="header-left">
-    <span class="lang-label">العربية</span>
-    <button class="lang-btn" type="button" aria-label="تغيير اللغة">
+  <div class="dashHeader__left">
+    <span class="dashHeader__langLabel">العربية</span>
+    <button class="dashHeader__langBtn" type="button" aria-label="تغيير اللغة">
       <img src="/icons/lang.svg" alt="اللغة" />
     </button>
-    <button class="icon-btn" type="button" aria-label="الإشعارات">
+    <button class="dashHeader__iconBtn" type="button" aria-label="الإشعارات">
       <img src="/icons/bill.svg" alt="الإشعارات" />
     </button>
   </div>
 </header>
 
-<!-- Shell يجمع السايد مع المحتوى -->
-<div class="dashboard-shell" role="region" aria-label="منطقة لوحة التحكم">
+<!-- ===== Shell (Sidebar + Main) ===== -->
+<div class="dashShell" role="region" aria-label="منطقة لوحة التحكم">
+  <!-- Sidebar -->
   <aside
-    class="control-side"
+    class="dashSide"
     [attr.data-state]="state()"
     aria-label="لوحة التحكم"
     role="complementary"
   >
     <!-- زر التبديل -->
     <button
-      class="pin-btn"
+      class="dashSide__pinBtn"
       type="button"
       [attr.aria-label]="toggleAriaLabel()"
       (click)="toggleSide()"
@@ -36,133 +37,203 @@
       <img src="/icons/arrow-right.svg" alt="" />
     </button>
 
-    <!-- سكة الأيقونات (compact) -->
-    <div class="side-rail" [attr.hidden]="state() === 'expanded' ? true : null">
-      <img class="avatar" src="/icons/user.svg" alt="" />
-      <nav class="rail-menu" aria-label="اختصارات">
-        <a class="rail-item active"
-          ><img src="/icons/control-g.svg" alt=""
-        /></a>
-        <a class="rail-item"><img src="/icons/employee.svg" alt="" /></a>
-        <a class="rail-item"><img src="/icons/task.svg" alt="" /></a>
-        <a class="rail-item"><img src="/icons/invoice.svg" alt="" /></a>
-        <a class="rail-item"><img src="/icons/setting.svg" alt="" /></a>
+    <!-- السكة (compact) -->
+    <div class="dashSide__rail" [attr.hidden]="state() === 'expanded' ? true : null">
+      <img class="dashSide__avatar" src="/icons/user.svg" alt="" />
+      <nav class="dashSide__railMenu" aria-label="اختصارات">
+        <a class="dashSide__railItem dashSide__railItem--active"><img src="/icons/control-g.svg" alt=""/></a>
+        <a class="dashSide__railItem"><img src="/icons/employee.svg" alt=""/></a>
+        <a class="dashSide__railItem"><img src="/icons/task.svg" alt=""/></a>
+        <a class="dashSide__railItem"><img src="/icons/invoice.svg" alt=""/></a>
+        <a class="dashSide__railItem"><img src="/icons/setting.svg" alt=""/></a>
       </nav>
     </div>
 
-    <!-- البطاقة الموسّعة (expanded) -->
-    <!-- البطاقة الموسّعة: تظهر في وضع expanded -->
-    <section
-      class="side-card"
-      [attr.hidden]="state() === 'compact' ? true : null"
-    >
-      <header class="profile-row">
-        <div class="profile-info">
-          <strong class="name">Ahmad Alahmad</strong>
-          <span class="email">examplegmail.com</span>
+    <!-- البطاقة (expanded) -->
+    <section class="dashSide__card" [attr.hidden]="state() === 'compact' ? true : null">
+      <header class="dashSide__profile">
+        <div class="dashSide__profileInfo">
+          <strong class="dashSide__name">Ahmad Alahmad</strong>
+          <span class="dashSide__email">examplegmail.com</span>
         </div>
-        <img class="avatar" src="/icons/user.svg" alt="صورة الحساب" />
+        <img class="dashSide__avatar" src="/icons/user.svg" alt="صورة الحساب" />
       </header>
 
-      <img class="divider" src="/icons/Divider.svg" alt="" />
+      <img class="dashSide__divider" src="/icons/Divider.svg" alt="" />
 
-      <!-- القائمة (لوحة التحكم أول عنصر ومفعّل) -->
-      <nav class="side-menu" aria-label="روابط لوحة التحكم">
-        <a class="item active" aria-current="page">
-          <img class="ico" src="/icons/control-g.svg" alt="" />
+      <nav class="dashSide__menu" aria-label="روابط لوحة التحكم">
+        <a class="dashSide__menuItem dashSide__menuItem--active" aria-current="page">
+          <img class="dashSide__ico" src="/icons/control-g.svg" alt="" />
           لوحة التحكم
         </a>
-        <a class="item"
-          ><img class="ico" src="/icons/employee.svg" alt="" /> الموظفون</a
-        >
-        <a class="item"
-          ><img class="ico" src="/icons/task.svg" alt="" /> قائمة الوظائف</a
-        >
-        <a class="item"
-          ><img class="ico" src="/icons/invoice.svg" alt="" /> الفواتير</a
-        >
-        <a class="item"
-          ><img class="ico" src="/icons/setting.svg" alt="" /> الإعدادات</a
-        >
+        <a class="dashSide__menuItem"><img class="dashSide__ico" src="/icons/employee.svg" alt="" /> الموظفون</a>
+        <a class="dashSide__menuItem"><img class="dashSide__ico" src="/icons/task.svg" alt="" /> قائمة الوظائف</a>
+        <a class="dashSide__menuItem"><img class="dashSide__ico" src="/icons/invoice.svg" alt="" /> الفواتير</a>
+        <a class="dashSide__menuItem"><img class="dashSide__ico" src="/icons/setting.svg" alt="" /> الإعدادات</a>
       </nav>
     </section>
   </aside>
 
- <!-- شريط الأكشن + كروت الإحصائيات -->
-<section class="summary-strip" dir="rtl" aria-label="احصائيات سريعة">
-  <!-- الصف العلوي: أزرار الأكشن + الفلتر -->
-  <div class="summary-top">
-    <div class="actions">
-      <button class="btn btn-primary">
-        <img  class="badge" alt="" src="/icons/add.svg">
-   
-        إضافة موظف
-      </button>
-      <button class="btn btn-ghost">
-     
-        <img class="badge" alt="" src="/icons/add.svg">
-        إضافة وثيقة
-      </button>
-    </div>
+  <!-- ===== Main Content ===== -->
+  <main class="dashMain">
 
-    <div class="filters">
-      <button class="date-btn" type="button" aria-haspopup="listbox">
-        <span class="date-text">Jan 01 - Jan 28</span>
-        <img class="chev" src="/icons/arrow-down.svg" alt="" />
-      </button>
-    </div>
-  </div>
+    <!-- ===== Summary / Stats ===== -->
+    <section class="sumSection" dir="rtl" aria-label="احصائيات سريعة">
+      <div class="sumSection__top">
+        <div class="sumSection__actions">
+          <button class="sumBtn sumBtn--primary">
+            <img class="sumBtn__badge" alt="" src="/icons/add.svg">
+            إضافة موظف
+          </button>
+          <button class="sumBtn sumBtn--ghost">
+            <img class="sumBtn__badge" alt="" src="/icons/add.svg">
+            إضافة وثيقة
+          </button>
+        </div>
 
-  <!-- شبكة الكروت -->
-  <div class="stats-grid">
-    <!-- كرت 1 -->
-    <article class="stat-card">
-      <div class="stat-icon is-pink">
-        <img src="/icons/invoice.svg" alt="" />
+        <div class="sumSection__filters">
+          <button class="sumDateBtn" type="button" aria-haspopup="listbox">
+            <span class="sumDateBtn__text">Jan 01 - Jan 28</span>
+            <img class="sumDateBtn__chev" src="/icons/arrow-down.svg" alt="" />
+          </button>
+        </div>
       </div>
-      <div class="stat-body">
-        <div class="stat-title">الفواتير المتأخرة</div>
-        <div class="stat-value">+10000$</div>
-        <div class="stat-meta">200 فاتورة</div>
-      </div>
-    </article>
 
-    <!-- كرت 2 -->
-    <article class="stat-card">
-      <div class="stat-icon is-gold">
-        <img src="/icons/invoice.svg" alt="" />
-      </div>
-      <div class="stat-body">
-        <div class="stat-title">غير المدفوعة</div>
-        <div class="stat-value">+10000$</div>
-        <div class="stat-meta">200 فاتورة</div>
-      </div>
-    </article>
+      <div class="sumGrid">
+        <article class="sumCard">
+          <div class="sumCard__icon sumCard__icon--pink"><img src="/icons/invoice.svg" alt="" /></div>
+          <div class="sumCard__body">
+            <div class="sumCard__title">الفواتير المتأخرة</div>
+            <div class="sumCard__value">+10000$</div>
+            <div class="sumCard__meta">200 فاتورة</div>
+          </div>
+        </article>
 
-    <!-- كرت 3 -->
-    <article class="stat-card">
-      <div class="stat-icon is-mint">
-        <img src="/icons/invoice.svg" alt="" />
-      </div>
-      <div class="stat-body">
-        <div class="stat-title">الفواتير المدفوعة</div>
-        <div class="stat-value">+10000$</div>
-        <div class="stat-meta">200 فاتورة</div>
-      </div>
-    </article>
+        <article class="sumCard">
+          <div class="sumCard__icon sumCard__icon--gold"><img src="/icons/invoice.svg" alt="" /></div>
+          <div class="sumCard__body">
+            <div class="sumCard__title">غير المدفوعة</div>
+            <div class="sumCard__value">+10000$</div>
+            <div class="sumCard__meta">200 فاتورة</div>
+          </div>
+        </article>
 
-    <!-- كرت 4 -->
-    <article class="stat-card">
-      <div class="stat-icon is-sky">
-        <img src="/icons/employees.svg" alt="" />
-      </div>
-      <div class="stat-body">
-        <div class="stat-title">عدد الموظفين</div>
-        <div class="stat-value">+20</div>
-        <div class="stat-meta">موظف</div>
-      </div>
-    </article>
-  </div>
-</section>
+        <article class="sumCard">
+          <div class="sumCard__icon sumCard__icon--mint"><img src="/icons/invoice.svg" alt="" /></div>
+          <div class="sumCard__body">
+            <div class="sumCard__title">الفواتير المدفوعة</div>
+            <div class="sumCard__value">+10000$</div>
+            <div class="sumCard__meta">200 فاتورة</div>
+          </div>
+        </article>
 
+        <article class="sumCard">
+          <div class="sumCard__icon sumCard__icon--sky"><img src="/icons/employees.svg" alt="" /></div>
+          <div class="sumCard__body">
+            <div class="sumCard__title">عدد الموظفين</div>
+            <div class="sumCard__value">+20</div>
+            <div class="sumCard__meta">موظف</div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- ===== Employees Table ===== -->
+    <section class="empTableSection" dir="rtl" aria-label="سجلّ الموظفين">
+      <div class="empCard">
+
+
+        <div class="empTable__scroll">
+          <table class="empTable" role="table">
+            <thead>
+              <tr>
+                <th scope="col">الحساب</th>
+                <th scope="col">الاسم</th>
+                <th scope="col">الوظيفة</th>
+                <th scope="col">عدد المهام</th>
+                <th scope="col" class="empTable__colActions">الإجراءات</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td data-label="الحساب">
+                  <div class="empAcc">
+                    <img class="empAcc__avatar" src="/icons/user.svg" alt="صورة أحمد الأحمد" />
+                    <div class="empAcc__info">
+                      <div class="empAcc__name">أحمد الأحمد</div>
+                      <div class="empAcc__mail">ahmed@gmail.com</div>
+                    </div>
+                  </div>
+                </td>
+                <td data-label="الاسم">أحمد الاحمد</td>
+                <td data-label="الوظيفة">مسؤول</td>
+                <td data-label="عدد المهام"><span class="empChip empChip--neutral">6 مهام</span></td>
+                <td data-label="الإجراءات" class="empActions">
+                  <button class="empDotBtn" aria-label="المزيد">⋯</button>
+                  <button class="empBtn empBtn--success">تعديل</button>
+                  <button class="empBtn empBtn--danger">حذف</button>
+                  <button class="empBtn empBtn--info">تفاصيل</button>
+                </td>
+              </tr>
+
+              <tr>
+                <td data-label="الحساب">
+                  <div class="empAcc">
+                    <img class="empAcc__avatar" src="/icons/user.svg" alt="صورة أحمد الأحمد" />
+                    <div class="empAcc__info">
+                      <div class="empAcc__name">أحمد الأحمد</div>
+                      <div class="empAcc__mail">ahmed@gmail.com</div>
+                    </div>
+                  </div>
+                </td>
+                <td data-label="الاسم">أحمد الاحمد</td>
+                <td data-label="الوظيفة">مسؤول</td>
+                <td data-label="عدد المهام"><span class="empChip empChip--neutral">6 مهام</span></td>
+                <td data-label="الإجراءات" class="empActions">
+                  <button class="empDotBtn" aria-label="المزيد">⋯</button>
+                  <button class="empBtn empBtn--success">تعديل</button>
+                  <button class="empBtn empBtn--danger">حذف</button>
+                  <button class="empBtn empBtn--info">تفاصيل</button>
+                </td>
+              </tr>
+
+                         <tr>
+                <td data-label="الحساب">
+                  <div class="empAcc">
+                    <img class="empAcc__avatar" src="/icons/user.svg" alt="صورة أحمد الأحمد" />
+                    <div class="empAcc__info">
+                      <div class="empAcc__name">أحمد الأحمد</div>
+                      <div class="empAcc__mail">ahmed@gmail.com</div>
+                    </div>
+                  </div>
+                </td>
+                <td data-label="الاسم">أحمد الاحمد</td>
+                <td data-label="الوظيفة">مسؤول</td>
+                <td data-label="عدد المهام"><span class="empChip empChip--neutral">6 مهام</span></td>
+                <td data-label="الإجراءات" class="empActions">
+                  <button class="empDotBtn" aria-label="المزيد">⋯</button>
+                  <button class="empBtn empBtn--success">تعديل</button>
+                  <button class="empBtn empBtn--danger">حذف</button>
+                  <button class="empBtn empBtn--info">تفاصيل</button>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <nav class="empPager" role="navigation" aria-label="ترقيم الصفحات">
+          <button class="empPager__page empPager__page--nav" aria-label="السابق">
+            <img src="/icons/arrow-right.svg" alt="">
+          </button>
+          <button class="empPager__page">1</button>
+          <button class="empPager__page empPager__page--current" aria-current="page">2</button>
+          <button class="empPager__page">3</button>
+          <button class="empPager__page">4</button>
+          <button class="empPager__page empPager__page--nav" aria-label="التالي">
+            <img style="width: 5px;" src="/icons/arrow-left.svg" alt="">
+          </button>
+        </nav>
+      </div>
+    </section>
+  </main>
 </div>
