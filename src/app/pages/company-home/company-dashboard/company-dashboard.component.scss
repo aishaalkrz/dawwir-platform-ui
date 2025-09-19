@@ -1,338 +1,890 @@
-/* نفترض أن ألوانك معرّفة في variables.scss كما ذكرتِ */
 @use '../../../../variables.scss' as *;
 
-/* ================= Header ================= */
-.dashboard-header {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  background: $white-color;
-  border: none;
-  border-radius: 12px 12px 0 0;
-  padding: 0 16px;
-  height: 56px;
-  box-shadow: 0 2px 8px rgba(0,0,0,.06);
-  font-family: 'Tajawal', system-ui, -apple-system, Segoe UI, Arial, sans-serif;
-
-  .header-right,
-  .header-left {
+/* ===== Header ===== */
+.dashHeader {
     display: flex;
     align-items: center;
-    gap: 12px;
-  }
-
-  .account-btn {
-    display: inline-flex;
-    align-items: center;
-    gap: 8px;
-    background: none;
-    border: 0;
-    cursor: pointer;
-    font-weight: 700;
-    font-size: 15px;
-    color: $black-color;
-
-    .arrow {
-      width: 16px;
-      height: 16px;
-      opacity: .8;
-      transition: transform .2s ease;
-    }
-    &:hover .arrow { transform: rotate(180deg); }
-
-    &:focus-visible {
-      outline: 2px solid $secondry-color;
-      outline-offset: 2px;
-      border-radius: 8px;
-    }
-  }
-
-  .lang-btn,
-  .icon-btn {
-    display: grid;
-    place-items: center;
-    width: 40px;
-    height: 40px;
-    border-radius: 50%;
-    border: 0;
-    cursor: pointer;
-    background: mix($white-color, $secondry-light-color, 95%);
-    transition: background .2s, box-shadow .2s;
-
-    img { width: 18px; height: 18px; }
-
-    &:hover {
-      background: mix($white-color, $secondry-light-color, 90%);
-      box-shadow: 0 2px 8px rgba(0,0,0,.06);
-    }
-    &:focus-visible {
-      outline: 2px solid $secondry-color;
-      outline-offset: 2px;
-    }
-  }
-}
-
-/* ================= Shell ================= */
-.dashboard-shell {
-  display: grid;
-  grid-template-columns: auto 1fr;
-  align-items: start;
-  gap: 20px;
-  padding: 20px;
-}
-
-/* ================= Side Panel ================= */
-.control-side {
-  position: sticky;   /* يبقي السايدبار ثابت أثناء التمرير */
-  top: 20px;
-  align-self: start;
-  min-height: 650px;
-
-  /* زر التبديل */
-  .pin-btn {
-    position: absolute;
-    right: calc(255px + 12px); /* يتموضع اعتمادًا على عرض اللوحة الموسّعة */
-    top: 26px;
-    width: 32px;
-    height: 32px;
-    border-radius: 999px;
-    border: 0;
-    cursor: pointer;
+    justify-content: space-between;
     background: $white-color;
-    color: $secondry-color;
-    box-shadow: 0 6px 16px rgba(0,0,0,.08);
+    border: none;
+    border-radius: 12px 12px 0 0;
+    padding: 0 16px;
+    height: 56px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, .06);
+    font-family: 'Tajawal', system-ui, -apple-system, Segoe UI, Arial, sans-serif;
+
+    &__right,
+    &__left {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+    }
+
+    &__accountBtn {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        background: none;
+        border: 0;
+        cursor: pointer;
+        font-weight: 700;
+        font-size: 15px;
+        color: $black-color;
+
+        .dashHeader__arrow {
+            width: 16px;
+            height: 16px;
+            opacity: .8;
+            transition: transform .2s ease;
+        }
+
+        &:hover .dashHeader__arrow {
+            transform: rotate(180deg);
+        }
+
+        &:focus-visible {
+            outline: 2px solid $secondry-color;
+            outline-offset: 2px;
+            border-radius: 8px;
+        }
+    }
+
+    &__langBtn,
+    &__iconBtn {
+        display: grid;
+        place-items: center;
+        width: 40px;
+        height: 40px;
+        border-radius: 50%;
+        border: 0;
+        cursor: pointer;
+        background: mix($white-color, $secondry-light-color, 95%);
+        transition: background .2s, box-shadow .2s;
+
+        img {
+            width: 18px;
+            height: 18px;
+        }
+
+        &:hover {
+            background: mix($white-color, $secondry-light-color, 90%);
+            box-shadow: 0 2px 8px rgba(0, 0, 0, .06);
+        }
+
+        &:focus-visible {
+            outline: 2px solid $secondry-color;
+            outline-offset: 2px;
+        }
+    }
+}
+
+/* ===== Shell & Main ===== */
+.dashShell {
     display: grid;
-    place-items: center;
-    font-weight: 800;
-    transition: transform .2s, box-shadow .2s;
-    z-index: 5;
+    grid-template-columns: auto 1fr;
+    align-items: start;
+    gap: 20px;
+    padding: 20px;
+}
 
-    img {
-      width: 18px;
-      height: 18px;
-      transition: transform .2s ease;
-      display: block;
+.dashMain {
+    grid-column: 2 / -1;
+    display: grid;
+    gap: 16px;
+    align-content: start;
+}
+
+/* ===== Sidebar ===== */
+.dashSide {
+    position: sticky;
+    top: 20px;
+    align-self: start;
+    min-height: 650px;
+
+    &__pinBtn {
+        position: absolute;
+        right: calc(255px + 12px);
+        top: 26px;
+        width: 32px;
+        height: 32px;
+        border-radius: 999px;
+        border: 0;
+        cursor: pointer;
+        background: $white-color;
+        color: $secondry-color;
+        box-shadow: 0 6px 16px rgba(0, 0, 0, .08);
+        display: grid;
+        place-items: center;
+        font-weight: 800;
+        transition: transform .2s, box-shadow .2s;
+        z-index: 5;
+
+        img {
+            width: 18px;
+            height: 18px;
+            transition: transform .2s ease;
+            display: block;
+        }
+
+        &:hover {
+            transform: translateX(-1px);
+            box-shadow: 0 8px 18px rgba(0, 0, 0, .12);
+        }
+
+        &:focus-visible {
+            outline: 2px solid $secondry-color;
+            outline-offset: 2px;
+        }
     }
 
-    &:hover {
-      transform: translateX(-1px);
-      box-shadow: 0 8px 18px rgba(0,0,0,.12);
-    }
-    &:focus-visible {
-      outline: 2px solid $secondry-color;
-      outline-offset: 2px;
-    }
-  }
-  /* تدوير السهم وتحريك الزر في الوضع المضغوط */
-  &[data-state="compact"] .pin-btn {
-    right: calc(62px + 12px);
-  }
-  &[data-state="compact"] .pin-btn img {
-    transform: rotate(180deg);
-  }
-
-  /* التبديل بين الحالتين */
-  &[data-state="expanded"] .side-card { display: block; }
-  &[data-state="expanded"] .side-rail { display: none;  }
-  &[data-state="compact"]  .side-card { display: none;  }
-  &[data-state="compact"]  .side-rail  { display: flex; }
-
-  /* ------- Expanded Card ------- */
-  .side-card {
-    width: 260px;
-    min-height: 760px;
-    padding: 16px 12px;
-    border-radius: 18px;
-    color: $white-color;
-    margin: 0;
-    box-shadow: 0 10px 26px rgba(0,0,0,.08);
-
-    background-image:
-      linear-gradient(180deg, $secondry-color 0%, $deep-blue-color 100%),
-      $card-border-gradient;
-    background-origin: border-box;
-    background-clip: padding-box, border-box;
-
-    /* إزالة الشارة القديمة إن وجدت */
-    .panel-chip { display: none !important; }
-
-    .divider {
-      margin-right: 16px;
-      margin-left: 16px;
-      margin-top: 16px;
-      margin-bottom: 20px;
-      max-width: 100%;
+    &[data-state="compact"] &__pinBtn {
+        right: calc(62px + 12px);
     }
 
-    .profile-row {
-      display: flex;
-      flex-direction: row-reverse;
-      align-items: center;
-      justify-content: flex-end;
-      gap: 16px;
-      margin-top: 56px;
-      margin-right: 4px;
-      margin-bottom: 20px;
+    &[data-state="compact"] &__pinBtn img {
+        transform: rotate(180deg);
+    }
 
-      .avatar {
-        width: 56px;
-        height: 56px;
+    /* toggle */
+    &[data-state="expanded"] &__card {
+        display: block;
+    }
+
+    &[data-state="expanded"] &__rail {
+        display: none;
+    }
+
+    &[data-state="compact"] &__card {
+        display: none;
+    }
+
+    &[data-state="compact"] &__rail {
+        display: flex;
+    }
+
+    &__card {
+        width: 260px;
+        min-height: 760px;
+        padding: 16px 12px;
+        border-radius: 18px;
+        color: $white-color;
+        margin: 0;
+        box-shadow: 0 10px 26px rgba(0, 0, 0, .08);
+        background-image: linear-gradient(180deg, $secondry-color 0%, $deep-blue-color 100%), $card-border-gradient;
+        background-origin: border-box;
+        background-clip: padding-box, border-box;
+
+        &>.panel-chip {
+            display: none !important;
+        }
+
+        & .dashSide__divider {
+            margin: 16px;
+            margin-top: 16px;
+            margin-bottom: 20px;
+            max-width: 100%;
+        }
+
+        &__profile {}
+    }
+
+    &__profile {
+        display: flex;
+        flex-direction: row-reverse;
+        align-items: center;
+        justify-content: flex-end;
+        gap: 16px;
+        margin: 56px 4px 20px 0;
+    }
+
+    &__avatar {
+        width: 45px;
+        height: 45px;
         border-radius: 50%;
         object-fit: cover;
-        box-shadow: 0 0 0 2px rgba(255,255,255,.25);
-      }
+        box-shadow: 0 0 0 2px rgba(255, 255, 255, .25);
+        cursor: pointer;
 
-      .profile-info {
+         &:hover {
+            background: rgba(255, 255, 255, .12);
+            transform: translateY(-1px);
+        }
+
+        &:focus-visible {
+            outline: 2px solid rgba(255, 255, 255, .6);
+            outline-offset: 2px;
+        }
+    }
+
+    &__profileInfo {
         display: grid;
         gap: 6px;
         text-align: end;
-
-        .name  { font-weight: 800; line-height: 1.1; font-size: 18px; }
-        .email {  font-size: 13px; direction: ltr; font-weight: 300; }
-      }
     }
 
-    /* قائمة موحّدة – "لوحة التحكم" أول عنصر ومفعّل */
-    .side-menu {
-      display: grid;
-      margin-top: 6px;
+    &__name {
+        font-weight: 800;
+        line-height: 1.1;
+        font-size: 18px;
     }
 
-    .side-menu .item {
-      display: inline-flex;
-      align-items: center;
-      gap: 22px;
-      padding: 10px 12px;
-      min-height: 24px;
-      margin-bottom: 20px;
-      border-radius: 12px;
-      color: $white-color;
-      text-decoration: none;
-      font-weight: 400;
-      font-size: 18px;
-      transition: background .18s ease, transform .1s ease, opacity .18s ease;
+    &__email {
+        font-size: 13px;
+        direction: ltr;
+        font-weight: 300;
+    }
 
-      .ico {
+    &__menu {
+        display: grid;
+        margin-top: 6px;
+    }
+
+    &__menuItem {
+        cursor: pointer;
+        display: inline-flex;
+        align-items: center;
+        gap: 22px;
+        padding: 10px 12px;
+        min-height: 24px;
+        margin-bottom: 20px;
+        border-radius: 12px;
+        color: $white-color;
+        text-decoration: none;
+        font-weight: 400;
+        font-size: 14px;
+        transition: background .18s ease, transform .1s ease, opacity .18s ease;
+
+        .dashSide__ico {
+            width: 20px;
+            height: 20px;
+            display: block;
+            object-fit: contain;
+            image-rendering: -webkit-optimize-contrast;
+        }
+
+        &:hover {
+            background: rgba(255, 255, 255, .12);
+            transform: translateY(-1px);
+        }
+
+        &:focus-visible {
+            outline: 2px solid rgba(255, 255, 255, .6);
+            outline-offset: 2px;
+        }
+    }
+
+    &__menuItem--active,
+    &__menuItem[aria-current="page"] {
+        background: rgba(255, 255, 255, .18);
+        box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .22);
+    }
+
+    /* Rail */
+    &__rail {
+        flex-direction: column;
+        align-items: center;
+        gap: 14px;
+        width: 72px;
+        min-height: 770px;
+        padding: 16px 8px;
+        background: linear-gradient(180deg, $secondry-color 0%, $deep-blue-color 100%);
+        border-radius: 18px;
+        box-shadow: 0 10px 26px rgba(0, 0, 0, .08);
+    }
+
+    &__railMenu {
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+        margin-top: 8px;
+    }
+
+    &__railItem {
+         cursor: pointer;
+        width: 44px;
+        height: 44px;
+        border-radius: 50px;
+        display: grid;
+        place-items: center;
+        background: transparent;
+        border: 1px solid rgba(255, 255, 255, .18);
+        transition: background .18s ease, transform .1s ease, opacity .18s ease;
+
+        img {
+            width: 20px;
+            height: 20px;
+            display: block;
+            object-fit: contain;
+            filter: brightness(0) invert(1);
+            image-rendering: -webkit-optimize-contrast;
+        }
+
+        &:hover {
+            background: rgba(255, 255, 255, .12);
+            transform: translateY(-1px);
+            opacity: 1;
+        }
+
+        &:focus-visible {
+            outline: 2px solid rgba(255, 255, 255, .6);
+            outline-offset: 2px;
+        }
+    }
+
+    &__railItem--active {
+        background: rgba(255, 255, 255, .18);
+        box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .22);
+    }
+}
+
+/* ===== Summary / Stats ===== */
+.sumSection {
+    background: transparent;
+    padding: 12px 0;
+}
+
+.sumSection__top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin: 0 8px 14px 8px;
+}
+
+.sumSection__actions {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.sumSection__filters {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.sumBtn {
+    
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    height: 36px;
+    padding: 0 16px;
+    border-radius: 10px;
+    font-size: 16px;
+    font-weight: 700;
+    border: 1px solid transparent;
+    cursor: pointer;
+    transition: background .18s ease, box-shadow .18s ease, transform .1s ease;
+    background: $white-color;
+    color: $secondry-color;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, .04);
+
+    &__badge {
         width: 22px;
         height: 22px;
-        display: block;
-        object-fit: contain;
-        image-rendering: -webkit-optimize-contrast;
-      }
-
-      &:hover { background: rgba(255,255,255,.12); transform: translateY(-1px); }
-      &:focus-visible { outline: 2px solid rgba(255,255,255,.6); outline-offset: 2px; }
+        border-radius: 999px;
+        display: grid;
+        place-items: center;
+        background: $secondry-color;
+        color: $white-color;
     }
 
-    .side-menu .item.active,
-    .side-menu .item[aria-current="page"] {
-      background: rgba(255,255,255,.18);
-      box-shadow: inset 0 0 0 1px rgba(255,255,255,.22);
-      position: relative;
-
-      .ico {
-        width: 22px;
-        height: 22px;
-      }
+    &:hover {
+        transform: translateY(-1px);
+        box-shadow: 0 6px 16px rgba(0, 0, 0, .08);
     }
 
- 
-  }
+    &:focus-visible {
+        outline: 2px solid $secondry-color;
+        outline-offset: 2px;
+    }
+}
 
-  /* ------- Compact Rail ------- */
-  .side-rail {
+.sumBtn--primary {
+    background: $sky-color;
+    border-color: rgba(0, 0, 0, .05);
+    color: $secondry-color;
+}
+
+.sumBtn--ghost {
+    background: $sky-color;
+    border-color: rgba(0, 0, 0, .05);
+    color: $secondry-color;
+}
+
+.sumDateBtn {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    height: 39px;
+    padding: 0 16px;
+    border-radius: 10px;
+    border: 1px solid rgba(0, 0, 0, .06);
+    background: $white-color;
+    color: $black-color;
+    cursor: pointer;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, .03);
+    transition: background .18s ease, box-shadow .18s ease;
+
+    &__text {
+        font-size: 13px;
+        font-weight: 600;
+    }
+
+    &__chev {
+        width: 14px;
+        height: 14px;
+        opacity: .8;
+    }
+
+    &:hover {
+        box-shadow: 0 6px 14px rgba(0, 0, 0, .08);
+    }
+
+    &:focus-visible {
+        outline: 2px solid $secondry-color;
+        outline-offset: 2px;
+    }
+}
+
+.sumGrid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 16px;
+     cursor: pointer;
+}
+
+.sumCard {
+    position: relative;
+    display: flex;
     flex-direction: column;
     align-items: center;
-    gap: 14px;
-    width: 72px;
-    min-height: 770px;
-    padding: 16px 8px;
-    background: linear-gradient(180deg, $secondry-color 0%, $deep-blue-color 100%);
-    border-radius: 18px;
-    box-shadow: 0 10px 26px rgba(0,0,0,.08);
+    justify-content: center;
+    gap: 10px;
+    padding: 20px 16px;
+    border-radius: 14px;
+    background: $white-color;
+    border: 1px solid rgba(0, 0, 0, .06);
+    box-shadow: 0 8px 24px rgba(0, 0, 0, .06);
+    text-align: center;
+    overflow: hidden;
+    transition: transform .12s ease, box-shadow .18s ease;
 
-    .avatar {
-      width: 46px;
-      height: 46px;
-      border-radius: 50%;
-      object-fit: cover;
-      box-shadow: 0 0 0 2px rgba(255,255,255,.25);
+    &:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 12px 28px rgba(0, 0, 0, .08);
     }
 
-    .rail-menu {
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-      margin-top: 8px;
+    &__icon {
+        width: 56px;
+        height: 56px;
+        border-radius: 12px;
+        display: grid;
+        place-items: center;
+        margin-bottom: 4px;
+
+        img {
+            width: 26px;
+            height: 26px;
+            display: block;
+            object-fit: contain;
+            filter: brightness(0) invert(1);
+        }
     }
 
-    .rail-item {
-      width: 44px;
-      height: 44px;
-      border-radius: 12px;
-      display: grid;
-      place-items: center;
-      background: transparent;
-      border: 1px solid rgba(255,255,255,.18);
-      transition: background .18s ease, transform .1s ease, opacity .18s ease;
-
-      img {
-        width: 20px;
-        height: 20px;
-        display: block;
-        object-fit: contain;
-        filter: brightness(0) invert(1);
-        image-rendering: -webkit-optimize-contrast;
-      }
-
-      &:hover { background: rgba(255,255,255,.12); transform: translateY(-1px); opacity: 1; }
-      &:focus-visible { outline: 2px solid rgba(255,255,255,.6); outline-offset: 2px; }
+    &__icon--pink {
+        background: rgba($red-color, .6);
     }
 
-    .rail-item.active {
-      background: rgba(255,255,255,.18);
-      box-shadow: inset 0 0 0 1px rgba(255,255,255,.22);
-
-      img {
-        width: 24px;
-        height: 24px;
-        filter: brightness(0) invert(1) contrast(1.05);
-      }
+    &__icon--gold {
+        background: rgba($light-blue-color, .6);
     }
-  }
+
+    &__icon--mint {
+        background: rgba($green-color, .6);
+    }
+
+    &__icon--sky {
+        background: rgba($secondry-light-color, .6);
+    }
+
+    &__body {
+        display: grid;
+        gap: 6px;
+        justify-items: center;
+        text-align: center;
+    }
+
+    &__title {
+        font-size: 16px;
+        font-weight: 500;
+        color: $black-color;
+        opacity: .9;
+    }
+
+    &__value {
+        font-size: 26px;
+        font-weight: 800;
+        color: $black-color;
+        letter-spacing: .3px;
+        direction: ltr;
+    }
+
+    &__meta {
+        font-size: 12px;
+        font-weight: 300;
+        color: $black-color;
+    }
 }
 
-/* ================= Responsive ================= */
-@media (max-width: 992px) {
-  .dashboard-shell {
-    gap: 16px;
-    padding: 16px;
-  }
-  .control-side .side-card { width: 248px; }
-  .control-side .pin-btn   { right: calc(248px + 12px); }
-  .control-side[data-state="compact"] .pin-btn { right: calc(72px + 12px); }
+/* ===== Employees Table ===== */
+.empTableSection {
+    margin: 0 0 24px;
 }
 
-@media (max-width: 640px) {
-  .dashboard-shell { grid-template-columns: 1fr; }
-
-  .control-side {
+.empCard {
     position: relative;
-    top: 0;
-    min-height: auto;
+    background: $white-color;
+    border: 1px solid rgba(0, 0, 0, .06);
+    border-radius: 16px;
+    box-shadow: 0 18px 45px rgba(0, 0, 0, .08);
+    overflow: hidden;
 
-    .pin-btn { right: 8px; top: 8px; }
 
-    .side-card,
-    .side-rail {
-      width: 100%;
-      min-height: auto;
-      border-radius: 12px;
-    }
-  }
 }
 
-/* ================= Reduce Motion ================= */
-@media (prefers-reduced-motion: reduce) {
-  * { transition: none !important; }
+
+.empTable__scroll {
+    width: 100%;
+    overflow: auto;
+}
+
+.empTable {
+    width: 100%;
+    border-collapse: separate;
+    border-spacing: 0;
+   
+    background: $white-color;
+}
+
+.empTable thead th {
+    background: rgba($gray-color, .16);
+    position: sticky;
+    top: 0;
+    z-index: 1;
+    font-size: 15px;
+    color: $black-color;
+    text-align: right;
+    padding: 14px 19px;
+    border-bottom: 1px solid rgba(0, 0, 0, .06);
+    white-space: nowrap;
+}
+
+.empTable tbody td {
+    padding: 14px 16px;
+    border-bottom: 1px solid rgba(0, 0, 0, .06);
+    font-size: 14px;
+    color: $black-color;
+     height: 44px;
+    vertical-align: middle;
+}
+
+.empTable tbody tr:hover {
+    
+    background: rgba($gray-color, .20);
+}
+
+.empAcc {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.empAcc__avatar {
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    object-fit: cover;
+    box-shadow: 0 0 0 2px rgba(0, 0, 0, .06);
+}
+
+.empAcc__info {
+    display: grid;
+    gap: 2px;
+    text-align: right;
+}
+
+.empAcc__name {
+    font-size: 13px;
+    font-weight: 500;
+    color: $black-color;
+}
+
+.empAcc__mail {
+    font-size: 12px;
+    color: $black-color;
+    opacity: .9;
+    direction: ltr;
+}
+
+.empChip {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    height: 24px;
+    padding: 0 10px;
+    border-radius: 999px;
+    font-size: 12px;
+    font-weight: 700;
+    border: 1px solid transparent;
+}
+
+.empChip--neutral {
+    background: rgba($secondry-light-color, .12);
+    color: $secondry-color;
+    border-color: rgba($secondry-color, .18);
+}
+
+.empActions {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    white-space: nowrap;
+}
+
+.empDotBtn {
+    width: 34px;
+    height: 34px;
+    border-radius: 10px;
+    border: 1px solid rgba(0, 0, 0, .08);
+    background: $white-color;
+    color: $black-color;
+    cursor: pointer;
+    font-size: 18px;
+    line-height: 1;
+    display: grid;
+    place-items: center;
+    transition: background .18s ease, box-shadow .18s ease, transform .1s ease;
+
+    &:hover {
+        background: rgba($gray-color, .35);
+        transform: translateY(-1px);
+    }
+
+    &:focus-visible {
+        outline: 2px solid $secondry-color;
+        outline-offset: 2px;
+    }
+}
+
+.empBtn {
+    height: 34px;
+    padding: 0 12px;
+    border-radius: 10px;
+    border: 1px solid transparent;
+    font-size: 12px;
+    font-weight: 800;
+    cursor: pointer;
+    transition: background .18s ease, box-shadow .18s ease, transform .1s ease;
+}
+
+.empBtn--success {
+    background: rgba($green-color, .14);
+    color: $green-color;
+    border-color: rgba($green-color, .22);
+}
+
+.empBtn--danger {
+    background: rgba($red-color, .14);
+    color: $red-color;
+    border-color: rgba($red-color, .22);
+}
+.empBtn--info {
+    background: rgba($light-blue-color, .14);
+    color: $light-blue-color;
+    border-color: rgba($light-blue-color, .22);
+}
+
+.empBtn:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 6px 14px rgba(0, 0, 0, .08);
+}
+
+.empBtn:focus-visible {
+    outline: 2px solid $secondry-color;
+    outline-offset: 2px;
+}
+
+.empTable tbody tr:last-child td {
+    border-bottom: 0;
+}
+
+.empPager {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    padding: 12px 16px 16px;
+    background: $white-color;
+    border-top: 1px solid rgba(0, 0, 0, .06);
+}
+
+.empPager__page {
+    min-width: 32px;
+    height: 32px;
+    padding: 0 8px;
+    border-radius: 10px;
+    border: 1px solid rgba(0, 0, 0, .08);
+    background: $white-color;
+    color: $black-color;
+    font-size: 12px;
+    font-weight: 800;
+    cursor: pointer;
+    transition: background .18s ease, box-shadow .18s ease, transform .1s ease;
+
+    img {
+        width: 14px;
+        height: 14px;
+    }
+
+    &:hover {
+        background: rgba($gray-color, .35);
+        transform: translateY(-1px);
+    }
+
+    &:focus-visible {
+        outline: 2px solid $secondry-color;
+        outline-offset: 2px;
+    }
+}
+
+.empPager__page--current {
+    background: $secondry-color;
+    color: $white-color;
+    border-color: $secondry-color;
+}
+
+.empPager__page--nav {
+    font-size: 6px;
+}
+
+/* ===== Responsive ===== */
+@media (max-width:1200px) {
+    .sumGrid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+}
+
+@media (max-width:900px) {
+    .sumGrid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 14px;
+    }
+}
+
+@media (max-width:540px) {
+    .sumGrid {
+        grid-template-columns: 1fr;
+        gap: 12px;
+    }
+}
+
+@media (max-width:920px) {
+    .empTable thead {
+        display: none;
+    }
+
+    .empTable,
+    .empTable tbody,
+    .empTable tr,
+    .empTable td {
+        display: block;
+        width: 100%;
+    }
+
+    .empTable tr {
+        border-bottom: 1px solid rgba(0, 0, 0, .06);
+    }
+
+    .empTable tbody td {
+        padding: 10px 16px;
+        border: 0;
+        position: relative;
+        text-align: right;
+    }
+
+    .empTable tbody td::before {
+        content: attr(data-label);
+        position: absolute;
+        left: 16px;
+        top: 10px;
+        font-size: 12px;
+        font-weight: 800;
+        color: $secondry-color;
+        opacity: .9;
+    }
+
+    .empActions {
+        justify-content: flex-start;
+        gap: 6px;
+        margin-top: 6px;
+    }
+
+    .empPager {
+        padding: 10px 12px 14px;
+    }
+}
+
+@media (max-width:992px) {
+    .dashShell {
+        gap: 16px;
+        padding: 16px;
+    }
+
+    .dashSide .dashSide__card {
+        width: 248px;
+    }
+
+    .dashSide .dashSide__pinBtn {
+        right: calc(248px + 12px);
+    }
+
+    .dashSide[data-state="compact"] .dashSide__pinBtn {
+        right: calc(72px + 12px);
+    }
+}
+
+@media (max-width:640px) {
+    .dashShell {
+        grid-template-columns: 1fr;
+    }
+
+    .dashMain {
+        grid-column: 1 / -1;
+    }
+
+    .dashSide {
+        position: relative;
+        top: 0;
+        min-height: auto;
+    }
+
+    .dashSide .dashSide__pinBtn {
+        right: 8px;
+        top: 8px;
+    }
+
+    .dashSide .dashSide__card,
+    .dashSide .dashSide__rail {
+        width: 100%;
+        min-height: auto;
+        border-radius: 12px;
+    }
+}
+
+/* Reduce Motion */
+@media (prefers-reduced-motion:reduce) {
+    * {
+        transition: none !important;
+    }
 }
