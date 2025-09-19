@@ -1,4 +1,38 @@
-<section id="header-sec" class="cd-sec" aria-label="Header"></section>
+<!-- eslint-disable @angular-eslint/template/interactive-supports-focus -->
+<!-- eslint-disable @angular-eslint/template/click-events-have-key-events -->
+<section id="header-sec" class="cd-sec" aria-label="Header">
+
+
+<app-header
+  [logoTemplate]="logoTpl"
+  [menuTemplate]="menuTpl"
+  [authTemplate]="authTpl">
+</app-header>
+
+<!-- Logo Template -->
+<ng-template #logoTpl>
+  <div class="logo-header">MyPlatform</div>
+</ng-template>
+
+<!-- Menu Template -->
+<ng-template #menuTpl>
+  <ul class="menu-header">
+    <li (click)="scrollTo('search-job-sec')">الوظائف</li>
+    <li (click)="scrollTo('latest-jobs-sec')">الطلبات</li>
+    <li (click)="scrollTo('latest-jobs-sec')">الموظفين</li>
+    <li (click)="scrollTo('about-platform-sec')">عن منصة دوّر</li>
+    <li (click)="scrollTo('contact-us-sec')">تواصل معنا</li>
+  </ul>
+</ng-template>
+
+<!-- Auth Buttons Template -->
+<ng-template #authTpl>
+  <div class="auth-buttons-header">
+    <button (click)="logout()" class="logout">تسجيل دخول</button>
+  </div>
+</ng-template>
+
+</section>
 
 <!-- HERO -->
 <section id="hero-sec" class="cd-sec cd-hero" aria-label="Hero">
