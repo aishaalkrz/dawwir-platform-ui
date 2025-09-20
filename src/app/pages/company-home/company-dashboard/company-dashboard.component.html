@@ -38,27 +38,23 @@
     </button>
 
     <!-- السكة (compact) -->
-    <div
-      class="dashSide__rail"
-      [attr.hidden]="state() === 'expanded' ? true : null"
-    >
-      <img class="dashSide__avatar" src="/icons/user.svg" alt="" />
-      <nav class="dashSide__railMenu" aria-label="اختصارات">
-        <a class="dashSide__railItem dashSide__railItem--active"
-          ><img src="/icons/control-g.svg" alt=""
-        /></a>
-        <a class="dashSide__railItem"
-          ><img src="/icons/employee.svg" alt=""
-        /></a>
-        <a class="dashSide__railItem"><img src="/icons/task.svg" alt="" /></a>
-        <a class="dashSide__railItem"
-          ><img src="/icons/invoice.svg" alt=""
-        /></a>
-        <a class="dashSide__railItem"
-          ><img src="/icons/setting.svg" alt=""
-        /></a>
-      </nav>
-    </div>
+<div
+  class="dashSide__rail"
+  [attr.hidden]="state() === 'expanded' ? true : null"
+>
+  <a class="dashSide__avatarLink" [routerLink]="['/company', companyId(), 'profile']">
+    <img class="dashSide__avatar" src="/icons/user.svg" alt="" />
+  </a>
+
+  <nav class="dashSide__railMenu" aria-label="اختصارات">
+    <a class="dashSide__railItem dashSide__railItem--active"><img src="/icons/control-g.svg" alt=""/></a>
+    <a class="dashSide__railItem"><img src="/icons/employee.svg" alt=""/></a>
+    <a class="dashSide__railItem"><img src="/icons/task.svg" alt=""/></a>
+    <a class="dashSide__railItem"><img src="/icons/invoice.svg" alt=""/></a>
+    <a class="dashSide__railItem"><img src="/icons/setting.svg" alt=""/></a>
+  </nav>
+</div>
+
 
     <!-- البطاقة (expanded) -->
     <section
@@ -70,11 +66,9 @@
           <strong class="dashSide__name">{{ companyName() }}</strong>
           <span class="dashSide__email">{{ companyEmail() }}</span>
         </div>
-        <img
-          class="dashSide__avatar"
-          [src]="companyLogo()"
-          [alt]="companyName()"
-        />
+        <a class="dashSide__avatarLink" [routerLink]="['/company', companyId(), 'profile']">
+    <img class="dashSide__avatar" [src]="companyLogo()" [alt]="companyName()" />
+  </a>
       </header>
 
       <img class="dashSide__divider" src="/icons/Divider.svg" alt="" />
@@ -121,8 +115,10 @@
             إضافة موظف
           </button>
 
-          <button class="sumBtn sumBtn--ghost"
-          [routerLink]="['/company', companyId(), 'jobs', 'add']">
+          <button
+            class="sumBtn sumBtn--ghost"
+            [routerLink]="['/company', companyId(), 'jobs', 'add']"
+          >
             <img class="sumBtn__badge" alt="" src="/icons/add.svg" />
             إضافة وظيفة
           </button>
@@ -207,11 +203,9 @@
               <tr *ngFor="let m of teamItems(); trackBy: trackByCompanyUserId">
                 <td data-label="الحساب">
                   <div class="empAcc">
-                    <img
-                      class="empAcc__avatar"
-                      src="/icons/user.svg"
-                      alt="صورة {{ m.fullName }}"
-                    />
+                   <a class="empAcc__avatarLink" [routerLink]="['/company', companyId(), 'profile']">
+      <img class="empAcc__avatar" [src]="companyLogo()" [alt]="companyName()" />
+    </a>
                     <div class="empAcc__info">
                       <div class="empAcc__name">{{ m.fullName }}</div>
                       <div class="empAcc__mail">{{ m.email }}</div>
@@ -220,26 +214,51 @@
                 </td>
                 <td data-label="الاسم">{{ m.fullName }}</td>
                 <td data-label="الوظيفة">{{ m.roleName }}</td>
-           <td data-label="الإجراءات" class="empActions" (click)="$event.stopPropagation()">
-  <!-- سطر المالك: تفاصيل فقط -->
-  <ng-container *ngIf="isOwnerRow(m); else nonOwnerActions">
-    <button class="empBtn empBtn--info" type="button">تفاصيل</button>
-  </ng-container>
+                <td
+                  data-label="الإجراءات"
+                  class="empActions"
+                  (click)="$event.stopPropagation()"
+                >
+                  <!-- سطر المالك: تفاصيل فقط -->
+                  <ng-container *ngIf="isOwnerRow(m); else nonOwnerActions">
+                    <button class="empBtn empBtn--info" type="button">
+                      تفاصيل
+                    </button>
+                  </ng-container>
 
-  <!-- باقي الأعضاء -->
-  <ng-template #nonOwnerActions>
-    <button class="empDotBtn" type="button" aria-label="المزيد" (click)="$event.stopPropagation()">⋯</button>
+                  <!-- باقي الأعضاء -->
+                  <ng-template #nonOwnerActions>
+                    <button
+                      class="empDotBtn"
+                      type="button"
+                      aria-label="المزيد"
+                      (click)="$event.stopPropagation()"
+                    >
+                      ⋯
+                    </button>
 
-    <button class="empBtn empBtn--success" *ngIf="canEdit(m)" type="button">تعديل</button>
+                    <button
+                      class="empBtn empBtn--success"
+                      *ngIf="canEdit(m)"
+                      type="button"
+                    >
+                      تعديل
+                    </button>
 
-    <button class="empBtn empBtn--danger" *ngIf="canRemove(m)" type="button" (click)="onDeleteMember(m)">
-      حذف
-    </button>
+                    <button
+                      class="empBtn empBtn--danger"
+                      *ngIf="canRemove(m)"
+                      type="button"
+                      (click)="onDeleteMember(m)"
+                    >
+                      حذف
+                    </button>
 
-    <button class="empBtn empBtn--info" type="button">تفاصيل</button>
-  </ng-template>
-</td>
-
+                    <button class="empBtn empBtn--info" type="button">
+                      تفاصيل
+                    </button>
+                  </ng-template>
+                </td>
               </tr>
 
               <!-- لا توجد بيانات -->
