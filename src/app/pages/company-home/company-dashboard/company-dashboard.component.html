@@ -203,7 +203,7 @@
               <tr *ngFor="let m of teamItems(); trackBy: trackByCompanyUserId">
                 <td data-label="الحساب">
                   <div class="empAcc">
-                   <a class="empAcc__avatarLink" [routerLink]="['/company', companyId(), 'profile']">
+                   <a class="empAcc__avatarLink" >
       <img class="empAcc__avatar" [src]="companyLogo()" [alt]="companyName()" />
     </a>
                     <div class="empAcc__info">
@@ -228,14 +228,7 @@
 
                   <!-- باقي الأعضاء -->
                   <ng-template #nonOwnerActions>
-                    <button
-                      class="empDotBtn"
-                      type="button"
-                      aria-label="المزيد"
-                      (click)="$event.stopPropagation()"
-                    >
-                      ⋯
-                    </button>
+  
 
                     <button
                       class="empBtn empBtn--success"
