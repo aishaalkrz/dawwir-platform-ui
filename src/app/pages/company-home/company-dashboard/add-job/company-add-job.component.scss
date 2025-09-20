@@ -1,0 +1,347 @@
+.job-form-container {
+  position: relative; /* حتى الشكل الأزرق يتموضع داخله */
+  max-width: 900px;
+  margin: auto;
+  background: #fff;
+  padding: 30px;
+  border-radius: 10px;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+  direction: rtl;
+  font-family: "Tajawal", sans-serif;
+  padding-bottom: 200px;
+}
+.title {
+  text-align: center;
+  margin-bottom: 20px;
+  color: #0d1b4c;
+  font-size: 24px;
+  font-weight: bold;
+  position: relative;
+
+}
+/* أيقونة أو خط تحت العنوان */
+.title-icon {
+  display: block;
+  width: 55px;
+  height: 4px;
+  background-color: rgba(27, 87, 170, 1); /* اللون الأزرق */
+  margin: 8px 385px 0 auto;
+  border-radius: 2px;
+}
+.title-icon2 {
+  display: block;
+  width: 15px;
+  height: 4px;
+  background-color: rgba(27, 87, 170, 1); /* اللون الأزرق */
+  margin: 8px 60px 0 auto;
+  border-radius: 2px;
+}
+
+/* الشكل الأزرق */
+.decor-shape {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 300px; /* يمكن تغيير الحجم */
+  opacity: 0.9;
+  z-index: 0; /* إذا اختفت اجعليها 1 */
+}
+
+.section { margin-bottom: 30px; }
+.section h3 {
+  margin-bottom: 5px;
+  color: #0d1b4c;
+}
+
+/* حاوية العنوان + التوجل */
+.section-header {
+  display: flex;
+  align-items: center;     /* يجعلهم بنفس الخط الأفقي */
+  justify-content: space-between; /* العنوان يمين و التوجل يسار */
+  margin-bottom: 15px;
+}
+
+/* العنوان */
+.section-header .section-title {
+  position: relative;
+  font-size: 18px;
+  font-weight: bold;
+  color: #0d1b4c;
+  margin: 0;
+}
+
+/* الخط تحت العنوان */
+.section-header .section-title::after {
+  content: "";
+  position: absolute;
+  bottom: -4px;
+  right: 0; /* لأن النص عربي */
+  width: 40px;
+  height: 3px;
+  background-color: #0034A7;
+  border-radius: 2px;
+}
+
+/* حاوية toggle + label */
+.toggle-wrapper {
+  display: flex;
+  align-items: center;
+  gap: 8px; /* مسافة مناسبة بين التوجل والليبل */
+}
+
+/* toggle label */
+.toggle-label {
+  font-size: 15px;
+  color: #0d1b4c;
+  font-weight: bold;
+}
+
+/* switch نفس الكود اللي عندك */
+.switch {
+  position: relative;
+  display: inline-block;
+  width: 50px;
+  height: 24px;
+}
+.switch input {
+  opacity: 0;
+  width: 0;
+  height: 0;
+}
+.slider {
+  position: absolute;
+  cursor: pointer;
+  top: 0; left: 0; right: 0; bottom: 0;
+  background-color: #ccc;
+  transition: 0.4s;
+  border-radius: 24px;
+}
+.slider:before {
+  position: absolute;
+  content: "";
+  height: 18px;
+  width: 18px;
+  left: 3px;
+  bottom: 3px;
+  background-color: white;
+  transition: 0.4s;
+  border-radius: 50%;
+}
+.switch input:checked + .slider { background-color: rgba(27, 87, 170, 1); }
+.switch input:checked + .slider:before { transform: translateX(26px); }
+
+.form-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit,minmax(250px,1fr));
+  gap: 15px;
+  margin-top: 20px;
+}
+.form-group {
+  display: flex;
+  flex-direction: column;
+}
+.form-group label {
+  margin-bottom: 5px;
+  font-weight: bold;
+  color: #333;
+}
+.form-group input,
+.form-group select,
+textarea {
+  padding: 8px;
+  border: 1px solid #ccc;
+  border-radius: 5px;
+}
+/* textarea */
+.job-description {
+  width: 100%;
+  min-height: 100px;
+  resize: vertical;
+  border: 1px solid #ccc;
+  border-radius: 5px;
+  padding: 10px;
+  font-family: inherit;
+}
+.job-description:focus {
+  border-color: #1e40af;
+  box-shadow: 0 0 5px rgba(30,64,175,0.2);
+}
+
+/* skills */
+.skills-section{
+    margin-top: 20px;
+}
+.section-title { font-size: 18px; font-weight: 600; color: #0d1b4c; margin-bottom: 10px; }
+.skills-list { display: flex; flex-direction: column; gap: 12px; }
+.skill-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  background-color: #f9f9f9;
+  padding: 10px 12px;
+  border-radius: 8px;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+  transition: box-shadow 0.3s ease, transform 0.2s ease;
+}
+.skill-item:hover {
+  box-shadow: 0 2px 8px rgba(0,0,0,0.15);
+  transform: translateY(-2px);
+}
+.skill-input {
+  flex: 1;
+  padding: 8px 10px;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+}
+.remove-btn {
+  background-color: #ef4444;
+  color: #fff;
+  border: none;
+  padding: 6px 12px;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: background-color 0.3s ease;
+}
+.remove-btn:hover { background-color: #dc2626; }
+.add-btn {
+  margin-top: 12px;
+  background-color:rgba(27, 87, 170, 1);
+  color: #fff;
+  border: none;
+  padding: 8px 16px;
+  border-radius: 6px;
+  cursor: pointer;
+}
+.add-btn:hover { background-color: rgba(27, 87, 170, 1); }
+
+/* أزرار النشر والإلغاء */
+.buttons {
+  display: flex;
+  justify-content: flex-start;
+  gap: 15px;
+  margin-top: 20px;
+}
+button.publish {
+  background: rgba(27, 87, 170, 1);
+  color: white;
+  padding: 10px 20px;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+}
+button.cancel {
+  background: #ccc;
+  padding: 10px 20px;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+}
+button.publish:hover { background: rgb(46, 98, 171); }
+
+
+/* ===== Responsive Design ===== */
+
+/* شاشات أقل من 768px (موبايل) */
+@media (max-width: 768px) {
+
+  .job-form-container {
+    padding: 20px;
+    padding-bottom: 120px; /* مساحة أقل أسفل الفورم */
+  }
+
+  .title {
+    font-size: 20px;
+  }
+
+  .title-icon {
+    width: 40px;
+    height: 3px;
+    margin: 6px auto 0 auto; /* وسط */
+  }
+
+  .title-icon2 {
+    width: 12px;
+    height: 3px;
+    margin: 6px auto 0 auto;
+  }
+
+  .section h3 {
+    font-size: 18px;
+  }
+
+  /* الشبكة تصبح عمود واحد بدل أعمدة متعددة */
+  .form-grid {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+
+  .form-group label {
+    font-size: 14px;
+  }
+
+  .form-group input,
+  .form-group select,
+  textarea {
+    font-size: 14px;
+    padding: 6px;
+  }
+
+  /* skills section */
+  .skill-item {
+    flex-direction: column; /* المهارة وحذف تحت بعض */
+    align-items: stretch;
+  }
+
+  .skill-input {
+    width: 100%;
+  }
+
+  .remove-btn {
+    width: 100%;
+    padding: 8px;
+  }
+
+  .add-btn {
+    width: 100%;
+    padding: 10px;
+  }
+
+  /* أزرار النشر والإلغاء */
+  .buttons {
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .buttons button {
+    width: 100%;
+    padding: 10px;
+  }
+
+  /* الشكل الأزرق */
+  .decor-shape {
+    width: 150px; /* تصغيره */
+    opacity: 0.8;
+  }
+  .form-group{
+    margin-left: 15px;
+  }
+
+}
+
+/* شاشات أقل من 480px (موبايل صغير جدًا) */
+@media (max-width: 480px) {
+  .title {
+    font-size: 18px;
+  }
+
+  .section h3 {
+    font-size: 16px;
+  }
+
+  .decor-shape {
+    width: 100px;
+  }
+}
+
+
+
