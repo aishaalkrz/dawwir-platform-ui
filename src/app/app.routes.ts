@@ -25,21 +25,38 @@ export const appRoutes: Route[] = [
   { path: 'user/dashboard', component: UserDashboardComponent },
   { path: 'admin/dashboard', component: AdminDashboardComponent },
 
- {
-  path: 'company',
-  children: [
-    { path: 'home', component: CompanyHomeComponent, title: 'Company Home' },
+  {
+    path: 'company',
+    children: [
+      { path: 'home', component: CompanyHomeComponent, title: 'Company Home' },
 
-    // الداشبورد
-    { path: ':id/dashboard', canActivate: [authGuard], component: CompanyDashboardComponent, title: 'Company Dashboard' },
+      // الداشبورد
+      {
+        path: ':id/dashboard',
+        component: CompanyDashboardComponent,
+        title: 'Company Dashboard',
+      },
 
-    // صفحة إضافة موظّف
-    { path: ':id/team/add', canActivate: [authGuard], component: CompanyAddMemberComponent, title: 'Add Team Member' },
+      // صفحة إضافة موظّف
+      {
+        path: ':id/team/add',
+      
+        component: CompanyAddMemberComponent,
+        title: 'Add Team Member',
+      },
+      {
+        path: ':id/jobs/add',
+     
+        loadComponent: () =>
+          import(
+            './pages/company-home/company-dashboard/add-job/company-add-job.component'
+          ).then((m) => m.CompanyAddJobComponent),
+        title: 'Add Job',
+      },
 
-    { path: '', redirectTo: 'home', pathMatch: 'full' },
-  ],
-},
-
+      { path: '', redirectTo: 'home', pathMatch: 'full' },
+    ],
+  },
 
   { path: 'user-register', component: UserRegisterFormComponent },
   { path: 'company-register', component: CompanyRegisterFormComponent },
