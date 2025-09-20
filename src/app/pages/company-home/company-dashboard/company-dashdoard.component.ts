@@ -159,4 +159,15 @@ canRemove = (m: CompanyTeamMemberDto) =>
 
 canEdit = (m: CompanyTeamMemberDto) =>
   !this.isOwnerRow(m);
+
+canCreateJob = computed(() => {
+  const cid = this.companyId();
+  const roles = this.auth.getRoles?.() ?? [];
+  return roles.some(r =>
+    r.roleScope === 'Company' &&
+    Number(r.companyId) === cid &&
+    (r.roleName === 'Owner' || r.roleName === 'HR')
+  );
+});
+
 }

@@ -121,7 +121,8 @@
             إضافة موظف
           </button>
 
-          <button class="sumBtn sumBtn--ghost">
+          <button class="sumBtn sumBtn--ghost"
+          [routerLink]="['/company', companyId(), 'jobs', 'add']">
             <img class="sumBtn__badge" alt="" src="/icons/add.svg" />
             إضافة وظيفة
           </button>
