@@ -16,29 +16,30 @@ import { LatestJobsComponent } from './pages/home/latest-jobs/latest-jobs.compon
 import { ContactUsComponent } from './pages/home/contact-us/contact-us.component';
 import { authGuard } from '../../libs/data-access/auth/auth.guard';
 import { CompanyDashboardComponent } from './pages/company-home/company-dashboard/company-dashdoard.component';
+import { CompanyAddMemberComponent } from './pages/company-home/company-dashboard/add-member/company-add-member.component';
 
 export const appRoutes: Route[] = [
   { path: '', component: HomePageComponent, title: 'Homepage' },
   { path: 'login', component: LoginFormComponent },
   { path: 'register', component: RegisterComponent },
-  { path: 'user/home', component: UserDashboardComponent },
+  { path: 'user/dashboard', component: UserDashboardComponent },
   { path: 'admin/dashboard', component: AdminDashboardComponent },
 
-  {
-    path: 'company',
-    children: [
-      { path: 'home', component: CompanyHomeComponent, title: 'Company Home' },
+ {
+  path: 'company',
+  children: [
+    { path: 'home', component: CompanyHomeComponent, title: 'Company Home' },
 
-      {
-        path: ':id/dashboard',
-        canActivate: [authGuard],
-        component: CompanyDashboardComponent,
-        title: 'Company Dashboard',
-      },
+    // الداشبورد
+    { path: ':id/dashboard', canActivate: [authGuard], component: CompanyDashboardComponent, title: 'Company Dashboard' },
 
-      { path: '', redirectTo: 'home', pathMatch: 'full' },
-    ],
-  },
+    // صفحة إضافة موظّف
+    { path: ':id/team/add', canActivate: [authGuard], component: CompanyAddMemberComponent, title: 'Add Team Member' },
+
+    { path: '', redirectTo: 'home', pathMatch: 'full' },
+  ],
+},
+
 
   { path: 'user-register', component: UserRegisterFormComponent },
   { path: 'company-register', component: CompanyRegisterFormComponent },

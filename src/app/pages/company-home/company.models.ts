@@ -26,7 +26,8 @@ export interface CompanyTeamMemberDto {
 }
 
 export interface AddCompanyUserDto {
-  userId: number;
+  email?: string;   
+  userId?: number;  
   roleId: number;
 }
 export interface CompanyDetailDto {

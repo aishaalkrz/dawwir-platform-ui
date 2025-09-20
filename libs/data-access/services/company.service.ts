@@ -43,12 +43,14 @@ export class CompanyService {
       .pipe(map(res => (res.data ?? res.Data ?? 0) as number));
   }
 
-  /** POST /api/companie/{companyId}/team */
-  addCompanyMember(companyId: number, payload: AddCompanyUserDto): Observable<void> {
-    return this.http
-      .post<ApiResponse<unknown>>(`${this.base}/companie/${companyId}/team`, payload, { observe: 'response' })
-      .pipe(map(() => void 0));
-  }
+addCompanyMember(companyId: number, payload: AddCompanyUserDto): Observable<void> {
+  return this.http.post(
+    `${this.base}/companie/${companyId}/team`,
+    payload,
+    { responseType: 'text' as const } 
+  ).pipe(map(() => void 0));
+}
+
 
   /** DELETE /api/companie/{companyId}/team/{companyUserId} */
   removeCompanyMember(companyId: number, companyUserId: number): Observable<void> {
@@ -66,4 +68,6 @@ goToCompanyDashboard() {
   const cid = this.auth.getPrimaryCompanyId();
   this.router.navigate(cid ? ['/company', cid, 'dashboard'] : ['/company','home']);
 }
+
+
 }

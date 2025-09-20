@@ -1,0 +1,45 @@
+<!-- eslint-disable @angular-eslint/template/label-has-associated-control -->
+<section class="add-emp" dir="rtl">
+  <div class="card">
+    <h1 class="title"><span>إضافة</span> موظّف</h1>
+
+    <form class="form" [formGroup]="form" (ngSubmit)="submit()">
+      <div class="row">
+        <!-- البريد -->
+        <div class="field">
+          <label class="lbl">البريد الإلكتروني <span>*</span></label>
+          <div class="control">
+            <input type="email" formControlName="email" placeholder="example@gmail.com" />
+            <small class="hint err" *ngIf="form.get('email')?.touched && form.get('email')?.invalid">
+              .أدخل بريدًا صحيحًا
+            </small>
+          </div>
+        </div>
+
+        <!-- الدور -->
+        <div class="field">
+          <label class="lbl">الوظيفة <span>*</span></label>
+          <div class="control">
+            <select formControlName="roleId">
+              <option [ngValue]="null">اختر من القائمة</option>
+              <option *ngFor="let r of companyRoles" [ngValue]="r.id">{{ r.name }}</option>
+            </select>
+            <small class="hint err" *ngIf="form.get('roleId')?.touched && form.get('roleId')?.invalid">
+              اختر الدور.
+            </small>
+          </div>
+        </div>
+      </div>
+
+      <div class="actions">
+        <button class="btn btn-primary btn-lg" type="submit" [disabled]="loading() || form.invalid">إضافة</button>
+        <button class="btn btn-ghost btn-sm" type="button" (click)="cancel()">إلغاء</button>
+      </div>
+
+      <p class="msg ok" *ngIf="successMsg()">{{ successMsg() }}</p>
+      <p class="msg err" *ngIf="errorMsg()">{{ errorMsg() }}</p>
+    </form>
+  </div>
+
+  <div class="corner" aria-hidden="true"></div>
+</section>

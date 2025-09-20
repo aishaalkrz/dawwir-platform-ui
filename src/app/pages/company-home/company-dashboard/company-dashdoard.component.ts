@@ -1,15 +1,16 @@
 import { Component, computed, HostBinding, inject, signal } from '@angular/core';
 import { CommonModule } from '@angular/common';
-import { ActivatedRoute } from '@angular/router';
+import { ActivatedRoute, RouterLink } from '@angular/router';
 import { AddCompanyUserDto, CompanyTeamMemberDto, PagedResult, CompanyDetailDto } from '../company.models';
 import { CompanyService } from '../../../../../libs/data-access/services/company.service';
+import { AuthService } from 'libs/data-access/auth/auth.service';
 
 type SideState = 'expanded' | 'compact';
 
 @Component({
   selector: 'app-company-dashboard',
   standalone: true,
-  imports: [CommonModule],
+  imports: [CommonModule , RouterLink],
   templateUrl: './company-dashboard.component.html',
   styleUrls: ['./company-dashboard.component.scss'],
 })
@@ -29,6 +30,10 @@ export class CompanyDashboardComponent {
   // ===== DI =====
   private route = inject(ActivatedRoute);
   private companyService = inject(CompanyService);
+  private auth = inject(AuthService);
+
+
+  currentUserId = computed(() => this.auth.getUserId());
 
   // ===== Query/Paging =====
   companyId = signal<number>(0);
@@ -115,7 +120,6 @@ export class CompanyDashboardComponent {
         },
         error: err => {
           console.error(err);
-          this.errorMsg.set('تعذّر تحميل بيانات الفريق');
           this.loading.set(false);
         },
       });
@@ -144,4 +148,15 @@ export class CompanyDashboardComponent {
   setPageSize(size: number) { this.pageSize.set(size); this.pageIndex.set(1); this.loadTeam(); }
 
   trackByCompanyUserId = (_: number, item: CompanyTeamMemberDto) => item.companyUserId;
+isOwnerRow = (m: CompanyTeamMemberDto) =>
+  (m.roleName || '').toLowerCase() === 'owner';
+
+isSelf = (m: CompanyTeamMemberDto) =>
+  m.userId === this.currentUserId();
+
+canRemove = (m: CompanyTeamMemberDto) =>
+  !this.isOwnerRow(m) && !this.isSelf(m);
+
+canEdit = (m: CompanyTeamMemberDto) =>
+  !this.isOwnerRow(m);
 }
