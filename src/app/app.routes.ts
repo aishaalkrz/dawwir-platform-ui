@@ -28,10 +28,11 @@ export const appRoutes: Route[] = [
   {
     path: 'company',
     children: [
-      { path: 'home', component: CompanyHomeComponent, title: 'Company Home' },
+      { canActivate: [authGuard] ,path: 'home', component: CompanyHomeComponent, title: 'Company Home' },
 
       // الداشبورد
       {
+        canActivate: [authGuard],
         path: ':id/dashboard',
         component: CompanyDashboardComponent,
         title: 'Company Dashboard',
@@ -40,19 +41,27 @@ export const appRoutes: Route[] = [
       // صفحة إضافة موظّف
       {
         path: ':id/team/add',
-      
+      canActivate: [authGuard],
         component: CompanyAddMemberComponent,
         title: 'Add Team Member',
       },
       {
         path: ':id/jobs/add',
-     
+        canActivate: [authGuard],
         loadComponent: () =>
           import(
             './pages/company-home/company-dashboard/add-job/company-add-job.component'
           ).then((m) => m.CompanyAddJobComponent),
         title: 'Add Job',
       },
+      {
+      path: ':id/profile',
+      canActivate: [authGuard],
+      loadComponent: () =>
+        import('./pages/company-home/company-dashboard/company-profile/company-profile.component')
+          .then(m => m.CompanyProfileComponent)
+    },
+
 
       { path: '', redirectTo: 'home', pathMatch: 'full' },
     ],

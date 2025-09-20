@@ -68,6 +68,8 @@ goToCompanyDashboard() {
   const cid = this.auth.getPrimaryCompanyId();
   this.router.navigate(cid ? ['/company', cid, 'dashboard'] : ['/company','home']);
 }
-
+ getCompanyById(id: number) {
+    return this.http.get<any>(`${this.base}/companie/${id}`);
+  }
 
 }
