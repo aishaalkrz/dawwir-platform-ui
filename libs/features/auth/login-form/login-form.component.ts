@@ -93,7 +93,7 @@ export class LoginFormComponent {
     if (roleNames.includes('Admin')) {
       this.router.navigate(['/admin/dashboard']);
     } else if (roleNames.includes('Owner')) {
-      this.router.navigate(['/company/dashboard']);
+      this.router.navigate(['/company/home']);
     } else if (roleNames.includes('User')) {
       this.router.navigate(['/user/dashboard']);
     } else {

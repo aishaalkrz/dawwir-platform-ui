@@ -1,6 +1,7 @@
 /* eslint-disable @angular-eslint/prefer-inject */
 import { Component, DOCUMENT, Inject } from '@angular/core';
 import { Router } from '@angular/router';
+import { AuthService } from 'libs/data-access/auth/auth.service';
 import { HeaderComponent } from 'libs/shared/ui/header/header.component';
 
 @Component({
@@ -11,23 +12,29 @@ import { HeaderComponent } from 'libs/shared/ui/header/header.component';
 })
 export class CompanyHomeComponent {
     private headerOffset = 80; 
-   constructor(private router : Router, @Inject(DOCUMENT) private document: Document){}
+   constructor(private router : Router, @Inject(DOCUMENT) private document: Document, private auth: AuthService){}
 
-goToCompanyDashboard() {
-  this.router.navigate(['/company/dashboard']);
-}
+ goToCompanyDashboard() {
+    // اختَر أول دور نطاقه Company
+    const roles = this.auth.getRoles() || [];
+    const companyRole = roles.find(r => r.roleScope?.toLowerCase() === 'company' && !!r.companyId);
+
+    if (companyRole?.companyId) {
+      this.router.navigate(['/company', companyRole.companyId, 'dashboard']);
+    } else {
+      // ما عنده شركة مرتبطة: وجّهه لصفحة Home أو تسجيل شركة
+      this.router.navigate(['/company/home']);
+    }
+  }
 
   logout() {
-    // نادِ خدمة المصادقة لمسح التوكن ثم وجّه لصفحة الدخول
-    // this.auth.logout();
+    this.auth.logout();
     this.router.navigate(['/login']);
   }
 
-     scrollTo(id: string) {
+   scrollTo(id: string) {
     const el = this.document.getElementById(id);
     if (!el) return;
-
-    // نحسب موضع القسم مع تعويض الهيدر
     const y = el.getBoundingClientRect().top + window.pageYOffset - this.headerOffset;
     window.scrollTo({ top: y, behavior: 'smooth' });
   }

@@ -77,6 +77,14 @@ export class AuthService {
     );
   }
 
+  setPrimaryCompanyId(id: number) {
+  localStorage.setItem('company_id', String(id));
+}
+getPrimaryCompanyId(): number | null {
+  const n = Number(localStorage.getItem('company_id') ?? 0);
+  return n > 0 ? n : null;
+}
+
   resetPassword(token: string, newPassword: string) {
   const url = `${this.authBase}/reset-password`;
   return this.http.post<{ message?: string; code?: string }>(url, { token, newPassword })

@@ -53,10 +53,10 @@
     <section class="dashSide__card" [attr.hidden]="state() === 'compact' ? true : null">
       <header class="dashSide__profile">
         <div class="dashSide__profileInfo">
-          <strong class="dashSide__name">Ahmad Alahmad</strong>
-          <span class="dashSide__email">examplegmail.com</span>
+      <strong class="dashSide__name">{{ companyName() }}</strong>
+      <span class="dashSide__email">{{ companyEmail() }}</span>
         </div>
-        <img class="dashSide__avatar" src="/icons/user.svg" alt="صورة الحساب" />
+   <img class="dashSide__avatar" [src]="companyLogo()" [alt]="companyName()" />
       </header>
 
       <img class="dashSide__divider" src="/icons/Divider.svg" alt="" />
@@ -81,13 +81,13 @@
     <section class="sumSection" dir="rtl" aria-label="احصائيات سريعة">
       <div class="sumSection__top">
         <div class="sumSection__actions">
-          <button class="sumBtn sumBtn--primary">
+          <button class="sumBtn sumBtn--primary" (click)="onAddMember()">
             <img class="sumBtn__badge" alt="" src="/icons/add.svg">
             إضافة موظف
           </button>
           <button class="sumBtn sumBtn--ghost">
             <img class="sumBtn__badge" alt="" src="/icons/add.svg">
-            إضافة وثيقة
+            إضافة وظيفة
           </button>
         </div>
 
@@ -127,11 +127,12 @@
           </div>
         </article>
 
+        <!-- ربط عدد الموظفين -->
         <article class="sumCard">
           <div class="sumCard__icon sumCard__icon--sky"><img src="/icons/employees.svg" alt="" /></div>
           <div class="sumCard__body">
             <div class="sumCard__title">عدد الموظفين</div>
-            <div class="sumCard__value">+20</div>
+            <div class="sumCard__value">+{{ employeesCount() }}</div>
             <div class="sumCard__meta">موظف</div>
           </div>
         </article>
@@ -142,94 +143,64 @@
     <section class="empTableSection" dir="rtl" aria-label="سجلّ الموظفين">
       <div class="empCard">
 
+        <!-- حالة التحميل / الخطأ -->
+        <div *ngIf="loading()" class="empTable__loading">جارٍ التحميل…</div>
+        <div *ngIf="!loading() && errorMsg()" class="empTable__error">{{ errorMsg() }}</div>
 
-        <div class="empTable__scroll">
+        <div class="empTable__scroll" *ngIf="!loading()">
           <table class="empTable" role="table">
             <thead>
               <tr>
                 <th scope="col">الحساب</th>
                 <th scope="col">الاسم</th>
-                <th scope="col">الوظيفة</th>
-                <th scope="col">عدد المهام</th>
+                <th scope="col">الصلاحية</th>
                 <th scope="col" class="empTable__colActions">الإجراءات</th>
               </tr>
             </thead>
             <tbody>
-              <tr>
+              <tr *ngFor="let m of teamItems(); trackBy: trackByCompanyUserId">
                 <td data-label="الحساب">
                   <div class="empAcc">
-                    <img class="empAcc__avatar" src="/icons/user.svg" alt="صورة أحمد الأحمد" />
+                    <img class="empAcc__avatar" src="/icons/user.svg" alt="صورة {{ m.fullName }}" />
                     <div class="empAcc__info">
-                      <div class="empAcc__name">أحمد الأحمد</div>
-                      <div class="empAcc__mail">ahmed@gmail.com</div>
+                      <div class="empAcc__name">{{ m.fullName }}</div>
+                      <div class="empAcc__mail">{{ m.email }}</div>
                     </div>
                   </div>
                 </td>
-                <td data-label="الاسم">أحمد الاحمد</td>
-                <td data-label="الوظيفة">مسؤول</td>
-                <td data-label="عدد المهام"><span class="empChip empChip--neutral">6 مهام</span></td>
+                <td data-label="الاسم">{{ m.fullName }}</td>
+                <td data-label="الوظيفة">{{ m.roleName }}</td>
                 <td data-label="الإجراءات" class="empActions">
                   <button class="empDotBtn" aria-label="المزيد">⋯</button>
                   <button class="empBtn empBtn--success">تعديل</button>
-                  <button class="empBtn empBtn--danger">حذف</button>
+                  <button class="empBtn empBtn--danger" (click)="onDeleteMember(m)">حذف</button>
                   <button class="empBtn empBtn--info">تفاصيل</button>
                 </td>
               </tr>
 
-              <tr>
-                <td data-label="الحساب">
-                  <div class="empAcc">
-                    <img class="empAcc__avatar" src="/icons/user.svg" alt="صورة أحمد الأحمد" />
-                    <div class="empAcc__info">
-                      <div class="empAcc__name">أحمد الأحمد</div>
-                      <div class="empAcc__mail">ahmed@gmail.com</div>
-                    </div>
-                  </div>
-                </td>
-                <td data-label="الاسم">أحمد الاحمد</td>
-                <td data-label="الوظيفة">مسؤول</td>
-                <td data-label="عدد المهام"><span class="empChip empChip--neutral">6 مهام</span></td>
-                <td data-label="الإجراءات" class="empActions">
-                  <button class="empDotBtn" aria-label="المزيد">⋯</button>
-                  <button class="empBtn empBtn--success">تعديل</button>
-                  <button class="empBtn empBtn--danger">حذف</button>
-                  <button class="empBtn empBtn--info">تفاصيل</button>
-                </td>
-              </tr>
-
-                         <tr>
-                <td data-label="الحساب">
-                  <div class="empAcc">
-                    <img class="empAcc__avatar" src="/icons/user.svg" alt="صورة أحمد الأحمد" />
-                    <div class="empAcc__info">
-                      <div class="empAcc__name">أحمد الأحمد</div>
-                      <div class="empAcc__mail">ahmed@gmail.com</div>
-                    </div>
-                  </div>
-                </td>
-                <td data-label="الاسم">أحمد الاحمد</td>
-                <td data-label="الوظيفة">مسؤول</td>
-                <td data-label="عدد المهام"><span class="empChip empChip--neutral">6 مهام</span></td>
-                <td data-label="الإجراءات" class="empActions">
-                  <button class="empDotBtn" aria-label="المزيد">⋯</button>
-                  <button class="empBtn empBtn--success">تعديل</button>
-                  <button class="empBtn empBtn--danger">حذف</button>
-                  <button class="empBtn empBtn--info">تفاصيل</button>
-                </td>
+              <!-- لا توجد بيانات -->
+              <tr *ngIf="teamItems().length === 0">
+                <td colspan="4" class="empTable__empty">لا يوجد موظفون حاليًا.</td>
               </tr>
             </tbody>
           </table>
         </div>
 
-        <nav class="empPager" role="navigation" aria-label="ترقيم الصفحات">
-          <button class="empPager__page empPager__page--nav" aria-label="السابق">
+        <!-- الترقيم -->
+        <nav class="empPager" role="navigation" aria-label="ترقيم الصفحات" *ngIf="pages().length > 1">
+          <button class="empPager__page empPager__page--nav" aria-label="السابق" (click)="prevPage()">
             <img src="/icons/arrow-right.svg" alt="">
           </button>
-          <button class="empPager__page">1</button>
-          <button class="empPager__page empPager__page--current" aria-current="page">2</button>
-          <button class="empPager__page">3</button>
-          <button class="empPager__page">4</button>
-          <button class="empPager__page empPager__page--nav" aria-label="التالي">
+
+          <button
+            class="empPager__page"
+            *ngFor="let p of pages()"
+            [class.empPager__page--current]="p === pageIndex()"
+            (click)="goToPage(p)">
+            {{ p }}
+          </button>
+
+          <button class="empPager__page empPager__page--nav" aria-label="التالي" (click)="nextPage()">
             <img style="width: 5px;" src="/icons/arrow-left.svg" alt="">
           </button>
         </nav>
