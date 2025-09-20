@@ -1,18 +1,18 @@
 import {
   ApplicationConfig,
-  importProvidersFrom,
   provideZoneChangeDetection,
 } from '@angular/core';
 import { provideRouter } from '@angular/router';
 import { appRoutes } from './app.routes';
-import { HttpClientModule } from '@angular/common/http';
+import {provideHttpClient, withInterceptors } from '@angular/common/http';
 import { provideToastr } from 'ngx-toastr';
+import { authInterceptor } from '../../libs/data-access/auth/auth.interceptor';
 
 export const appConfig: ApplicationConfig = {
   providers: [
     provideZoneChangeDetection({ eventCoalescing: true }),
     provideRouter(appRoutes),
-    importProvidersFrom(HttpClientModule),
+    provideHttpClient(withInterceptors([authInterceptor])),
     provideToastr({
       positionClass: 'toast-top-right', // مكان الظهور
       closeButton: true,

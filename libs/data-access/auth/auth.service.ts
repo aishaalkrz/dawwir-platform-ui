@@ -77,6 +77,14 @@ export class AuthService {
     );
   }
 
+  setPrimaryCompanyId(id: number) {
+  localStorage.setItem('company_id', String(id));
+}
+getPrimaryCompanyId(): number | null {
+  const n = Number(localStorage.getItem('company_id') ?? 0);
+  return n > 0 ? n : null;
+}
+
   resetPassword(token: string, newPassword: string) {
   const url = `${this.authBase}/reset-password`;
   return this.http.post<{ message?: string; code?: string }>(url, { token, newPassword })
@@ -84,4 +92,22 @@ export class AuthService {
       map(() => '.تم تعيين كلمة المرور بنجاح')
     );
 }
+
+getUserId(): number | null {
+  const token = this.getToken();
+  if (!token) return null;
+  try {
+    const payload = JSON.parse(atob(token.split('.')[1]));
+    const raw =
+      payload['nameid'] ??
+      payload['sub'] ??
+      payload['http://schemas.xmlsoap.org/ws/2005/05/identity/claims/nameidentifier'];
+    const id = Number(raw);
+    return Number.isFinite(id) ? id : null;
+  } catch {
+    return null;
+  }
+}
+
+
 }

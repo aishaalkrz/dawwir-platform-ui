@@ -38,56 +38,92 @@
     </button>
 
     <!-- السكة (compact) -->
-    <div class="dashSide__rail" [attr.hidden]="state() === 'expanded' ? true : null">
+    <div
+      class="dashSide__rail"
+      [attr.hidden]="state() === 'expanded' ? true : null"
+    >
       <img class="dashSide__avatar" src="/icons/user.svg" alt="" />
       <nav class="dashSide__railMenu" aria-label="اختصارات">
-        <a class="dashSide__railItem dashSide__railItem--active"><img src="/icons/control-g.svg" alt=""/></a>
-        <a class="dashSide__railItem"><img src="/icons/employee.svg" alt=""/></a>
-        <a class="dashSide__railItem"><img src="/icons/task.svg" alt=""/></a>
-        <a class="dashSide__railItem"><img src="/icons/invoice.svg" alt=""/></a>
-        <a class="dashSide__railItem"><img src="/icons/setting.svg" alt=""/></a>
+        <a class="dashSide__railItem dashSide__railItem--active"
+          ><img src="/icons/control-g.svg" alt=""
+        /></a>
+        <a class="dashSide__railItem"
+          ><img src="/icons/employee.svg" alt=""
+        /></a>
+        <a class="dashSide__railItem"><img src="/icons/task.svg" alt="" /></a>
+        <a class="dashSide__railItem"
+          ><img src="/icons/invoice.svg" alt=""
+        /></a>
+        <a class="dashSide__railItem"
+          ><img src="/icons/setting.svg" alt=""
+        /></a>
       </nav>
     </div>
 
     <!-- البطاقة (expanded) -->
-    <section class="dashSide__card" [attr.hidden]="state() === 'compact' ? true : null">
+    <section
+      class="dashSide__card"
+      [attr.hidden]="state() === 'compact' ? true : null"
+    >
       <header class="dashSide__profile">
         <div class="dashSide__profileInfo">
-          <strong class="dashSide__name">Ahmad Alahmad</strong>
-          <span class="dashSide__email">examplegmail.com</span>
+          <strong class="dashSide__name">{{ companyName() }}</strong>
+          <span class="dashSide__email">{{ companyEmail() }}</span>
         </div>
-        <img class="dashSide__avatar" src="/icons/user.svg" alt="صورة الحساب" />
+        <img
+          class="dashSide__avatar"
+          [src]="companyLogo()"
+          [alt]="companyName()"
+        />
       </header>
 
       <img class="dashSide__divider" src="/icons/Divider.svg" alt="" />
 
       <nav class="dashSide__menu" aria-label="روابط لوحة التحكم">
-        <a class="dashSide__menuItem dashSide__menuItem--active" aria-current="page">
+        <a
+          class="dashSide__menuItem dashSide__menuItem--active"
+          aria-current="page"
+        >
           <img class="dashSide__ico" src="/icons/control-g.svg" alt="" />
           لوحة التحكم
         </a>
-        <a class="dashSide__menuItem"><img class="dashSide__ico" src="/icons/employee.svg" alt="" /> الموظفون</a>
-        <a class="dashSide__menuItem"><img class="dashSide__ico" src="/icons/task.svg" alt="" /> قائمة الوظائف</a>
-        <a class="dashSide__menuItem"><img class="dashSide__ico" src="/icons/invoice.svg" alt="" /> الفواتير</a>
-        <a class="dashSide__menuItem"><img class="dashSide__ico" src="/icons/setting.svg" alt="" /> الإعدادات</a>
+        <a class="dashSide__menuItem"
+          ><img class="dashSide__ico" src="/icons/employee.svg" alt="" />
+          الموظفون</a
+        >
+        <a class="dashSide__menuItem"
+          ><img class="dashSide__ico" src="/icons/task.svg" alt="" /> قائمة
+          الوظائف</a
+        >
+        <a class="dashSide__menuItem"
+          ><img class="dashSide__ico" src="/icons/invoice.svg" alt="" />
+          الفواتير</a
+        >
+        <a class="dashSide__menuItem"
+          ><img class="dashSide__ico" src="/icons/setting.svg" alt="" />
+          الإعدادات</a
+        >
       </nav>
     </section>
   </aside>
 
   <!-- ===== Main Content ===== -->
   <main class="dashMain">
-
     <!-- ===== Summary / Stats ===== -->
     <section class="sumSection" dir="rtl" aria-label="احصائيات سريعة">
       <div class="sumSection__top">
         <div class="sumSection__actions">
-          <button class="sumBtn sumBtn--primary">
-            <img class="sumBtn__badge" alt="" src="/icons/add.svg">
+          <button
+            class="sumBtn sumBtn--primary"
+            [routerLink]="['/company', companyId(), 'team', 'add']"
+          >
+            <img class="sumBtn__badge" alt="" src="/icons/add.svg" />
             إضافة موظف
           </button>
+
           <button class="sumBtn sumBtn--ghost">
-            <img class="sumBtn__badge" alt="" src="/icons/add.svg">
-            إضافة وثيقة
+            <img class="sumBtn__badge" alt="" src="/icons/add.svg" />
+            إضافة وظيفة
           </button>
         </div>
 
@@ -101,7 +137,9 @@
 
       <div class="sumGrid">
         <article class="sumCard">
-          <div class="sumCard__icon sumCard__icon--pink"><img src="/icons/invoice.svg" alt="" /></div>
+          <div class="sumCard__icon sumCard__icon--pink">
+            <img src="/icons/invoice.svg" alt="" />
+          </div>
           <div class="sumCard__body">
             <div class="sumCard__title">الفواتير المتأخرة</div>
             <div class="sumCard__value">+10000$</div>
@@ -110,7 +148,9 @@
         </article>
 
         <article class="sumCard">
-          <div class="sumCard__icon sumCard__icon--gold"><img src="/icons/invoice.svg" alt="" /></div>
+          <div class="sumCard__icon sumCard__icon--gold">
+            <img src="/icons/invoice.svg" alt="" />
+          </div>
           <div class="sumCard__body">
             <div class="sumCard__title">غير المدفوعة</div>
             <div class="sumCard__value">+10000$</div>
@@ -119,7 +159,9 @@
         </article>
 
         <article class="sumCard">
-          <div class="sumCard__icon sumCard__icon--mint"><img src="/icons/invoice.svg" alt="" /></div>
+          <div class="sumCard__icon sumCard__icon--mint">
+            <img src="/icons/invoice.svg" alt="" />
+          </div>
           <div class="sumCard__body">
             <div class="sumCard__title">الفواتير المدفوعة</div>
             <div class="sumCard__value">+10000$</div>
@@ -127,11 +169,14 @@
           </div>
         </article>
 
+        <!-- ربط عدد الموظفين -->
         <article class="sumCard">
-          <div class="sumCard__icon sumCard__icon--sky"><img src="/icons/employees.svg" alt="" /></div>
+          <div class="sumCard__icon sumCard__icon--sky">
+            <img src="/icons/employees.svg" alt="" />
+          </div>
           <div class="sumCard__body">
             <div class="sumCard__title">عدد الموظفين</div>
-            <div class="sumCard__value">+20</div>
+            <div class="sumCard__value">+{{ employeesCount() }}</div>
             <div class="sumCard__meta">موظف</div>
           </div>
         </article>
@@ -141,96 +186,101 @@
     <!-- ===== Employees Table ===== -->
     <section class="empTableSection" dir="rtl" aria-label="سجلّ الموظفين">
       <div class="empCard">
+        <!-- حالة التحميل / الخطأ -->
+        <div *ngIf="loading()" class="empTable__loading">جارٍ التحميل…</div>
+        <div *ngIf="!loading() && errorMsg()" class="empTable__error">
+          {{ errorMsg() }}
+        </div>
 
-
-        <div class="empTable__scroll">
+        <div class="empTable__scroll" *ngIf="!loading()">
           <table class="empTable" role="table">
             <thead>
               <tr>
                 <th scope="col">الحساب</th>
                 <th scope="col">الاسم</th>
-                <th scope="col">الوظيفة</th>
-                <th scope="col">عدد المهام</th>
+                <th scope="col">الصلاحية</th>
                 <th scope="col" class="empTable__colActions">الإجراءات</th>
               </tr>
             </thead>
             <tbody>
-              <tr>
+              <tr *ngFor="let m of teamItems(); trackBy: trackByCompanyUserId">
                 <td data-label="الحساب">
                   <div class="empAcc">
-                    <img class="empAcc__avatar" src="/icons/user.svg" alt="صورة أحمد الأحمد" />
+                    <img
+                      class="empAcc__avatar"
+                      src="/icons/user.svg"
+                      alt="صورة {{ m.fullName }}"
+                    />
                     <div class="empAcc__info">
-                      <div class="empAcc__name">أحمد الأحمد</div>
-                      <div class="empAcc__mail">ahmed@gmail.com</div>
+                      <div class="empAcc__name">{{ m.fullName }}</div>
+                      <div class="empAcc__mail">{{ m.email }}</div>
                     </div>
                   </div>
                 </td>
-                <td data-label="الاسم">أحمد الاحمد</td>
-                <td data-label="الوظيفة">مسؤول</td>
-                <td data-label="عدد المهام"><span class="empChip empChip--neutral">6 مهام</span></td>
-                <td data-label="الإجراءات" class="empActions">
-                  <button class="empDotBtn" aria-label="المزيد">⋯</button>
-                  <button class="empBtn empBtn--success">تعديل</button>
-                  <button class="empBtn empBtn--danger">حذف</button>
-                  <button class="empBtn empBtn--info">تفاصيل</button>
-                </td>
+                <td data-label="الاسم">{{ m.fullName }}</td>
+                <td data-label="الوظيفة">{{ m.roleName }}</td>
+           <td data-label="الإجراءات" class="empActions" (click)="$event.stopPropagation()">
+  <!-- سطر المالك: تفاصيل فقط -->
+  <ng-container *ngIf="isOwnerRow(m); else nonOwnerActions">
+    <button class="empBtn empBtn--info" type="button">تفاصيل</button>
+  </ng-container>
+
+  <!-- باقي الأعضاء -->
+  <ng-template #nonOwnerActions>
+    <button class="empDotBtn" type="button" aria-label="المزيد" (click)="$event.stopPropagation()">⋯</button>
+
+    <button class="empBtn empBtn--success" *ngIf="canEdit(m)" type="button">تعديل</button>
+
+    <button class="empBtn empBtn--danger" *ngIf="canRemove(m)" type="button" (click)="onDeleteMember(m)">
+      حذف
+    </button>
+
+    <button class="empBtn empBtn--info" type="button">تفاصيل</button>
+  </ng-template>
+</td>
+
               </tr>
 
-              <tr>
-                <td data-label="الحساب">
-                  <div class="empAcc">
-                    <img class="empAcc__avatar" src="/icons/user.svg" alt="صورة أحمد الأحمد" />
-                    <div class="empAcc__info">
-                      <div class="empAcc__name">أحمد الأحمد</div>
-                      <div class="empAcc__mail">ahmed@gmail.com</div>
-                    </div>
-                  </div>
-                </td>
-                <td data-label="الاسم">أحمد الاحمد</td>
-                <td data-label="الوظيفة">مسؤول</td>
-                <td data-label="عدد المهام"><span class="empChip empChip--neutral">6 مهام</span></td>
-                <td data-label="الإجراءات" class="empActions">
-                  <button class="empDotBtn" aria-label="المزيد">⋯</button>
-                  <button class="empBtn empBtn--success">تعديل</button>
-                  <button class="empBtn empBtn--danger">حذف</button>
-                  <button class="empBtn empBtn--info">تفاصيل</button>
-                </td>
-              </tr>
-
-                         <tr>
-                <td data-label="الحساب">
-                  <div class="empAcc">
-                    <img class="empAcc__avatar" src="/icons/user.svg" alt="صورة أحمد الأحمد" />
-                    <div class="empAcc__info">
-                      <div class="empAcc__name">أحمد الأحمد</div>
-                      <div class="empAcc__mail">ahmed@gmail.com</div>
-                    </div>
-                  </div>
-                </td>
-                <td data-label="الاسم">أحمد الاحمد</td>
-                <td data-label="الوظيفة">مسؤول</td>
-                <td data-label="عدد المهام"><span class="empChip empChip--neutral">6 مهام</span></td>
-                <td data-label="الإجراءات" class="empActions">
-                  <button class="empDotBtn" aria-label="المزيد">⋯</button>
-                  <button class="empBtn empBtn--success">تعديل</button>
-                  <button class="empBtn empBtn--danger">حذف</button>
-                  <button class="empBtn empBtn--info">تفاصيل</button>
+              <!-- لا توجد بيانات -->
+              <tr *ngIf="teamItems().length === 0">
+                <td colspan="4" class="empTable__empty">
+                  لا يوجد موظفون حاليًا.
                 </td>
               </tr>
             </tbody>
           </table>
         </div>
 
-        <nav class="empPager" role="navigation" aria-label="ترقيم الصفحات">
-          <button class="empPager__page empPager__page--nav" aria-label="السابق">
-            <img src="/icons/arrow-right.svg" alt="">
+        <!-- الترقيم -->
+        <nav
+          class="empPager"
+          role="navigation"
+          aria-label="ترقيم الصفحات"
+          *ngIf="pages().length > 1"
+        >
+          <button
+            class="empPager__page empPager__page--nav"
+            aria-label="السابق"
+            (click)="prevPage()"
+          >
+            <img src="/icons/arrow-right.svg" alt="" />
           </button>
-          <button class="empPager__page">1</button>
-          <button class="empPager__page empPager__page--current" aria-current="page">2</button>
-          <button class="empPager__page">3</button>
-          <button class="empPager__page">4</button>
-          <button class="empPager__page empPager__page--nav" aria-label="التالي">
-            <img style="width: 5px;" src="/icons/arrow-left.svg" alt="">
+
+          <button
+            class="empPager__page"
+            *ngFor="let p of pages()"
+            [class.empPager__page--current]="p === pageIndex()"
+            (click)="goToPage(p)"
+          >
+            {{ p }}
+          </button>
+
+          <button
+            class="empPager__page empPager__page--nav"
+            aria-label="التالي"
+            (click)="nextPage()"
+          >
+            <img style="width: 5px" src="/icons/arrow-left.svg" alt="" />
           </button>
         </nav>
       </div>

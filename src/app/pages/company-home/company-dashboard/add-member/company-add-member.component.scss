@@ -1,0 +1,157 @@
+@use '../../../../../variables.scss' as *;
+
+/* ====== إصلاحات عامة ====== */
+/* خليه داخل نطاق الصفحة فقط عشان ما نكسر ستايلات ثانية */
+.add-emp, .add-emp * {
+  box-sizing: border-box; /* يمنع تمدد الحقول خارج الحاوية */
+}
+
+.add-emp {
+  min-height: 100vh;              /* ارتفاع صفحة أكبر */
+  padding: 40px 16px;             /* هوامش خارجية مناسبة */
+  background: #F8F8F8;
+  display: grid;
+  place-items: start center;
+  position: relative;
+}
+
+/* ====== الكارد ====== */
+.card {
+  width: 80%;        /* يستجيب للشاشة */
+  margin-inline: auto;
+  background: $white-color;
+  border-radius: 16px;
+  box-shadow: 0 10px 24px rgba(0,0,0,.06);
+  padding: 80px 56px 56px;        /* زودنا البادينغ السفلي */
+  min-height: 550px;              /* ارتفاع أدنى مريح */
+  overflow: hidden;               /* لو في أي بكسلات زايدة تنقص */
+}
+
+/* ====== العنوان ====== */
+.title {
+  margin: 0 0 24px;
+  text-align: center;
+  color: $black-color;
+  font-weight: 600;
+  font-size: 26px;
+
+  span {
+    color: $black-color;
+    text-decoration: underline;
+    text-underline-offset: 4px;
+  }
+}
+
+/* ====== نموذج بعمود واحد ====== */
+.form { display: grid; row-gap: 40px; }
+
+.row {
+  display: grid;
+  grid-template-columns: 1fr; /* عمود واحد دائمًا */
+  gap: 36px;
+}
+
+.field { display: grid; align-content: start; gap: 8px; }
+
+.lbl {
+  color: $black-color;
+  font-weight: 700;
+  font-size: 15px;
+  text-align: start;
+  span { color: $red-color; }
+}
+
+.control { position: relative; }
+
+/* المهم هنا: box-sizing يمنع خروج الحقل */
+.control input,
+.control select {
+  width: 100%;
+  height: 46px;
+  border-radius: 10px;
+  border: 1px solid $gray-color;
+  padding-inline: 12px 40px;
+  font-size: 14px;
+  color: $black-color;
+  background: $white-color;
+  outline: none;
+  transition: border-color .2s ease, box-shadow .2s ease;
+}
+
+.control input::placeholder { color: #8a90a6; }
+
+.control input:focus,
+.control select:focus {
+  border-color: $primary-color;
+  box-shadow: 0 0 0 4px rgba(0, 52, 167, .12);
+}
+
+/* سهم القائمة */
+.control select {
+  appearance: none;
+  background-image: url("/icons/arrow-down.svg");
+  background-repeat: no-repeat;
+  background-position: left 12px center;
+}
+[dir="rtl"] .control select {
+  background-position: right 12px center;
+  padding-inline: 40px 12px;
+}
+
+/* رسائل */
+.hint {
+  margin-top: 6px;
+  font-size: 13px;
+  line-height: 1.2;
+  color: #8a90a6;
+  &.err { color: $red-color; }
+}
+
+
+/* ====== الأزرار ====== */
+/* نخلي الصف عكسي RTL: زر الإضافة (كبير) ياخذ كل المساحة، والإلغاء (صغير) بجانبه */
+.actions {
+  margin-top: 8px;
+  display: flex;
+  flex-direction: row-reverse; /* الإضافة تظهر يمينًا بالعربي */
+  align-items: center;
+  gap: 12px;
+}
+
+.btn {
+  border: 0;
+  border-radius: 12px;
+  padding: 14px 18px;
+  cursor: pointer;
+  font-weight: 800;
+  box-shadow: 0 8px 18px rgba(0,0,0,.08);
+  transition: transform .08s ease, box-shadow .2s ease, background-color .2s ease;
+  &:active { transform: translateY(1px); }
+  &:disabled { opacity: .6; cursor: not-allowed; }
+}
+
+/* أحجام */
+.btn-lg { height: 50px; font-size: 15px; flex: 1 1 auto; }  /* ← تاخذ عرض الكارد كله */
+.btn-sm { height: 50px; font-size: 14px; flex: 0 0 auto; }
+
+/* ألوان */
+.btn-primary {background: linear-gradient(80deg, $secondry-light-color 10%, $secondry-color 80%); color: $white-color; }
+.btn-primary:hover { filter: brightness(0.95); }
+
+.btn-ghost {
+  background: transparent;
+  color: $primary-color;
+  border: 1px solid $primary-color;
+}
+.btn-ghost:hover { background: rgba(27, 87, 170, .08); }
+
+/* موبايل: الأزرار تحت بعض */
+@media (max-width: 760px) {
+  .actions {
+    flex-direction: column-reverse;
+    align-items: stretch;
+    gap: 8px;
+  }
+  .btn-lg, .btn-sm { width: 100%; }
+}
+
