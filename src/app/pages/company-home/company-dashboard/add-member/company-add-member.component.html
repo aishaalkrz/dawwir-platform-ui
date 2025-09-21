@@ -1,7 +1,9 @@
 <!-- eslint-disable @angular-eslint/template/label-has-associated-control -->
 <section class="add-emp" dir="rtl">
   <div class="card">
-    <h1 class="title"><span>إضافة</span> موظّف</h1>
+  <h2 class="title">إضافة موظف
+    <span class="title-icon"><span class="title-icon2"></span></span>
+  </h2>
 
     <form class="form" [formGroup]="form" (ngSubmit)="submit()">
       <div class="row">
@@ -32,7 +34,7 @@
       </div>
 
       <div class="actions">
-        <button class="btn btn-primary btn-lg" type="submit" [disabled]="loading() || form.invalid">إضافة</button>
+        <button class="btn btn-primary btn-lg" type="submit">إضافة</button>
         <button class="btn btn-ghost btn-sm" type="button" (click)="cancel()">إلغاء</button>
       </div>
 

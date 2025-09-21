@@ -29,17 +29,30 @@
 
 /* ====== العنوان ====== */
 .title {
-  margin: 0 0 24px;
   text-align: center;
-  color: $black-color;
-  font-weight: 600;
-  font-size: 26px;
+  margin-bottom: 20px;
+  color: #0d1b4c;
+  font-size: 24px;
+  font-weight: bold;
+  position: relative;
 
-  span {
-    color: $black-color;
-    text-decoration: underline;
-    text-underline-offset: 4px;
-  }
+}
+/* أيقونة أو خط تحت العنوان */
+.title-icon {
+  display: block;
+  width: 55px;
+  height: 4px;
+  background-color: rgba(27, 87, 170, 1); /* اللون الأزرق */
+  margin: 8px 475px 0 auto;
+  border-radius: 2px;
+}
+.title-icon2 {
+  display: block;
+  width: 15px;
+  height: 4px;
+  background-color: rgba(27, 87, 170, 1); /* اللون الأزرق */
+  margin: 8px 60px 0 auto;
+  border-radius: 2px;
 }
 
 /* ====== نموذج بعمود واحد ====== */
@@ -135,13 +148,12 @@
 .btn-sm { height: 50px; font-size: 14px; flex: 0 0 auto; }
 
 /* ألوان */
-.btn-primary {background: linear-gradient(80deg, $secondry-light-color 10%, $secondry-color 80%); color: $white-color; }
+.btn-primary {background-color:$secondry-color ; color: $white-color; }
 .btn-primary:hover { filter: brightness(0.95); }
 
 .btn-ghost {
-  background: transparent;
-  color: $primary-color;
-  border: 1px solid $primary-color;
+  background-color: $gray-color;
+  color: $black-color;
 }
 .btn-ghost:hover { background: rgba(27, 87, 170, .08); }
 
