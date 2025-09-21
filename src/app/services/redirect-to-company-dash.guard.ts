@@ -1,7 +1,7 @@
 // src/app/services/redirect-to-company-dash.guard.ts
 import { CanActivateFn, Router } from '@angular/router';
 import { inject } from '@angular/core';
-import { AuthService } from '../auth/auth.service';
+import { AuthService } from '../../../libs/data-access/auth/auth.service';
 
 export const redirectToCompanyDashGuard: CanActivateFn = () => {
   const router = inject(Router);
