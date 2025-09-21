@@ -8,7 +8,7 @@
 
 .add-emp {
   min-height: 100vh;              /* ارتفاع صفحة أكبر */
-  padding: 40px 16px;             /* هوامش خارجية مناسبة */
+  padding: 40px  16px;             /* هوامش خارجية مناسبة */
   display: grid;
   place-items: start center;
   position: relative;
@@ -17,7 +17,6 @@
 /* ====== الكارد ====== */
 .card {
   width: 80%;        /* يستجيب للشاشة */
-  margin-inline: auto;
   background: $white-color;
   border-radius: 16px;
   box-shadow: 0 1px 24px rgba(0,0,0,.06);

@@ -4,7 +4,7 @@
     <span class="title-icon"><span class="title-icon2"></span></span>
   </h2>
 
-  <!-- رسائل الحالة -->
+  <!-- رسائل الحالة العامة (اختياري) -->
   <div *ngIf="errorMsg" style="margin-bottom:10px;color:#b91c1c;font-weight:700;">
     {{ errorMsg }}
   </div>
@@ -30,76 +30,95 @@
       </div>
 
       <div class="form-grid">
-        <div class="form-group">
-          <label>عنوان الوظيفة</label>
+        <div class="form-group" [class.invalid]="isInvalid('title')">
+          <label>عنوان الوظيفة *</label>
           <input type="text" formControlName="title" placeholder="أدخل عنوان الوظيفة" />
+          <small *ngIf="isInvalid('title')" class="error">هذا الحقل مطلوب.</small>
         </div>
 
-        <div class="form-group">
-          <label>الحد الأدنى للراتب</label>
+        <div class="form-group" [class.invalid]="isInvalid('salaryMin')">
+          <label>الحد الأدنى للراتب *</label>
           <input type="number" formControlName="salaryMin" placeholder="2000" />
+          <small *ngIf="isInvalid('salaryMin')" class="error">هذا الحقل مطلوب.</small>
         </div>
 
-        <div class="form-group">
-          <label>الحد الأعلى للراتب</label>
+        <div class="form-group" [class.invalid]="isInvalid('salaryMax')">
+          <label>الحد الأعلى للراتب *</label>
           <input type="number" formControlName="salaryMax" placeholder="5000" />
+          <small *ngIf="isInvalid('salaryMax')" class="error">هذا الحقل مطلوب.</small>
+          <small *ngIf="(submitted || jobForm.dirty) && jobForm.hasError('salaryRange')" class="error">
+            قيمة الحد الأدنى يجب أن تكون أقل من أو تساوي الحد الأعلى.
+          </small>
         </div>
 
-        <div class="form-group">
-          <label>تاريخ انتهاء التقديم</label>
+        <div class="form-group" [class.invalid]="isInvalid('jobDeadline')">
+          <label>تاريخ انتهاء التقديم *</label>
           <input type="date" formControlName="jobDeadline" />
+          <small *ngIf="isInvalid('jobDeadline')" class="error">هذا الحقل مطلوب.</small>
         </div>
 
-        <div class="form-group">
-          <label>المدينة</label>
+        <div class="form-group" [class.invalid]="isInvalid('locationCity')">
+          <label>المدينة *</label>
           <input type="text" formControlName="locationCity" />
+          <small *ngIf="isInvalid('locationCity')" class="error">هذا الحقل مطلوب.</small>
         </div>
 
-        <div class="form-group">
-          <label>المحافظة</label>
+        <div class="form-group" [class.invalid]="isInvalid('locationState')">
+          <label>المحافظة *</label>
           <input type="text" formControlName="locationState" />
+          <small *ngIf="isInvalid('locationState')" class="error">هذا الحقل مطلوب.</small>
         </div>
 
-        <div class="form-group">
-          <label>الدولة</label>
+        <div class="form-group" [class.invalid]="isInvalid('locationCountry')">
+          <label>الدولة *</label>
           <select formControlName="locationCountry">
             <option value="">اختر من القائمة</option>
             <option *ngFor="let c of countries" [value]="c">{{ c }}</option>
           </select>
+          <small *ngIf="isInvalid('locationCountry')" class="error">هذا الحقل مطلوب.</small>
         </div>
 
-        <div class="form-group">
-          <label>نوع الوظيفة</label>
+        <div class="form-group" [class.invalid]="isInvalid('jobType')">
+          <label>نوع الوظيفة *</label>
           <select formControlName="jobType">
             <option value="">اختر من القائمة</option>
             <option *ngFor="let jt of jobTypes" [value]="jt">{{ jt }}</option>
           </select>
+          <small *ngIf="isInvalid('jobType')" class="error">هذا الحقل مطلوب.</small>
         </div>
 
-        <div class="form-group">
-          <label>حالة الوظيفة</label>
+        <div class="form-group" [class.invalid]="isInvalid('jobStatus')">
+          <label>حالة الوظيفة *</label>
           <select formControlName="jobStatus">
             <option *ngFor="let st of jobStatuses" [value]="st">{{ st }}</option>
           </select>
+          <small *ngIf="isInvalid('jobStatus')" class="error">هذا الحقل مطلوب.</small>
         </div>
       </div>
     </div>
 
-    <!-- ===== وصف الوظيفة ===== -->
+    <!-- ===== وصف الوظيفة (اختياري) ===== -->
     <div class="section">
-      <h3>وصف الوظيفة</h3>
+      <h3>وصف الوظيفة (اختياري)</h3>
       <div class="form-group">
-        <label>الوصف *</label>
+        <label>الوصف</label>
         <textarea
           class="job-description"
           formControlName="description"
           rows="4"
           placeholder="أدخل وصف الوظيفة"
         ></textarea>
-        <div *ngIf="jobForm.get('description')?.touched && jobForm.get('description')?.invalid"
-             style="color:#b91c1c;font-size:12px;margin-top:4px;">
-          الوصف مطلوب.
-        </div>
+      </div>
+
+      <div class="form-group">
+        <label>المزايا (اختياري)</label>
+        <textarea
+          formControlName="benefits"
+          rows="3"
+          placeholder="مثال: تأمين صحي
+بدل مواصلات
+مكافآت شهرية"
+        ></textarea>
       </div>
     </div>
 
@@ -107,42 +126,44 @@
     <div class="section">
       <h3>المتطلبات والمهارات</h3>
       <div class="form-grid">
-        <div class="form-group">
+        <div class="form-group" [class.invalid]="isInvalid('educationLevel')">
           <label>المستوى التعليمي *</label>
           <select formControlName="educationLevel">
             <option value="">اختر المستوى</option>
             <option *ngFor="let e of educationLevels" [value]="e">{{ e }}</option>
           </select>
+          <small *ngIf="isInvalid('educationLevel')" class="error">هذا الحقل مطلوب.</small>
         </div>
 
-        <div class="form-group">
-          <label>سنوات الخبرة</label>
+        <div class="form-group" [class.invalid]="isInvalid('experienceLevel')">
+          <label>سنوات الخبرة *</label>
           <select formControlName="experienceLevel">
             <option *ngFor="let exp of experienceLevels" [value]="exp">{{ exp }}</option>
           </select>
+          <small *ngIf="isInvalid('experienceLevel')" class="error">هذا الحقل مطلوب.</small>
         </div>
 
-        <div class="form-group">
-          <label>اللغات المطلوبة</label>
+        <div class="form-group" [class.invalid]="isInvalid('languagesRequired')">
+          <label>اللغات المطلوبة *</label>
           <select formControlName="languagesRequired">
             <option value="">اختر اللغة</option>
             <option *ngFor="let lang of languages" [value]="lang">{{ lang }}</option>
           </select>
+          <small *ngIf="isInvalid('languagesRequired')" class="error">هذا الحقل مطلوب.</small>
         </div>
 
         <!-- ===== التصنيفات (Chips) ===== -->
-        <div class="form-group">
-          <label>التصنيفات</label>
+        <div class="form-group" [class.invalid]="submitted && categoryNames.length === 0">
+          <label>التصنيفات *</label>
           <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;">
             <input
               type="text"
               [(ngModel)]="categoryInput"
-              name="categoryInput"
+              [ngModelOptions]="{ standalone: true }"
               placeholder="أدخل تصنيف ثم اضغط Enter"
               (keydown.enter)="addCategoryFromInput()"
               style="flex:1;min-width:220px;"
             />
-
             <button type="button" class="add-btn" (click)="addCategoryFromInput()">+ إضافة</button>
           </div>
 
@@ -163,30 +184,29 @@
               </button>
             </span>
           </div>
+
+          <small *ngIf="submitted && categoryNames.length === 0" class="error">
+            أضف تصنيفًا واحدًا على الأقل.
+          </small>
         </div>
       </div>
 
       <!-- ===== المهارات ===== -->
-      <div class="skills-section">
-        <label class="section-title">المهارات</label>
+      <div class="skills-section" [class.invalid]="submitted && skills.hasError('noSkill')">
+        <label class="section-title">المهارات *</label>
 
-        <div class="skills-list">
-          <div
-            class="skill-item"
-            *ngFor="let ctrl of skills.controls; index as i"
-          >
-            <!-- ملاحظة: لأن skills هي FormArray<string> -->
-            <input
-              type="text"
-              [formControlName]="i"
-              placeholder="أدخل المهارة"
-              class="skill-input"
-            />
+        <div class="skills-list" formArrayName="skills">
+          <div class="skill-item" *ngFor="let ctrl of skills.controls; index as i">
+            <input type="text" [formControlName]="i" placeholder="أدخل المهارة" class="skill-input" />
             <button type="button" class="remove-btn" (click)="removeSkill(i)">حذف</button>
           </div>
         </div>
 
         <button type="button" class="add-btn" (click)="addSkill()">+ إضافة مهارة</button>
+
+        <small *ngIf="submitted && skills.hasError('noSkill')" class="error">
+          أدخل مهارة واحدة على الأقل.
+        </small>
       </div>
     </div>
 
@@ -199,6 +219,5 @@
     </div>
   </form>
 
-  <!-- الشكل الأزرق -->
   <img src="/icons/Rectangle.svg" class="decor-shape" alt="decor shape" />
 </div>

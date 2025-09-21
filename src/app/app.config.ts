@@ -7,12 +7,14 @@ import { appRoutes } from './app.routes';
 import {provideHttpClient, withInterceptors } from '@angular/common/http';
 import { provideToastr } from 'ngx-toastr';
 import { authInterceptor } from '../../libs/data-access/auth/auth.interceptor';
+import { provideAnimations } from '@angular/platform-browser/animations';
 
 export const appConfig: ApplicationConfig = {
   providers: [
     provideZoneChangeDetection({ eventCoalescing: true }),
     provideRouter(appRoutes),
     provideHttpClient(withInterceptors([authInterceptor])),
+    provideAnimations(),
     provideToastr({
       positionClass: 'toast-top-right', // مكان الظهور
       closeButton: true,
