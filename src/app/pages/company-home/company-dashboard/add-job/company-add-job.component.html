@@ -1,26 +1,33 @@
+<!-- eslint-disable @angular-eslint/template/label-has-associated-control -->
 <div class="job-form-container">
   <h2 class="title">شاغر وظيفة
-    <!-- أيقونة/خط تحت العنوان -->
     <span class="title-icon"><span class="title-icon2"></span></span>
   </h2>
 
+  <!-- رسائل الحالة -->
+  <div *ngIf="errorMsg" style="margin-bottom:10px;color:#b91c1c;font-weight:700;">
+    {{ errorMsg }}
+  </div>
+  <div *ngIf="statusMsg" style="margin-bottom:10px;color:#166534;font-weight:700;">
+    {{ statusMsg }}
+  </div>
+
   <form [formGroup]="jobForm" (ngSubmit)="submitForm()">
 
-    <!-- بيانات الوظيفة -->
+    <!-- ===== بيانات الوظيفة ===== -->
     <div class="section">
-        
       <div class="section-header">
-  <h3 class="section-title">بيانات الوظيفة</h3>
+        <h3 class="section-title">بيانات الوظيفة</h3>
 
-  <!-- toggle -->
-  <div class="toggle-wrapper">
-      <label class="switch">
-        <input type="checkbox" formControlName="isRemote">
-        <span class="slider round"></span>
-      </label>
-      <span class="toggle-label">وظيفة عن بُعد</span>
-    </div>
-</div>
+        <!-- toggle -->
+        <div class="toggle-wrapper">
+          <label class="switch">
+            <input type="checkbox" formControlName="isRemote" />
+            <span class="slider round"></span>
+          </label>
+          <span class="toggle-label">وظيفة عن بُعد</span>
+        </div>
+      </div>
 
       <div class="form-grid">
         <div class="form-group">
@@ -57,7 +64,7 @@
           <label>الدولة</label>
           <select formControlName="locationCountry">
             <option value="">اختر من القائمة</option>
-            <option *ngFor="let c of countries" [value]="c">{{c}}</option>
+            <option *ngFor="let c of countries" [value]="c">{{ c }}</option>
           </select>
         </div>
 
@@ -65,34 +72,38 @@
           <label>نوع الوظيفة</label>
           <select formControlName="jobType">
             <option value="">اختر من القائمة</option>
-            <option *ngFor="let jt of jobTypes" [value]="jt">{{jt}}</option>
+            <option *ngFor="let jt of jobTypes" [value]="jt">{{ jt }}</option>
           </select>
         </div>
 
         <div class="form-group">
           <label>حالة الوظيفة</label>
           <select formControlName="jobStatus">
-            <option *ngFor="let st of jobStatuses" [value]="st">{{st}}</option>
+            <option *ngFor="let st of jobStatuses" [value]="st">{{ st }}</option>
           </select>
         </div>
       </div>
     </div>
 
-    <!-- وصف الوظيفة -->
+    <!-- ===== وصف الوظيفة ===== -->
     <div class="section">
       <h3>وصف الوظيفة</h3>
       <div class="form-group">
         <label>الوصف *</label>
         <textarea
+          class="job-description"
           formControlName="description"
           rows="4"
           placeholder="أدخل وصف الوظيفة"
-          class="job-description"
         ></textarea>
+        <div *ngIf="jobForm.get('description')?.touched && jobForm.get('description')?.invalid"
+             style="color:#b91c1c;font-size:12px;margin-top:4px;">
+          الوصف مطلوب.
+        </div>
       </div>
     </div>
 
-    <!-- المتطلبات والمهارات -->
+    <!-- ===== المتطلبات والمهارات ===== -->
     <div class="section">
       <h3>المتطلبات والمهارات</h3>
       <div class="form-grid">
@@ -100,14 +111,14 @@
           <label>المستوى التعليمي *</label>
           <select formControlName="educationLevel">
             <option value="">اختر المستوى</option>
-            <option *ngFor="let e of educationLevels" [value]="e">{{e}}</option>
+            <option *ngFor="let e of educationLevels" [value]="e">{{ e }}</option>
           </select>
         </div>
 
         <div class="form-group">
           <label>سنوات الخبرة</label>
           <select formControlName="experienceLevel">
-            <option *ngFor="let exp of experienceLevels" [value]="exp">{{exp}}</option>
+            <option *ngFor="let exp of experienceLevels" [value]="exp">{{ exp }}</option>
           </select>
         </div>
 
@@ -115,37 +126,79 @@
           <label>اللغات المطلوبة</label>
           <select formControlName="languagesRequired">
             <option value="">اختر اللغة</option>
-            <option *ngFor="let lang of languages" [value]="lang">{{lang}}</option>
+            <option *ngFor="let lang of languages" [value]="lang">{{ lang }}</option>
           </select>
         </div>
 
+        <!-- ===== التصنيفات (Chips) ===== -->
         <div class="form-group">
-          <label>التصنيف</label>
-          <select formControlName="categoryId">
-            <option *ngFor="let cat of categories" [value]="cat.id">{{cat.name}}</option>
-          </select>
+          <label>التصنيفات</label>
+          <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;">
+            <input
+              type="text"
+              [(ngModel)]="categoryInput"
+              name="categoryInput"
+              placeholder="أدخل تصنيف ثم اضغط Enter"
+              (keydown.enter)="addCategoryFromInput()"
+              style="flex:1;min-width:220px;"
+            />
+
+            <button type="button" class="add-btn" (click)="addCategoryFromInput()">+ إضافة</button>
+          </div>
+
+          <!-- Chips -->
+          <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:10px;">
+            <span
+              *ngFor="let cat of categoryNames; let i = index"
+              style="display:inline-flex;align-items:center;gap:6px;background:#f1f5f9;border:1px solid #e2e8f0;padding:6px 10px;border-radius:999px;font-size:12px;"
+            >
+              {{ cat }}
+              <button
+                type="button"
+                (click)="removeCategoryAt(i)"
+                aria-label="حذف"
+                style="border:0;background:transparent;cursor:pointer;font-weight:700;"
+              >
+                ✕
+              </button>
+            </span>
+          </div>
         </div>
       </div>
 
+      <!-- ===== المهارات ===== -->
       <div class="skills-section">
         <label class="section-title">المهارات</label>
+
         <div class="skills-list">
-          <div *ngFor="let skill of skills.controls; index as i" class="skill-item" [formGroupName]="i">
-            <input type="text" formControlName="skillName" placeholder="أدخل المهارة" class="skill-input" />
+          <div
+            class="skill-item"
+            *ngFor="let ctrl of skills.controls; index as i"
+          >
+            <!-- ملاحظة: لأن skills هي FormArray<string> -->
+            <input
+              type="text"
+              [formControlName]="i"
+              placeholder="أدخل المهارة"
+              class="skill-input"
+            />
             <button type="button" class="remove-btn" (click)="removeSkill(i)">حذف</button>
           </div>
         </div>
+
         <button type="button" class="add-btn" (click)="addSkill()">+ إضافة مهارة</button>
       </div>
     </div>
 
-    <!-- أزرار -->
+    <!-- ===== أزرار ===== -->
     <div class="buttons">
-      <button type="submit" class="publish">نشر</button>
-      <button type="reset" class="cancel">إلغاء</button>
+      <button type="submit" class="publish" [disabled]="submitting">
+        {{ submitting ? '...جاري النشر' : 'نشر' }}
+      </button>
+      <button type="reset" class="cancel" [disabled]="submitting" (click)="onCancel($event)">إلغاء</button>
     </div>
   </form>
 
-   <!-- الشكل الأزرق في الزاوية اليسرى السفلية -->
-  <img src="/icons/Rectangle.svg" class="decor-shape" alt="decor shape">
+  <!-- الشكل الأزرق -->
+  <img src="/icons/Rectangle.svg" class="decor-shape" alt="decor shape" />
 </div>

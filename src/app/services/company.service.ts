@@ -2,10 +2,10 @@
 import { DOCUMENT, Inject, Injectable, inject } from '@angular/core';
 import { HttpClient, HttpParams } from '@angular/common/http';
 import { Observable, map } from 'rxjs';
-import { environment } from '../../../src/environments/environment'
-import { PagedResult , CompanyTeamMemberDto , ApiResponse ,AddCompanyUserDto ,CompanyDetailDto} from '../../../src/app/pages/company-home/company.models';
+import { environment } from '../../environments/environment'
+import { PagedResult , CompanyTeamMemberDto , ApiResponse ,AddCompanyUserDto ,CompanyDetailDto} from '../pages/company-home/company.models';
 import { Router } from '@angular/router';
-import { AuthService } from '../auth/auth.service';
+import { AuthService } from '../../../libs/data-access/auth/auth.service';
 
 @Injectable({ providedIn: 'root' })
 export class CompanyService {

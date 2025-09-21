@@ -9,7 +9,6 @@
 .add-emp {
   min-height: 100vh;              /* ارتفاع صفحة أكبر */
   padding: 40px 16px;             /* هوامش خارجية مناسبة */
-  background: #F8F8F8;
   display: grid;
   place-items: start center;
   position: relative;
@@ -21,7 +20,7 @@
   margin-inline: auto;
   background: $white-color;
   border-radius: 16px;
-  box-shadow: 0 10px 24px rgba(0,0,0,.06);
+  box-shadow: 0 1px 24px rgba(0,0,0,.06);
   padding: 80px 56px 56px;        /* زودنا البادينغ السفلي */
   min-height: 550px;              /* ارتفاع أدنى مريح */
   overflow: hidden;               /* لو في أي بكسلات زايدة تنقص */
@@ -43,7 +42,7 @@
   width: 55px;
   height: 4px;
   background-color: rgba(27, 87, 170, 1); /* اللون الأزرق */
-  margin: 8px 475px 0 auto;
+  margin: 8px 333px 0 auto;
   border-radius: 2px;
 }
 .title-icon2 {

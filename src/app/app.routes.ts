@@ -15,7 +15,10 @@ import { SearchJobComponent } from './pages/home/search-job/search-job.component
 import { LatestJobsComponent } from './pages/home/latest-jobs/latest-jobs.component';
 import { ContactUsComponent } from './pages/home/contact-us/contact-us.component';
 import { authGuard } from '../../libs/data-access/auth/auth.guard';
+
+// الغلاف
 import { CompanyDashboardComponent } from './pages/company-home/company-dashboard/company-dashdoard.component';
+// إضافة عضو (Standalone component)
 import { CompanyAddMemberComponent } from './pages/company-home/company-dashboard/add-member/company-add-member.component';
 
 export const appRoutes: Route[] = [
@@ -25,44 +28,91 @@ export const appRoutes: Route[] = [
   { path: 'user/dashboard', component: UserDashboardComponent },
   { path: 'admin/dashboard', component: AdminDashboardComponent },
 
+  
   {
     path: 'company',
     children: [
-      { canActivate: [authGuard] ,path: 'home', component: CompanyHomeComponent, title: 'Company Home' },
+      { path: 'home', canActivate: [authGuard], component: CompanyHomeComponent, title: 'Company Home' },
 
-      // الداشبورد
+      // نجمع كل شيء تحت :id
       {
+        path: ':id',
         canActivate: [authGuard],
-        path: ':id/dashboard',
-        component: CompanyDashboardComponent,
-        title: 'Company Dashboard',
+        children: [
+          // الغلاف: الداشبورد فيه الهيدر + السايدبار + <router-outlet>
+          {
+            path: 'dashboard',
+            component: CompanyDashboardComponent,
+            title: 'Company Dashboard',
+            children: [
+              // الافتراضي داخل الداشبورد -> control-panel
+              { path: '', pathMatch: 'full', redirectTo: 'control-panel' },
+
+              {
+                path: 'control-panel',
+                loadComponent: () =>
+                  import('./pages/company-home/company-dashboard/control-panel/company-control-panel.component')
+                    .then(m => m.CompanyControlPanelComponent),
+                title: 'Company Control Panel',
+              },
+
+              {
+                path: 'team',
+                loadComponent: () =>
+                  import('./pages/company-home/company-dashboard/team-list/company-team-list.component')
+                    .then(m => m.CompanyTeamListComponent),
+                title: 'Team',
+              },
+              { path: 'team/add', component: CompanyAddMemberComponent, title: 'Add Team Member' },
+
+              {
+                path: 'jobs',
+                loadComponent: () =>
+                  import('./pages/company-home/company-dashboard/jobs-list/company-jobs-list.component')
+                    .then(m => m.CompanyJobsListComponent),
+                title: 'Jobs',
+              },
+              {
+                path: 'jobs/add',
+                loadComponent: () =>
+                  import('./pages/company-home/company-dashboard/add-job/company-add-job.component')
+                    .then(m => m.CompanyAddJobComponent),
+                title: 'Add Job',
+              },
+
+              {
+                path: 'orders',
+                loadComponent: () =>
+                  import('./pages/company-home/company-dashboard/orders/company-orders.component')
+                    .then(m => m.CompanyOrdersComponent),
+                title: 'Orders',
+              },
+
+              {
+                path: 'settings',
+                loadComponent: () =>
+                  import('./pages/company-home/company-dashboard/settings/company-settings.component')
+                    .then(m => m.CompanySettingsComponent),
+                title: 'Settings',
+              },
+            ],
+          },
+
+          // البروفايل كصفحة منفصلة خارج الغلاف (لو حبيت تخليها داخل الغلاف، انقلها كابن تحت dashboard)
+          {
+            path: 'profile',
+            loadComponent: () =>
+              import('./pages/company-home/company-dashboard/company-profile/company-profile.component')
+                .then(m => m.CompanyProfileComponent),
+            title: 'Company Profile',
+          },
+
+          // /company/:id  →  /company/:id/dashboard
+          { path: '', pathMatch: 'full', redirectTo: 'dashboard' },
+        ],
       },
 
-      // صفحة إضافة موظّف
-      {
-        path: ':id/team/add',
-      canActivate: [authGuard],
-        component: CompanyAddMemberComponent,
-        title: 'Add Team Member',
-      },
-      {
-        path: ':id/jobs/add',
-        canActivate: [authGuard],
-        loadComponent: () =>
-          import(
-            './pages/company-home/company-dashboard/add-job/company-add-job.component'
-          ).then((m) => m.CompanyAddJobComponent),
-        title: 'Add Job',
-      },
-      {
-      path: ':id/profile',
-      canActivate: [authGuard],
-      loadComponent: () =>
-        import('./pages/company-home/company-dashboard/company-profile/company-profile.component')
-          .then(m => m.CompanyProfileComponent)
-    },
-
-
+      // /company → /company/home
       { path: '', redirectTo: 'home', pathMatch: 'full' },
     ],
   },
@@ -75,5 +125,6 @@ export const appRoutes: Route[] = [
   { path: 'search-job', component: SearchJobComponent },
   { path: 'latest-jobs', component: LatestJobsComponent },
   { path: 'contact-us', component: ContactUsComponent },
+
   { path: '**', redirectTo: '' },
 ];

@@ -5,7 +5,7 @@ import { CommonModule } from '@angular/common';
 import { Component, HostListener, Input, OnChanges, OnInit, SimpleChanges } from '@angular/core';
 import { JobSummaryDto } from 'libs/models/latest-jobs.model';
 import { JobSearchDto } from 'libs/models/search-jobs.model';
-import { JobsService } from 'libs/data-access/services/latest-jobs.service';
+import { JobsService } from 'src/app/services/latest-jobs.service';
 import { RouterModule } from '@angular/router';
 
 @Component({

@@ -1,0 +1,144 @@
+<!-- ===== Summary / Stats ===== -->
+<section class="sumSection" dir="rtl" aria-label="احصائيات سريعة">
+  <div class="sumSection__top">
+    <div class="sumSection__actions">
+      <button class="sumBtn sumBtn--primary" [routerLink]="['../team','add']">
+        <img class="sumBtn__badge" alt="" src="/icons/add.svg" />
+        إضافة موظف
+      </button>
+
+      <button class="sumBtn sumBtn--ghost" [routerLink]="['../jobs','add']">
+        <img class="sumBtn__badge" alt="" src="/icons/add.svg" />
+        نشر وظيفة
+      </button>
+    </div>
+
+    <div class="sumSection__filters">
+      <button class="sumDateBtn" type="button" aria-haspopup="listbox">
+        <span class="sumDateBtn__text">Jan 01 - Jan 28</span>
+        <img class="sumDateBtn__chev" src="/icons/arrow-down.svg" alt="" />
+      </button>
+    </div>
+  </div>
+
+  <div class="sumGrid">
+    <!-- أمثلة كروت -->
+    <article class="sumCard">
+      <div class="sumCard__icon sumCard__icon--pink">
+        <img src="/icons/invoice.svg" alt="" />
+      </div>
+      <div class="sumCard__body">
+        <div class="sumCard__title">الفواتير المتأخرة</div>
+        <div class="sumCard__value">+10000$</div>
+        <div class="sumCard__meta">200 فاتورة</div>
+      </div>
+    </article>
+
+    <article class="sumCard">
+      <div class="sumCard__icon sumCard__icon--gold">
+        <img src="/icons/invoice.svg" alt="" />
+      </div>
+      <div class="sumCard__body">
+        <div class="sumCard__title">غير المدفوعة</div>
+        <div class="sumCard__value">+10000$</div>
+        <div class="sumCard__meta">200 فاتورة</div>
+      </div>
+    </article>
+
+    <article class="sumCard">
+      <div class="sumCard__icon sumCard__icon--mint">
+        <img src="/icons/invoice.svg" alt="" />
+      </div>
+      <div class="sumCard__body">
+        <div class="sumCard__title">الفواتير المدفوعة</div>
+        <div class="sumCard__value">+10000$</div>
+        <div class="sumCard__meta">200 فاتورة</div>
+      </div>
+    </article>
+
+    <!-- ربط عدد الموظفين -->
+    <article class="sumCard">
+      <div class="sumCard__icon sumCard__icon--sky">
+        <img src="/icons/employees.svg" alt="" />
+      </div>
+      <div class="sumCard__body">
+        <div class="sumCard__title">عدد الموظفين</div>
+        <div class="sumCard__value">+{{ employeesCount() }}</div>
+        <div class="sumCard__meta">موظف</div>
+      </div>
+    </article>
+  </div>
+</section>
+
+<!-- ===== Employees Table ===== -->
+<section class="empTableSection" dir="rtl" aria-label="سجلّ الموظفين">
+  <div class="empCard">
+    <div *ngIf="loading()" class="empTable__loading">جارٍ التحميل…</div>
+    <div *ngIf="!loading() && errorMsg()" class="empTable__error">
+      {{ errorMsg() }}
+    </div>
+
+    <div class="empTable__scroll" *ngIf="!loading()">
+      <table class="empTable" role="table">
+        <thead>
+          <tr>
+            <th scope="col">الحساب</th>
+            <th scope="col">الاسم</th>
+            <th scope="col">الصلاحية</th>
+            <th scope="col" class="empTable__colActions">الإجراءات</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr *ngFor="let m of teamItems(); trackBy: trackByCompanyUserId">
+            <td data-label="الحساب">
+              <div class="empAcc">
+                <a class="empAcc__avatarLink">
+                  <img class="empAcc__avatar" [src]="companyLogo()" [alt]="companyName()" />
+                </a>
+                <div class="empAcc__info">
+                  <div class="empAcc__name">{{ m.fullName }}</div>
+                  <div class="empAcc__mail">{{ m.email }}</div>
+                </div>
+              </div>
+            </td>
+            <td data-label="الاسم">{{ m.fullName }}</td>
+            <td data-label="الوظيفة">{{ m.roleName }}</td>
+            <td data-label="الإجراءات" class="empActions" (click)="$event.stopPropagation()">
+              <ng-container *ngIf="isOwnerRow(m); else nonOwnerActions">
+                <button class="empBtn empBtn--info" type="button">تفاصيل</button>
+              </ng-container>
+
+              <ng-template #nonOwnerActions>
+                <button class="empBtn empBtn--success" *ngIf="canEdit(m)" type="button">تعديل</button>
+                <button class="empBtn empBtn--danger" *ngIf="canRemove(m)" type="button" (click)="onDeleteMember(m)">حذف</button>
+                <button class="empBtn empBtn--info" type="button">تفاصيل</button>
+              </ng-template>
+            </td>
+          </tr>
+
+          <tr *ngIf="teamItems().length === 0">
+            <td colspan="4" class="empTable__empty">لا يوجد موظفون حاليًا.</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <!-- Pager -->
+    <nav class="empPager" role="navigation" aria-label="ترقيم الصفحات" *ngIf="pages().length > 1">
+      <button class="empPager__page empPager__page--nav" aria-label="السابق" (click)="prevPage()">
+        <img src="/icons/arrow-right.svg" alt="" />
+      </button>
+
+      <button class="empPager__page"
+              *ngFor="let p of pages()"
+              [class.empPager__page--current]="p === pageIndex()"
+              (click)="goToPage(p)">
+        {{ p }}
+      </button>
+
+      <button class="empPager__page empPager__page--nav" aria-label="التالي" (click)="nextPage()">
+        <img style="width: 5px" src="/icons/arrow-left.svg" alt="" />
+      </button>
+    </nav>
+  </div>
+</section>

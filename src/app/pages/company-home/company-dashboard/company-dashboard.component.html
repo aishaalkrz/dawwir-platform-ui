@@ -1,5 +1,6 @@
 <!-- ===== Header ===== -->
 <header class="dashHeader" role="banner">
+  <!-- نفس كود الهيدر الحالي تماما -->
   <div class="dashHeader__right">
     <button class="dashHeader__accountBtn" type="button" aria-haspopup="menu">
       <img src="/icons/arrow-down.svg" alt="" class="dashHeader__arrow" />
@@ -37,266 +38,88 @@
       <img src="/icons/arrow-right.svg" alt="" />
     </button>
 
-    <!-- السكة (compact) -->
-<div
-  class="dashSide__rail"
-  [attr.hidden]="state() === 'expanded' ? true : null"
->
-  <a class="dashSide__avatarLink" [routerLink]="['/company', companyId(), 'profile']">
-    <img class="dashSide__avatar" src="/icons/user.svg" alt="" />
-  </a>
-
-  <nav class="dashSide__railMenu" aria-label="اختصارات">
-    <a class="dashSide__railItem dashSide__railItem--active"><img src="/icons/control-g.svg" alt=""/></a>
-    <a class="dashSide__railItem"><img src="/icons/employee.svg" alt=""/></a>
-    <a class="dashSide__railItem"><img src="/icons/task.svg" alt=""/></a>
-    <a class="dashSide__railItem"><img src="/icons/invoice.svg" alt=""/></a>
-    <a class="dashSide__railItem"><img src="/icons/setting.svg" alt=""/></a>
-  </nav>
-</div>
-
-
     <!-- البطاقة (expanded) -->
-    <section
-      class="dashSide__card"
-      [attr.hidden]="state() === 'compact' ? true : null"
-    >
+    <section class="dashSide__card" [attr.hidden]="state() === 'compact' ? true : null">
       <header class="dashSide__profile">
         <div class="dashSide__profileInfo">
           <strong class="dashSide__name">{{ companyName() }}</strong>
           <span class="dashSide__email">{{ companyEmail() }}</span>
         </div>
         <a class="dashSide__avatarLink" [routerLink]="['/company', companyId(), 'profile']">
-    <img class="dashSide__avatar" [src]="companyLogo()" [alt]="companyName()" />
-  </a>
+          <img class="dashSide__avatar" [src]="companyLogo()" [alt]="companyName()" />
+        </a>
       </header>
 
       <img class="dashSide__divider" src="/icons/Divider.svg" alt="" />
 
       <nav class="dashSide__menu" aria-label="روابط لوحة التحكم">
-        <a
-          class="dashSide__menuItem dashSide__menuItem--active"
-          aria-current="page"
-        >
+        <!-- روابط نسبية داخل الداشبورد -->
+        <a class="dashSide__menuItem"
+           routerLink="control-panel"
+           routerLinkActive="dashSide__menuItem--active"
+           [routerLinkActiveOptions]="{ exact: true }">
           <img class="dashSide__ico" src="/icons/control-g.svg" alt="" />
           لوحة التحكم
         </a>
+
         <a class="dashSide__menuItem"
-          ><img class="dashSide__ico" src="/icons/employee.svg" alt="" />
-          الموظفون</a
-        >
+           routerLink="team"
+           routerLinkActive="dashSide__menuItem--active">
+          <img class="dashSide__ico" src="/icons/employee.svg" alt="" />
+          الموظفون
+        </a>
+
         <a class="dashSide__menuItem"
-          ><img class="dashSide__ico" src="/icons/task.svg" alt="" /> قائمة
-          الوظائف</a
-        >
+           routerLink="jobs"
+           routerLinkActive="dashSide__menuItem--active">
+          <img class="dashSide__ico" src="/icons/task.svg" alt="" />
+          قائمة الوظائف
+        </a>
+
         <a class="dashSide__menuItem"
-          ><img class="dashSide__ico" src="/icons/invoice.svg" alt="" />
-          الفواتير</a
-        >
+           routerLink="orders"
+           routerLinkActive="dashSide__menuItem--active">
+          <img class="dashSide__ico" src="/icons/invoice.svg" alt="" />
+          الطلبات
+        </a>
+
         <a class="dashSide__menuItem"
-          ><img class="dashSide__ico" src="/icons/setting.svg" alt="" />
-          الإعدادات</a
-        >
+           routerLink="settings"
+           routerLinkActive="dashSide__menuItem--active">
+          <img class="dashSide__ico" src="/icons/setting.svg" alt="" />
+          الإعدادات
+        </a>
       </nav>
     </section>
+
+    <!-- السكة (compact) -->
+    <div class="dashSide__rail" [attr.hidden]="state() === 'expanded' ? true : null">
+      <a class="dashSide__avatarLink" [routerLink]="['/company', companyId(), 'profile']">
+        <img class="dashSide__avatar" src="/icons/user.svg" alt="" />
+      </a>
+
+      <nav class="dashSide__railMenu" aria-label="اختصارات">
+        <a class="dashSide__railItem" routerLink="control-panel" routerLinkActive="dashSide__railItem--active">
+          <img src="/icons/control-g.svg" alt="" />
+        </a>
+        <a class="dashSide__railItem" routerLink="team" routerLinkActive="dashSide__railItem--active">
+          <img src="/icons/employee.svg" alt="" />
+        </a>
+        <a class="dashSide__railItem" routerLink="jobs" routerLinkActive="dashSide__railItem--active">
+          <img src="/icons/task.svg" alt="" />
+        </a>
+        <a class="dashSide__railItem" routerLink="orders" routerLinkActive="dashSide__railItem--active">
+          <img src="/icons/invoice.svg" alt="" />
+        </a>
+        <a class="dashSide__railItem" routerLink="settings" routerLinkActive="dashSide__railItem--active">
+          <img src="/icons/setting.svg" alt="" />
+        </a>
+      </nav>
+    </div>
   </aside>
 
-  <!-- ===== Main Content ===== -->
+  <!-- ===== Main Content — مكان تبديل الشاشات ===== -->
   <main class="dashMain">
-    <!-- ===== Summary / Stats ===== -->
-    <section class="sumSection" dir="rtl" aria-label="احصائيات سريعة">
-      <div class="sumSection__top">
-        <div class="sumSection__actions">
-          <button
-            class="sumBtn sumBtn--primary"
-            [routerLink]="['/company', companyId(), 'team', 'add']"
-          >
-            <img class="sumBtn__badge" alt="" src="/icons/add.svg" />
-            إضافة موظف
-          </button>
-
-          <button
-            class="sumBtn sumBtn--ghost"
-            [routerLink]="['/company', companyId(), 'jobs', 'add']"
-          >
-            <img class="sumBtn__badge" alt="" src="/icons/add.svg" />
-            إضافة وظيفة
-          </button>
-        </div>
-
-        <div class="sumSection__filters">
-          <button class="sumDateBtn" type="button" aria-haspopup="listbox">
-            <span class="sumDateBtn__text">Jan 01 - Jan 28</span>
-            <img class="sumDateBtn__chev" src="/icons/arrow-down.svg" alt="" />
-          </button>
-        </div>
-      </div>
-
-      <div class="sumGrid">
-        <article class="sumCard">
-          <div class="sumCard__icon sumCard__icon--pink">
-            <img src="/icons/invoice.svg" alt="" />
-          </div>
-          <div class="sumCard__body">
-            <div class="sumCard__title">الفواتير المتأخرة</div>
-            <div class="sumCard__value">+10000$</div>
-            <div class="sumCard__meta">200 فاتورة</div>
-          </div>
-        </article>
-
-        <article class="sumCard">
-          <div class="sumCard__icon sumCard__icon--gold">
-            <img src="/icons/invoice.svg" alt="" />
-          </div>
-          <div class="sumCard__body">
-            <div class="sumCard__title">غير المدفوعة</div>
-            <div class="sumCard__value">+10000$</div>
-            <div class="sumCard__meta">200 فاتورة</div>
-          </div>
-        </article>
-
-        <article class="sumCard">
-          <div class="sumCard__icon sumCard__icon--mint">
-            <img src="/icons/invoice.svg" alt="" />
-          </div>
-          <div class="sumCard__body">
-            <div class="sumCard__title">الفواتير المدفوعة</div>
-            <div class="sumCard__value">+10000$</div>
-            <div class="sumCard__meta">200 فاتورة</div>
-          </div>
-        </article>
-
-        <!-- ربط عدد الموظفين -->
-        <article class="sumCard">
-          <div class="sumCard__icon sumCard__icon--sky">
-            <img src="/icons/employees.svg" alt="" />
-          </div>
-          <div class="sumCard__body">
-            <div class="sumCard__title">عدد الموظفين</div>
-            <div class="sumCard__value">+{{ employeesCount() }}</div>
-            <div class="sumCard__meta">موظف</div>
-          </div>
-        </article>
-      </div>
-    </section>
-
-    <!-- ===== Employees Table ===== -->
-    <section class="empTableSection" dir="rtl" aria-label="سجلّ الموظفين">
-      <div class="empCard">
-        <!-- حالة التحميل / الخطأ -->
-        <div *ngIf="loading()" class="empTable__loading">جارٍ التحميل…</div>
-        <div *ngIf="!loading() && errorMsg()" class="empTable__error">
-          {{ errorMsg() }}
-        </div>
-
-        <div class="empTable__scroll" *ngIf="!loading()">
-          <table class="empTable" role="table">
-            <thead>
-              <tr>
-                <th scope="col">الحساب</th>
-                <th scope="col">الاسم</th>
-                <th scope="col">الصلاحية</th>
-                <th scope="col" class="empTable__colActions">الإجراءات</th>
-              </tr>
-            </thead>
-            <tbody>
-              <tr *ngFor="let m of teamItems(); trackBy: trackByCompanyUserId">
-                <td data-label="الحساب">
-                  <div class="empAcc">
-                   <a class="empAcc__avatarLink" >
-      <img class="empAcc__avatar" [src]="companyLogo()" [alt]="companyName()" />
-    </a>
-                    <div class="empAcc__info">
-                      <div class="empAcc__name">{{ m.fullName }}</div>
-                      <div class="empAcc__mail">{{ m.email }}</div>
-                    </div>
-                  </div>
-                </td>
-                <td data-label="الاسم">{{ m.fullName }}</td>
-                <td data-label="الوظيفة">{{ m.roleName }}</td>
-                <td
-                  data-label="الإجراءات"
-                  class="empActions"
-                  (click)="$event.stopPropagation()"
-                >
-                  <!-- سطر المالك: تفاصيل فقط -->
-                  <ng-container *ngIf="isOwnerRow(m); else nonOwnerActions">
-                    <button class="empBtn empBtn--info" type="button">
-                      تفاصيل
-                    </button>
-                  </ng-container>
-
-                  <!-- باقي الأعضاء -->
-                  <ng-template #nonOwnerActions>
-  
-
-                    <button
-                      class="empBtn empBtn--success"
-                      *ngIf="canEdit(m)"
-                      type="button"
-                    >
-                      تعديل
-                    </button>
-
-                    <button
-                      class="empBtn empBtn--danger"
-                      *ngIf="canRemove(m)"
-                      type="button"
-                      (click)="onDeleteMember(m)"
-                    >
-                      حذف
-                    </button>
-
-                    <button class="empBtn empBtn--info" type="button">
-                      تفاصيل
-                    </button>
-                  </ng-template>
-                </td>
-              </tr>
-
-              <!-- لا توجد بيانات -->
-              <tr *ngIf="teamItems().length === 0">
-                <td colspan="4" class="empTable__empty">
-                  لا يوجد موظفون حاليًا.
-                </td>
-              </tr>
-            </tbody>
-          </table>
-        </div>
-
-        <!-- الترقيم -->
-        <nav
-          class="empPager"
-          role="navigation"
-          aria-label="ترقيم الصفحات"
-          *ngIf="pages().length > 1"
-        >
-          <button
-            class="empPager__page empPager__page--nav"
-            aria-label="السابق"
-            (click)="prevPage()"
-          >
-            <img src="/icons/arrow-right.svg" alt="" />
-          </button>
-
-          <button
-            class="empPager__page"
-            *ngFor="let p of pages()"
-            [class.empPager__page--current]="p === pageIndex()"
-            (click)="goToPage(p)"
-          >
-            {{ p }}
-          </button>
-
-          <button
-            class="empPager__page empPager__page--nav"
-            aria-label="التالي"
-            (click)="nextPage()"
-          >
-            <img style="width: 5px" src="/icons/arrow-left.svg" alt="" />
-          </button>
-        </nav>
-      </div>
-    </section>
+    <router-outlet></router-outlet>
   </main>
 </div>
