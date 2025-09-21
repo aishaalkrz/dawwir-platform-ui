@@ -24,11 +24,12 @@ export class JobCategoryApiService {
     );
   }
 
-  ensure(names: string[]): Observable<NamedId[]> {
-    const url = `${this.base}/ensure`;
-    const body: EnsureNamesRequest = { names };
-    return this.http.post<{ data: { categoryId: number; categoryName: string }[] }>(url, body).pipe(
-      map(r => (r?.data ?? []).map(c => ({ id: c.categoryId, name: c.categoryName })))
-    );
-  }
+ensure(names: string[]): Observable<NamedId[]> {
+  return this.http.post<any>(`${this.base}/ensure`, { names }).pipe(
+    map(r => (r?.data ?? r ?? []).map((c: any) => ({
+      id: c.categoryId ?? c.id,
+      name: c.categoryName ?? c.name
+    })))
+  );
+}
 }

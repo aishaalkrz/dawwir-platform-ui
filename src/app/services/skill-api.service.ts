@@ -18,12 +18,12 @@ export class SkillApiService {
     );
   }
 
-  // يضمن وجود المهارات (ينشئ غير الموجود) ويعيد IDs
-  ensure(names: string[]): Observable<NamedId[]> {
-    const url = `${this.base}/ensure`;
-    const body: EnsureNamesRequest = { names };
-    return this.http.post<{ data: { skillId: number; skillName: string }[] }>(url, body).pipe(
-      map(res => (res?.data ?? []).map(s => ({ id: s.skillId, name: s.skillName })))
-    );
-  }
+ensure(names: string[]): Observable<NamedId[]> {
+  return this.http.post<any>(`${this.base}/ensure`, { names }).pipe(
+    map(r => (r?.data ?? r ?? []).map((s: any) => ({
+      id: s.skillId ?? s.id,
+      name: s.skillName ?? s.name
+    })))
+  );
+}
 }

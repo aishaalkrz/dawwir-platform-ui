@@ -1,3 +1,5 @@
+@use '../../../../../variables.scss' as *;
+
 .job-form-container {
   position: relative; /* حتى الشكل الأزرق يتموضع داخله */
   max-width: 900px;
@@ -13,7 +15,7 @@
 .title {
   text-align: center;
   margin-bottom: 20px;
-  color: #0d1b4c;
+  color: $black-color;
   font-size: 24px;
   font-weight: bold;
   position: relative;
@@ -163,7 +165,7 @@ textarea {
   font-family: inherit;
 }
 .job-description:focus {
-  border-color: #1e40af;
+  border-color: $black-color;
   box-shadow: 0 0 5px rgba(30,64,175,0.2);
 }
 
@@ -177,14 +179,11 @@ textarea {
   display: flex;
   align-items: center;
   gap: 10px;
-  background-color: #f9f9f9;
-  padding: 10px 12px;
+
   border-radius: 8px;
-  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
   transition: box-shadow 0.3s ease, transform 0.2s ease;
 }
 .skill-item:hover {
-  box-shadow: 0 2px 8px rgba(0,0,0,0.15);
   transform: translateY(-2px);
 }
 .skill-input {
