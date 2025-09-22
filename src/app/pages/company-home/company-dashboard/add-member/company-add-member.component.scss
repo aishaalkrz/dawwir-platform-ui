@@ -24,34 +24,44 @@
   min-height: 550px;              /* ارتفاع أدنى مريح */
   overflow: hidden;               /* لو في أي بكسلات زايدة تنقص */
 }
+/* العنوان في المنتصف والخطوط تحته ثابتة */
+.title{
+  text-align:center;
+  margin-bottom:20px;
+  color:#0d1b4c;
+  font-size:24px;
+  font-weight:bold;
 
-/* ====== العنوان ====== */
-.title {
-  text-align: center;
-  margin-bottom: 20px;
-  color: #0d1b4c;
-  font-size: 24px;
-  font-weight: bold;
-  position: relative;
+  display:grid;
+  justify-items:center;
+  row-gap:8px;
+}
 
+.title-icon{
+  display:inline-flex;
+  flex-direction:row;
+  gap:6px;     
+  margin-left: 60px;   
 }
-/* أيقونة أو خط تحت العنوان */
-.title-icon {
-  display: block;
-  width: 55px;
-  height: 4px;
-  background-color: rgba(27, 87, 170, 1); /* اللون الأزرق */
-  margin: 8px 333px 0 auto;
-  border-radius: 2px;
+
+
+.title-icon::before{
+  content:"";
+  display:block;
+  width:55px;
+  height:4px;
+  background-color: rgba(27,87,170,1); /* أو استعمل $primary-color */
+  border-radius:2px;
 }
-.title-icon2 {
-  display: block;
-  width: 15px;
-  height: 4px;
-  background-color: rgba(27, 87, 170, 1); /* اللون الأزرق */
-  margin: 8px 60px 0 auto;
-  border-radius: 2px;
+
+/* الخط الصغير */
+.title-icon2{
+  width:15px;
+  height:4px;
+  background-color: rgba(27,87,170,1); /* أو $primary-color */
+  border-radius:2px;
 }
+
 
 /* ====== نموذج بعمود واحد ====== */
 .form { display: grid; row-gap: 40px; }

@@ -34,12 +34,10 @@ export const appRoutes: Route[] = [
     children: [
       { path: 'home', canActivate: [authGuard], component: CompanyHomeComponent, title: 'Company Home' },
 
-      // نجمع كل شيء تحت :id
       {
         path: ':id',
         canActivate: [authGuard],
         children: [
-          // الغلاف: الداشبورد فيه الهيدر + السايدبار + <router-outlet>
           {
             path: 'dashboard',
             component: CompanyDashboardComponent,
@@ -95,16 +93,14 @@ export const appRoutes: Route[] = [
                     .then(m => m.CompanySettingsComponent),
                 title: 'Settings',
               },
+                  {
+                path: 'profile',
+                loadComponent: () =>
+                  import('./pages/company-home/company-dashboard/company-profile/company-profile.component')
+                    .then(m => m.CompanyProfileComponent),
+                title: 'Company Profile',
+              },
             ],
-          },
-
-          // البروفايل كصفحة منفصلة خارج الغلاف (لو حبيت تخليها داخل الغلاف، انقلها كابن تحت dashboard)
-          {
-            path: 'profile',
-            loadComponent: () =>
-              import('./pages/company-home/company-dashboard/company-profile/company-profile.component')
-                .then(m => m.CompanyProfileComponent),
-            title: 'Company Profile',
           },
 
           // /company/:id  →  /company/:id/dashboard

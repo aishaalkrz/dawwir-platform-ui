@@ -2,12 +2,12 @@
 <section class="sumSection" dir="rtl" aria-label="احصائيات سريعة">
   <div class="sumSection__top">
     <div class="sumSection__actions">
-      <button class="sumBtn sumBtn--primary" [routerLink]="['../team','add']">
+      <button class="sumBtn sumBtn--primary" [routerLink]="['../team', 'add']">
         <img class="sumBtn__badge" alt="" src="/icons/add.svg" />
         إضافة موظف
       </button>
 
-      <button class="sumBtn sumBtn--ghost" [routerLink]="['../jobs','add']">
+      <button class="sumBtn sumBtn--ghost" [routerLink]="['../jobs', 'add']">
         <img class="sumBtn__badge" alt="" src="/icons/add.svg" />
         نشر وظيفة
       </button>
@@ -93,7 +93,11 @@
             <td data-label="الحساب">
               <div class="empAcc">
                 <a class="empAcc__avatarLink">
-                  <img class="empAcc__avatar" [src]="companyLogo()" [alt]="companyName()" />
+                  <img
+                    class="empAcc__avatar"
+                    [src]="companyLogo()"
+                    [alt]="companyName()"
+                  />
                 </a>
                 <div class="empAcc__info">
                   <div class="empAcc__name">{{ m.fullName }}</div>
@@ -102,16 +106,39 @@
               </div>
             </td>
             <td data-label="الاسم">{{ m.fullName }}</td>
-            <td data-label="الوظيفة">{{ m.roleName }}</td>
-            <td data-label="الإجراءات" class="empActions" (click)="$event.stopPropagation()">
+            <td data-label="الصلاحية">{{ toArRole(m.roleName) }}</td>
+
+            <td
+              data-label="الإجراءات"
+              class="empActions"
+              (click)="$event.stopPropagation()"
+            >
               <ng-container *ngIf="isOwnerRow(m); else nonOwnerActions">
-                <button class="empBtn empBtn--info" type="button">تفاصيل</button>
+                <button class="empBtn empBtn--info" type="button">
+                  تفاصيل
+                </button>
               </ng-container>
 
               <ng-template #nonOwnerActions>
-                <button class="empBtn empBtn--success" *ngIf="canEdit(m)" type="button">تعديل</button>
-                <button class="empBtn empBtn--danger" *ngIf="canRemove(m)" type="button" (click)="onDeleteMember(m)">حذف</button>
-                <button class="empBtn empBtn--info" type="button">تفاصيل</button>
+                <button
+                  class="empBtn empBtn--success"
+                  *ngIf="canEdit(m)"
+                  type="button"
+                >
+                  تعديل
+                </button>
+                <button
+                  class="empBtn empBtn--danger"
+                  *ngIf="canRemove(m)"
+                  type="button"
+                  (click)="onDeleteMember(m)"
+                  [disabled]="deletingId() === m.companyUserId || !canRemove(m)"
+                >
+                  حذف
+                </button>
+                <button class="empBtn empBtn--info" type="button">
+                  تفاصيل
+                </button>
               </ng-template>
             </td>
           </tr>
@@ -124,19 +151,34 @@
     </div>
 
     <!-- Pager -->
-    <nav class="empPager" role="navigation" aria-label="ترقيم الصفحات" *ngIf="pages().length > 1">
-      <button class="empPager__page empPager__page--nav" aria-label="السابق" (click)="prevPage()">
+    <nav
+      class="empPager"
+      role="navigation"
+      aria-label="ترقيم الصفحات"
+      *ngIf="pages().length > 1"
+    >
+      <button
+        class="empPager__page empPager__page--nav"
+        aria-label="السابق"
+        (click)="prevPage()"
+      >
         <img src="/icons/arrow-right.svg" alt="" />
       </button>
 
-      <button class="empPager__page"
-              *ngFor="let p of pages()"
-              [class.empPager__page--current]="p === pageIndex()"
-              (click)="goToPage(p)">
+      <button
+        class="empPager__page"
+        *ngFor="let p of pages()"
+        [class.empPager__page--current]="p === pageIndex()"
+        (click)="goToPage(p)"
+      >
         {{ p }}
       </button>
 
-      <button class="empPager__page empPager__page--nav" aria-label="التالي" (click)="nextPage()">
+      <button
+        class="empPager__page empPager__page--nav"
+        aria-label="التالي"
+        (click)="nextPage()"
+      >
         <img style="width: 5px" src="/icons/arrow-left.svg" alt="" />
       </button>
     </nav>
