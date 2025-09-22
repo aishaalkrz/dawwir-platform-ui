@@ -4,6 +4,7 @@ import { ActivatedRoute, RouterLink } from '@angular/router';
 import { CompanyService } from '../../../../services/company.service';
 import { AuthService } from 'libs/data-access/auth/auth.service';
 import { CompanyDetailDto, CompanyTeamMemberDto, PagedResult } from '../../company.models';
+import { NotificationService } from 'libs/shared/ui/notification/notification.service';
 
 @Component({
   selector: 'app-company-control-panel',
@@ -16,6 +17,7 @@ export class CompanyControlPanelComponent {
   private route = inject(ActivatedRoute);
   private companyService = inject(CompanyService);
   private auth = inject(AuthService);
+  private notify = inject(NotificationService);
 
   // Context
   companyId = signal<number>(0);
@@ -49,7 +51,24 @@ export class CompanyControlPanelComponent {
     return Array.from({ length: count }, (_, i) => i + 1);
   });
 
+
+    private readonly roleNameArMap: Record<string, string> = {
+    Owner: 'مالك',
+    HR: 'الموارد البشرية',
+    Recruiter: 'مسؤول التوظيف',
+    Employee: 'موظّف',
+    Manager: 'مدير',
+  };
+
+  toArRole = (en?: string | null) => {
+    const key = (en ?? '').trim();
+    return this.roleNameArMap[key] ?? key;
+  };
+
   currentUserId = computed(() => this.auth.getUserId());
+
+  // حالة حذف صف معيّن
+  deletingId = signal<number | null>(null);
 
   ngOnInit(): void {
     const id = Number(this.route.parent?.snapshot.paramMap.get('id') ?? 0);
@@ -86,15 +105,27 @@ export class CompanyControlPanelComponent {
       )
       .subscribe({
         next: res => { this.teamPaged.set(res); this.loading.set(false); },
-        error: () => { this.errorMsg.set('تعذر تحميل البيانات'); this.loading.set(false); },
+        error: () => {this.loading.set(false); },
       });
   }
 
   // Actions
-  onDeleteMember(m: CompanyTeamMemberDto) {
+  async onDeleteMember(m: CompanyTeamMemberDto) {
+    const ok = await this.notify.confirm('هل تريد حذف هذا العضو من الشركة؟', 'تأكيد الحذف');
+    if (!ok) return;
+
+    this.deletingId.set(m.companyUserId);
     this.companyService.removeCompanyMember(this.companyId(), m.companyUserId).subscribe({
-      next: () => this.loadTeam(),
-      error: () => this.errorMsg.set('تعذر حذف العضو'),
+      next: () => {
+        this.deletingId.set(null);
+        this.notify.success('تم حذف العضو بنجاح.');
+        this.loadCards();
+        this.loadTeam();
+      },
+      error: () => {
+        this.deletingId.set(null);
+        this.notify.error('تعذر حذف العضو.');
+      },
     });
   }
 

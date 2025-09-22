@@ -1,4 +1,3 @@
-// src/app/pages/company-home/company-dashboard/add-member/company-add-member.component.ts
 import { Component, inject, signal } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { ReactiveFormsModule, FormBuilder, Validators } from '@angular/forms';
@@ -8,12 +7,13 @@ import { AddCompanyUserDto } from '../../company.models';
 import { finalize } from 'rxjs';
 import { NotificationService } from 'libs/shared/ui/notification/notification.service';
 
-// helper: يلتقط :id من أي مستوى أب
 function getParamDeep(route: ActivatedRoute, key: string): string | null {
   let r: ActivatedRoute | null = route;
   while (r) { const v = r.snapshot.paramMap.get(key); if (v) return v; r = r.parent; }
   return null;
 }
+
+type RoleOption = { id: number; nameEn: string; nameAr: string };
 
 @Component({
   selector: 'app-company-add-member',
@@ -29,26 +29,62 @@ export class CompanyAddMemberComponent {
   private companyService = inject(CompanyService);
   private notify = inject(NotificationService);
 
-  // ✅ Signals لعرض الرسائل في القالب
   loading = signal(false);
   errorMsg = signal<string | null>(null);
   successMsg = signal<string | null>(null);
 
-  // ✅ خذ :id من الآباء (لأن المسار: /company/:id/dashboard/team/add)
+  rolesError = signal<string | null>(null);   // خطأ تحميل الأدوار
+  companyRoles = signal<RoleOption[]>([]);
+
   companyId = signal<number>(Number(getParamDeep(this.route, 'id') ?? 0));
 
-  // الفورم
   form = this.fb.group({
     email: ['', [Validators.required, Validators.email]],
     roleId: [null as number | null, [Validators.required, Validators.min(1)]],
   });
 
-  // أدوار شركة (تأكد IDs متوافقة مع الـBackend)
-  companyRoles = [
-    { id: 5, name: 'HR' },
-    { id: 6, name: 'Recruiter' },
-    { id: 7, name: 'Employee' },
-  ];
+  // ترجمة أسماء الأدوار (عرض فقط)
+  private roleNameArMap: Record<string, string> = {
+    HR: 'الموارد البشرية',
+    Recruiter: 'مسؤول التوظيف',
+    Employee: 'موظّف',
+    Manager: 'مدير',
+  };
+  private toArabicRoleName = (en: string) => this.roleNameArMap[en] ?? en;
+
+  ngOnInit(): void { this.loadRoles(); }
+
+  private loadRoles(): void {
+    if (!this.companyId()) {
+      this.rolesError.set('لم يتم تحديد الشركة.');
+      return;
+    }
+
+    this.loading.set(true);
+    this.rolesError.set(null);
+    this.companyService.getCompanyRoles(this.companyId())
+      .pipe(finalize(() => this.loading.set(false)))
+      .subscribe({
+        next: (list: { id: number; name: string }[]) => {
+          const mapped = (list ?? []).map(r => ({
+            id: r.id,
+            nameEn: r.name,
+            nameAr: this.toArabicRoleName(r.name),
+          }));
+          this.companyRoles.set(mapped);
+
+          if (mapped.length === 0) {
+            this.rolesError.set('لا توجد أدوار متاحة لهذه الشركة.');
+          }
+        },
+        error: () => {
+          this.rolesError.set('تعذر تحميل الأدوار. حاول مجددًا.');
+          this.companyRoles.set([]);
+        }
+      });
+  }
+
+  trackByRoleId = (_: number, r: RoleOption) => r.id;
 
   private goBackToControlPanel(): void {
     this.router.navigate(
@@ -59,9 +95,16 @@ export class CompanyAddMemberComponent {
 
   submit(): void {
     if (this.form.invalid) { this.form.markAllAsTouched(); return; }
+
+    // لا تسمح بالإرسال إذا لم تُحمّل الأدوار أو فشل الجلب
+    if (this.companyRoles().length === 0) {
+      this.notify.error('لا يمكن الإضافة قبل تحميل الأدوار.');
+      return;
+    }
+
     if (!this.companyId()) {
-      this.errorMsg.set('لم يتم تحديد الشركة (id=0). تأكد من المسار.');
-      this.notify?.error?.('لم يتم تحديد الشركة.');
+      this.errorMsg.set('لم يتم تحديد الشركة.');
+      this.notify.error('لم يتم تحديد الشركة.');
       return;
     }
 
@@ -79,22 +122,16 @@ export class CompanyAddMemberComponent {
       .subscribe({
         next: () => {
           this.successMsg.set('تمت إضافة العضو بنجاح.');
-          this.notify?.success?.('تمت إضافة العضو بنجاح.');
-          // ارجع إلى لوحة التحكم داخل الداشبورد
+          this.notify.success('تمت إضافة العضو بنجاح.');
           this.goBackToControlPanel();
         },
         error: (err) => {
-          const msg =
-            err?.error?.message ||
-            err?.error?.errors?.[0] ||
-            'تعذّر إضافة العضو.';
+          const msg = err?.error?.message || err?.error?.errors?.[0] || 'تعذّر إضافة العضو.';
           this.errorMsg.set(msg);
-          this.notify?.error?.(msg);
+          this.notify.error(msg);
         }
       });
   }
 
-  cancel(): void {
-    this.goBackToControlPanel();
-  }
+  cancel(): void { this.goBackToControlPanel(); }
 }

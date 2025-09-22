@@ -45,7 +45,7 @@
           <strong class="dashSide__name">{{ companyName() }}</strong>
           <span class="dashSide__email">{{ companyEmail() }}</span>
         </div>
-        <a class="dashSide__avatarLink" [routerLink]="['/company', companyId(), 'profile']">
+        <a class="dashSide__avatarLink" routerLink="profile">
           <img class="dashSide__avatar" [src]="companyLogo()" [alt]="companyName()" />
         </a>
       </header>
