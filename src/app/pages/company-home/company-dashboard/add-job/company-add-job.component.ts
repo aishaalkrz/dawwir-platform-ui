@@ -252,4 +252,27 @@ export class CompanyAddJobComponent implements OnInit {
     event?.preventDefault();
     this.navigateToControlPanel();
   }
+
+  // --- ضعها داخل CompanyAddJobComponent ---
+setSelect(ctrlName: string, value: string) {
+  const ctrl = this.jobForm.get(ctrlName);
+  if (!ctrl) return;
+  ctrl.setValue(value);
+  ctrl.markAsDirty();
+  ctrl.markAsTouched();
+  this.closeDropdowns();
+}
+
+// يغلق أي <details.dd> مفتوح داخل هذا القالب
+closeDropdowns() {
+  const host = (document?.querySelector('.job-form-container') ?? document) as HTMLElement;
+  host.querySelectorAll('details.dd[open]').forEach((el) => el.removeAttribute('open'));
+}
+
+// عرض قيمة مع Placeholder عربي عند الفراغ
+getValueOr(label: string, ctrlName: string) {
+  const v = (this.jobForm.get(ctrlName)?.value ?? '').toString().trim();
+  return v ? v : label;
+}
+
 }

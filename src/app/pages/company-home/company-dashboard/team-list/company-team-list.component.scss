@@ -1,0 +1,350 @@
+@use '../../../../../variables.scss' as *;
+
+/* ===== Layout Root ===== */
+.team {
+  display: grid;
+  gap: 18px;
+}
+
+/* ===== Toolbar ===== */
+.toolbar {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  padding: 4px 0;
+
+  &__left,
+  &__right {
+    display: flex;
+    gap: 8px;
+    align-items: center;
+    flex-wrap: wrap;
+  }
+}
+
+/* Search field */
+.search {
+  min-width: 260px;
+  height: 42px;
+  padding: 0 12px;
+  border: 1px solid $gray-color;
+  border-radius: 10px;
+  outline: none;
+  background: $white-color;
+
+  &:focus {
+    box-shadow: 0 0 0 4px rgba(0, 52, 167, .12);
+    border-color: $primary-color;
+  }
+}
+
+/* ==========================================================
+   Dropdown (CSS-only via <details>) – Field Look / No border
+   ========================================================== */
+
+/* Shadow tokens */
+$dd-shadow-border: 0 0 0 1px rgba(2, 6, 23, .08), 0 1px 2px rgba(2, 6, 23, .04); // ظل-حد خفيف
+$dd-shadow-hover:  0 0 0 1px rgba(2, 6, 23, .10), 0 2px 6px rgba(2, 6, 23, .08);
+$dd-shadow-ring:   0 0 0 4px rgba($primary-color, .12);
+$dd-elev-menu:     0 16px 32px rgba(2, 6, 23, .12);
+
+.dd {
+  position: relative;
+  display: inline-block;
+
+  
+  &--sm { .dd__btn { height: 36px; font-size: 13px; padding-inline: 12px 30px; } }
+  &--lg { .dd__btn { height: 46px; font-size: 15px; padding-inline: 16px 36px; } }
+
+
+  &[open] .dd__btn::after {
+    transform: translateY(-50%) rotate(180deg);
+  }
+}
+
+/* زر الحقل (summary) */
+.dd__btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  height: 42px;
+  padding-inline: 14px 34px; /* مساحة للسهم */
+  border-radius: 12px;
+  background: #fff;
+  color: $black-color;
+  font-weight: 400;
+  font-size: 14px;
+  cursor: pointer;
+  user-select: none;
+  list-style: none; /* إخفاء مثلث summary الافتراضي */
+  position: relative;
+  box-shadow: $dd-shadow-border;
+  border: 0;
+  outline: none;
+
+  transition: box-shadow .18s ease, background-color .18s ease;
+
+  &:hover {
+    box-shadow: $dd-shadow-hover;
+  }
+
+}
+
+/* سهم مخصص */
+.dd__btn::after {
+  content: "";
+  position: absolute;
+  width: 0;
+  height: 0;
+  border-left: 4px solid transparent;
+  border-right: 4px solid transparent;
+  border-top: 4px solid #0d1b4c;
+  top: 50%;
+  transform: translateY(-50%);
+  pointer-events: none;
+  
+  transition: transform .18s ease;
+}
+
+[dir="rtl"] .dd__btn::after { left: 12px; }
+[dir="ltr"] .dd__btn::after { right: 12px; }
+
+/* إزالة مثلث المتصفح */
+.dd__btn::-webkit-details-marker { display: none; }
+
+/* قائمة الخيارات */
+.dd__menu {
+  position: absolute;
+  z-index: 20;
+  min-width: 220px;
+  margin: 8px 0 0;
+  padding: 6px;
+  background: #fff;
+  border-radius: 12px;
+  border: 0;                 /* بدون بوردر؛ ظل فقط */
+  box-shadow: $dd-elev-menu;
+
+  /* حركة ظهور ناعمة */
+  transform-origin: top right;
+  animation: ddMenuIn .14s ease-out both;
+
+  /* تمرير عند كثرة العناصر */
+  max-height: 300px;
+  overflow: auto;
+  scrollbar-width: thin;
+
+  &::-webkit-scrollbar { width: 8px; }
+  &::-webkit-scrollbar-thumb {
+    background: rgba(2, 6, 23, .14);
+    border-radius: 999px;
+  }
+}
+
+/* تموضع حسب الاتجاه */
+[dir="rtl"] .dd__menu { right: 0; transform-origin: top right; }
+[dir="ltr"] .dd__menu { left: 0;  transform-origin: top left;  }
+
+/* عناصر القائمة */
+.dd__item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  padding: 10px 12px;
+  border-radius: 10px;
+  background: transparent;
+  color: #0f172a;
+  font-size: 14px;
+  cursor: pointer;
+  border: 0;
+  text-align: start;
+  transition: background-color .14s ease, transform .04s ease;
+
+  &:hover,
+  &:focus {
+    background: #f1f5f9;
+    outline: none;
+  }
+}
+
+/* المحدَّد (نقطة ملوّنة يسار/يمين حسب الاتجاه) */
+.dd__item[aria-selected="true"]::before {
+  content: "●";
+  font-size: 20px;
+  line-height: 1;
+  margin-inline-end: 4px;
+  color: $primary-color;
+}
+
+/* تعطيل اختياري */
+.dd[aria-disabled="true"] .dd__btn {
+  opacity: .6;
+  cursor: not-allowed;
+}
+.dd[aria-disabled="true"] .dd__menu,
+.dd[aria-disabled="true"] .dd__item {
+  pointer-events: none;
+}
+
+/* حركة ظهور القائمة */
+@keyframes ddMenuIn {
+  from { opacity: 0; transform: translateY(-6px) scale(.98); }
+  to   { opacity: 1; transform: translateY(0)    scale(1); }
+}
+
+/* تقليل الحركة */
+@media (prefers-reduced-motion: reduce) {
+  .dd__btn::after { transition: none; }
+  .dd__menu { animation: none; }
+}
+
+/* ===== Buttons ===== */
+.btn {
+  display: inline-flex;
+  gap: 10px;
+  align-items: center;
+  justify-content: center;
+  height: 40px;
+  padding: 0 15px;
+  border: 0;
+  border-radius: 12px;
+  font-weight: 800;
+  cursor: pointer;
+  box-shadow: 0 8px 18px rgba(0,0,0,.08);
+  transition: transform .08s ease, filter .2s ease;
+
+  &:active { transform: translateY(1px); }
+  &__icon { width: 18px; height: 18px; }
+}
+
+.btn-primary { background: $sky-color;     color: $secondry-color; }
+.btn-ghost   { background: $gray-color;    color: $black-color; }
+.btn-danger  { background: $error-color;   color: #fff; }
+
+/* ===== States ===== */
+.state {
+  padding: 10px 12px;
+  border-radius: 10px;
+
+  &--loading { background: #f1f5f9; color: #0f172a; }
+  &--error   { background: #fee2e2; color: #991b1b; }
+}
+
+/* ===== HERO (صف كامل) ===== */
+.hero {
+  width: 96%;
+  display: grid;
+  grid-template-columns: auto 1fr auto; /* صورة | معلومات | أزرار */
+  align-items: center;
+  gap: 20px;
+  padding: 18px 22px;
+  margin: 4px 0 10px;
+  background: #fff;
+  border: 1px solid #e5e7eb;
+  border-radius: 16px;
+  box-shadow: 0 6px 18px rgba(0,0,0,.06);
+}
+
+.hero__col--avatar { align-self: start; }
+.hero__col--actions { display: flex; gap: 10px; align-self: center; }
+
+.avatarWrap { position: relative; display: inline-block; }
+.avatar { width: 46px; height: 46px; border-radius: 999px; object-fit: cover; background: #f1f5f9; }
+.avatar--lg { width: 72px; height: 72px; border: 3px solid #e5e7eb; }
+
+.hero__name {
+  font-weight: 700;
+  font-size: 20px;
+  color: #0d1b4c;
+  display: inline-flex;
+  gap: 8px;
+  align-items: center;
+}
+.hero__email { color: #6b7280; font-size: 14px; }
+.hero__rows { display: flex; flex-wrap: wrap; gap: 12px 18px; margin-top: 6px; }
+
+/* ===== Chips ===== */
+.chip {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 8px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 1;
+
+  &--owner { background: #f59e0b; color: #1f2937; margin-inline-start: .5rem; }
+}
+
+/* ===== Grid / Cards ===== */
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+  gap: 18px;
+}
+
+.card {
+  background: #fff;
+  border: 1px solid #e5e7eb;
+  border-radius: 16px;
+  padding: 14px;
+  display: grid;
+  gap: 10px;
+  box-shadow: 0 1px 24px rgba(0,0,0,.06);
+
+  &__head { display: flex; gap: 12px; align-items: center; }
+
+  .head__info { display: grid; gap: 2px; }
+  .name  { font-weight: 600; color: #0d1b4c; display: inline-flex; gap: 6px; align-items: center; }
+  .email { font-size: 13px; color: #64748b; direction: ltr; text-align: right; }
+
+  &__body {
+    display: grid;
+    gap: 6px;
+
+    .row   { display: flex; justify-content: space-between; gap: 8px; }
+    .label { color: #64748b; font-size: 13px; }
+    .value { color: #0f172a; font-weight: 500; font-size: 14px; }
+  }
+
+  &__actions { display: flex; gap: 8px; justify-content: flex-start; }
+}
+
+.empty {
+  grid-column: 1 / -1;
+  text-align: center;
+  padding: 24px 0;
+  color: #64748b;
+}
+
+/* ===== Pager ===== */
+.pager {
+  display: flex;
+  gap: 6px;
+  justify-content: center;
+  padding: 8px 0;
+
+  &__btn,
+  &__page {
+    min-width: 38px;
+    height: 38px;
+    border-radius: 10px;
+    border: 1px solid #e5e7eb;
+    background: #fff;
+    cursor: pointer;
+  }
+
+  &__page--current {
+    background: $secondry-color;
+    color: #fff;
+    border-color: transparent;
+  }
+}
+
+/* ===== Responsive ===== */
+@media (max-width: 768px) {
+  .hero { grid-template-columns: 1fr; align-items: start; }
+  .hero__col--actions { justify-content: flex-start; }
+}

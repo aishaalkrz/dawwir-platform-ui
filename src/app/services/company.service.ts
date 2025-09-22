@@ -71,5 +71,9 @@ goToCompanyDashboard() {
  getCompanyById(id: number) {
     return this.http.get<any>(`${this.base}/companie/${id}`);
   }
-
+getCompanyRoles(companyId: number) {
+  return this.http
+    .get<{ data: { id: number; name: string; scope: string }[] }>(`${this.base}/companie/${companyId}/roles`)
+    .pipe(map(r => r?.data ?? []));
+}
 }

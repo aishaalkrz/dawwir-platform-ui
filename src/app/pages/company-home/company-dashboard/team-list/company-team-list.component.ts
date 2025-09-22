@@ -1,9 +1,181 @@
-import { Component } from '@angular/core';
+import { Component, inject, signal, computed, Renderer2, ElementRef } from '@angular/core';
+import { CommonModule } from '@angular/common';
+import { ActivatedRoute, RouterLink } from '@angular/router';
+import { CompanyService } from '../../../../services/company.service';
+import { NotificationService } from 'libs/shared/ui/notification/notification.service';
+import { CompanyTeamMemberDto, PagedResult } from '../../company.models';
+import { AuthService } from 'libs/data-access/auth/auth.service';
+
+function getParamDeep(route: ActivatedRoute, key: string): string | null {
+  let r: ActivatedRoute | null = route;
+  while (r) { const v = r.snapshot.paramMap.get(key); if (v) return v; r = r.parent; }
+  return null;
+}
 
 @Component({
-  selector: 'app-company-team-list.component',
-  imports: [],
+  selector: 'app-company-team-list',
+  standalone: true,
+  imports: [CommonModule, RouterLink],
   templateUrl: './company-team-list.component.html',
-  styleUrl: './company-team-list.component.scss',
+  styleUrls: ['./company-team-list.component.scss'],
 })
-export class CompanyTeamListComponent {}
+export class CompanyTeamListComponent {
+  private route  = inject(ActivatedRoute);
+  private svc    = inject(CompanyService);
+  private notify = inject(NotificationService);
+  private auth   = inject(AuthService);
+
+  // لإغلاق <details> بعد الاختيار
+  private r2   = inject(Renderer2);
+  private host = inject(ElementRef<HTMLElement>);
+
+  companyId = signal<number>(Number(getParamDeep(this.route, 'id') ?? 0));
+
+  loading = signal(false);
+  errorMsg = signal<string | null>(null);
+
+  pageIndex = signal(1);
+  pageSize  = signal(12);
+  search    = signal('');
+  sortBy    = signal<'FullName' | 'JoinedAt' | 'RoleName'>('JoinedAt');
+  sortDir   = signal<'asc' | 'desc'>('desc');
+
+  paged = signal<PagedResult<CompanyTeamMemberDto> | null>(null);
+  items = computed(() => this.paged()?.items ?? []);
+  total = computed(() => this.paged()?.totalCount ?? 0);
+  pages = computed(() => {
+    const n = Math.max(1, Math.ceil(this.total() / this.pageSize()));
+    return Array.from({ length: n }, (_, i) => i + 1);
+  });
+
+  deletingId = signal<number | null>(null);
+
+  private roleAr: Record<string, string> = {
+    Owner: 'مالك',
+    HR: 'الموارد البشرية',
+    Recruiter: 'مسؤول التوظيف',
+    Employee: 'موظّف',
+    Manager: 'مدير',
+  };
+  toArRole = (en?: string | null) => this.roleAr[(en ?? '').trim()] ?? (en ?? '');
+
+  // ✅ تسمية عربية لاختيار "ترتيب حسب" لزر الدروب-داون
+  toArSortBy(v: 'FullName' | 'JoinedAt' | 'RoleName') {
+    return ({ JoinedAt: 'تاريخ الانضمام', FullName: 'الاسم', RoleName: 'الصلاحية' })[v];
+  }
+
+  // المستخدم الحالي
+  currentUserId = computed(() => this.auth.getUserId());
+
+  // قواعد إظهار الأزرار
+  isOwnerRow = (m: CompanyTeamMemberDto) => (m.roleName ?? '').toLowerCase() === 'owner';
+  isSelf     = (m: CompanyTeamMemberDto) => (m.userId ?? 0) === (this.currentUserId() ?? -1);
+  canRemove  = (m: CompanyTeamMemberDto) => !this.isOwnerRow(m) && !this.isSelf(m);
+
+  // ✅ اعرض بطاقتك أولاً
+  displayItems = computed(() => {
+    const arr = [...this.items()];
+    const me = this.currentUserId() ?? -1;
+    return arr.sort((a, b) => (a.userId === me ? -1 : b.userId === me ? 1 : 0));
+  });
+
+  ngOnInit(): void { this.load(); }
+
+  load(): void {
+    this.loading.set(true);
+    this.errorMsg.set(null);
+    this.svc.getCompanyTeamPaged(
+      this.companyId(), this.pageIndex(), this.pageSize(),
+      this.search(), this.sortBy(), this.sortDir()
+    ).subscribe({
+      next: res => { this.paged.set(res); this.loading.set(false); },
+      error: () => { this.errorMsg.set('تعذر تحميل البيانات'); this.loading.set(false); }
+    });
+  }
+
+  onSearch(val: string) {
+    this.search.set(val.trim());
+    this.pageIndex.set(1);
+    this.load();
+  }
+
+  // ✅ إغلاق الدروب-داون (أي <details> مفتوح) بعد الاختيار
+  private closeDropdowns() {
+    const openDetails = this.host.nativeElement.querySelectorAll('details.dd[open]');
+    openDetails.forEach((el: Element) => this.r2.removeAttribute(el, 'open'));
+  }
+
+  onSortBy(v: 'FullName' | 'JoinedAt' | 'RoleName') {
+    this.sortBy.set(v);
+    this.pageIndex.set(1);
+    this.load();
+    this.closeDropdowns(); // يغلق القائمة بعد الضغط
+  }
+
+  onSortDir(v: 'asc' | 'desc') {
+    this.sortDir.set(v);
+    this.pageIndex.set(1);
+    this.load();
+    this.closeDropdowns(); // يغلق القائمة بعد الضغط
+  }
+
+  async onDelete(m: CompanyTeamMemberDto) {
+    const ok = await this.notify.confirm('هل تريد حذف هذا العضو من الشركة؟', 'تأكيد الحذف');
+    if (!ok) return;
+
+    this.deletingId.set(m.companyUserId);
+    this.svc.removeCompanyMember(this.companyId(), m.companyUserId).subscribe({
+      next: () => {
+        this.deletingId.set(null);
+        this.notify.success('تم حذف العضو بنجاح.');
+        if (this.items().length === 1 && this.pageIndex() > 1) this.pageIndex.set(this.pageIndex() - 1);
+        this.load();
+      },
+      error: () => {
+        this.deletingId.set(null);
+        this.notify.error('تعذر حذف العضو.');
+      },
+    });
+  }
+
+  // Helpers لصور وتواريخ مرنة
+  getAvatar(m: CompanyTeamMemberDto): string {
+    const anym = m as any;
+    return anym.profilePhoto || anym.avatarUrl || anym.photoUrl || '/icons/user.svg';
+  }
+  getJoinDate(m: CompanyTeamMemberDto): string | null {
+    const anym = m as any;
+    return anym.joinedAt || anym.assignedAt || anym.createdAt || null;
+  }
+
+  trackById = (_: number, m: CompanyTeamMemberDto) => m.companyUserId;
+
+  // Pager
+  goToPage(n: number) {
+    const maxPage = Math.max(1, Math.ceil(this.total() / this.pageSize()));
+    const target = Math.min(Math.max(1, n), maxPage);
+    if (target === this.pageIndex()) return;
+    this.pageIndex.set(target);
+    this.load();
+  }
+  prevPage() { this.goToPage(this.pageIndex() - 1); }
+  nextPage() {
+    const maxPage = Math.max(1, Math.ceil(this.total() / this.pageSize()));
+    if (this.pageIndex() < maxPage) this.goToPage(this.pageIndex() + 1);
+  }
+
+  hero = computed<CompanyTeamMemberDto | null>(() => {
+    const meId = this.currentUserId() ?? -1;
+    const arr  = this.items();
+    const me   = arr.find(x => (x.userId ?? -999) === meId) ?? null;
+    const own  = arr.find(x => this.isOwnerRow(x)) ?? null;
+    return me ?? own ?? null;
+  });
+
+  // ✅ بقية الفريق بدون البطل
+  others = computed<CompanyTeamMemberDto[]>(() => {
+    const h = this.hero();
+    if (!h) return this.items();
+    return this.items().filter(x => x.companyUserId !== h.companyUserId);
+  });
+}

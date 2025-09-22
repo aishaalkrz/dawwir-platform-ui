@@ -1,0 +1,149 @@
+<section class="team" dir="rtl" aria-label="فريق الشركة">
+  <!-- شريط الأدوات -->
+  <header class="toolbar">
+    <div class="toolbar__left">
+      <input class="search"
+             type="search"
+             placeholder="ابحث بالاسم أو البريد"
+             (input)="onSearch($any($event.target).value)" />
+    </div>
+
+    <div class="toolbar__right">
+      <!-- دروب داون: ترتيب حسب -->
+      <details class="dd">
+        <summary class="dd__btn" aria-haspopup="listbox" aria-expanded="false">
+          ترتيب حسب: {{ toArSortBy?.(sortBy()) || 'تاريخ الانضمام' }}
+        </summary>
+        <div class="dd__menu" role="listbox">
+          <button type="button"
+                  class="dd__item"
+                  [attr.aria-selected]="(sortBy() === 'JoinedAt') ? 'true' : 'false'"
+                  (click)="onSortBy('JoinedAt')">
+            تاريخ الانضمام
+          </button>
+          <button type="button"
+                  class="dd__item"
+                  [attr.aria-selected]="(sortBy() === 'FullName') ? 'true' : 'false'"
+                  (click)="onSortBy('FullName')">
+            الاسم
+          </button>
+          <button type="button"
+                  class="dd__item"
+                  [attr.aria-selected]="(sortBy() === 'RoleName') ? 'true' : 'false'"
+                  (click)="onSortBy('RoleName')">
+            الصلاحية
+          </button>
+        </div>
+      </details>
+
+      <!-- دروب داون: الاتجاه -->
+      <details class="dd">
+        <summary class="dd__btn" aria-haspopup="listbox" aria-expanded="false">
+          {{ sortDir() === 'desc' ? 'تنازلي' : 'تصاعدي' }}
+        </summary>
+        <div class="dd__menu" role="listbox">
+          <button type="button"
+                  class="dd__item"
+                  [attr.aria-selected]="(sortDir() === 'desc') ? 'true' : 'false'"
+                  (click)="onSortDir('desc')">
+            تنازلي
+          </button>
+          <button type="button"
+                  class="dd__item"
+                  [attr.aria-selected]="(sortDir() === 'asc') ? 'true' : 'false'"
+                  (click)="onSortDir('asc')">
+            تصاعدي
+          </button>
+        </div>
+      </details>
+
+      <button class="btn btn-primary" [routerLink]="['../team','add']">
+        <img class="btn__icon" alt="" src="/icons/add.svg" />
+        إضافة موظف
+      </button>
+    </div>
+  </header>
+
+  <!-- حالات -->
+  <div *ngIf="loading()" class="state state--loading">جارٍ التحميل…</div>
+  <div *ngIf="!loading() && errorMsg()" class="state state--error">{{ errorMsg() }}</div>
+
+  <!-- Hero: المالك/أنت -->
+  <ng-container *ngIf="!loading() && hero() as me">
+    <article class="hero" role="banner">
+      <div class="hero__col hero__col--avatar">
+        <div class="avatarWrap">
+          <img class="avatar avatar--lg" [src]="getAvatar(me)" [alt]="me.fullName" />
+        </div>
+      </div>
+
+      <div class="hero__col hero__col--info">
+        <div class="hero__name">
+          {{ me.fullName }}
+          <span class="chip chip--owner" *ngIf="isOwnerRow(me)">أنت</span>
+        </div>
+        <div class="hero__email">{{ me.email }}</div>
+      </div>
+
+      <div class="hero__col hero__col--actions">
+        <button class="btn btn-ghost" type="button">تفاصيل</button>
+      </div>
+    </article>
+  </ng-container>
+
+  <!-- شبكة بقية الموظفين -->
+  <div class="grid" *ngIf="!loading()">
+    <article class="card" *ngFor="let m of others(); trackBy: trackById">
+      <header class="card__head">
+        <div class="avatarWrap">
+          <img class="avatar" [src]="getAvatar(m)" [alt]="m.fullName" />
+        </div>
+        <div class="head__info">
+          <div class="name">
+            {{ m.fullName }}
+            <span class="chip chip--owner" *ngIf="isOwnerRow(m)">مالك</span>
+          </div>
+          <div class="email">{{ m.email }}</div>
+        </div>
+      </header>
+
+      <div class="card__body">
+        <div class="row">
+          <span class="label">الصلاحية</span>
+          <span class="value">{{ toArRole(m.roleName) }}</span>
+        </div>
+        <div class="row" *ngIf="getJoinDate(m) as jd">
+          <span class="label">تاريخ الانضمام</span>
+          <span class="value">{{ jd | date:'yyyy/MM/dd' }}</span>
+        </div>
+      </div>
+
+      <footer class="card__actions">
+        <button class="btn btn-ghost" type="button">تفاصيل</button>
+        <button class="btn btn-danger"
+                type="button"
+                *ngIf="canRemove(m)"
+                (click)="onDelete(m)"
+                [disabled]="deletingId() === m.companyUserId">
+          حذف
+        </button>
+      </footer>
+    </article>
+
+    <div class="empty" *ngIf="others().length === 0">
+      لا يوجد موظفون حاليًا.
+    </div>
+  </div>
+
+  <!-- ترقيم -->
+  <nav class="pager" *ngIf="pages().length > 1">
+    <button class="pager__btn" (click)="goToPage(pageIndex() - 1)" aria-label="السابق">‹</button>
+    <button class="pager__page"
+            *ngFor="let p of pages()"
+            [class.pager__page--current]="p === pageIndex()"
+            (click)="goToPage(p)">
+      {{ p }}
+    </button>
+    <button class="pager__btn" (click)="goToPage(pageIndex() + 1)" aria-label="التالي">›</button>
+  </nav>
+</section>
