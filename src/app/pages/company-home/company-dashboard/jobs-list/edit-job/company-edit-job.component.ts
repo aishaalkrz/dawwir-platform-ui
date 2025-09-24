@@ -1,9 +1,10 @@
 import { Component, inject } from '@angular/core';
-import { AbstractControl, FormArray, FormBuilder, Validators } from '@angular/forms';
+import { AbstractControl, FormArray, FormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
 import { ActivatedRoute, Router } from '@angular/router';
 import { NotificationService } from 'libs/shared/ui/notification/notification.service';
 import { JobApiService } from 'src/app/services/job-api.service';
 import { JobDetailDto, JobSkillInputDto, UpdateJobRequestDto } from '../job-list.model';
+import { CommonModule, DecimalPipe } from '@angular/common';
 function getParamDeep(route: ActivatedRoute, key: string): string | null {
   let r: ActivatedRoute | null = route;
   while (r) { const v = r.snapshot.paramMap.get(key); if (v) return v; r = r.parent; }
@@ -11,7 +12,7 @@ function getParamDeep(route: ActivatedRoute, key: string): string | null {
 }
 @Component({
   selector: 'app-company-edit-job.component',
-  imports: [],
+  imports: [DecimalPipe ,CommonModule ,ReactiveFormsModule],
   templateUrl: './company-edit-job.component.html',
   styleUrl: './company-edit-job.component.scss',
 })
