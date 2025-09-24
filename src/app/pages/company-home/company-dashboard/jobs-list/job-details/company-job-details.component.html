@@ -1,0 +1,134 @@
+<section class="jobView" dir="rtl" aria-label="تفاصيل الوظيفة">
+  <header class="head">
+    <nav class="crumbs" aria-label="مسار التنقّل">
+      <button class="linkLike" type="button" (click)="back()">الوظائف</button>
+      <span aria-hidden="true">›</span>
+      <span class="current">تفاصيل</span>
+    </nav>
+
+    <div class="titleRow">
+      <div class="titleBox">
+        <h2 class="title">
+          {{ job()?.title || '—' }}
+        </h2>
+
+        <div class="metaLine" *ngIf="job() as j">
+          <span class="meta">{{ j.companyName }}</span>
+          <span class="dot">•</span>
+          <span class="meta">
+            {{ j.locationCity }}{{ j.locationState ? ('، ' + j.locationState) : '' }}
+            {{ j.locationCountry ? ('/ ' + j.locationCountry) : '' }}
+          </span>
+        </div>
+      </div>
+
+<div class="headActions">
+  <button class="btn primary" type="button" (click)="edit()">
+    <img src="/icons/edit.svg" alt="تعديل">
+  </button>
+</div>
+
+    </div>
+
+    <div class="statusLine" *ngIf="job() as j">
+      <span class="badge" [attr.data-variant]="statusVariant(j.jobStatus)">
+        {{ toArStat(j.jobStatus) }}
+      </span>
+      <span class="tag">{{ toArType(j.jobType) }}</span>
+      <span class="tag">{{ toArLevel(j.experienceLevel) }}</span>
+
+      <!-- المؤهل بالعربي -->
+      <span class="tag" *ngIf="j.educationLevel">{{ toArEdu(j.educationLevel) }}</span>
+
+      <!-- عن بُعد/مكتبي -->
+      <span class="tag" *ngIf="j.isRemote">عن بُعد</span>
+      <span class="tag" *ngIf="!j.isRemote">مكتبي</span>
+
+      <!-- نشر/موعد -->
+      <span class="tag muted" *ngIf="j.postedAt">نُشرت: {{ j.postedAt | date:'yyyy/MM/dd' }}</span>
+<span class="tag end" *ngIf="deadlineDate()">آخر موعد: {{ deadlineDate() | date:'yyyy/MM/dd' }}</span>
+
+<span class="badge" *ngIf="deadlineDate()" [attr.data-variant]="remainingVariant(job())">
+  {{ remainingText(job()) }}
+</span>
+    </div>
+  </header>
+
+  <!-- حالات -->
+  <div *ngIf="loading()" class="state state--loading">
+    <div class="skeleton headSkel"></div>
+    <div class="skeleton gridSkel"></div>
+  </div>
+  <div *ngIf="!loading() && error()" class="state state--error">{{ error() }}</div>
+
+  <!-- المحتوى -->
+  <div *ngIf="!loading() && job() as j" class="grid">
+    <section class="card">
+      <h3 class="card__title">الملخص</h3>
+      <div class="rows">
+
+        <div class="row" *ngIf="j.languagesRequired">
+          <span class="label">اللغة</span>
+          <span class="value">{{ j.languagesRequired }}</span>
+        </div>
+
+        <div class="row" *ngIf="j.educationLevel">
+          <span class="label">المؤهل</span>
+          <span class="value">{{ toArEdu(j.educationLevel) }}</span>
+        </div>
+
+        <div class="row">
+          <span class="label">الموقع</span>
+          <span class="value">
+            {{ j.locationCity }} {{ j.locationState ? ('- ' + j.locationState) : '' }}
+            {{ j.locationCountry ? ('/ ' + j.locationCountry) : '' }}
+          </span>
+        </div>
+
+   <div class="row" *ngIf="deadlineDate()">
+  <span class="label">آخر موعد</span>
+  <span class="value">{{ deadlineDate() | date:'yyyy/MM/dd' }} — {{ remainingText(job()) }}</span>
+</div>
+      </div>
+    </section>
+
+    <section class="card">
+      <h3 class="card__title">الوصف</h3>
+      <div class="text" [innerText]="j.description || '—'"></div>
+    </section>
+
+    <section class="card" *ngIf="(j.benefits || '').trim() as b">
+      <h3 class="card__title">المزايا</h3>
+      <ul class="bullets">
+        <li *ngFor="let line of b.split('\n')">{{ line }}</li>
+      </ul>
+    </section>
+
+    <section class="card" *ngIf="(j.categories?.length || 0) > 0">
+      <h3 class="card__title">التصنيفات</h3>
+      <div class="chipRow">
+        <span class="chip" *ngFor="let c of j.categories">{{ c }}</span>
+      </div>
+    </section>
+
+    <section class="card" *ngIf="(j.skills?.length || 0) > 0">
+      <h3 class="card__title">المهارات</h3>
+      <ul class="skills">
+        <li *ngFor="let s of j.skills">
+          <img src="/icons/skill.svg" alt=" " style="width: 18px; height: 18px;">
+          <span>{{ s }}</span>
+        </li>
+      </ul>
+    </section>
+
+    <section class="card actionsCard">
+      <h3 class="card__title">إدارة الحالة</h3>
+      <div class="actionsRow">
+        <button class="btn ok"     type="button" (click)="setStatus('Open')">فتح</button>
+        <button class="btn warn"   type="button" (click)="setStatus('Paused')">إيقاف مؤقت</button>
+        <button class="btn filled" type="button" (click)="setStatus('Filled')">تم شَغْلها</button>
+        <button class="btn danger" type="button" (click)="setStatus('Cancelled')">إلغاء</button>
+      </div>
+    </section>
+  </div>
+</section>

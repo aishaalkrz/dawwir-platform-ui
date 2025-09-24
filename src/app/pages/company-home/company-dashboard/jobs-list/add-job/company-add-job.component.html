@@ -284,12 +284,42 @@
       <div class="skills-section" [class.invalid]="submitted && skills.hasError('noSkill')">
         <label class="section-title">المهارات *</label>
 
-        <div class="skills-list" formArrayName="skills">
-          <div class="skill-item" *ngFor="let ctrl of skills.controls; index as i">
-            <input type="text" [formControlName]="i" placeholder="أدخل المهارة" class="skill-input" />
-            <button type="button" class="remove-btn" (click)="removeSkill(i)">حذف</button>
-          </div>
-        </div>
+   <div class="skills-list" formArrayName="skills">
+  <div class="skill-item" *ngFor="let grp of skills.controls; let i = index" [formGroupName]="i">
+    <!-- الاسم -->
+    <input class="skill-input" type="text" formControlName="name" placeholder="أدخل المهارة" />
+
+    <!-- الإتقان + سلايدر -->
+    <div class="skill-proficiency">
+      <label class="skill-proficiency__label">
+        الإتقان:
+        <strong>{{ (grp.get('requiredProficiency')?.value ?? 60) | number:'1.0-0' }}%</strong>
+      </label>
+
+<input
+  class="skill-proficiency__range"
+  type="range" min="0" max="100" step="5"
+  [value]="grp.get('requiredProficiency')?.value ?? 60"
+  (input)="grp.get('requiredProficiency')?.setValue($any($event.target).valueAsNumber)"
+/>
+
+    </div>
+
+    <!-- إلزامية -->
+    <label class="skill-mandatory">
+      <input type="checkbox" formControlName="isMandatory" />
+      إلزامية
+    </label>
+
+    <!-- حذف -->
+    <button type="button" class="remove-btn" (click)="removeSkill(i)">حذف</button>
+  </div>
+</div>
+
+<small *ngIf="submitted && skills.hasError('noSkill')" class="error">
+  أدخل مهارة واحدة على الأقل.
+</small>
+
 
         <button type="button" class="add-btn" (click)="addSkill()">+ إضافة مهارة</button>
 

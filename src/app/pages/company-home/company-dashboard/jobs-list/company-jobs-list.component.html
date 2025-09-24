@@ -1,1 +1,173 @@
-<p>company-jobs-list.component works!</p>
+<section class="jobs" dir="rtl" aria-label="قائمة الوظائف">
+  <!-- ===== شريط الأدوات ===== -->
+  <header class="toolbar">
+    <div class="toolbar__left">
+      <input
+        class="search"
+        type="search"
+        placeholder="بحث بالعنوان أو الشركة…"
+        (input)="onSearch($any($event.target).value)"
+      />
+
+      <input
+        class="search city"
+        type="search"
+        placeholder="المدينة"
+        [(ngModel)]="q.city"
+        name="city"
+        (keyup.enter)="applyFilters()"
+      />
+    </div>
+
+    <div class="toolbar__right">
+      <!-- الحالة -->
+      <details class="dd dd--chip">
+        <summary class="dd__btn">
+          <span class="dd__label">الحالة:</span>
+          <span class="dd__value">{{ toArStatus(q.status || 'Open') || 'الكل' }}</span>
+        </summary>
+        <div class="dd__menu" role="listbox">
+          <button
+            type="button"
+            class="dd__item"
+            [attr.aria-selected]="q.status === '' ? 'true' : 'false'"
+            (click)="setStatusFilter('')"
+          >
+            الكل
+          </button>
+
+          <button
+            type="button"
+            class="dd__item"
+            *ngFor="let s of STATUS_OPTIONS"
+            [attr.aria-selected]="q.status === s.value ? 'true' : 'false'"
+            (click)="setStatusFilter(s.value)"
+          >
+            {{ s.label }}
+          </button>
+        </div>
+      </details>
+
+      <!-- الترتيب -->
+      <details class="dd dd--chip">
+        <summary class="dd__btn">
+          <span class="dd__label">الترتيب:</span>
+          <span class="dd__value">{{ getSortLabel() }}</span>
+        </summary>
+
+        <div class="dd__menu" role="listbox">
+          <button
+            class="dd__item"
+            *ngFor="let s of SORT_OPTIONS"
+            [attr.aria-selected]="q.sort === s.value ? 'true' : 'false'"
+            (click)="setSort(s.value!)"
+          >
+            {{ s.label }}
+          </button>
+        </div>
+      </details>
+
+      <!-- توغل عن بُعد -->
+      <label class="toggle">
+        <input
+          type="checkbox"
+          [checked]="q.isRemote === true"
+          (change)="q.isRemote = $any($event.target).checked ? true : null; applyFilters()"
+        />
+        <span class="toggle__track">
+          <span class="toggle__thumb"></span>
+        </span>
+        عن بُعد
+      </label>
+
+<button class="btn btn-primary" [routerLink]="['../jobs', 'add']">
+  <img src="/icons/add.svg" alt="">
+  إضافة وظيفة
+</button>
+
+    </div>
+  </header>
+
+  <!-- حالات -->
+  <div *ngIf="loading()" class="state state--loading">جارٍ التحميل…</div>
+  <div *ngIf="!loading() && error()" class="state state--error">
+    {{ error() }}
+  </div>
+
+  <!-- الجدول -->
+  <div class="tableWrap" *ngIf="!loading()">
+    <table *ngIf="jobs().length > 0" class="jobsTable">
+      <thead>
+        <tr>
+          <th>العنوان</th>
+          <th>المدينة</th>
+          <th>الراتب</th>
+          <th>النوع</th>
+          <th>الحالة</th>
+          <th>المتقدمون</th>
+          <th>النمط</th>
+          <th>إجراءات</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let j of jobs()">
+          <td class="titleCell">
+            <a
+              [routerLink]="['/company', companyId, 'dashboard', 'jobs', j.jobId]"
+            >{{ j.title }}</a>
+            <div class="sub">{{ j.companyName }}</div>
+          </td>
+
+          <td>{{ j.locationCity || '—' }}</td>
+
+          <td>
+            <ng-container *ngIf="j.salaryMin || j.salaryMax; else dash">
+              {{ j.salaryMin || '—' }} - {{ j.salaryMax || '—' }}
+            </ng-container>
+            <ng-template #dash>—</ng-template>
+          </td>
+
+          <td>{{ toArType(j.jobType) }}</td>
+
+          <td>
+            <span class="badge" [attr.data-variant]="statusVariant(j.jobStatus)">
+              {{ toArStatus(j.jobStatus) }}
+            </span>
+          </td>
+
+          <td class="center">{{ j.ordersCount ?? '—' }}</td>
+          <td class="center">{{ j.isRemote ? 'عن بُعد' : 'مكتبي' }}</td>
+
+          <!-- إجراءات -->
+          <td class="actions">
+
+
+            <!-- تعديل -->
+<button class="btn sm btn-edit" [routerLink]="[j.jobId, 'edit']">تعديل</button>
+            <!-- حذف -->
+            <button class="btn sm btn-danger" type="button" (click)="confirmDelete(j)">
+            
+              حذف
+            </button>
+
+                        <!-- تفاصيل -->
+            <button class="btn sm btn-info"
+               [routerLink]="['/company', companyId, 'dashboard', 'jobs', j.jobId]">
+          
+              تفاصيل
+            </button>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+
+    <div *ngIf="jobs().length === 0" class="state">لا توجد وظائف.</div>
+  </div>
+
+  <!-- Pager -->
+  <nav class="pager" *ngIf="pageCount() > 1">
+    <button class="pager__btn" (click)="prev()" [disabled]="page() <= 1">‹</button>
+    <span class="pager__text">صفحة {{ page() }} من {{ pageCount() }}</span>
+    <button class="pager__btn" (click)="next()" [disabled]="page() >= pageCount()">›</button>
+  </nav>
+</section>
