@@ -1,0 +1,150 @@
+@use 'src/variables.scss' as *;
+
+/* قاعدة عامة */
+*, *::before, *::after { box-sizing: border-box; }
+:host { display: block; }
+
+/* صفحة التسجيل */
+
+.company-register {
+  min-height: 100vh;
+  background-image: url('/images/Regis-com.png');
+  background-repeat: no-repeat;
+  background-position: center top; 
+  padding: 24px 16px;
+  position: relative;
+  color: $white-color;
+}
+
+/* الحاوية العامة */
+.container {
+  max-width: 960px;
+  margin: 0 auto;
+}
+/* زر الرجوع */
+.back-btn {
+  position: absolute;
+  right: 1rem;
+  top: 2%;
+  background: transparent;
+  border: none;
+  cursor: pointer;
+
+  img {
+    width: 30px;
+    height: 30px;
+  }
+
+   &:hover {
+      opacity: 0.6;
+    }
+}
+/* العناوين */
+.headings {
+  text-align: center;
+  margin-bottom: 10px;
+
+  .title {
+    margin: 0 0 6px;
+    font-weight: 800;
+    color: $dark-blue-color;
+    font-size: clamp(20px, 2.4vw, 26px);
+  }
+  .subtitle {
+    margin: 0;
+    font-size: 14px;
+    color: rgba($white-color, 0.85);
+  }
+}
+
+/* الكارد */
+.card {
+  position: relative;
+  margin: 0 auto;
+  margin-top: 20px;
+  max-width: 860px;         
+  padding: 20px 28px;      
+  border-radius: 12px;
+  background: rgba(255,255,255,0.08);
+  border: 1px solid $dark-blue-color;
+}
+
+/* نموذج ثنائي الأعمدة */
+.form { width: 100%; }
+
+/* شبكة عمودين مع محاذاة صفوف */
+.grid-2 {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(200px, 1fr));
+  gap: 12px 18px; /* فجوة أصغر بين الحقول */
+}
+
+/* الفراغ المحازي للحقل السادس */
+.field--empty {
+  visibility: hidden;   // يحافظ على المساحة بدون ظهور عنصر
+  pointer-events: none; // لا يتفاعل
+}
+.field {
+  display: grid;
+  gap: 6px;
+  margin-bottom: 8px;
+  position: relative;
+
+  label {
+    font-size: 13px;
+    font-weight: 600;
+    color: $dark-blue-color;
+  }
+
+  input,
+  select {
+    width: 100%;
+    height: 27px;
+    padding: 0 10px;
+    border-radius: 10px;
+    border: 1px solid rgba(255,255,255,0.45);
+    background: transparent;
+    color: $white-color;
+    outline: none;
+    transition: border-color .2s ease, box-shadow .2s ease;
+
+    &::placeholder { color: rgba($white-color, 0.75); }
+  }
+
+  /* أيقونة يسار الحقل */
+  &.has-icon-left input {
+    padding-left: 38px;
+  }
+  .icon-left {
+    position: absolute;
+    left: 12px;
+    top: 55%;
+    width: 18px;
+    height: 18px;
+    opacity: .95;
+  }
+  
+}
+/* زر إرسال بعرض العمودين */
+.actions {
+  margin-top: 10px;
+}
+.btn-submit {
+  width: 100%;
+  height: 44px;
+  border: 0;
+  border-radius: 10px;
+  color: $white-color;
+  background-color: $dark-blue-color;
+  cursor: pointer;
+  font-weight: 700;
+
+  &:hover { filter: brightness(1.08); }
+  &:active { transform: translateY(1px); }
+}
+
+/* استجابة للشاشات الصغيرة */
+@media (max-width: 768px) {
+  .back-btn { left: 16px; top: 16px; }
+  .col { flex: 1 1 100%; }
+}

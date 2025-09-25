@@ -1,1 +1,115 @@
-<p>company-register-form works!</p>
+<div class="company-register" dir="rtl">
+  <div class="container">
+    <!-- الكارد -->
+    <section class="card">
+      <button class="back-btn" type="button" aria-label="رجوع">
+        <img src="/icons/back.svg" alt="" />
+      </button>
+       <!-- العناوين -->
+      <header class="headings">
+        <h1 class="title">مرحبًا بك في منصة دوّر</h1>
+        <p class="subtitle">قم بإنشاء حساب خاص بك</p>
+      </header>
+
+      <form class="form" novalidate>
+        <div class="grid-2">
+          <!-- الصف 1 -->
+          <div class="field">
+            <label for="firstName">الاسم الأول</label>
+            <input id="firstName" type="text"/>
+          </div>
+          <div class="field">
+            <label for="lastName">الاسم الثاني</label>
+            <input id="lastName" type="text"/>
+          </div>
+
+          <!-- الصف 2 -->
+          <div class="field has-icon-left">
+            <label for="email">البريد الإلكتروني</label>
+            <input id="email" type="email"/>
+            <img class="icon-left" src="/icons/sms.svg" alt="" />
+          </div>
+          <div class="field">
+            <label for="nationalId">الرقم الوطني</label>
+            <input id="nationalId" type="text"/>
+          </div>
+
+          <!-- الصف 3 -->
+          <div class="field has-icon-left">
+            <label for="password">كلمة المرور</label>
+            <input id="password" type="password"/>
+            <img class="icon-left" src="/icons/eye.svg" alt="" />
+          </div>
+          <div class="field has-icon-left">
+            <label for="confirmPassword">تأكيد كلمة المرور</label>
+            <input id="confirmPassword" type="password"/>
+            <img class="icon-left" src="/icons/eye.svg" alt="" />
+          </div>
+
+          <!-- الصف 4 -->
+          <div class="field">
+            <label for="companyName">اسم الشركة</label>
+            <input id="companyName" type="text"/>
+          </div>
+          <div class="field">
+            <label for="industry">المجال</label>
+            <input id="companyName" type="text"/>
+          </div>
+
+          <!-- الصف 5 -->
+          <div class="field">
+            <label for="city">المدينة</label>
+            <select id="city">
+              <option selected disabled></option>
+              <option>حلب</option>
+              <option>ادلب</option>
+              <option>دمشق</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="state">الولاية</label>
+            <select id="state">
+              <option selected disabled></option>
+              <option>منطقة 1</option>
+              <option>منطقة 2</option>
+            </select>
+          </div>
+
+          <!-- الصف 6: الحقل السادس يمين (البلد) + فراغ يسار -->
+          <div class="field">
+            <label for="country">البلد</label>
+            <select id="country">
+              <option selected disabled></option>
+              <option>سوريا</option>
+              <option>خارج سوريا</option>
+            </select>
+          </div>
+          <div class="field field--empty"></div>
+
+          <!-- الصف 7 -->
+          <div class="field">
+            <label for="website">الموقع الإلكتروني</label>
+            <input id="website" type="url"/>
+          </div>
+          <div class="field">
+            <label for="sizeRange">حجم شركتك (عدد الموظفين)</label>
+            <select id="sizeRange">
+              <option selected disabled></option>
+              <option>1–10</option>
+              <option>11–50</option>
+              <option>51–200</option>
+              <option>200+</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- زر الإرسال-->
+        <div class="actions">
+          <button type="submit" class="btn-submit">إنشاء حساب</button>
+        </div>
+      </form>
+    </section>
+  </div>
+</div>
+
+
