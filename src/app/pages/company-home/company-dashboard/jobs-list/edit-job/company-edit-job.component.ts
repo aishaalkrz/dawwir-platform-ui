@@ -1,204 +1,365 @@
-import { Component, inject } from '@angular/core';
-import { AbstractControl, FormArray, FormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
+/* eslint-disable @typescript-eslint/no-inferrable-types */
+import { CommonModule } from '@angular/common';
+import { Component, OnInit, inject } from '@angular/core';
+import {
+  FormBuilder, FormGroup, Validators, FormArray,
+  ReactiveFormsModule, FormsModule, AbstractControl, ValidationErrors
+} from '@angular/forms';
 import { ActivatedRoute, Router } from '@angular/router';
-import { NotificationService } from 'libs/shared/ui/notification/notification.service';
+import { of, forkJoin } from 'rxjs';
+import { catchError, finalize, switchMap, tap } from 'rxjs/operators';
+
+import { AuthService } from 'libs/data-access/auth/auth.service';
 import { JobApiService } from 'src/app/services/job-api.service';
-import { JobDetailDto, JobSkillInputDto, UpdateJobRequestDto } from '../job-list.model';
-import { CommonModule, DecimalPipe } from '@angular/common';
+import { SkillApiService } from 'src/app/services/skill-api.service';
+import { JobCategoryApiService } from 'src/app/services/job-category-api.service';
+import {
+  UpdateJobRequestDto,
+  JobSkillInputDto,
+  JobDetailDto,
+  mapEdu, mapExp, mapJobType, mapStatus,
+  NamedId,
+  UpdateJobFullDto, // ⬅️ أضفناه في الموديل (انظر القسم 3)
+} from '../job-list.model';
+import { NotificationService } from 'libs/shared/ui/notification/notification.service';
+
 function getParamDeep(route: ActivatedRoute, key: string): string | null {
   let r: ActivatedRoute | null = route;
   while (r) { const v = r.snapshot.paramMap.get(key); if (v) return v; r = r.parent; }
   return null;
 }
+
+// ===== Validators =====
+function salaryRangeValidator(group: AbstractControl): ValidationErrors | null {
+  const minRaw = group.get('salaryMin')?.value;
+  const maxRaw = group.get('salaryMax')?.value;
+  if (minRaw === '' || maxRaw === '' || minRaw == null || maxRaw == null) return null;
+  const min = Number(minRaw);
+  const max = Number(maxRaw);
+  if (Number.isNaN(min) || Number.isNaN(max)) return null;
+  return min <= max ? null : { salaryRange: true };
+}
+function atLeastOneSkillValidator(arr: AbstractControl): ValidationErrors | null {
+  const fa = arr as FormArray;
+  const hasOne = fa.controls.some(c => ((c.get('name')?.value ?? '') + '').trim().length > 0);
+  return hasOne ? null : { noSkill: true };
+}
+function invert(obj: Record<string, string>): Record<string, string> {
+  return Object.fromEntries(Object.entries(obj).map(([ar, en]) => [en, ar]));
+}
+
 @Component({
-  selector: 'app-company-edit-job.component',
-  imports: [DecimalPipe ,CommonModule ,ReactiveFormsModule],
+  selector: 'app-company-edit-job',
+  standalone: true,
+  imports: [CommonModule, ReactiveFormsModule, FormsModule],
   templateUrl: './company-edit-job.component.html',
-  styleUrl: './company-edit-job.component.scss',
+  styleUrls: ['./company-edit-job.component.scss'],
 })
-export class CompanyEditJobComponent { 
-  
-  private fb     = inject(FormBuilder);
-  private route  = inject(ActivatedRoute);
+export class CompanyEditJobComponent implements OnInit {
+  // ===== DI =====
+  private fb = inject(FormBuilder);
+  private route = inject(ActivatedRoute);
   private router = inject(Router);
-  private api    = inject(JobApiService);
+  private auth = inject(AuthService);
+  private jobApi = inject(JobApiService);
+  private skillApi = inject(SkillApiService);          // ⬅️ مستخدمة الآن
+  private categoryApi = inject(JobCategoryApiService); // ⬅️ مستخدمة الآن
   private notify = inject(NotificationService);
 
-  // ids
-  companyId = Number(getParamDeep(this.route, 'id') ?? 0);
-  jobId     = Number(this.route.snapshot.paramMap.get('jobId') ?? 0);
-
-  // رسائل الحالة
-  errorMsg = '';
-  statusMsg = '';
-
-  // حالة إرسال
+  // ===== State =====
+  submitted = false;
+  loading = true;
   submitting = false;
-  submitted  = false;
 
-  // نفس نموذج الإضافة بالضبط
-jobForm = this.fb.group({
-  title:             this.fb.control<string>('', { validators: Validators.required }),
-  salaryMin:         this.fb.control<number | null>(null, { validators: Validators.required }),
-  salaryMax:         this.fb.control<number | null>(null, { validators: Validators.required }),
-  jobDeadline:       this.fb.control<string | null>(null, { validators: Validators.required }),
-  languagesRequired: this.fb.control<string>('', { validators: Validators.required }),
-  locationCity:      this.fb.control<string>('', { validators: Validators.required }),
-  locationState:     this.fb.control<string>('', { validators: Validators.required }),
-  locationCountry:   this.fb.control<string>('', { validators: Validators.required }),
-  isRemote:          this.fb.control<boolean>(false),
-  experienceLevel:   this.fb.control<string>('Any', { validators: Validators.required }),
-  jobType:           this.fb.control<string>('Full-Time', { validators: Validators.required }),
-  jobStatus:         this.fb.control<string>('Open', { validators: Validators.required }),
-  educationLevel:    this.fb.control<string>('', { validators: Validators.required }),
-  description:       this.fb.control<string>(''),
-  benefits:          this.fb.control<string>(''),
+  companyId = 0;
+  jobId = 0;
 
-  skills: this.fb.array([]),
-  categoryNames: this.fb.control<string[]>([]),
-}, { validators: [salaryRangeValidator] });
+  // ===== Form =====
+  jobForm: FormGroup = this.fb.group({
+    title: ['', Validators.required],
+    salaryMin: ['', Validators.required],
+    salaryMax: ['', Validators.required],
+    jobDeadline: ['', Validators.required],          // YYYY-MM-DD
+    languagesRequired: ['', Validators.required],
+    locationCity: ['', Validators.required],
+    locationState: ['', Validators.required],
+    locationCountry: ['', Validators.required],
 
+    isRemote: [false],
+    experienceLevel: ['', Validators.required],
+    benefits: [''],
+    description: [''],
 
+    jobType: ['', Validators.required],
+    jobStatus: ['مفتوحة', Validators.required],
+    educationLevel: ['', Validators.required],
+
+    // الآن سنرسل المهارات فعلاً في الـ PUT
+    skills: new FormArray([], { validators: atLeastOneSkillValidator }),
+  }, { validators: salaryRangeValidator });
+
+  // ===== Lists =====
+  countries = ['سوريا', 'تركيا', 'السعودية', 'الإمارات'];
+  jobTypes = Object.keys(mapJobType);
+  jobStatuses = Object.keys(mapStatus);
+  experienceLevels = Object.keys(mapExp);
+  educationLevels = Object.keys(mapEdu);
+  languages = ['الانجليزية', 'العربية', 'الفرنسية', 'التركية'];
+
+  // ===== Categories =====
+  categoryInput = '';
+  categoryNames: string[] = [];
+
+  // ===== Messages =====
+  statusMsg: string | null = null;
+  errorMsg: string | null = null;
+
+  // ===== Getters =====
   get skills(): FormArray { return this.jobForm.get('skills') as FormArray; }
-  addSkill() {
-    this.skills.push(this.fb.group({
-      name: [''],
-      requiredProficiency: [60],
-      isMandatory: [false],
-    }));
+
+  // EN -> AR maps for patching
+  private rev = {
+    jobType: invert(mapJobType),
+    status: invert(mapStatus),
+    exp: invert(mapExp),
+    edu: Object.fromEntries(Object.entries(mapEdu).map(([ar, en]) => [en, ar])),
+  };
+
+  ngOnInit(): void {
+    const idFromParents = Number(getParamDeep(this.route, 'id') ?? 0);
+    const saved = this.auth.getPrimaryCompanyId() ?? 0;
+    this.companyId = idFromParents || saved || 0;
+
+    this.jobId = Number(getParamDeep(this.route, 'jobId') ?? getParamDeep(this.route, 'jid') ?? 0);
+
+    if (!this.companyId || !this.jobId) {
+      this.loading = false;
+      this.errorMsg = 'لم يتم تحديد الشركة أو الوظيفة.';
+      this.notify.error(this.errorMsg);
+      return;
+    }
+
+    this.loadJob();
   }
-  removeSkill(i: number) { this.skills.removeAt(i); }
 
-  // ============ تحميل البيانات ============
-  ngOnInit(): void { this.load(); }
-
-  private toFormDate(d: string | null | undefined): string {
-    // يقبل ISO أو "YYYY-MM-DD" ويعيد "YYYY-MM-DD" لعنصر <input type="date">
-    if (!d) return '';
-    if (/^\d{4}-\d{2}-\d{2}$/.test(d)) return d;
-    const dd = new Date(d);
-    const y = dd.getFullYear();
-    const m = String(dd.getMonth()+1).padStart(2,'0');
-    const day = String(dd.getDate()).padStart(2,'0');
-    return `${y}-${m}-${day}`;
+  // ===== UI helpers =====
+  addSkill(): void { this.skills.push(this.createSkillGroup()); }
+  removeSkill(i: number): void { this.skills.removeAt(i); this.skills.updateValueAndValidity(); }
+  addCategoryFromInput(): void {
+    const name = (this.categoryInput || '').trim();
+    if (!name) return;
+    const exists = this.categoryNames.some(n => n.toLowerCase() === name.toLowerCase());
+    if (!exists) this.categoryNames.push(name);
+    this.categoryInput = '';
   }
-
-  private toApiDate(d: string | null | undefined): string | null {
-    return d ? d : null; // input=date يرسل "YYYY-MM-DD" كافية للـ .NET
+  removeCategoryAt(i: number): void { this.categoryNames.splice(i, 1); }
+  isInvalid(name: string): boolean {
+    const c = this.jobForm.get(name);
+    return !!c && c.invalid && (c.touched || this.submitted);
   }
-
-  load() {
-    this.errorMsg = '';
-    this.api.getJobById(this.jobId).subscribe({
-      next: (dto: JobDetailDto) => {
-        // تعبئة الفورم
-        this.jobForm.patchValue({
-          title: dto.title,
-          salaryMin: dto.salaryMin ?? null,
-          salaryMax: dto.salaryMax ?? null,
-          jobDeadline: this.toFormDate((dto as any).JobDeadline ?? (dto as any).jobDeadline ?? null),
-          languagesRequired: dto.languagesRequired ?? '',
-          locationCity: dto.locationCity ?? '',
-          locationState: dto.locationState ?? '',
-          locationCountry: dto.locationCountry ?? '',
-          isRemote: !!dto.isRemote,
-          experienceLevel: dto.experienceLevel,
-          jobType: dto.jobType,
-          jobStatus: dto.jobStatus,
-          educationLevel: dto.educationLevel,
-          description: dto.description ?? '',
-          benefits: dto.benefits ?? '',
-          // categoryNames: لو عندك أسماء، عبئها هنا
-        });
-
-        // المهارات (إن أردت عرضها للتحرير بالأسماء فقط)
-        this.skills.clear();
-        (dto.skills ?? []).forEach(name => {
-          this.skills.push(this.fb.group({
-            name: [name],
-            requiredProficiency: [60],
-            isMandatory: [false],
-          }));
-        });
-      },
-      error: err => {
-        this.errorMsg = err?.error?.message || 'تعذر تحميل تفاصيل الوظيفة';
-      }
+  private toEn(lookup: Record<string, string>, ar: string): string { return lookup[ar] ?? ar; }
+private navigateToJobs(): void {
+  this.router.navigate(['/company', this.companyId, 'dashboard', 'jobs'], { replaceUrl: true });
+}
+  private createSkillGroup(name = '', proficiency = 60, mandatory = false) {
+    return this.fb.group({
+      name: [name, [Validators.required, Validators.minLength(2)]],
+      requiredProficiency: [proficiency, [Validators.min(0), Validators.max(100)]],
+      isMandatory: [mandatory],
     });
   }
 
-  // ============ حفظ التعديلات ============
-  async submitForm() {
+  // ===== Patch form from API =====
+  private patchFormFromDetail(d: JobDetailDto) {
+    const jobTypeAR = this.rev.jobType[d.jobType] ?? d.jobType;
+    const statusAR  = this.rev.status[d.jobStatus] ?? d.jobStatus;
+    const expAR     = this.rev.exp[d.experienceLevel] ?? d.experienceLevel;
+    const eduAR     = this.rev.edu[d.educationLevel] ?? d.educationLevel;
+
+    // دعم الحقل بأي case
+    const deadline = (d as any).JobDeadline ?? (d as any).jobDeadline ?? '';
+
+    this.jobForm.patchValue({
+      title: d.title ?? '',
+      salaryMin: d.salaryMin ?? '',
+      salaryMax: d.salaryMax ?? '',
+      jobDeadline: deadline ?? '',
+      languagesRequired: d.languagesRequired ?? '',
+      locationCity: d.locationCity ?? '',
+      locationState: d.locationState ?? '',
+      locationCountry: d.locationCountry ?? '',
+      isRemote: !!d.isRemote,
+      experienceLevel: expAR ?? '',
+      benefits: d.benefits ?? '',
+      description: d.description ?? '',
+      jobType: jobTypeAR ?? '',
+      jobStatus: statusAR ?? '',
+      educationLevel: eduAR ?? '',
+    });
+
+    // Categories
+    this.categoryNames = [...(d.categories ?? [])];
+
+    // Skills
+    this.skills.clear();
+    const skillNames = (d.skills ?? []);
+    if (skillNames.length) skillNames.forEach(n => this.skills.push(this.createSkillGroup(n, 60, false)));
+    else this.skills.push(this.createSkillGroup());
+
+    this.jobForm.markAsPristine();
+    this.jobForm.markAsUntouched();
+    this.submitted = false;
+  }
+
+  // ===== Load job =====
+  private loadJob() {
+    this.loading = true;
+    this.errorMsg = null;
+
+    this.jobApi.getJobById(this.jobId)
+      .pipe(
+        tap((res) => this.patchFormFromDetail(res)),
+        catchError(err => {
+          const msg = err?.error?.message || err?.message || 'تعذر تحميل بيانات الوظيفة.';
+          this.notify.error(msg);
+          this.errorMsg = msg;
+          return of(null);
+        }),
+        finalize(() => this.loading = false)
+      )
+      .subscribe();
+  }
+
+  // ===== Build FULL Update payload (with skills & categories) =====
+  private buildUpdatePayload(skillIds: NamedId[], catIds: NamedId[]): UpdateJobFullDto {
+    const v = this.jobForm.value;
+
+    // من الـ FormArray (FormGroup لكل صف)
+    const skillRows = this.skills.controls.map(c => ({
+      name: (c.get('name')?.value ?? '').toString().trim(),
+      requiredProficiency: Number(c.get('requiredProficiency')?.value ?? 60),
+      isMandatory: !!c.get('isMandatory')?.value,
+    })).filter(r => r.name.length > 0);
+
+    // map: name -> id
+    const idByName = new Map(skillIds.map(s => [s.name.toLowerCase(), s.id]));
+
+    const payload: UpdateJobFullDto = {
+      jobId: this.jobId,
+      title: (v.title || '').trim(),
+      salaryMin: v.salaryMin || null,
+      salaryMax: v.salaryMax || null,
+      JobDeadline: v.jobDeadline || null,
+      languagesRequired: v.languagesRequired || null,
+      locationCity: v.locationCity || null,
+      locationState: v.locationState || null,
+      locationCountry: v.locationCountry || null,
+      isRemote: !!v.isRemote,
+      experienceLevel: this.toEn(mapExp, v.experienceLevel as string),
+      benefits: v.benefits || null,
+      description: (v.description || '').trim(),
+      jobType: this.toEn(mapJobType, v.jobType as string),
+      jobStatus: this.toEn(mapStatus, v.jobStatus as string),
+      educationLevel: this.toEn(mapEdu, v.educationLevel as string),
+
+      // علاقات
+      skills: skillRows.map(r => ({
+        skillId: idByName.get(r.name.toLowerCase())!, // مضمون بعد ensure
+        requiredProficiency: Number.isFinite(r.requiredProficiency) ? r.requiredProficiency : 60,
+        isMandatory: r.isMandatory,
+      }) as JobSkillInputDto),
+      categoryId: (catIds || []).map(c => c.id),
+    };
+
+    return payload;
+  }
+
+  // ===== Submit =====
+  submitForm(): void {
+    this.statusMsg = null;
+    this.errorMsg = null;
     this.submitted = true;
-    this.errorMsg = '';
-    if (this.jobForm.invalid) {
-      this.jobForm.markAllAsTouched();
+
+    if (!this.companyId || !this.jobId) {
+      this.notify.error('لم يتم تحديد الشركة أو الوظيفة.');
+      return;
+    }
+
+    this.jobForm.markAllAsTouched();
+
+    // الآن نلزم وجود تصنيف واحد على الأقل
+    const noCategories = this.categoryNames.length === 0;
+
+    if (this.jobForm.invalid || noCategories) {
+      if (this.jobForm.hasError('salaryRange')) {
+        this.notify.error('قيمة الحد الأدنى يجب أن تكون أقل من أو تساوي الحد الأعلى.');
+      } else if (noCategories) {
+        this.notify.error('أضف تصنيفًا واحدًا على الأقل.');
+      } else {
+        this.notify.error('يرجى تعبئة جميع الحقول الإلزامية.');
+      }
       return;
     }
 
     this.submitting = true;
-    try {
-      // إن كان لديك ensure للمهارات/التصنيفات، نفّذه قبل البناء
-      const skillsControls = (this.skills.value ?? []) as Array<{name:string;requiredProficiency:number;isMandatory:boolean}>;
-      const skills: JobSkillInputDto[] = skillsControls
-        .filter(s => (s.name || '').trim())
-        .map(s => ({
-          skillId: 0, // ضع IDs الحقيقية لو عندك ensure
-          requiredProficiency: s.requiredProficiency ?? 60,
-          isMandatory: !!s.isMandatory
-        }));
 
-      const payload: UpdateJobRequestDto = {
-        jobId: this.jobId,
-        title: this.jobForm.value.title!,
-        salaryMin: this.jobForm.value.salaryMin ?? null,
-        salaryMax: this.jobForm.value.salaryMax ?? null,
-        // 👈 مهم: PascalCase كما يتوقع الـ .NET
-        JobDeadline: this.toApiDate(this.jobForm.value.jobDeadline) as any,
-        languagesRequired: this.jobForm.value.languagesRequired ?? null,
-        locationCity: this.jobForm.value.locationCity ?? null,
-        locationState: this.jobForm.value.locationState ?? null,
-        locationCountry: this.jobForm.value.locationCountry ?? null,
-        isRemote: !!this.jobForm.value.isRemote,
-        experienceLevel: this.jobForm.value.experienceLevel!,
-        benefits: this.jobForm.value.benefits ?? null,
-        description: this.jobForm.value.description ?? null,
-        jobType: this.jobForm.value.jobType!,
-        jobStatus: this.jobForm.value.jobStatus!,
-        educationLevel: this.jobForm.value.educationLevel!,
-        // categoryId/skills لو أردت إرسالها
-        // skills,
-      };
+    // أسماء من النموذج
+    const rawSkillNames = this.skills.controls
+      .map(c => (c.get('name')?.value ?? '').toString().trim())
+      .filter(Boolean);
 
-      await this.api.updateJob(this.jobId, payload).toPromise();
-      this.notify.success('تم حفظ التعديلات ✅');
-      // رجوع لقائمة الوظائف
-      this.router.navigate(['/company', this.companyId, 'dashboard', 'jobs']);
-    } catch (e: any) {
-      this.errorMsg = e?.error?.message || e?.message || 'تعذر حفظ التعديلات';
-      this.notify.error(this.errorMsg);
-    } finally {
-      this.submitting = false;
-    }
+    const rawCategoryNames = this.categoryNames
+      .map(c => (c || '').trim())
+      .filter(Boolean);
+
+    const cats$   = rawCategoryNames.length ? this.categoryApi.ensure(rawCategoryNames) : of<NamedId[]>([]);
+    const skills$ = rawSkillNames.length    ? this.skillApi.ensure(rawSkillNames)     : of<NamedId[]>([]);
+
+    forkJoin({ cats: cats$, skills: skills$ })
+      .pipe(
+        switchMap(({ cats, skills }) => {
+          if (!cats?.length) throw new Error('تعذر حفظ التصنيفات. حاول مرة أخرى.');
+          if (!skills?.length) throw new Error('تعذر حفظ المهارات. حاول مرة مرة أخرى.');
+
+          const payload = this.buildUpdatePayload(skills, cats);
+          return this.jobApi.updateJob(this.jobId, payload);
+        }),
+        catchError((err) => {
+          const msg = err?.error?.message || err?.message || 'تعذر تحديث الوظيفة.';
+          this.errorMsg = msg;
+          this.notify.error(msg);
+          return of(null);
+        }),
+        finalize(() => (this.submitting = false))
+      )
+      .subscribe((res) => {
+        if (res === null) return;
+        this.notify.success('تم حفظ التعديلات بنجاح.');
+        this.navigateToJobs();
+      });
   }
 
-  onCancel(ev: Event) {
-    ev.preventDefault();
-    this.router.navigate(['/company', this.companyId, 'dashboard', 'jobs']);
+  // ===== Cancel =====
+  onCancel(event?: Event): void {
+    event?.preventDefault();
+    this.navigateToJobs();
   }
 
-  // ========= نفس فالييديتور تبع الإضافة =========
-  isInvalid(ctrl: string) {
-    const c = this.jobForm.get(ctrl);
-    return !!c && c.invalid && (c.touched || this.submitted);
+  // ===== Dropdown helpers =====
+  setSelect(ctrlName: string, value: string) {
+    const ctrl = this.jobForm.get(ctrlName);
+    if (!ctrl) return;
+    ctrl.setValue(value);
+    ctrl.markAsDirty();
+    ctrl.markAsTouched();
+    this.closeDropdowns();
   }
-}
-
-function salaryRangeValidator(group: AbstractControl) {
-  const min = group.get('salaryMin')?.value ?? null;
-  const max = group.get('salaryMax')?.value ?? null;
-  if (min != null && max != null && Number(min) > Number(max)) {
-    return { salaryRange: true };
+  closeDropdowns() {
+    const host = (document?.querySelector('.job-form-container') ?? document) as HTMLElement;
+    host.querySelectorAll('details.dd[open]').forEach((el) => el.removeAttribute('open'));
   }
-  return null;
+  getValueOr(label: string, ctrlName: string) {
+    const v = (this.jobForm.get(ctrlName)?.value ?? '').toString().trim();
+    return v ? v : label;
+  }
 }

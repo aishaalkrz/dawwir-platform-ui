@@ -8,6 +8,7 @@ import {
   JobQuery,
   JobSummaryDto,
   PagedResult,
+  UpdateJobFullDto,
   UpdateJobRequestDto,
   UpdateJobStatusDto,
 } from '../pages/company-home/company-dashboard/jobs-list/job-list.model';
@@ -88,12 +89,11 @@ getJobById(jobId: number): Observable<JobDetailDto> {
 }
 
 
-  // تحديث وظيفة
-  updateJob(jobId: number, payload: UpdateJobRequestDto): Observable<void> {
-    return this.http
-      .put<ApiResponseLoose<string>>(`${this.base}/${jobId}`, payload)
-      .pipe(map(() => void 0));
-  }
+updateJob(jobId: number, payload: UpdateJobFullDto): Observable<void> {
+  return this.http
+    .put<ApiResponseLoose<string>>(`${this.base}/${jobId}`, payload)
+    .pipe(map(() => void 0));
+}
 
   // حذف وظيفة
   deleteJob(jobId: number): Observable<void> {

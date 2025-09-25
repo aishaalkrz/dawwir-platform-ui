@@ -151,12 +151,9 @@ export class CompanyAddJobComponent implements OnInit {
   private toEn(lookup: Record<string, string>, ar: string): string {
     return lookup[ar] ?? ar;
   }
-  private navigateToControlPanel(): void {
-    this.router.navigate(
-      ['/company', this.companyId, 'dashboard', 'control-panel'],
-      { replaceUrl: true }
-    );
-  }
+private navigateToJobs(): void {
+  this.router.navigate(['/company', this.companyId, 'dashboard', 'jobs'], { replaceUrl: true });
+}
 
   private createSkillGroup(name = '', proficiency = 60, mandatory = false) {
     return this.fb.group({
@@ -277,14 +274,14 @@ export class CompanyAddJobComponent implements OnInit {
       .subscribe((res) => {
         if (!res) return;
         this.notify.success('تم إنشاء الوظيفة بنجاح.');
-        this.navigateToControlPanel();
+        this.navigateToJobs();
       });
   }
 
   // ===== Cancel =====
   onCancel(event?: Event): void {
     event?.preventDefault();
-    this.navigateToControlPanel();
+    this.navigateToJobs();
   }
 
   // --- ضعها داخل CompanyAddJobComponent ---

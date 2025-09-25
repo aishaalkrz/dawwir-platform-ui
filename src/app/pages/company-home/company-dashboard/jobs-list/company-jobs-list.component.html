@@ -143,7 +143,11 @@
 
 
             <!-- تعديل -->
-<button class="btn sm btn-edit" [routerLink]="[j.jobId, 'edit']">تعديل</button>
+<button
+  class="btn sm btn-edit"
+  [routerLink]="['/company', companyId, 'dashboard', 'jobs', j.jobId, 'edit']">
+  تعديل
+</button>
             <!-- حذف -->
             <button class="btn sm btn-danger" type="button" (click)="confirmDelete(j)">
             

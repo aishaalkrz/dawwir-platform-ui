@@ -203,6 +203,10 @@ export interface JobSkillInputDto {
   isMandatory: boolean;        // default false
 }
 
+export interface UpdateJobFullDto extends UpdateJobRequestDto {
+  skills?: JobSkillInputDto[];
+  categoryId?: number[];
+}
 
 export interface EnsureNamesRequest { names: string[]; }
 export interface NamedId { id: number; name: string; } // عام

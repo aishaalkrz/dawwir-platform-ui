@@ -92,9 +92,9 @@ export const appRoutes: Route[] = [
                 title: 'Add Job',
               },
 
-              // قيّد الـ jobId بأرقام فقط
+            
               {
-                path: 'jobs/:jobId(\\d+)/edit',
+                path: 'jobs/:jobId/edit',
                 loadComponent: () =>
                   import(
                     './pages/company-home/company-dashboard/jobs-list/edit-job/company-edit-job.component'
@@ -103,7 +103,7 @@ export const appRoutes: Route[] = [
               },
 
               {
-                path: 'jobs/:jobId(\\d+)',
+                path: 'jobs/:jobId',
                 loadComponent: () =>
                   import(
                     './pages/company-home/company-dashboard/jobs-list/job-details/company-job-details.component'
