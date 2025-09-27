@@ -3,7 +3,7 @@
 <!-- eslint-disable @angular-eslint/template/click-events-have-key-events -->
 
 <div class="login-page">
-  <img src="/images/bg-form.png" class="bg-bacground" alt="bg" />
+  <img src="/images/ff.png" class="bg-bacground" alt="bg" />
 
   <div class="login-card">
     <div class="card-header">
@@ -109,7 +109,7 @@
                 formControlName="password"
               />
               <img
-                [src]="showPassword ? '/icons/eye.svg' : '/icons/eye-off.svg'"
+                [src]="showPassword ? '/icons/eye.svg' : '/icons/eye-slash.svg'"
                 alt="إظهار/إخفاء كلمة المرور"
                 class="input-icon password-toggle"
                 (click)="togglePasswordVisibility()"
@@ -142,7 +142,7 @@
               />
               <img
                 [src]="
-                  showConfirmPassword ? '/icons/eye.svg' : '/icons/eye-off.svg'
+                  showConfirmPassword ? '/icons/eye.svg' : '/icons/eye-slash.svg'
                 "
                 alt="إظهار/إخفاء تأكيد كلمة المرور"
                 class="input-icon password-toggle"

@@ -1,7 +1,7 @@
 <!-- eslint-disable @angular-eslint/template/click-events-have-key-events -->
 <!-- eslint-disable @angular-eslint/template/interactive-supports-focus -->
 <div class="login-page">
-  <img src="/images/bg-form.png" class="bg-bacground" alt="bg" />
+  <img src="/images/ff.png" class="bg-bacground" alt="bg" />
 
   <div class="login-card">
     <form [formGroup]="loginForm" (ngSubmit)="submit()">
@@ -10,84 +10,69 @@
           <img src="/icons/back.svg" alt="رجوع" />
         </button>
         <h2>مرحباً بك في منصة دوّر</h2>
-        <p>فضلاً قم بتسجيل الدخول للمتابعة</p>
+        <p>تسجيل الدخول </p>
       </div>
 
       <div class="card-body">
-        <div class="illustration">
-          <img src="/svgs/Group.svg" alt="توضيح تسجيل الدخول" />
-        </div>
-
         <div class="form-area">
           <div class="form-error" *ngIf="errorMessage">
             {{ errorMessage }}
           </div>
 
+          <!-- البريد -->
           <div class="form-group">
             <label for="email">البريد الإلكتروني</label>
             <div class="input-wrapper">
               <input id="email" type="email" formControlName="email" />
-              <img src="/icons/sms.svg" alt="SMS icon" class="input-icon" />
+              <img src="/icons/sms.svg" alt="SMS icon" class="input-icon" style="fill: black;" />
             </div>
-            <div
-              class="error"
-              *ngIf="
-                loginForm.get('email')?.touched &&
-                loginForm.get('email')?.invalid
-              "
-            >
-              <span *ngIf="loginForm.get('email')?.hasError('required')"
-                >الرجاء إدخال البريد الإلكتروني</span
-              >
-              <span *ngIf="loginForm.get('email')?.hasError('email')"
-                >البريد الإلكتروني غير صالح</span
-              >
+            <div class="error"
+                 *ngIf="loginForm.get('email')?.touched && loginForm.get('email')?.invalid">
+              <span *ngIf="loginForm.get('email')?.hasError('required')">الرجاء إدخال البريد الإلكتروني</span>
+              <span *ngIf="loginForm.get('email')?.hasError('email')">البريد الإلكتروني غير صالح</span>
             </div>
           </div>
 
+          <!-- كلمة المرور -->
           <div class="form-group">
             <label for="password">كلمة المرور</label>
             <div class="input-wrapper">
-              <input
-                id="password"
-                [type]="showPassword ? 'text' : 'password'"
-                formControlName="password"
-              />
-              <img
-                [src]="showPassword ? '/icons/eye.svg' : '/icons/eye-off.svg'"
-                alt="Show/Hide password"
-                class="input-icon eye-icon"
-                (click)="togglePasswordVisibility()"
-              />
+              <input id="password"
+                     [type]="showPassword ? 'text' : 'password'"
+                     formControlName="password" />
+              <img [src]="showPassword ? '/icons/eye.svg' : '/icons/eye-slash.svg'"
+                   alt="Show/Hide password"
+                   class="input-icon eye-icon"
+                   (click)="togglePasswordVisibility()" />
+            </div>
+            <div class="error"
+                 *ngIf="loginForm.get('password')?.touched && loginForm.get('password')?.invalid">
+              <span *ngIf="loginForm.get('password')?.hasError('required')">الرجاء إدخال كلمة المرور</span>
             </div>
 
-            <div
-              class="error"
-              *ngIf="
-                loginForm.get('password')?.touched &&
-                loginForm.get('password')?.invalid
-              "
-            >
-              <span *ngIf="loginForm.get('password')?.hasError('required')"
-                >الرجاء إدخال كلمة المرور</span
-              >
+            <!-- نسيت كلمة المرور تحت حقل كلمة المرور -->
+            <div class="forgot-inline">
+              <a (click)="goToForgetPasswordPage()"> نسيت كلمة المرور؟</a>
             </div>
           </div>
 
+          <!-- الأزرار + تذكرني -->
           <div class="form-controls">
             <div class="buttons">
-              <button  class="btn primary" type="submit">تسجيل الدخول</button>
-              <button (click)="goToRegister()" class="btn secondary">إنشاء حساب</button>
+              <button class="btn primary" type="submit">تسجيل الدخول</button>
             </div>
 
             <div class="extras">
-              <div class="forgot">
-                <a (click)="goToForgetPasswordPage()">هل نسيت كلمة المرور؟</a>
-              </div>
               <div class="remember">
-                <label for="remember">تذكرني </label>
+                <label for="remember">تذكرني</label>
                 <input type="checkbox" id="remember" />
               </div>
+            </div>
+
+            <!-- نص أسفل الكارد -->
+            <div class="no-account">
+              ليس لديك حساب؟
+              <a (click)="goToRegister()">إنشاء حساب</a>
             </div>
           </div>
         </div>

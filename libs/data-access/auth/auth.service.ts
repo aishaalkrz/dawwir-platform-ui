@@ -1,8 +1,8 @@
 import { Injectable, inject } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
 import { Observable, BehaviorSubject, tap, map } from 'rxjs';
-import { ForgotPasswordRequest, ForgotPasswordResponse, LoginRequest, LoginResponse, RegisterUserRequest, Role } from './auth.models';
-import { environment } from 'src/environments/environment';
+import { ForgotPasswordRequest, ForgotPasswordResponse, LoginRequest, LoginResponse, RegisterCompanyRequest, RegisterUserRequest, Role } from './auth.models';
+import { environment } from '../../../src/environments/environment';
 
 @Injectable({ providedIn: 'root' })
 export class AuthService {
@@ -109,5 +109,10 @@ getUserId(): number | null {
   }
 }
 
+
+registerCompany(payload: RegisterCompanyRequest): Observable<string> {
+  const url = `${this.authBase}/register-company`; // => /api/auth/register-company
+  return this.http.post<string>(url, payload, { responseType: 'text' as 'json' });
+}
 
 }

@@ -1,115 +1,343 @@
-<div class="company-register" dir="rtl">
-  <div class="container">
-    <!-- الكارد -->
-    <section class="card">
-      <button class="back-btn" type="button" aria-label="رجوع">
-        <img src="/icons/back.svg" alt="" />
+<!-- eslint-disable @angular-eslint/template/interactive-supports-focus -->
+<!-- eslint-disable @angular-eslint/template/click-events-have-key-events -->
+<div class="login-page" dir="rtl">
+  <img src="/images/ff.png" class="bg-bacground" alt="bg" />
+
+  <div class="login-card">
+    <div class="card-header">
+      <button
+        type="button"
+        (click)="goBack()"
+        class="back-btn"
+        aria-label="رجوع"
+      >
+        <img src="/icons/back.svg" alt="رجوع" />
       </button>
-       <!-- العناوين -->
-      <header class="headings">
-        <h1 class="title">مرحبًا بك في منصة دوّر</h1>
-        <p class="subtitle">قم بإنشاء حساب خاص بك</p>
-      </header>
 
-      <form class="form" novalidate>
-        <div class="grid-2">
-          <!-- الصف 1 -->
-          <div class="field">
-            <label for="firstName">الاسم الأول</label>
-            <input id="firstName" type="text"/>
-          </div>
-          <div class="field">
-            <label for="lastName">الاسم الثاني</label>
-            <input id="lastName" type="text"/>
-          </div>
+      <h2>مرحبًا بك في منصة دوّر</h2>
+      <p>قم بإنشاء حساب شركة</p>
+    </div>
 
-          <!-- الصف 2 -->
-          <div class="field has-icon-left">
-            <label for="email">البريد الإلكتروني</label>
-            <input id="email" type="email"/>
-            <img class="icon-left" src="/icons/sms.svg" alt="" />
-          </div>
-          <div class="field">
-            <label for="nationalId">الرقم الوطني</label>
-            <input id="nationalId" type="text"/>
-          </div>
+    <div class="content">
+      <!-- شريط التقدم البسيط -->
+      <ol class="stepper">
+        <li [class.active]="step === 1" [class.done]="step > 1">الحساب</li>
+        <li [class.active]="step === 2" [class.done]="step > 2">الشركة</li>
+      </ol>
 
-          <!-- الصف 3 -->
-          <div class="field has-icon-left">
-            <label for="password">كلمة المرور</label>
-            <input id="password" type="password"/>
-            <img class="icon-left" src="/icons/eye.svg" alt="" />
-          </div>
-          <div class="field has-icon-left">
-            <label for="confirmPassword">تأكيد كلمة المرور</label>
-            <input id="confirmPassword" type="password"/>
-            <img class="icon-left" src="/icons/eye.svg" alt="" />
-          </div>
-
-          <!-- الصف 4 -->
-          <div class="field">
-            <label for="companyName">اسم الشركة</label>
-            <input id="companyName" type="text"/>
-          </div>
-          <div class="field">
-            <label for="industry">المجال</label>
-            <input id="companyName" type="text"/>
+      <form
+        class="form-area"
+        [formGroup]="form"
+        (ngSubmit)="onSubmit()"
+        novalidate
+      >
+        <!-- ============ الخطوة 1 ============ -->
+        <section *ngIf="step === 1" class="step">
+          <div class="form-row full-width">
+            <div class="form-group">
+              <label for="fullName">الاسم الكامل</label>
+              <div class="input-wrapper">
+                <input id="fullName" type="text" formControlName="fullName" />
+              </div>
+              <div
+                class="field-error"
+                *ngIf="
+                  fullNameCtrl.touched && fullNameCtrl.hasError('required')
+                "
+              >
+                يرجى إدخال الاسم الكامل.
+              </div>
+              <div
+                class="field-error"
+                *ngIf="
+                  fullNameCtrl.touched && fullNameCtrl.hasError('minlength')
+                "
+              >
+                الاسم يجب ألا يقل عن 10 أحرف.
+              </div>
+            </div>
           </div>
 
-          <!-- الصف 5 -->
-          <div class="field">
-            <label for="city">المدينة</label>
-            <select id="city">
-              <option selected disabled></option>
-              <option>حلب</option>
-              <option>ادلب</option>
-              <option>دمشق</option>
-            </select>
-          </div>
-          <div class="field">
-            <label for="state">الولاية</label>
-            <select id="state">
-              <option selected disabled></option>
-              <option>منطقة 1</option>
-              <option>منطقة 2</option>
-            </select>
+          <div class="form-row">
+            <div class="form-group">
+              <label for="email">البريد الإلكتروني</label>
+              <div class="input-wrapper">
+                <input id="email" type="email" formControlName="email" />
+                <img src="/icons/sms.svg" class="input-icon" alt="Email" />
+              </div>
+              <div
+                class="field-error"
+                *ngIf="emailCtrl.touched && emailCtrl.hasError('required')"
+              >
+                يرجى إدخال البريد الإلكتروني.
+              </div>
+              <div
+                class="field-error"
+                *ngIf="emailCtrl.touched && emailCtrl.hasError('email')"
+              >
+                صيغة البريد الإلكتروني غير صحيحة.
+              </div>
+              <div
+                class="field-error"
+                *ngIf="emailCtrl.touched && emailCtrl.hasError('taken')"
+              >
+                البريد الإلكتروني مستخدم مسبقًا.
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label for="nationalId">الرقم الوطني</label>
+              <div class="input-wrapper">
+                <input
+                  id="nationalId"
+                  type="text"
+                  inputmode="numeric"
+                  formControlName="nationalId"
+                />
+              </div>
+              <div
+                class="field-error"
+                *ngIf="
+                  nationalIdCtrl.touched && nationalIdCtrl.hasError('required')
+                "
+              >
+                يرجى إدخال الرقم الوطني.
+              </div>
+              <div
+                class="field-error"
+                *ngIf="
+                  nationalIdCtrl.touched && nationalIdCtrl.hasError('pattern')
+                "
+              >
+                يجب إدخال 10 أرقام على الأقل.
+              </div>
+            </div>
           </div>
 
-          <!-- الصف 6: الحقل السادس يمين (البلد) + فراغ يسار -->
-          <div class="field">
-            <label for="country">البلد</label>
-            <select id="country">
-              <option selected disabled></option>
-              <option>سوريا</option>
-              <option>خارج سوريا</option>
-            </select>
-          </div>
-          <div class="field field--empty"></div>
+          <div class="form-row">
+            <div class="form-group">
+              <label for="password">كلمة المرور</label>
+              <div class="input-wrapper">
+                <input
+                  id="password"
+                  [type]="showPassword ? 'text' : 'password'"
+                  formControlName="password"
+                />
+                <img
+                  [src]="
+                    showPassword ? '/icons/eye.svg' : '/icons/eye-slash.svg'
+                  "
+                  class="input-icon password-toggle"
+                  alt="إظهار/إخفاء"
+                  (click)="togglePasswordVisibility()"
+                />
+              </div>
+              <div
+                class="field-error"
+                *ngIf="
+                  passwordCtrl.touched && passwordCtrl.hasError('required')
+                "
+              >
+                يرجى إدخال كلمة المرور.
+              </div>
+              <div
+                class="field-error"
+                *ngIf="passwordCtrl.touched && passwordCtrl.hasError('pattern')"
+              >
+                كلمة المرور ضعيفة (حروف كبيرة وصغيرة + رقم + رمز، 8+).
+              </div>
+            </div>
 
-          <!-- الصف 7 -->
-          <div class="field">
-            <label for="website">الموقع الإلكتروني</label>
-            <input id="website" type="url"/>
+            <div class="form-group">
+              <label for="confirmPassword">تأكيد كلمة المرور</label>
+              <div class="input-wrapper">
+                <input
+                  id="confirmPassword"
+                  [type]="showConfirmPassword ? 'text' : 'password'"
+                  formControlName="confirmPassword"
+                />
+                <img
+                  [src]="
+                    showConfirmPassword
+                      ? '/icons/eye.svg'
+                      : '/icons/eye-slash.svg'
+                  "
+                  class="input-icon password-toggle"
+                  alt="إظهار/إخفاء"
+                  (click)="toggleConfirmPasswordVisibility()"
+                />
+              </div>
+              <div
+                class="field-error"
+                *ngIf="confirmCtrl.touched && confirmCtrl.hasError('required')"
+              >
+                يرجى إدخال تأكيد كلمة المرور.
+              </div>
+              <div
+                class="field-error"
+                *ngIf="form.touched && form.hasError('passwordMismatch')"
+              >
+                كلمتا المرور غير متطابقتين.
+              </div>
+            </div>
           </div>
-          <div class="field">
-            <label for="sizeRange">حجم شركتك (عدد الموظفين)</label>
-            <select id="sizeRange">
-              <option selected disabled></option>
-              <option>1–10</option>
-              <option>11–50</option>
-              <option>51–200</option>
-              <option>200+</option>
-            </select>
-          </div>
-        </div>
 
-        <!-- زر الإرسال-->
-        <div class="actions">
-          <button type="submit" class="btn-submit">إنشاء حساب</button>
-        </div>
+          <div class="wizard-controls">
+            <button
+              type="button"
+              class="btn primary"
+              [disabled]="!step1Valid"
+              (click)="next()"
+            >
+              التالي
+            </button>
+          </div>
+        </section>
+
+        <!-- ============ الخطوة 2 ============ -->
+        <section *ngIf="step === 2" class="step">
+          <div class="form-row">
+            <div class="form-group">
+              <label for="companyName">اسم الشركة</label>
+              <div class="input-wrapper">
+                <input
+                  id="companyName"
+                  type="text"
+                  formControlName="companyName"
+                />
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label for="industry">المجال</label>
+              <div class="input-wrapper">
+                <input id="industry" type="text" formControlName="industry" />
+              </div>
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label for="city">المدينة</label>
+              <div class="input-wrapper">
+                <input id="city" type="text" formControlName="city" />
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label for="state">المحافظة</label>
+              <div class="input-wrapper">
+                <input id="state" type="text" formControlName="state" />
+              </div>
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label for="country">البلد</label>
+              <div class="input-wrapper">
+                <input id="country" type="text" formControlName="country" />
+              </div>
+            </div>
+
+            <div class="form-group is-select">
+              <label for="sizeRange">حجم الشركة (عدد الموظفين)</label>
+              <div class="select-wrapper">
+                <select id="sizeRange" formControlName="sizeRange">
+                  <option value="" disabled selected>اختر الحجم</option>
+                  <option value="1-10">1-10</option>
+                  <option value="11-50">11-50</option>
+                  <option value="51-200">51-200</option>
+                  <option value="201-500">201-500</option>
+                  <option value="501-1000">501-1000</option>
+                  <option value="1000+">1000+</option>
+                  <option value="10000+">10000+</option>
+                </select>
+              </div>
+              <div
+                class="field-error"
+                *ngIf="
+                  sizeRangeCtrl.touched && sizeRangeCtrl.hasError('required')
+                "
+              >
+                يرجى اختيار حجم الشركة.
+              </div>
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group phone-group">
+              <label for="phoneNumber">الهاتف</label>
+
+              <div class="phone-input">
+                <!-- رقم الهاتف (واسع) -->
+                <input
+                  id="phoneNumber"
+                  type="tel"
+                  inputmode="numeric"
+                  formControlName="phoneNumber"
+                  placeholder="مثال: 9xxxxxxxx"
+                  (input)="onPhoneInput($event)"
+                />
+
+                <!-- رمز الدولة كبِلّة فيها العلم والكود -->
+                <div class="dial">
+
+                   <img class="flag" src="/icons/Asia.svg" alt="SY" />
+                    <span class="code">963 +</span>
+                 
+                
+
+                </div>
+              </div>
+
+              <div class="hint">
+                لسوريا: اكتب 8–9 أرقام بدون الصفر الأول (مثال موبايل:
+                <code>9xxxxxxxx</code>).
+              </div>
+
+              <div
+                class="field-error"
+                *ngIf="
+                  phoneNumberCtrl?.touched &&
+                  phoneNumberCtrl?.hasError('required')
+                "
+              >
+                يرجى إدخال رقم الهاتف.
+              </div>
+              <div
+                class="field-error"
+                *ngIf="
+                  phoneNumberCtrl?.touched &&
+                  phoneNumberCtrl?.hasError('pattern')
+                "
+              >
+                صيغة رقم الهاتف غير صحيحة.
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label for="website">الموقع الإلكتروني</label>
+              <div class="input-wrapper">
+                <input id="website" type="url" formControlName="website" />
+              </div>
+            </div>
+          </div>
+
+          <div class="wizard-controls">
+            <button type="button" class="btn secondary" (click)="prev()">
+              رجوع
+            </button>
+            <button
+              class="btn primary"
+              type="submit"
+              [disabled]="loading() || form.invalid"
+            >
+              {{ loading() ? 'جارٍ إنشاء الحساب…' : 'إنشاء حساب' }}
+            </button>
+          </div>
+        </section>
       </form>
-    </section>
+    </div>
   </div>
 </div>
-
-
