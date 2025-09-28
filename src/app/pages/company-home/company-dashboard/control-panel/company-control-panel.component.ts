@@ -1,15 +1,25 @@
 import { CommonModule } from '@angular/common';
-import { Component, computed, inject, signal } from '@angular/core';
+import { Component, HostListener, computed, inject, signal } from '@angular/core';
 import { ActivatedRoute, RouterLink } from '@angular/router';
+import { FormsModule } from '@angular/forms';
+
 import { CompanyService } from '../../../../services/company.service';
 import { AuthService } from 'libs/data-access/auth/auth.service';
-import { CompanyDetailDto, CompanyTeamMemberDto, PagedResult } from '../../company.models';
+import {
+  CompanyDetailDto,
+  CompanyTeamMemberDto,
+  PagedResult,
+  UserProfileDto
+} from '../../company.models';
 import { NotificationService } from 'libs/shared/ui/notification/notification.service';
+import { fileUrl } from 'src/environments/environment';
+
+type RoleOption = { id: number; name: string; scope: string };
 
 @Component({
   selector: 'app-company-control-panel',
   standalone: true,
-  imports: [CommonModule, RouterLink],
+  imports: [CommonModule, RouterLink, FormsModule],
   templateUrl: './company-control-panel.component.html',
   styleUrls: ['./company-control-panel.component.scss'],
 })
@@ -19,7 +29,7 @@ export class CompanyControlPanelComponent {
   private auth = inject(AuthService);
   private notify = inject(NotificationService);
 
-  // Context
+  // ===== Context =====
   companyId = signal<number>(0);
   company = signal<CompanyDetailDto | null>(null);
   companyName = computed(() => this.company()?.companyName ?? '—');
@@ -28,13 +38,12 @@ export class CompanyControlPanelComponent {
     return url && url.length > 0 ? url : '/icons/user.svg';
   });
 
-  // Cards
+  // ===== Cards =====
   employeesCount = signal<number>(0);
 
-  // Table/paging state
+  // ===== Table/paging =====
   loading = signal<boolean>(false);
   errorMsg = signal<string | null>(null);
-
   pageIndex = signal<number>(1);
   pageSize = signal<number>(8);
   search = signal<string>('');
@@ -51,30 +60,77 @@ export class CompanyControlPanelComponent {
     return Array.from({ length: count }, (_, i) => i + 1);
   });
 
-
-    private readonly roleNameArMap: Record<string, string> = {
+  // ترجمة أسماء الأدوار
+  private readonly roleNameArMap: Record<string, string> = {
     Owner: 'مالك',
     HR: 'الموارد البشرية',
     Recruiter: 'مسؤول التوظيف',
     Employee: 'موظّف',
     Manager: 'مدير',
   };
-
   toArRole = (en?: string | null) => {
     const key = (en ?? '').trim();
     return this.roleNameArMap[key] ?? key;
   };
-
+  fileUrl = fileUrl;
   currentUserId = computed(() => this.auth.getUserId());
 
-  // حالة حذف صف معيّن
+  // ===== حذف =====
   deletingId = signal<number | null>(null);
 
+  // ===== Drawer (بروفايل) =====
+  profileOpen = signal<boolean>(false);
+  loadingProfile = signal<boolean>(false);
+  profile = signal<UserProfileDto | null>(null);
+
+  // ===== Edit Role Modal =====
+  editOpen = signal<boolean>(false);
+  editLoading = signal<boolean>(false);
+  editSaving = signal<boolean>(false);
+  editError = signal<string | null>(null);
+  editTarget = signal<CompanyTeamMemberDto | null>(null);
+  roleOptions = signal<RoleOption[]>([]);
+  editRoleId = signal<number | null>(null);
+
+  // ===== Custom dropdown state/actions =====
+  roleDdOpen = signal(false);
+
+  selectedRoleLabel = computed(() => {
+    const id = this.editRoleId();
+    if (!id) return '— اختر الصلاحية —';
+    const r = this.roleOptions().find(x => x.id === id);
+    return this.toArRole(r?.name ?? '');
+  });
+
+  toggleRoleDd() { this.roleDdOpen.set(!this.roleDdOpen()); }
+  chooseRole(id: number) {
+    this.editRoleId.set(id);
+    this.roleDdOpen.set(false);
+  }
+
+  @HostListener('document:click')
+  closeRoleDdOnOutsideClick() {
+    if (this.roleDdOpen()) this.roleDdOpen.set(false);
+  }
+
+  onDdKeydown(e: KeyboardEvent) {
+    if (e.key === 'Escape') {
+      this.roleDdOpen.set(false);
+      e.preventDefault();
+    } else if (e.key === 'Enter' && this.roleDdOpen()) {
+      this.roleDdOpen.set(false);
+      e.preventDefault();
+    } else if ((e.key === ' ' || e.key === 'Spacebar') && !this.roleDdOpen()) {
+      this.roleDdOpen.set(true);
+      e.preventDefault();
+    }
+  }
+
+  // ===== init =====
   ngOnInit(): void {
     const id = Number(this.route.parent?.snapshot.paramMap.get('id') ?? 0);
     this.companyId.set(id);
 
-    // header bits
     this.companyService.getCompanyDetails(id).subscribe({
       next: dto => this.company.set(dto!),
       error: () => this.company.set(null),
@@ -84,12 +140,18 @@ export class CompanyControlPanelComponent {
     this.loadTeam();
   }
 
+  // ===== loads =====
   loadCards() {
     this.companyService.getCompanyTeamCount(this.companyId()).subscribe({
       next: count => this.employeesCount.set(count),
       error: () => this.employeesCount.set(0),
     });
   }
+
+  avatarSrc(m: CompanyTeamMemberDto): string {
+  const p = (m.profilePhoto ?? '').trim();
+  return p ? this.fileUrl(p) : '/icons/user.svg';
+}
 
   loadTeam() {
     this.loading.set(true);
@@ -105,11 +167,11 @@ export class CompanyControlPanelComponent {
       )
       .subscribe({
         next: res => { this.teamPaged.set(res); this.loading.set(false); },
-        error: () => {this.loading.set(false); },
+        error: () => { this.loading.set(false); this.errorMsg.set('تعذر تحميل البيانات'); },
       });
   }
 
-  // Actions
+  // ===== Actions =====
   async onDeleteMember(m: CompanyTeamMemberDto) {
     const ok = await this.notify.confirm('هل تريد حذف هذا العضو من الشركة؟', 'تأكيد الحذف');
     if (!ok) return;
@@ -129,15 +191,110 @@ export class CompanyControlPanelComponent {
     });
   }
 
-  // Helpers
+  // Drawer: عرض البروفايل
+  onView(m: CompanyTeamMemberDto) {
+    this.profileOpen.set(true);
+    this.loadingProfile.set(true);
+    this.profile.set(null);
+
+    this.companyService.getCompanyUserProfile(this.companyId(), m.userId).subscribe({
+      next: (u) => {
+        const normalized = {
+          ...u,
+          skills: (u?.skills ?? []).map((x: any) => ({ name: x?.name ?? x?.skillName ?? '' })),
+        } as UserProfileDto;
+        this.profile.set(normalized);
+        this.loadingProfile.set(false);
+      },
+      error: () => {
+        this.notify.error('تعذر تحميل بروفايل الموظف.');
+        this.loadingProfile.set(false);
+      },
+    });
+  }
+  closeProfile() { this.profileOpen.set(false); this.profile.set(null); }
+
+  // Modal: تعديل الصلاحية
+  onEdit(m: CompanyTeamMemberDto) {
+    this.editTarget.set(m);
+    this.editOpen.set(true);
+    this.editLoading.set(true);
+    this.editError.set(null);
+    this.editRoleId.set(m.roleId);
+
+    this.companyService.getCompanyRoles(this.companyId()).subscribe({
+      next: (arr) => {
+        const filtered = (arr ?? []).filter(r => (r?.scope || '').toLowerCase() === 'company');
+        this.roleOptions.set(filtered);
+        this.editLoading.set(false);
+      },
+      error: () => {
+        this.roleOptions.set([]);
+        this.editLoading.set(false);
+        this.editError.set('تعذر تحميل الأدوار.');
+      }
+    });
+  }
+
+  closeEdit() {
+    this.editOpen.set(false);
+    this.editTarget.set(null);
+    this.editRoleId.set(null);
+    this.editError.set(null);
+    this.roleDdOpen.set(false);
+  }
+
+  saveEdit() {
+    const target = this.editTarget();
+    const rid = this.editRoleId();
+    if (!target || !rid) {
+      this.editError.set('يرجى اختيار صلاحية.');
+      return;
+    }
+    this.editSaving.set(true);
+    this.editError.set(null);
+
+    this.companyService.updateCompanyMember(this.companyId(), target.companyUserId, { roleId: rid }).subscribe({
+      next: () => {
+        this.editSaving.set(false);
+        this.notify.success('تم تحديث الصلاحية بنجاح.');
+        this.closeEdit();
+        this.loadTeam();
+      },
+      error: (err) => {
+        this.editSaving.set(false);
+        const msg = (err?.error?.message ?? err?.error ?? err?.message ?? 'تعذر حفظ التعديلات');
+        this.editError.set(typeof msg === 'string' ? msg : 'تعذر حفظ التعديلات');
+      }
+    });
+  }
+
+  // ===== Helpers =====
   isOwnerRow = (m: CompanyTeamMemberDto) => (m.roleName || '').toLowerCase() === 'owner';
   isSelf = (m: CompanyTeamMemberDto) => m.userId === this.currentUserId();
   canRemove = (m: CompanyTeamMemberDto) => !this.isOwnerRow(m) && !this.isSelf(m);
   canEdit = (m: CompanyTeamMemberDto) => !this.isOwnerRow(m);
   trackByCompanyUserId = (_: number, item: CompanyTeamMemberDto) => item.companyUserId;
 
-  // Pager
   goToPage(n: number) { if (n < 1) return; this.pageIndex.set(n); this.loadTeam(); }
   prevPage() { this.goToPage(this.pageIndex() - 1); }
   nextPage() { this.goToPage(this.pageIndex() + 1); }
+
+  getSkillLabel(s: any): string { return (s?.name ?? s?.skillName ?? '').toString(); }
+  toArGender(g?: string | null): string {
+    const k = (g || '').toLowerCase();
+    if (k === 'male') return 'ذكر';
+    if (k === 'female') return 'أنثى';
+    return g || 'غير محدد';
+  }
+  calcAge(dateIso?: string | null): number | null {
+    if (!dateIso) return null;
+    const d = new Date(dateIso);
+    if (isNaN(+d)) return null;
+    const t = new Date();
+    let age = t.getFullYear() - d.getFullYear();
+    const m = t.getMonth() - d.getMonth();
+    if (m < 0 || (m === 0 && t.getDate() < d.getDate())) age--;
+    return age;
+  }
 }

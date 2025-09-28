@@ -6,8 +6,10 @@
 
 /* ===== صفحة الدخول ===== */
 .login-page {
-  --field-width: 460px;  /* عرض موحّد للحقول والزر والروابط */
-  --right-gutter: 8px;   /* padding يمين الحقل لمضاهاة الليبل */
+  --field-width: 460px;
+  /* عرض موحّد للحقول والزر والروابط */
+  --right-gutter: 8px;
+  /* padding يمين الحقل لمضاهاة الليبل */
 
   position: relative;
   display: flex;
@@ -58,8 +60,14 @@
         border: 0;
         cursor: pointer;
 
-        img { width: 33px; height: 33px; }
-        &:hover { opacity: .78; }
+        img {
+          width: 33px;
+          height: 33px;
+        }
+
+        &:hover {
+          opacity: .78;
+        }
       }
 
       h2 {
@@ -120,7 +128,8 @@
             font-weight: 800;
             font-size: 14px;
             text-align: right;
-            padding-inline-end: var(--right-gutter); /* يطابق يمين الحقل */
+            padding-inline-end: var(--right-gutter);
+            /* يطابق يمين الحقل */
             margin: 0;
           }
 
@@ -147,12 +156,18 @@
               font-size: 15px;
               text-align: right;
               box-sizing: border-box;
-              padding-inline: var(--right-gutter) 44px; /* مساحة أيقونة يسارًا */
+              padding-inline: var(--right-gutter) 44px;
+              /* مساحة أيقونة يسارًا */
               transition: border-color .2s, box-shadow .2s, background-color .2s;
-  outline: none;            /* ⛔️ أزل الحلقة السوداء */
-      box-shadow: none;
-              &::placeholder { color: rgba($black-color, .45); }
-  &:focus {
+              outline: none;
+              /* ⛔️ أزل الحلقة السوداء */
+              box-shadow: none;
+
+              &::placeholder {
+                color: rgba($black-color, .45);
+              }
+
+              &:focus {
                 background: $white-color;
                 box-shadow: 0 0 0 1px rgba($primary-color, 0.25);
               }
@@ -169,7 +184,8 @@
             }
           }
 
-          .error, .server-error {
+          .error,
+          .server-error {
             color: $error-color;
             font-size: 12px;
             line-height: 1.5;
@@ -186,7 +202,10 @@
               font-weight: 700;
               text-decoration: none;
               font-size: 12px;
-              &:hover { text-decoration: underline; }
+
+              &:hover {
+                text-decoration: underline;
+              }
             }
           }
         }
@@ -199,7 +218,9 @@
           width: 100%;
           margin-top: 14px;
 
-          .buttons { width: 100%; }
+          .buttons {
+            width: 100%;
+          }
 
           .btn {
             width: 100%;
@@ -215,15 +236,22 @@
             &.primary {
               background: $primary-color;
               color: $white-color;
-              &:hover { opacity: .93; }
-              &:active { transform: translateY(1px); }
+
+              &:hover {
+                opacity: .93;
+              }
+
+              &:active {
+                transform: translateY(1px);
+              }
             }
           }
 
           .extras {
             width: 100%;
             display: flex;
-            justify-content: flex-end; /* صار عندنا "تذكرني" فقط */
+            justify-content: flex-end;
+            /* صار عندنا "تذكرني" فقط */
             align-items: center;
             gap: 12px;
             margin-top: 2px;
@@ -245,8 +273,15 @@
                 cursor: pointer;
                 transition: background-color .15s, border-color .15s, box-shadow .2s;
 
-                &:focus-visible { box-shadow: 0 0 0 3px rgba($light-blue-color,.22); }
-                &:checked { background: $light-blue-color; border-color: $light-blue-color; }
+                &:focus-visible {
+                  box-shadow: 0 0 0 3px rgba($light-blue-color, .22);
+                }
+
+                &:checked {
+                  background: $light-blue-color;
+                  border-color: $light-blue-color;
+                }
+
                 &:checked::after {
                   content: "✔";
                   position: absolute;
@@ -275,12 +310,15 @@
             margin-top: 6px;
 
             a {
-              color:$light-blue-color;
+              color: $light-blue-color;
               font-weight: 600;
               margin-inline-start: 6px;
               text-decoration: none;
               cursor: pointer;
-              &:hover { text-decoration: underline; }
+
+              &:hover {
+                text-decoration: underline;
+              }
             }
           }
         }
@@ -299,19 +337,34 @@
         .back-btn {
           inset-inline-end: 8px;
           top: 10px;
-          img { width: 32px; height: 32px; }
+
+          img {
+            width: 32px;
+            height: 32px;
+          }
         }
-        h2 { font-size: 26px; }
-        p  { font-size: 14px; }
+
+        h2 {
+          font-size: 26px;
+        }
+
+        p {
+          font-size: 14px;
+        }
       }
 
       .card-body {
         padding: 16px;
 
-        .form-area { gap: 12px; }
+        .form-area {
+          gap: 12px;
+        }
 
         .form-controls {
-          .btn { font-size: 16px; padding: 12px 0; }
+          .btn {
+            font-size: 16px;
+            padding: 12px 0;
+          }
         }
       }
     }
@@ -321,8 +374,13 @@
     --field-width: 100%;
 
     .login-card {
-      .card-header h2 { font-size: 22px; }
-      .card-body { padding: 14px; }
+      .card-header h2 {
+        font-size: 22px;
+      }
+
+      .card-body {
+        padding: 14px;
+      }
     }
   }
 }

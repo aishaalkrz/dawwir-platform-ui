@@ -1,9 +1,10 @@
 import { Component, computed, HostBinding, inject, signal } from '@angular/core';
 import { CommonModule } from '@angular/common';
-import { ActivatedRoute, RouterLink, RouterLinkActive, RouterOutlet } from '@angular/router';
+import { ActivatedRoute, Router, RouterLink, RouterLinkActive, RouterOutlet } from '@angular/router';
 import { CompanyDetailDto } from '../company.models';
 import { CompanyService } from '../../../services/company.service';
 import { AuthService } from 'libs/data-access/auth/auth.service';
+import { fileUrl } from 'src/environments/environment';
 
 type SideState = 'expanded' | 'compact';
 
@@ -26,12 +27,14 @@ export class CompanyDashboardComponent {
     this.state.set(next);
     localStorage.setItem('side-state', next);
   }
+  private router = inject(Router); 
 
   // ===== DI =====
   private route = inject(ActivatedRoute);
   private companyService = inject(CompanyService);
   private auth = inject(AuthService);
 
+    fileUrl = fileUrl;
   // ===== Company header =====
   companyId = signal<number>(0);
   company = signal<CompanyDetailDto | null>(null);
@@ -58,5 +61,11 @@ export class CompanyDashboardComponent {
       next: dto => this.company.set(dto!),
       error: () => this.company.set(null),
     });
+  }
+
+    goCompanyHome(ev?: MouseEvent) {
+    // حتى لا يضغط زر الحساب الأب بالخطأ
+    if (ev) ev.stopPropagation();
+    this.router.navigate(['/company', 'home']);
   }
 }

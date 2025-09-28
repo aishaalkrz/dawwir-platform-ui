@@ -1,3 +1,4 @@
+<!-- eslint-disable @angular-eslint/template/eqeqeq -->
 <section class="team" dir="rtl" aria-label="فريق الشركة">
   <!-- شريط الأدوات -->
   <header class="toolbar">
@@ -9,26 +10,23 @@
     </div>
 
     <div class="toolbar__right">
-      <!-- دروب داون: ترتيب حسب -->
+      <!-- ترتيب حسب -->
       <details class="dd">
         <summary class="dd__btn" aria-haspopup="listbox" aria-expanded="false">
-          ترتيب حسب: {{ toArSortBy?.(sortBy()) || 'تاريخ الانضمام' }}
+          ترتيب حسب: {{ toArSortBy(sortBy()) || 'تاريخ الانضمام' }}
         </summary>
         <div class="dd__menu" role="listbox">
-          <button type="button"
-                  class="dd__item"
+          <button type="button" class="dd__item"
                   [attr.aria-selected]="(sortBy() === 'JoinedAt') ? 'true' : 'false'"
                   (click)="onSortBy('JoinedAt')">
             تاريخ الانضمام
           </button>
-          <button type="button"
-                  class="dd__item"
+          <button type="button" class="dd__item"
                   [attr.aria-selected]="(sortBy() === 'FullName') ? 'true' : 'false'"
                   (click)="onSortBy('FullName')">
             الاسم
           </button>
-          <button type="button"
-                  class="dd__item"
+          <button type="button" class="dd__item"
                   [attr.aria-selected]="(sortBy() === 'RoleName') ? 'true' : 'false'"
                   (click)="onSortBy('RoleName')">
             الصلاحية
@@ -36,20 +34,18 @@
         </div>
       </details>
 
-      <!-- دروب داون: الاتجاه -->
+      <!-- الاتجاه -->
       <details class="dd">
         <summary class="dd__btn" aria-haspopup="listbox" aria-expanded="false">
           {{ sortDir() === 'desc' ? 'تنازلي' : 'تصاعدي' }}
         </summary>
         <div class="dd__menu" role="listbox">
-          <button type="button"
-                  class="dd__item"
+          <button type="button" class="dd__item"
                   [attr.aria-selected]="(sortDir() === 'desc') ? 'true' : 'false'"
                   (click)="onSortDir('desc')">
             تنازلي
           </button>
-          <button type="button"
-                  class="dd__item"
+          <button type="button" class="dd__item"
                   [attr.aria-selected]="(sortDir() === 'asc') ? 'true' : 'false'"
                   (click)="onSortDir('asc')">
             تصاعدي
@@ -86,7 +82,7 @@
       </div>
 
       <div class="hero__col hero__col--actions">
-        <button class="btn btn-ghost" type="button">تفاصيل</button>
+        <button class="btn btn-ghost" type="button" (click)="onView(me)">تفاصيل</button>
       </div>
     </article>
   </ng-container>
@@ -119,7 +115,7 @@
       </div>
 
       <footer class="card__actions">
-        <button class="btn btn-ghost" type="button">تفاصيل</button>
+        <button class="btn btn-ghost" type="button" (click)="onView(m)">تفاصيل</button>
         <button class="btn btn-danger"
                 type="button"
                 *ngIf="canRemove(m)"
@@ -146,4 +142,119 @@
     </button>
     <button class="pager__btn" (click)="goToPage(pageIndex() + 1)" aria-label="التالي">›</button>
   </nav>
+
+  <!-- Profile Drawer -->
+  <aside class="drawer" [class.drawer--open]="profileOpen()">
+    <div class="drawer__header">
+      <h3>بروفايل الموظف</h3>
+      <button class="btn btn-close" (click)="closeProfile()">إغلاق</button>
+    </div>
+
+    <div class="drawer__body" *ngIf="!loadingProfile(); else loadingProfileTpl">
+      <ng-container *ngIf="profile() as u; else emptyProfileTpl">
+        <div class="profile-head">
+          <img class="avatar avatar--lg" [src]="u.profilePhoto || '/icons/user.svg'" [alt]="u.fullName" />
+          <div>
+            <div class="name">{{ u.fullName }}</div>
+            <div class="email">{{ u.email }}</div>
+            <div class="meta" *ngIf="u.linkedInUrl || u.gitHubUrl">
+              <a *ngIf="u.linkedInUrl" [href]="u.linkedInUrl" target="_blank" rel="noopener">LinkedIn</a>
+              <span *ngIf="u.linkedInUrl && u.gitHubUrl"> • </span>
+              <a *ngIf="u.gitHubUrl" [href]="u.gitHubUrl" target="_blank" rel="noopener">GitHub</a>
+            </div>
+          </div>
+        </div>
+
+        <!-- شبكة معلومات شاملة لكل الحقول -->
+        <div class="profile-grid">
+          <!-- الحالة الوظيفية -->
+          <div>
+            <div class="label">الحالة الوظيفية</div>
+            <div class="value">{{ u.employmentStatus || 'غير محددة' }}</div>
+          </div>
+
+          <!-- الجنس -->
+          <div *ngIf="u.gender != null && u.gender !== ''">
+            <div class="label">الجنس</div>
+            <div class="value">{{ toArGender(u.gender) }}</div>
+          </div>
+
+          <!-- تاريخ الميلاد + العمر -->
+          <div *ngIf="u.dateOfBirth">
+            <div class="label">تاريخ الميلاد</div>
+            <div class="value">
+              {{ u.dateOfBirth | date:'yyyy/MM/dd' }}
+              <span *ngIf="calcAge(u.dateOfBirth) as age"> ({{ age }} سنة)</span>
+            </div>
+          </div>
+
+          <!-- الموقع -->
+          <div *ngIf="u.addressCity || u.addressState || u.addressCountry">
+            <div class="label">الموقع</div>
+            <div class="value">
+              {{ u.addressCity || '' }}
+              <span *ngIf="u.addressCity && (u.addressState || u.addressCountry)">،</span>
+              {{ u.addressState || '' }}
+              <span *ngIf="u.addressState && u.addressCountry">،</span>
+              {{ u.addressCountry || '' }}
+            </div>
+          </div>
+
+          <!-- التعليم -->
+          <div *ngIf="u.educationLevel || u.educationField">
+            <div class="label">التعليم</div>
+            <div class="value">
+              {{ u.educationLevel || '' }}
+              <span *ngIf="u.educationField">— {{ u.educationField }}</span>
+            </div>
+          </div>
+
+          <!-- الراتب الأدنى -->
+          <div *ngIf="u.salaryMin != null">
+            <div class="label">الراتب الأدنى</div>
+            <div class="value">{{ u.salaryMin | number }}</div>
+          </div>
+        </div>
+
+        <!-- نبذة -->
+        <div class="profile-section" *ngIf="u.bio">
+          <h4>نبذة</h4>
+          <p>{{ u.bio }}</p>
+        </div>
+
+        <!-- المهارات -->
+        <div class="profile-section" *ngIf="u.skills?.length">
+          <h4>المهارات</h4>
+          <ul class="chips">
+            <li class="chip" *ngFor="let s of u.skills">{{ getSkillLabel(s) }}</li>
+          </ul>
+        </div>
+
+        <!-- اللغات -->
+        <div class="profile-section" *ngIf="u.languages?.length">
+          <h4>اللغات</h4>
+          <ul class="chips">
+            <li class="chip" *ngFor="let l of u.languages">{{ l }}</li>
+          </ul>
+        </div>
+
+        <!-- السيرة الذاتية -->
+        <div class="profile-section" *ngIf="u.resumePath">
+          <h4>السيرة الذاتية</h4>
+          <a [href]="u.resumePath" target="_blank" rel="noopener">فتح السيرة</a>
+          <div class="sub" *ngIf="u.resumeUploadedAt">
+            تم الرفع: {{ u.resumeUploadedAt | date:'yyyy/MM/dd' }}
+          </div>
+        </div>
+      </ng-container>
+    </div>
+
+    <ng-template #loadingProfileTpl>
+      <div class="state state--loading" style="padding: 16px;">جارٍ تحميل البروفايل…</div>
+    </ng-template>
+
+    <ng-template #emptyProfileTpl>
+      <div style="padding: 16px;">لا توجد بيانات للعرض.</div>
+    </ng-template>
+  </aside>
 </section>

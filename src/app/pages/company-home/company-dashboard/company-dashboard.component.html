@@ -1,10 +1,16 @@
+<!-- eslint-disable @angular-eslint/template/interactive-supports-focus -->
+<!-- eslint-disable @angular-eslint/template/click-events-have-key-events -->
 <!-- ===== Header ===== -->
 <header class="dashHeader" role="banner">
   <!-- نفس كود الهيدر الحالي تماما -->
   <div class="dashHeader__right">
     <button class="dashHeader__accountBtn" type="button" aria-haspopup="menu">
-      <img src="/icons/arrow-down.svg" alt="" class="dashHeader__arrow" />
-      حساب الأدمن
+      <img
+        src="/icons/arrow-right.svg"
+        alt=""
+        class="dashHeader__arrow"
+        (click)="goCompanyHome($event)" />
+      حساب المالك
     </button>
   </div>
 
@@ -46,7 +52,9 @@
           <span class="dashSide__email">{{ companyEmail() }}</span>
         </div>
         <a class="dashSide__avatarLink" routerLink="profile">
-          <img class="dashSide__avatar" [src]="companyLogo()" [alt]="companyName()" />
+          <img class="dashSide__avatar"  [src]="fileUrl(company()?.logoUrl)" [alt]="companyName()" />
+    
+
         </a>
       </header>
 
@@ -95,7 +103,7 @@
     <!-- السكة (compact) -->
     <div class="dashSide__rail" [attr.hidden]="state() === 'expanded' ? true : null">
       <a class="dashSide__avatarLink" [routerLink]="['/company', companyId(), 'profile']">
-        <img class="dashSide__avatar" src="/icons/user.svg" alt="" />
+        <img class="dashSide__avatar"  [src]="fileUrl(company()?.logoUrl)" alt="" />
       </a>
 
       <nav class="dashSide__railMenu" aria-label="اختصارات">

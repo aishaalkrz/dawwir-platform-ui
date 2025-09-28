@@ -23,6 +23,7 @@ export interface CompanyTeamMemberDto {
   roleId: number;
   roleName: string;
   joinedAt: string;
+   profilePhoto?: string | null;
 }
 
 export interface AddCompanyUserDto {
@@ -41,6 +42,88 @@ export interface CompanyDetailDto {
   addressState?: string | null;
   addressCountry?: string | null;
   sizeRange: string;
+  foundedYear?: number | null;
+  description?: string | null;
+}
+
+
+export interface UserProfileDto {
+  userId: number;
+  fullName: string;
+  email: string;
+  gender?: string | null;
+  dateOfBirth?: string | null;  
+  bio?: string | null;
+  linkedInUrl?: string | null;
+  gitHubUrl?: string | null;
+  profilePhoto?: string | null;
+
+  addressCity?: string | null;
+  addressState?: string | null;
+  addressCountry?: string | null;
+
+  employmentStatus: string;
+  educationLevel?: string | null;
+  educationField?: string | null;
+
+  resumePath?: string | null;
+  resumeUploadedAt?: string | null;
+
+  salaryMin?: number | null;
+
+  skills: { name: string }[];
+  languages: string[];
+}
+export interface UpdateCompanyUserRoleDto { roleId: number; }
+
+export interface Role {
+  roleName: string;
+  roleScope: string;
+  companyId?: number | null;
+}
+
+export interface UserSkillDto {
+  skillId: number;
+  skillName: string;
+  proficiency: number;
+  yearsExperience: number;
+}
+
+
+export interface CompanyDetailDto {
+  companyId: number;
+  companyName: string;
+  industry?: string | null;
+
+  addressCity?: string | null;
+  addressState?: string | null;
+  addressCountry?: string | null;
+
+  email: string;
+  phone?: string | null;
+  website?: string | null;
+  logoUrl?: string | null;
+
+  sizeRange: string;          // مثال: "1-10" / "11-50" ...
+  foundedYear?: number | null;
+  description?: string | null;
+
+  jobsCount: number;
+  teamCount: number;
+  avgRating?: number | null;
+}
+
+export interface UpdateCompanyDto {
+  industry?: string | null;
+  addressCity?: string | null;
+  addressState?: string | null;
+  addressCountry?: string | null;
+
+  phone?: string | null;
+  website?: string | null;
+  logoUrl?: string | null;
+
+  sizeRange?: string | null;      
   foundedYear?: number | null;
   description?: string | null;
 }

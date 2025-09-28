@@ -83,11 +83,25 @@
   box-shadow: 0 2px 8px rgba(0, 0, 0, .03);
   transition: background .18s ease, box-shadow .18s ease;
 
-  &__text { font-size: 13px; font-weight: 600; }
-  &__chev { width: 14px; height: 14px; opacity: .8; }
+  &__text {
+    font-size: 13px;
+    font-weight: 600;
+  }
 
-  &:hover { box-shadow: 0 6px 14px rgba(0, 0, 0, .08); }
-  &:focus-visible { outline: 2px solid $secondry-color; outline-offset: 2px; }
+  &__chev {
+    width: 14px;
+    height: 14px;
+    opacity: .8;
+  }
+
+  &:hover {
+    box-shadow: 0 6px 14px rgba(0, 0, 0, .08);
+  }
+
+  &:focus-visible {
+    outline: 2px solid $secondry-color;
+    outline-offset: 2px;
+  }
 }
 
 .sumGrid {
@@ -119,28 +133,71 @@
   }
 
   &__icon {
-    width: 56px; height: 56px; border-radius: 12px;
-    display: grid; place-items: center; margin-bottom: 4px;
+    width: 56px;
+    height: 56px;
+    border-radius: 12px;
+    display: grid;
+    place-items: center;
+    margin-bottom: 4px;
 
     img {
-      width: 26px; height: 26px; display: block; object-fit: contain;
+      width: 26px;
+      height: 26px;
+      display: block;
+      object-fit: contain;
       filter: brightness(0) invert(1);
     }
   }
 
-  &__icon--pink { background: rgba($red-color, .6); }
-  &__icon--gold { background: rgba($light-blue-color, .6); }
-  &__icon--mint { background: rgba($green-color, .6); }
-  &__icon--sky  { background: rgba($secondry-light-color, .6); }
+  &__icon--pink {
+    background: rgba($red-color, .6);
+  }
 
-  &__body { display: grid; gap: 6px; justify-items: center; text-align: center; }
-  &__title { font-size: 16px; font-weight: 500; color: $black-color; opacity: .9; }
-  &__value { font-size: 26px; font-weight: 800; color: $black-color; letter-spacing: .3px; direction: ltr; }
-  &__meta  { font-size: 12px; font-weight: 300; color: $black-color; }
+  &__icon--gold {
+    background: rgba($light-blue-color, .6);
+  }
+
+  &__icon--mint {
+    background: rgba($green-color, .6);
+  }
+
+  &__icon--sky {
+    background: rgba($secondry-light-color, .6);
+  }
+
+  &__body {
+    display: grid;
+    gap: 6px;
+    justify-items: center;
+    text-align: center;
+  }
+
+  &__title {
+    font-size: 16px;
+    font-weight: 500;
+    color: $black-color;
+    opacity: .9;
+  }
+
+  &__value {
+    font-size: 26px;
+    font-weight: 800;
+    color: $black-color;
+    letter-spacing: .3px;
+    direction: ltr;
+  }
+
+  &__meta {
+    font-size: 12px;
+    font-weight: 300;
+    color: $black-color;
+  }
 }
 
 /* ===== Employees Table ===== */
-.empTableSection { margin: 0 0 24px; }
+.empTableSection {
+  margin: 0 0 24px;
+}
 
 .empCard {
   position: relative;
@@ -151,7 +208,10 @@
   overflow: hidden;
 }
 
-.empTable__scroll { width: 100%; overflow: auto; }
+.empTable__scroll {
+  width: 100%;
+  overflow: auto;
+}
 
 .empTable {
   width: 100%;
@@ -162,9 +222,14 @@
 
 .empTable thead th {
   background: rgba($gray-color, .16);
-  position: sticky; top: 0; z-index: 1;
-  font-size: 15px; color: $black-color; text-align: right;
-  padding: 14px 19px; border-bottom: 1px solid rgba(0, 0, 0, .06);
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  font-size: 15px;
+  color: $black-color;
+  text-align: right;
+  padding: 14px 19px;
+  border-bottom: 1px solid rgba(0, 0, 0, .06);
   white-space: nowrap;
 }
 
@@ -177,124 +242,645 @@
   vertical-align: middle;
 }
 
-.empTable tbody tr:hover { background: rgba($gray-color, .20); }
+.empTable tbody tr:hover {
+  background: rgba($gray-color, .20);
+}
 
-.empAcc { display: flex; align-items: center; gap: 10px; }
+.empAcc {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
 
-.empAcc__avatarLink { display: inline-block; }
+.empAcc__avatarLink {
+  display: inline-block;
+}
+
 .empAcc__avatar {
-  width: 36px; height: 36px; border-radius: 50%; object-fit: cover;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  object-fit: cover;
   box-shadow: 0 0 0 2px rgba(0, 0, 0, .06);
   cursor: pointer;
 }
 
-.empAcc__info { display: grid; gap: 2px; text-align: right; }
-.empAcc__name { font-size: 13px; font-weight: 500; color: $black-color; }
-.empAcc__mail { font-size: 12px; color: $black-color; opacity: .9; direction: ltr; }
+.empAcc__info {
+  display: grid;
+  gap: 2px;
+  text-align: right;
+}
+
+.empAcc__name {
+  font-size: 13px;
+  font-weight: 500;
+  color: $black-color;
+}
+
+.empAcc__mail {
+  font-size: 12px;
+  color: $black-color;
+  opacity: .9;
+  direction: ltr;
+}
 
 .empChip {
-  display: inline-flex; align-items: center; justify-content: center;
-  height: 24px; padding: 0 10px; border-radius: 999px;
-  font-size: 12px; font-weight: 700; border: 1px solid transparent;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 24px;
+  padding: 0 10px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 700;
+  border: 1px solid transparent;
 }
+
 .empChip--neutral {
   background: rgba($secondry-light-color, .12);
   color: $secondry-color;
   border-color: rgba($secondry-color, .18);
 }
 
-.empActions { display: flex; align-items: center; gap: 8px; white-space: nowrap; }
+.empActions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  white-space: nowrap;
+}
 
 .empDotBtn {
-  width: 34px; height: 34px; border-radius: 10px;
+  width: 34px;
+  height: 34px;
+  border-radius: 10px;
   border: 1px solid rgba(0, 0, 0, .08);
-  background: $white-color; color: $black-color; cursor: pointer;
-  font-size: 18px; line-height: 1; display: grid; place-items: center;
+  background: $white-color;
+  color: $black-color;
+  cursor: pointer;
+  font-size: 18px;
+  line-height: 1;
+  display: grid;
+  place-items: center;
   transition: background .18s ease, box-shadow .18s ease, transform .1s ease;
 
-  &:hover { background: rgba($gray-color, .35); transform: translateY(-1px); }
-  &:focus-visible { outline: 2px solid $secondry-color; outline-offset: 2px; }
+  &:hover {
+    background: rgba($gray-color, .35);
+    transform: translateY(-1px);
+  }
+
+  &:focus-visible {
+    outline: 2px solid $secondry-color;
+    outline-offset: 2px;
+  }
 }
 
 .empBtn {
-  height: 34px; padding: 0 12px; border-radius: 10px;
-  border: 1px solid transparent; font-size: 12px; font-weight: 800;
+  height: 36px;
+  padding: 0 12px;
+  border-radius: 10px;
+  border: 1px solid transparent;
+  font-size: 12px;
+  font-weight: 800;
   cursor: pointer;
   transition: background .18s ease, box-shadow .18s ease, transform .1s ease;
 
-  &:hover { transform: translateY(-1px); box-shadow: 0 6px 14px rgba(0, 0, 0, .08); }
-  &:focus-visible { outline: 2px solid $secondry-color; outline-offset: 2px; }
-}
-.empBtn--success { background: rgba($green-color, .14); color: $green-color; border-color: rgba($green-color, .22); }
-.empBtn--danger  { background: rgba($red-color, .14);   color: $red-color;   border-color: rgba($red-color, .22); }
-.empBtn--info    { background: rgba($light-blue-color, .14); color: $light-blue-color; border-color: rgba($light-blue-color, .22); }
+  &:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 6px 14px rgba(0, 0, 0, .08);
+  }
 
-.empTable tbody tr:last-child td { border-bottom: 0; }
+  &:focus-visible {
+    outline: 2px solid $secondry-color;
+    outline-offset: 2px;
+  }
+}
+
+.empBtn--success {
+  background: rgba($green-color, .14);
+  color: $green-color;
+  border-color: rgba($green-color, .22);
+}
+
+.empBtn--danger {
+  background: rgba($red-color, .14);
+  color: $red-color;
+  border-color: rgba($red-color, .22);
+}
+
+.empBtn--info {
+  background: rgba($light-blue-color, .14);
+  color: $light-blue-color;
+  border-color: rgba($light-blue-color, .22);
+}
+
+.empBtn-close {
+  background: rgba($gray-color, .7);
+  color: $black-color;
+  border-color: rgba($gray-color, .22);
+}
+
+.empTable tbody tr:last-child td {
+  border-bottom: 0;
+}
 
 .empPager {
-  display: flex; align-items: center; justify-content: center;
-  gap: 6px; padding: 12px 16px 16px;
-  background: $white-color; border-top: 1px solid rgba(0, 0, 0, .06);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 12px 16px 16px;
+  background: $white-color;
+  border-top: 1px solid rgba(0, 0, 0, .06);
 }
 
 .empPager__page {
-  min-width: 32px; height: 32px; padding: 0 8px; border-radius: 10px;
+  min-width: 32px;
+  height: 32px;
+  padding: 0 8px;
+  border-radius: 10px;
   border: 1px solid rgba(0, 0, 0, .08);
-  background: $white-color; color: $black-color;
-  font-size: 12px; font-weight: 800; cursor: pointer;
+  background: $white-color;
+  color: $black-color;
+  font-size: 12px;
+  font-weight: 800;
+  cursor: pointer;
   transition: background .18s ease, box-shadow .18s ease, transform .1s ease;
 
-  img { width: 14px; height: 14px; }
+  img {
+    width: 14px;
+    height: 14px;
+  }
 
-  &:hover { background: rgba(0, 0, 0, .06); transform: translateY(-1px); }
-  &:focus-visible { outline: 2px solid $secondry-color; outline-offset: 2px; }
+  &:hover {
+    background: rgba(0, 0, 0, .06);
+    transform: translateY(-1px);
+  }
+
+  &:focus-visible {
+    outline: 2px solid $secondry-color;
+    outline-offset: 2px;
+  }
 }
 
 .empPager__page--current {
-  background: $secondry-color; color: $white-color; border-color: $secondry-color;
+  background: $secondry-color;
+  color: $white-color;
+  border-color: $secondry-color;
 }
 
-.empPager__page--nav { font-size: 6px; }
+.empPager__page--nav {
+  font-size: 6px;
+}
 
 /* ===== Responsive ===== */
 @media (max-width:1200px) {
-  .sumGrid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .sumGrid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
 }
+
 @media (max-width:900px) {
-  .sumGrid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+  .sumGrid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px;
+  }
 }
+
 @media (max-width:540px) {
-  .sumGrid { grid-template-columns: 1fr; gap: 12px; }
+  .sumGrid {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
 }
 
 /* جدول Responsive */
 @media (max-width:920px) {
-  .empTable thead { display: none; }
+  .empTable thead {
+    display: none;
+  }
 
   .empTable,
   .empTable tbody,
   .empTable tr,
   .empTable td {
-    display: block; width: 100%;
+    display: block;
+    width: 100%;
   }
 
-  .empTable tr { border-bottom: 1px solid rgba(0, 0, 0, .06); }
+  .empTable tr {
+    border-bottom: 1px solid rgba(0, 0, 0, .06);
+  }
 
   .empTable tbody td {
-    padding: 10px 16px; border: 0; position: relative; text-align: right;
+    padding: 10px 16px;
+    border: 0;
+    position: relative;
+    text-align: right;
   }
 
   .empTable tbody td::before {
     content: attr(data-label);
-    position: absolute; left: 16px; top: 10px;
-    font-size: 12px; font-weight: 800; color: $secondry-color; opacity: .9;
+    position: absolute;
+    left: 16px;
+    top: 10px;
+    font-size: 12px;
+    font-weight: 800;
+    color: $secondry-color;
+    opacity: .9;
   }
 
-  .empActions { justify-content: flex-start; gap: 6px; margin-top: 6px; }
-  .empPager { padding: 10px 12px 14px; }
+  .empActions {
+    justify-content: flex-start;
+    gap: 6px;
+    margin-top: 6px;
+  }
+
+  .empPager {
+    padding: 10px 12px 14px;
+  }
 }
 
 /* Reduce Motion */
 @media (prefers-reduced-motion:reduce) {
-  * { transition: none !important; }
+  * {
+    transition: none !important;
+  }
+}
+
+.drawer {
+  position: fixed;
+  inset-inline-end: -420px;
+  top: 0;
+  width: 400px;
+  height: 100%;
+  background: #fff;
+  box-shadow: -2px 0 16px rgba(0, 0, 0, .08);
+  transition: inset-inline-end .25s ease;
+  z-index: 50;
+  display: flex;
+  flex-direction: column;
+
+  &.drawer--open {
+    inset-inline-end: 0;
+  }
+
+  .drawer__header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 12px 16px;
+    border-bottom: 1px solid #eee;
+  }
+
+  .drawer__body {
+    padding: 16px;
+    overflow: auto;
+  }
+
+  .profile-head {
+    display: flex;
+    gap: 12px;
+    align-items: center;
+    margin-bottom: 12px;
+  }
+
+  .name {
+    font-weight: 700;
+  }
+
+  .email,
+  .sub {
+    color: #64748b;
+    font-size: 13px;
+  }
+
+  .profile-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    margin: 12px 0;
+
+    .label {
+      font-size: 12px;
+      color: #6b7280;
+    }
+
+    .value {
+      font-weight: 500;
+    }
+  }
+
+  .profile-section {
+    margin-top: 16px;
+  }
+
+  .chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    padding: 0;
+    margin: 8px 0 0;
+    list-style: none;
+  }
+
+  .chip {
+    background: #f3f4f6;
+    border-radius: 999px;
+    padding: 6px 10px;
+    font-size: 12px;
+  }
+}
+
+
+/* ===== Modal (Edit Role) ===== */
+.modal {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  /* أعلى من الـ drawer */
+  display: grid;
+  place-items: center;
+}
+
+.modal__backdrop {
+  position: absolute;
+  inset: 0;
+  background: rgba(0, 0, 0, .45);
+  backdrop-filter: blur(2px);
+}
+
+.modal__panel {
+  position: relative;
+  width: min(520px, calc(100% - 32px));
+  max-height: 100vh;
+  background: $white-color;
+  color: $black-color;
+  border-radius: 16px;
+  border: 1px solid rgba(0, 0, 0, .06);
+  box-shadow: 0 20px 60px rgba(0, 0, 0, .20);
+  overflow: hidden;
+  animation: modalIn .18s ease;
+}
+
+@keyframes modalIn {
+  from {
+    transform: translateY(8px) scale(.98);
+    opacity: 0;
+  }
+
+  to {
+    transform: translateY(0) scale(1);
+    opacity: 1;
+  }
+}
+
+.modal__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 14px 16px;
+  border-bottom: 1px solid #eee;
+
+  h3 {
+    margin: 0;
+    font-size: 16px;
+    font-weight: 800;
+    color: $black-color;
+  }
+}
+
+.modal__body {
+  padding: 16px;
+  max-height: 90vh;
+  overflow: auto;
+}
+
+.modal__footer {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 8px;
+  padding: 12px 16px;
+  border-top: 1px solid #eee;
+}
+
+/* ===== Simple form styles inside modal ===== */
+/* حقل عام */
+.formRow {
+  display: grid;
+  gap: 8px;
+  margin: 12px 0;
+}
+
+.formLabel {
+  font-size: 13px;
+  font-weight: 700;
+  color: #111827;
+}
+
+/* Select مخصص */
+.select2 {
+  position: relative;
+  width: 100%;
+  direction: rtl;
+}
+
+.select2__btn {
+  width: 100%;
+  height: 44px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 14px;
+  padding-inline-end: 40px;
+  /* مساحة للسهم */
+  background: #fff;
+  color: #111827;
+  border: 1px solid rgba(0, 0, 0, .12);
+  border-radius: 12px;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, .02);
+  cursor: pointer;
+  text-align: right;
+  transition: box-shadow .16s ease, border-color .16s ease;
+}
+
+.select2.is-open .select2__btn {
+  border-color: #3b82f6;
+  box-shadow: 0 0 0 3px rgba(59, 130, 246, .15);
+}
+
+.select2__chev {
+  position: absolute;
+  inset-inline-end: 12px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 16px;
+  height: 16px;
+  color: #6b7280;
+  pointer-events: none;
+  opacity: .85;
+}
+
+.select2__menu {
+  position: absolute;
+  inset-inline: 0;
+  top: calc(100% + 8px);
+  background: #fff;
+  border: 1px solid rgba(0, 0, 0, .08);
+  border-radius: 12px;
+  box-shadow: 0 16px 40px rgba(0, 0, 0, .12);
+  max-height: 230px;
+  overflow: auto;
+  padding: 6px;
+  z-index: 2000;
+  /* أعلى من محتوى المودال */
+}
+
+.select2__item {
+  padding: 10px 12px;
+  border-radius: 8px;
+  font-size: 14px;
+  cursor: pointer;
+  color: #111827;
+}
+
+.select2__item:hover,
+.select2__item.is-selected {
+  background: rgba(59, 130, 246, .10);
+  color: #1f56c5;
+}
+
+.select2__item--placeholder {
+  font-size: 12px;
+  color: #6b7280;
+  pointer-events: none;
+}
+
+
+.input {
+  height: 40px;
+  padding: 0 12px;
+  border-radius: 10px;
+  border: 1px solid rgba(0, 0, 0, .12);
+  background: $white-color;
+  color: $black-color;
+  font-size: 14px;
+
+  &:focus {
+    outline: 2px solid rgba($secondry-color, .25);
+    border-color: rgba($secondry-color, .35);
+  }
+
+  &:disabled {
+    background: #f3f4f6;
+    color: #9ca3af;
+    cursor: not-allowed;
+  }
+}
+
+/* alert للخطأ داخل المودال */
+.alert {
+  padding: 10px 12px;
+  border-radius: 10px;
+  font-size: 13px;
+}
+
+.alert--error {
+  background: rgba($red-color, .1);
+  color: $red-color;
+  border: 1px solid rgba($red-color, .25);
+}
+
+/* ===== Generic buttons (تتماشى مع المودال) ===== */
+.btn {
+  height: 36px;
+  padding: 0 14px;
+  border-radius: 10px;
+  border: 1px solid rgba(0, 0, 0, .08);
+  background: $white-color;
+  color: $black-color;
+  font-size: 12px;
+  font-weight: 800;
+  cursor: pointer;
+  transition: background .18s ease, box-shadow .18s ease, transform .1s ease;
+
+  &:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 6px 14px rgba(0, 0, 0, .08);
+  }
+
+  &:focus-visible {
+    outline: 2px solid $secondry-color;
+    outline-offset: 2px;
+  }
+
+  &:disabled {
+    opacity: .6;
+    cursor: not-allowed;
+    transform: none;
+    box-shadow: none;
+  }
+}
+
+.btn-ghost {
+  background: rgba(0, 0, 0, .04);
+  color: $black-color;
+}
+
+.btn-primary {
+  background: $secondry-color;
+  color: $white-color;
+  border-color: $secondry-color;
+}
+
+/* ===== Drawer keeps working as before ===== */
+.drawer {
+  z-index: 50;
+}
+
+/* ===== Responsive for small screens ===== */
+@media (max-width: 540px) {
+  .modal__panel {
+    width: calc(100% - 24px);
+    max-height: 85vh;
+    border-radius: 14px;
+  }
+}
+
+/* === تكبير المودال تلقائيًا عند فتح قائمة "الصلاحية" وإلغاء سكرول اللوحة === */
+/* نستفيد من :has لاكتشاف فتح الـ select المخصص (.select2.is-open) */
+.modal__panel {
+  max-height: 88vh;         /* الافتراضي */
+  overflow: hidden;         /* منع سكرول اللوحة افتراضياً */
+}
+
+.modal__panel:has(.select2.is-open) {
+  max-height: 96vh;         /* اسمح بارتفاع أكبر أثناء فتح القائمة */
+  overflow: visible;        /* لا تقصّ القائمة خارج اللوحة */
+}
+
+.modal__panel:has(.select2.is-open) .modal__body {
+  max-height: none;         /* لا نحدّد ارتفاع الجسم أثناء فتح القائمة */
+  overflow: visible;        /* منع السّكرول داخل جسم المودال */
+}
+
+/* نفس القائمة: اعطها مساحة كافية للعرض بدون قصّ، مع سكرول داخلها فقط لو طالت جداً */
+.select2__menu {
+  max-height: clamp(220px, 65vh, 75vh);
+  overflow: auto;
+  z-index: 2000;            /* فوق محتوى المودال */
+  box-shadow: 0 18px 48px rgba(0,0,0,.18);
+}
+
+/* تحسين بصري عند الفتح (اختياري) */
+.select2.is-open .select2__btn {
+  border-color: #3b82f6;
+  box-shadow: 0 0 0 3px rgba(59,130,246,.15);
+}
+
+/* شاشات صغيرة */
+@media (max-width: 540px) {
+  .modal__panel { max-height: 90vh; }
+  .modal__panel:has(.select2.is-open) { max-height: 96vh; }
 }

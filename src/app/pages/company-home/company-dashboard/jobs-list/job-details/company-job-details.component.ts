@@ -10,7 +10,7 @@ import {
   STATUS_LABELS,
   TYPE_LABELS,
   UpdateJobStatusDto,
-  EDU_LABELS,                    // <-- أضف هذا
+  EDU_LABELS,
 } from '../job-list.model';
 
 function getParamDeep(route: ActivatedRoute, key: string): string | null {
@@ -27,28 +27,24 @@ function getParamDeep(route: ActivatedRoute, key: string): string | null {
   styleUrls: ['./company-job-details.component.scss'],
 })
 export class CompanyJobDetailsComponent {
-  // DI
   private route = inject(ActivatedRoute);
   private router = inject(Router);
   private api    = inject(JobApiService);
   private notify = inject(NotificationService);
 
-  // ids
   companyId = Number(getParamDeep(this.route, 'id') ?? 0);
   jobId     = Number(this.route.snapshot.paramMap.get('jobId') ?? 0);
 
-  // state
   loading = signal<boolean>(false);
   error   = signal<string | null>(null);
   job     = signal<JobDetailDto | null>(null);
 
-  // عرض عربي
+  // عربي
   toArType  = (v?: string) => v ? (TYPE_LABELS[v] ?? v) : '';
   toArStat  = (v?: string) => v ? (STATUS_LABELS[v] ?? v) : '';
   toArLevel = (v?: string) => v ? (LEVEL_LABELS[v] ?? v) : '';
-  toArEdu   = (v?: string) => v ? (EDU_LABELS[v] ?? v) : '';   // <-- جديد
+  toArEdu   = (v?: string) => v ? (EDU_LABELS[v] ?? v) : '';
 
-  // شارة الحالة
   statusVariant(s?: string) {
     switch ((s ?? '').toLowerCase()) {
       case 'open':     return 'ok';
@@ -60,76 +56,102 @@ export class CompanyJobDetailsComponent {
     }
   }
 
-// helper
-private normalizeDateString(d: string | null | undefined): Date | null {
-  if (!d) return null;
-  if (/\dT\d/.test(d)) return new Date(d); // ISO مع وقت
-  const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(d);
-  if (m) { const [ , y, mo, da ] = m; return new Date(+y, +mo - 1, +da, 0, 0, 0, 0); }
-  return new Date(String(d).replace(' ', 'T'));
-}
+  // مواعيد
+  private normalizeDateString(d: string | null | undefined): Date | null {
+    if (!d) return null;
+    if (/\dT\d/.test(d)) return new Date(d);
+    const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(d);
+    if (m) { const [, y, mo, da] = m; return new Date(+y, +mo - 1, +da, 0, 0, 0, 0); }
+    return new Date(String(d).replace(' ', 'T'));
+  }
 
-deadlineDate = computed<Date | null>(() => {
-  const j = this.job(); if (!j?.JobDeadline) return null;
-  return this.normalizeDateString(j.JobDeadline);
-});
+  deadlineDate = computed<Date | null>(() => {
+    const j = this.job(); if (!j?.JobDeadline) return null;
+    return this.normalizeDateString(j.JobDeadline);
+  });
 
-remainingText(_: JobDetailDto | null): string | null {
-  const end = this.deadlineDate(); if (!end) return null;
-  const endOfDay = new Date(end); endOfDay.setHours(23,59,59,999);
-  const ms = endOfDay.getTime() - Date.now();
-  if (ms <= 0) return 'انتهت مدة النشر';
-  const hours = Math.floor(ms / 36e5), days = Math.floor(hours / 24);
-  return days > 0 ? (hours % 24 ? `متبقّي: ${days} يوم و ${hours % 24} ساعة` : `متبقّي: ${days} يوم`)
-                  : `متبقّي: ${hours} ساعة`;
-}
+  isExpired = computed<boolean>(() => {
+    const end = this.deadlineDate();
+    if (!end) return false;
+    const endOfDay = new Date(end); endOfDay.setHours(23, 59, 59, 999);
+    return endOfDay.getTime() < Date.now();
+  });
 
-remainingVariant(_: JobDetailDto | null): 'ok'|'warn'|'danger'|'neutral' {
-  const end = this.deadlineDate(); if (!end) return 'neutral';
-  const endOfDay = new Date(end); endOfDay.setHours(23,59,59,999);
-  const days = Math.floor((endOfDay.getTime() - Date.now()) / 86400000);
-  if (days < 0)  return 'danger';
-  if (days <= 2) return 'danger';
-  if (days <= 7) return 'warn';
-  return 'ok';
-}
+  remainingText(_: JobDetailDto | null): string | null {
+    const end = this.deadlineDate(); if (!end) return null;
+    const eod = new Date(end); eod.setHours(23,59,59,999);
+    const ms = eod.getTime() - Date.now();
+    if (ms <= 0) return 'انتهت مدة النشر';
+    const hours = Math.floor(ms / 36e5), days = Math.floor(hours / 24);
+    return days > 0 ? (hours % 24 ? `متبقّي: ${days} يوم و ${hours % 24} ساعة` : `متبقّي: ${days} يوم`)
+                    : `متبقّي: ${hours} ساعة`;
+  }
 
+  remainingVariant(_: JobDetailDto | null): 'ok'|'warn'|'danger'|'neutral' {
+    const end = this.deadlineDate(); if (!end) return 'neutral';
+    const eod = new Date(end); eod.setHours(23,59,59,999);
+    const days = Math.floor((eod.getTime() - Date.now()) / 86400000);
+    if (days < 0)  return 'danger';
+    if (days <= 2) return 'danger';
+    if (days <= 7) return 'warn';
+    return 'ok';
+  }
 
-  // تهيئة
+  // init
   ngOnInit(): void { this.load(); }
 
-load() {
-  this.loading.set(true);
-  this.error.set(null);
+  load() {
+    this.loading.set(true);
+    this.error.set(null);
 
-  this.api.getJobById(this.jobId).subscribe({
-    next: (dto: any) => {
-      // 🔧 توحيد اسم الحقل وتهيئته (مرة واحدة هنا)
-      const jobFixed: any = {
-        ...dto,
-        JobDeadline: (dto?.JobDeadline ?? dto?.jobDeadline ?? null) || null
-      };
+    this.api.getJobById(this.jobId).subscribe({
+      next: (dto: any) => {
+        const jobFixed: any = {
+          ...dto,
+          JobDeadline: (dto?.JobDeadline ?? dto?.jobDeadline ?? null) || null
+        };
+        jobFixed.skills ??= [];
+        jobFixed.categories ??= [];
+        this.job.set(jobFixed);
+        this.loading.set(false);
+      },
+      error: err => {
+        const msg = err?.error?.message || 'تعذر تحميل تفاصيل الوظيفة';
+        this.error.set(msg);
+        this.loading.set(false);
+      }
+    });
+  }
 
-      jobFixed.skills ??= [];
-      jobFixed.categories ??= [];
+  // إدارة الحالة بتأكيد + منع عند انتهاء الموعد
+  statusBusy = signal<boolean>(false);
 
-      this.job.set(jobFixed);
-      this.loading.set(false);
-    },
-    error: err => {
-      const msg = err?.error?.message || 'تعذر تحميل تفاصيل الوظيفة';
-      this.error.set(msg);
-      this.loading.set(false);
+  async changeStatus(status: UpdateJobStatusDto['jobStatus']) {
+    // إذا انتهى الموعد → امنع واسمح بالانتقال للتعديل
+    if (this.isExpired()) {
+      const goEdit = await this.notify.confirm(
+        'لا يمكن تغيير الحالة لأن آخر موعد قد انتهى. هل تريد تعديل التاريخ الآن؟',
+        'لا يمكن تغيير الحالة'
+      );
+      if (goEdit) this.edit();
+      return;
     }
-  });
-}
 
+    const ar = this.toArStat(status);
+    const ok = await this.notify.confirm(`هل تريد تغيير حالة الوظيفة إلى «${ar}»؟`, 'تأكيد تغيير الحالة');
+    if (!ok) return;
 
-  // إدارة الحالة
-  setStatus(status: UpdateJobStatusDto['jobStatus']) {
+    this.statusBusy.set(true);
     this.api.updateJobStatus(this.jobId, { jobStatus: status }).subscribe({
-      next: () => { this.notify.success('تم تحديث الحالة'); this.load(); },
-      error: () => this.notify.error('تعذر تحديث الحالة'),
+      next: () => {
+        this.statusBusy.set(false);
+        this.notify.success('تم تحديث الحالة');
+        this.load();
+      },
+      error: () => {
+        this.statusBusy.set(false);
+        this.notify.error('تعذر تحديث الحالة');
+      },
     });
   }
 
@@ -151,15 +173,24 @@ load() {
     this.router.navigate(['/company', this.companyId, 'dashboard', 'jobs']);
   }
 
-edit() {
-  this.router.navigate([
-    '/company',
-    this.companyId,
-    'dashboard',
-    'jobs',
-    this.jobId,
-    'edit'
-  ]);
+  edit() {
+    this.router.navigate(['/company', this.companyId, 'dashboard', 'jobs', this.jobId, 'edit']);
+  }
+
+  isClosed(): boolean {
+  const s = this.job()?.jobStatus ?? '';
+  return s.toLowerCase() === 'closed';
+}
+
+statusKey(s?: string): 'open'|'paused'|'closed'|'filled'|'cancelled'|'neutral' {
+  switch ((s ?? '').toLowerCase()) {
+    case 'open':      return 'open';       // أخضر
+    case 'paused':    return 'paused';     // أصفر
+    case 'closed':    return 'closed';     // رمادي
+    case 'filled':    return 'filled';     // أزرق
+    case 'cancelled': return 'cancelled';  // أحمر
+    default:          return 'neutral';
+  }
 }
 
 }

@@ -3,7 +3,7 @@ import { DOCUMENT, Inject, Injectable, inject } from '@angular/core';
 import { HttpClient, HttpParams } from '@angular/common/http';
 import { Observable, map } from 'rxjs';
 import { environment } from '../../environments/environment'
-import { PagedResult , CompanyTeamMemberDto , ApiResponse ,AddCompanyUserDto ,CompanyDetailDto} from '../pages/company-home/company.models';
+import { PagedResult , CompanyTeamMemberDto , ApiResponse ,AddCompanyUserDto ,CompanyDetailDto, UserProfileDto, UpdateCompanyDto} from '../pages/company-home/company.models';
 import { Router } from '@angular/router';
 import { AuthService } from '../../../libs/data-access/auth/auth.service';
 
@@ -76,4 +76,31 @@ getCompanyRoles(companyId: number) {
     .get<{ data: { id: number; name: string; scope: string }[] }>(`${this.base}/companie/${companyId}/roles`)
     .pipe(map(r => r?.data ?? []));
 }
+
+getCompanyUserProfile(companyId: number, userId: number) {
+  return this.http
+    .get<ApiResponse<UserProfileDto>>(`${this.base}/companie/${companyId}/team/${userId}/profile`)
+    .pipe(map(res => (res.data ?? res.Data) as UserProfileDto));
+}
+
+updateCompanyMember(companyId: number, companyUserId: number, payload: { roleId: number }) {
+  return this.http
+    .put(`${this.base}/companie/${companyId}/team/${companyUserId}`, payload, { responseType: 'text' as const })
+    .pipe(map(() => void 0));
+}
+
+updateCompany(companyId: number, payload: UpdateCompanyDto) {
+  return this.http
+    .put<ApiResponse<CompanyDetailDto>>(`${this.base}/companie/${companyId}`, payload)
+    .pipe(map(res => (res.data ?? res.Data) as CompanyDetailDto));
+}
+
+uploadCompanyLogo(companyId: number, file: File) {
+  const fd = new FormData();
+  fd.append('file', file);
+  return this.http
+    .post<ApiResponse<CompanyDetailDto>>(`${this.base}/companie/${companyId}/logo`, fd)
+    .pipe(map(res => (res.data ?? res.Data) as CompanyDetailDto));
+}
+
 }

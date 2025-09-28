@@ -167,4 +167,15 @@ getSortLabel(): string {
   return found?.label ?? 'الأحدث';
 }
 
+statusKey(s?: string): 'open'|'paused'|'closed'|'filled'|'cancelled'|'default' {
+  switch ((s ?? '').toLowerCase()) {
+    case 'open':      return 'open';
+    case 'paused':    return 'paused';
+    case 'closed':    return 'closed';
+    case 'filled':    return 'filled';
+    case 'cancelled': return 'cancelled';
+    default:          return 'default';
+  }
+}
+
 }

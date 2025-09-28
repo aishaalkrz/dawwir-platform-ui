@@ -3,7 +3,7 @@ import { CommonModule } from '@angular/common';
 import { ActivatedRoute, RouterLink } from '@angular/router';
 import { CompanyService } from '../../../../services/company.service';
 import { NotificationService } from 'libs/shared/ui/notification/notification.service';
-import { CompanyTeamMemberDto, PagedResult } from '../../company.models';
+import { CompanyTeamMemberDto, PagedResult, UserProfileDto } from '../../company.models';
 import { AuthService } from 'libs/data-access/auth/auth.service';
 
 function getParamDeep(route: ActivatedRoute, key: string): string | null {
@@ -15,7 +15,7 @@ function getParamDeep(route: ActivatedRoute, key: string): string | null {
 @Component({
   selector: 'app-company-team-list',
   standalone: true,
-  imports: [CommonModule, RouterLink],
+  imports: [CommonModule, RouterLink ],
   templateUrl: './company-team-list.component.html',
   styleUrls: ['./company-team-list.component.scss'],
 })
@@ -59,20 +59,17 @@ export class CompanyTeamListComponent {
   };
   toArRole = (en?: string | null) => this.roleAr[(en ?? '').trim()] ?? (en ?? '');
 
-  // ✅ تسمية عربية لاختيار "ترتيب حسب" لزر الدروب-داون
   toArSortBy(v: 'FullName' | 'JoinedAt' | 'RoleName') {
     return ({ JoinedAt: 'تاريخ الانضمام', FullName: 'الاسم', RoleName: 'الصلاحية' })[v];
   }
 
-  // المستخدم الحالي
   currentUserId = computed(() => this.auth.getUserId());
 
-  // قواعد إظهار الأزرار
   isOwnerRow = (m: CompanyTeamMemberDto) => (m.roleName ?? '').toLowerCase() === 'owner';
   isSelf     = (m: CompanyTeamMemberDto) => (m.userId ?? 0) === (this.currentUserId() ?? -1);
   canRemove  = (m: CompanyTeamMemberDto) => !this.isOwnerRow(m) && !this.isSelf(m);
 
-  // ✅ اعرض بطاقتك أولاً
+  // اعرض بطاقتك أولاً
   displayItems = computed(() => {
     const arr = [...this.items()];
     const me = this.currentUserId() ?? -1;
@@ -99,7 +96,6 @@ export class CompanyTeamListComponent {
     this.load();
   }
 
-  // ✅ إغلاق الدروب-داون (أي <details> مفتوح) بعد الاختيار
   private closeDropdowns() {
     const openDetails = this.host.nativeElement.querySelectorAll('details.dd[open]');
     openDetails.forEach((el: Element) => this.r2.removeAttribute(el, 'open'));
@@ -109,14 +105,14 @@ export class CompanyTeamListComponent {
     this.sortBy.set(v);
     this.pageIndex.set(1);
     this.load();
-    this.closeDropdowns(); // يغلق القائمة بعد الضغط
+    this.closeDropdowns();
   }
 
   onSortDir(v: 'asc' | 'desc') {
     this.sortDir.set(v);
     this.pageIndex.set(1);
     this.load();
-    this.closeDropdowns(); // يغلق القائمة بعد الضغط
+    this.closeDropdowns();
   }
 
   async onDelete(m: CompanyTeamMemberDto) {
@@ -138,7 +134,7 @@ export class CompanyTeamListComponent {
     });
   }
 
-  // Helpers لصور وتواريخ مرنة
+  // Helpers
   getAvatar(m: CompanyTeamMemberDto): string {
     const anym = m as any;
     return anym.profilePhoto || anym.avatarUrl || anym.photoUrl || '/icons/user.svg';
@@ -172,10 +168,53 @@ export class CompanyTeamListComponent {
     return me ?? own ?? null;
   });
 
-  // ✅ بقية الفريق بدون البطل
   others = computed<CompanyTeamMemberDto[]>(() => {
     const h = this.hero();
     if (!h) return this.items();
     return this.items().filter(x => x.companyUserId !== h.companyUserId);
   });
+
+  // ========= جديد: تفاصيل/بروفايل =========
+  profileOpen = signal(false);
+  loadingProfile = signal(false);
+  profile = signal<UserProfileDto | null>(null);
+
+  onView(m: CompanyTeamMemberDto) {
+    this.profileOpen.set(true);
+    this.loadingProfile.set(true);
+    this.svc.getCompanyUserProfile(this.companyId(), m.userId).subscribe({
+      next: p => { this.profile.set(p); this.loadingProfile.set(false); },
+      error: err => {
+        this.loadingProfile.set(false);
+        this.profileOpen.set(false);
+        this.notify.error(err?.error?.message || 'تعذر جلب البروفايل');
+      }
+    });
+  }
+  closeProfile() { this.profileOpen.set(false); this.profile.set(null); }
+
+  getSkillLabel(s: any): string {
+  return (s?.skillName ?? s?.name ?? '').toString();
+}
+
+// عرض الجنس بالعربي
+toArGender(g?: string | null): string {
+  const k = (g || '').toLowerCase();
+  if (k === 'male') return 'ذكر';
+  if (k === 'female') return 'أنثى';
+  return g || 'غير محدد';
+}
+
+// لو حابب نحسب العمر من تاريخ الميلاد (اختياري)
+calcAge(dateIso?: string | null): number | null {
+  if (!dateIso) return null;
+  const d = new Date(dateIso);
+  if (isNaN(+d)) return null;
+  const t = new Date();
+  let age = t.getFullYear() - d.getFullYear();
+  const m = t.getMonth() - d.getMonth();
+  if (m < 0 || (m === 0 && t.getDate() < d.getDate())) age--;
+  return age;
+}
+
 }

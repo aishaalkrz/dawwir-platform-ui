@@ -168,12 +168,12 @@ export const EDU_LABELS: Record<string, string> = Object.fromEntries(
 );
 
 export const mapStatus: Record<string, string> = {
-  'مفتوحة': 'Open',
+ 'مفتوحة': 'Open',
   'مغلقة': 'Closed',
   'متوقفة': 'Paused',
   'مكتملة': 'Filled',
   'ملغاة': 'Cancelled',
-};
+}; 
 
 
 // job.models.ts

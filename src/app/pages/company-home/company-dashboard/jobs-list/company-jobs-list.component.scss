@@ -439,6 +439,20 @@
         text-align: center;
     }
 }
+.jobsTable tbody tr[data-status="open"] td.titleCell::before      { background: #10b981; } /* أخضر */
+.jobsTable tbody tr[data-status="paused"] td.titleCell::before    { background: #eab308; } /* أصفر */
+.jobsTable tbody tr[data-status="closed"] td.titleCell::before    { background: #94a3b8; } /* رمادي */
+.jobsTable tbody tr[data-status="filled"] td.titleCell::before    { background: #3b82f6; } /* أزرق */
+.jobsTable tbody tr[data-status="cancelled"] td.titleCell::before { background: #ef4444; } /* أحمر */
+.jobsTable tbody tr[data-status="default"] td.titleCell::before   { background: #cbd5e1; }
+
+/* هَوَر ملوّن خفيف لكل حالة (يتفوّق على الهفر الافتراضي) */
+.jobsTable tbody tr[data-status="open"]:hover      { background: rgba(16,185,129,.08); }
+.jobsTable tbody tr[data-status="paused"]:hover    { background: rgba(234,179,8,.10); }
+.jobsTable tbody tr[data-status="closed"]:hover    { background: rgba(148,163,184,.12); }
+.jobsTable tbody tr[data-status="filled"]:hover    { background: rgba(59,130,246,.10); }
+.jobsTable tbody tr[data-status="cancelled"]:hover { background: rgba(239,68,68,.10); }
+.jobsTable tbody tr[data-status="default"]:hover   { background: #f5f7fb; }
 
 /* ================= Badges ================= */
 .badge {

@@ -1,9 +1,211 @@
-import { Component } from '@angular/core';
+import { Component, inject, signal } from '@angular/core';
+import { CommonModule } from '@angular/common';
+import { FormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
+import { ActivatedRoute } from '@angular/router';
+import { CompanyService } from 'src/app/services/company.service';
+import { CompanyDetailDto, UpdateCompanyDto } from 'src/app/pages/company-home/company.models';
+import { fileUrl } from 'src/environments/environment';
+import { finalize, filter } from 'rxjs/operators';
 
 @Component({
-  selector: 'app-company-profile.component',
-  imports: [],
+  selector: 'app-company-profile',
+  standalone: true,
+  imports: [CommonModule, ReactiveFormsModule],
   templateUrl: './company-profile.component.html',
-  styleUrl: './company-profile.component.scss',
+  styleUrls: ['./company-profile.component.scss']
 })
-export class CompanyProfileComponent {}
+export class CompanyProfileComponent {
+  private route = inject(ActivatedRoute);
+  private api   = inject(CompanyService);
+  private fb    = inject(FormBuilder);
+
+  fileUrl = fileUrl;
+
+  companyId = Number(
+    this.route.parent?.snapshot.paramMap.get('id')
+    ?? this.route.snapshot.paramMap.get('id')
+    ?? 0
+  );
+
+  readonly previewUrl = signal<string | null>(null);
+  readonly loading    = signal(false);
+  readonly error      = signal<string | null>(null);
+  readonly company    = signal<CompanyDetailDto | null>(null);
+  readonly editMode   = signal(false);
+
+  sizeOptions = ['1-10','11-50','51-200','201-500','501-1000','1000+','10000+'];
+
+  form = this.fb.group({
+    companyName: this.fb.control<string>({ value: '', disabled: true }),
+    email:       this.fb.control<string>({ value: '', disabled: true }),
+
+    industry:       this.fb.control<string>(''),
+    addressCity:    this.fb.control<string>(''),
+    addressState:   this.fb.control<string>(''),
+    addressCountry: this.fb.control<string>(''),
+
+    phone:    this.fb.control<string>(''),
+    website:  this.fb.control<string>(''),
+    logoUrl:  this.fb.control<string>(''),
+    sizeRange:this.fb.control<string>(''),
+
+    foundedYear: this.fb.control<number | null>(
+      null,
+      [Validators.min(1800), Validators.max(new Date().getFullYear() + 1)]
+    ),
+
+    description: this.fb.control<string>(''),
+  });
+
+  ngOnInit(){ this.load(); }
+
+  toggleEdit(){ this.editMode.set(true); }
+
+  cancelEdit(){
+    const c = this.company(); if (!c) return;
+    this.patchForm(c);
+    this.editMode.set(false);
+    this.previewUrl.set(null);
+  }
+
+  load(){
+    this.loading.set(true);
+    this.error.set(null);
+
+    this.api.getCompanyDetails(this.companyId)
+      .pipe(finalize(() => this.loading.set(false)))
+      .subscribe({
+        // لا تعيّن نوع الوسيط (ليكون union | undefined) ثم افحصه
+        next: (dto) => {
+          if (!dto) {
+            this.error.set('لا توجد بيانات شركة لعرضها.');
+            return;
+          }
+          this.company.set(dto);
+          this.patchForm(dto);
+        },
+        error: err => {
+          this.error.set(err?.error?.message || 'تعذّر تحميل بيانات الشركة');
+        }
+      });
+  }
+
+  private patchForm(c: CompanyDetailDto){
+    this.form.patchValue({
+      companyName: c.companyName,
+      email: c.email,
+      industry: c.industry ?? '',
+      addressCity: c.addressCity ?? '',
+      addressState: c.addressState ?? '',
+      addressCountry: c.addressCountry ?? '',
+      phone: c.phone ?? '',
+      website: c.website ?? '',
+      logoUrl: c.logoUrl ?? '',
+      sizeRange: c.sizeRange ?? '',
+      foundedYear: c.foundedYear ?? null,
+      description: c.description ?? '',
+    }, { emitEvent: false });
+  }
+
+  private emptyToNull<T extends Record<string, any>>(obj: T): T {
+    const o: any = {};
+    for (const k of Object.keys(obj)) {
+      const v = (obj as any)[k];
+      o[k] = (typeof v === 'string' && v.trim() === '') ? null : v;
+    }
+    return o as T;
+  }
+
+  save(){
+    if (this.form.invalid) return;
+    const raw = this.form.getRawValue();
+    const dto: UpdateCompanyDto = this.emptyToNull({
+      industry: raw.industry!,
+      addressCity: raw.addressCity!,
+      addressState: raw.addressState!,
+      addressCountry: raw.addressCountry!,
+      phone: raw.phone!,
+      website: raw.website!,
+      logoUrl: raw.logoUrl!,
+      sizeRange: raw.sizeRange || null,
+      foundedYear: raw.foundedYear!,
+      description: raw.description!,
+    });
+
+    this.loading.set(true);
+    this.error.set(null);
+
+    this.api.updateCompany(this.companyId, dto)
+      .pipe(finalize(() => this.loading.set(false)))
+      .subscribe({
+        next: (updated) => {
+          if (!updated) {
+            this.error.set('تم الحفظ لكن لم تُرجع الواجهة بيانات محدثة.');
+            return;
+          }
+          this.company.set(updated);
+          this.patchForm(updated);
+          this.editMode.set(false);
+        },
+        error: err => {
+          this.error.set(err?.error?.message || 'تعذّر حفظ التعديلات');
+        }
+      });
+  }
+
+  onLogoSelected(evt: Event){
+    const input = evt.target as HTMLInputElement;
+    if (!input.files || input.files.length === 0) return;
+    const file = input.files[0];
+
+    const okTypes = ['image/jpeg', 'image/png', 'image/webp'];
+    if (!okTypes.includes(file.type)){ this.error.set('اختر صورة JPG/PNG/WEBP'); return; }
+    if (file.size > 5*1024*1024){ this.error.set('الحجم الأقصى 5MB'); return; }
+
+    const url = URL.createObjectURL(file);
+    this.previewUrl.set(url);
+
+    this.loading.set(true);
+    this.error.set(null);
+
+    this.api.uploadCompanyLogo(this.companyId, file)
+      .pipe(finalize(() => this.loading.set(false)))
+      .subscribe({
+        next: (updated) => {
+          URL.revokeObjectURL(url);
+          this.previewUrl.set(null);
+
+          if (!updated) {
+            this.error.set('تم الرفع لكن لم تُرجع الواجهة بيانات محدثة.');
+            return;
+          }
+
+          this.company.set(updated);
+          this.form.patchValue({ logoUrl: updated.logoUrl ?? '' }, { emitEvent:false });
+        },
+        error: err => {
+          this.error.set(err?.error?.message || 'تعذّر رفع الشعار');
+        }
+      });
+  }
+
+  normalizeUrl(url?: string | null){
+    if (!url) return '';
+    if (/^https?:\/\//i.test(url)) return url;
+    return 'https://' + url;
+  }
+
+  // تنقية رقم الهاتف إلى أرقام فقط + حد أقصى 9
+onPhoneInput(evt: Event) {
+  const el = evt.target as HTMLInputElement;
+  const digits = (el.value || '').replace(/\D+/g, '').slice(0, 9);
+  el.value = digits;
+  this.form.get('phone')?.setValue(digits, { emitEvent: false });
+}
+
+onSizePick(s: string, dd?: HTMLDetailsElement) {
+  this.form.get('sizeRange')?.setValue(s);
+  if (dd) dd.open = false; // يغلق الـ details بعد الاختيار
+}
+
+}

@@ -109,60 +109,50 @@
           <th>إجراءات</th>
         </tr>
       </thead>
-      <tbody>
-        <tr *ngFor="let j of jobs()">
-          <td class="titleCell">
-            <a
-              [routerLink]="['/company', companyId, 'dashboard', 'jobs', j.jobId]"
-            >{{ j.title }}</a>
-            <div class="sub">{{ j.companyName }}</div>
-          </td>
+<tbody>
+  <tr *ngFor="let j of jobs()"
+      [attr.data-status]="statusKey(j.jobStatus)">  <!-- NEW -->
+    <td class="titleCell">
+      <a [routerLink]="['/company', companyId, 'dashboard', 'jobs', j.jobId]">
+        {{ j.title }}
+      </a>
+      <div class="sub">{{ j.companyName }}</div>
+    </td>
 
-          <td>{{ j.locationCity || '—' }}</td>
+    <td>{{ j.locationCity || '—' }}</td>
 
-          <td>
-            <ng-container *ngIf="j.salaryMin || j.salaryMax; else dash">
-              {{ j.salaryMin || '—' }} - {{ j.salaryMax || '—' }}
-            </ng-container>
-            <ng-template #dash>—</ng-template>
-          </td>
+    <td>
+      <ng-container *ngIf="j.salaryMin || j.salaryMax; else dash">
+        {{ j.salaryMin || '—' }} - {{ j.salaryMax || '—' }}
+      </ng-container>
+      <ng-template #dash>—</ng-template>
+    </td>
 
-          <td>{{ toArType(j.jobType) }}</td>
+    <td>{{ toArType(j.jobType) }}</td>
 
-          <td>
-            <span class="badge" [attr.data-variant]="statusVariant(j.jobStatus)">
-              {{ toArStatus(j.jobStatus) }}
-            </span>
-          </td>
+    <td>
+      <span class="badge" [attr.data-variant]="statusKey(j.jobStatus)"> <!-- CHANGED -->
+        {{ toArStatus(j.jobStatus) }}
+      </span>
+    </td>
 
-          <td class="center">{{ j.ordersCount ?? '—' }}</td>
-          <td class="center">{{ j.isRemote ? 'عن بُعد' : 'مكتبي' }}</td>
+    <td class="center">{{ j.ordersCount ?? '—' }}</td>
+    <td class="center">{{ j.isRemote ? 'عن بُعد' : 'مكتبي' }}</td>
 
-          <!-- إجراءات -->
-          <td class="actions">
+    <td class="actions">
+      <button class="btn sm btn-edit"
+              [routerLink]="['/company', companyId, 'dashboard', 'jobs', j.jobId, 'edit']">
+        تعديل
+      </button>
+      <button class="btn sm btn-danger" type="button" (click)="confirmDelete(j)">حذف</button>
+      <button class="btn sm btn-info"
+              [routerLink]="['/company', companyId, 'dashboard', 'jobs', j.jobId]">
+        تفاصيل
+      </button>
+    </td>
+  </tr>
+</tbody>
 
-
-            <!-- تعديل -->
-<button
-  class="btn sm btn-edit"
-  [routerLink]="['/company', companyId, 'dashboard', 'jobs', j.jobId, 'edit']">
-  تعديل
-</button>
-            <!-- حذف -->
-            <button class="btn sm btn-danger" type="button" (click)="confirmDelete(j)">
-            
-              حذف
-            </button>
-
-                        <!-- تفاصيل -->
-            <button class="btn sm btn-info"
-               [routerLink]="['/company', companyId, 'dashboard', 'jobs', j.jobId]">
-          
-              تفاصيل
-            </button>
-          </td>
-        </tr>
-      </tbody>
     </table>
 
     <div *ngIf="jobs().length === 0" class="state">لا توجد وظائف.</div>

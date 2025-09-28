@@ -8,9 +8,7 @@
 
     <div class="titleRow">
       <div class="titleBox">
-        <h2 class="title">
-          {{ job()?.title || '—' }}
-        </h2>
+        <h2 class="title">{{ job()?.title || '—' }}</h2>
 
         <div class="metaLine" *ngIf="job() as j">
           <span class="meta">{{ j.companyName }}</span>
@@ -22,35 +20,27 @@
         </div>
       </div>
 
-<div class="headActions">
-  <button class="btn primary" type="button" (click)="edit()">
-    <img src="/icons/edit.svg" alt="تعديل">
+    <div class="headActions">
+  <button class="iconBtn" type="button" (click)="edit()" aria-label="تعديل">
+    <img src="/icons/edit.svg" alt="" />
   </button>
 </div>
 
     </div>
 
+    <!-- الكارد العلوي: فقط النشر/آخر موعد/المتبقي -->
     <div class="statusLine" *ngIf="job() as j">
-      <span class="badge" [attr.data-variant]="statusVariant(j.jobStatus)">
-        {{ toArStat(j.jobStatus) }}
+      <span class="tag muted" *ngIf="j.postedAt">
+        نُشرت: {{ j.postedAt | date:'yyyy/MM/dd' }}
       </span>
-      <span class="tag">{{ toArType(j.jobType) }}</span>
-      <span class="tag">{{ toArLevel(j.experienceLevel) }}</span>
 
-      <!-- المؤهل بالعربي -->
-      <span class="tag" *ngIf="j.educationLevel">{{ toArEdu(j.educationLevel) }}</span>
+      <span class="tag end" *ngIf="deadlineDate()">
+        آخر موعد: {{ deadlineDate() | date:'yyyy/MM/dd' }}
+      </span>
 
-      <!-- عن بُعد/مكتبي -->
-      <span class="tag" *ngIf="j.isRemote">عن بُعد</span>
-      <span class="tag" *ngIf="!j.isRemote">مكتبي</span>
-
-      <!-- نشر/موعد -->
-      <span class="tag muted" *ngIf="j.postedAt">نُشرت: {{ j.postedAt | date:'yyyy/MM/dd' }}</span>
-<span class="tag end" *ngIf="deadlineDate()">آخر موعد: {{ deadlineDate() | date:'yyyy/MM/dd' }}</span>
-
-<span class="badge" *ngIf="deadlineDate()" [attr.data-variant]="remainingVariant(job())">
-  {{ remainingText(job()) }}
-</span>
+      <span class="badge" *ngIf="deadlineDate()" [attr.data-variant]="remainingVariant(job())">
+        {{ remainingText(job()) }}
+      </span>
     </div>
   </header>
 
@@ -63,34 +53,72 @@
 
   <!-- المحتوى -->
   <div *ngIf="!loading() && job() as j" class="grid">
-    <section class="card">
-      <h3 class="card__title">الملخص</h3>
-      <div class="rows">
+    <!-- الملخص: أضفنا نوع الدوام/الخبرة/طبيعة العمل هنا -->
+<section class="card">
+  <h3 class="card__title">الملخص</h3>
 
-        <div class="row" *ngIf="j.languagesRequired">
-          <span class="label">اللغة</span>
-          <span class="value">{{ j.languagesRequired }}</span>
-        </div>
+  <div class="rows rows--2col">
 
-        <div class="row" *ngIf="j.educationLevel">
-          <span class="label">المؤهل</span>
-          <span class="value">{{ toArEdu(j.educationLevel) }}</span>
-        </div>
-
-        <div class="row">
-          <span class="label">الموقع</span>
-          <span class="value">
-            {{ j.locationCity }} {{ j.locationState ? ('- ' + j.locationState) : '' }}
-            {{ j.locationCountry ? ('/ ' + j.locationCountry) : '' }}
-          </span>
-        </div>
-
-   <div class="row" *ngIf="deadlineDate()">
-  <span class="label">آخر موعد</span>
-  <span class="value">{{ deadlineDate() | date:'yyyy/MM/dd' }} — {{ remainingText(job()) }}</span>
+<div class="row" *ngIf="j.jobStatus">
+  <span class="label">الحالة</span>
+  <span class="value">
+    <span class="statusChip" [attr.data-status]="statusKey(j.jobStatus)">
+      {{ toArStat(j.jobStatus) }}
+    </span>
+  </span>
 </div>
-      </div>
-    </section>
+
+    <div class="row" *ngIf="j.languagesRequired">
+      <span class="label">اللغة</span>
+      <span class="value">
+        {{ j.languagesRequired }}
+      </span>
+    </div>
+
+    <div class="row" *ngIf="j.educationLevel">
+      <span class="label">المؤهل</span>
+      <span class="value">
+        {{ toArEdu(j.educationLevel) }}
+      </span>
+    </div>
+
+    <div class="row" *ngIf="j.experienceLevel">
+      <span class="label">الخبرة</span>
+      <span class="value">
+        {{ toArLevel(j.experienceLevel) }}
+      </span>
+    </div>
+
+    <div class="row" *ngIf="j.jobType">
+      <span class="label">نوع الدوام</span>
+      <span class="value">
+       {{ toArType(j.jobType) }}
+      </span>
+    </div>
+
+    <div class="row">
+      <span class="label">طبيعة العمل</span>
+      <span class="value">
+        {{ j.isRemote ? 'عن بُعد' : 'مكتبي' }}
+      </span>
+    </div>
+
+    <div class="row">
+      <span class="label">الموقع</span>
+      <span class="value">
+        {{ j.locationCity }} {{ j.locationState ? ('- ' + j.locationState) : '' }}
+        {{ j.locationCountry ? ('/ ' + j.locationCountry) : '' }}
+      </span>
+    </div>
+
+    <div class="row" *ngIf="deadlineDate()">
+      <span class="label">آخر موعد</span>
+      <span class="value">
+        {{ deadlineDate() | date:'yyyy/MM/dd' }} — {{ remainingText(job()) }}
+      </span>
+    </div>
+  </div>
+</section>
 
     <section class="card">
       <h3 class="card__title">الوصف</h3>
@@ -123,12 +151,50 @@
 
     <section class="card actionsCard">
       <h3 class="card__title">إدارة الحالة</h3>
-      <div class="actionsRow">
-        <button class="btn ok"     type="button" (click)="setStatus('Open')">فتح</button>
-        <button class="btn warn"   type="button" (click)="setStatus('Paused')">إيقاف مؤقت</button>
-        <button class="btn filled" type="button" (click)="setStatus('Filled')">تم شَغْلها</button>
-        <button class="btn danger" type="button" (click)="setStatus('Cancelled')">إلغاء</button>
+
+      <!-- تنبيه عند انتهاء الموعد -->
+      <div class="callout callout--warn" *ngIf="isExpired()">
+        انتهى آخر موعد النشر. لا يمكن تغيير الحالة إلا بعد تعديل التاريخ.
+        <button class="callout__link" type="button" (click)="edit()">تعديل التاريخ</button>
       </div>
+
+     
+  <div class="actionsRow">
+    <button class="btn ok"
+            type="button"
+            (click)="changeStatus('Open')"
+            [disabled]="statusBusy() || isExpired() || isClosed()">
+      فتح
+    </button>
+
+    <button class="btn warn"
+            type="button"
+            (click)="changeStatus('Paused')"
+            [disabled]="statusBusy() || isExpired() || isClosed()">
+      إيقاف مؤقت
+    </button>
+
+    <button class="btn neutral"
+            type="button"
+            (click)="changeStatus('Closed')"
+            [disabled]="statusBusy() || isExpired() || isClosed()">
+      إغلاق
+    </button>
+
+    <button class="btn filled"
+            type="button"
+            (click)="changeStatus('Filled')"
+            [disabled]="statusBusy() || isExpired() || isClosed()">
+      تم شَغْلها
+    </button>
+
+    <button class="btn danger"
+            type="button"
+            (click)="changeStatus('Cancelled')"
+            [disabled]="statusBusy() || isExpired() || isClosed()">
+      إلغاء
+    </button>
+  </div>
     </section>
   </div>
 </section>
