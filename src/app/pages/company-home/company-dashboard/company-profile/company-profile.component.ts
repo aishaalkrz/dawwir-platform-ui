@@ -1,11 +1,12 @@
 import { Component, inject, signal } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
-import { ActivatedRoute } from '@angular/router';
+import { ActivatedRoute, Router } from '@angular/router';
 import { CompanyService } from 'src/app/services/company.service';
 import { CompanyDetailDto, UpdateCompanyDto } from 'src/app/pages/company-home/company.models';
 import { fileUrl } from 'src/environments/environment';
-import { finalize, filter } from 'rxjs/operators';
+import { finalize } from 'rxjs/operators';
+import { NotificationService } from 'libs/shared/ui/notification/notification.service';
 
 @Component({
   selector: 'app-company-profile',
@@ -15,9 +16,11 @@ import { finalize, filter } from 'rxjs/operators';
   styleUrls: ['./company-profile.component.scss']
 })
 export class CompanyProfileComponent {
-  private route = inject(ActivatedRoute);
-  private api   = inject(CompanyService);
-  private fb    = inject(FormBuilder);
+  private route  = inject(ActivatedRoute);
+  private api    = inject(CompanyService);
+  private fb     = inject(FormBuilder);
+  private router = inject(Router);
+  private notify = inject(NotificationService);
 
   fileUrl = fileUrl;
 
@@ -44,10 +47,10 @@ export class CompanyProfileComponent {
     addressState:   this.fb.control<string>(''),
     addressCountry: this.fb.control<string>(''),
 
-    phone:    this.fb.control<string>(''),
-    website:  this.fb.control<string>(''),
-    logoUrl:  this.fb.control<string>(''),
-    sizeRange:this.fb.control<string>(''),
+    phone:     this.fb.control<string>(''),
+    website:   this.fb.control<string>(''),
+    logoUrl:   this.fb.control<string>(''),
+    sizeRange: this.fb.control<string>(''),
 
     foundedYear: this.fb.control<number | null>(
       null,
@@ -66,6 +69,7 @@ export class CompanyProfileComponent {
     this.patchForm(c);
     this.editMode.set(false);
     this.previewUrl.set(null);
+    this.notify.info('تم إلغاء التعديل.');
   }
 
   load(){
@@ -75,17 +79,20 @@ export class CompanyProfileComponent {
     this.api.getCompanyDetails(this.companyId)
       .pipe(finalize(() => this.loading.set(false)))
       .subscribe({
-        // لا تعيّن نوع الوسيط (ليكون union | undefined) ثم افحصه
         next: (dto) => {
           if (!dto) {
-            this.error.set('لا توجد بيانات شركة لعرضها.');
+            const msg = 'لا توجد بيانات شركة لعرضها.';
+            this.error.set(msg);
+            this.notify.info(msg);
             return;
           }
           this.company.set(dto);
           this.patchForm(dto);
         },
         error: err => {
-          this.error.set(err?.error?.message || 'تعذّر تحميل بيانات الشركة');
+          const msg = err?.error?.message || 'تعذّر تحميل بيانات الشركة';
+          this.error.set(msg);
+          this.notify.error(msg); // ✅ توستر خطأ تحميل
         }
       });
   }
@@ -117,7 +124,11 @@ export class CompanyProfileComponent {
   }
 
   save(){
-    if (this.form.invalid) return;
+    if (this.form.invalid) {
+      this.notify.warning('تحقق من الحقول المطلوبة قبل الحفظ.');
+      return;
+    }
+
     const raw = this.form.getRawValue();
     const dto: UpdateCompanyDto = this.emptyToNull({
       industry: raw.industry!,
@@ -140,15 +151,20 @@ export class CompanyProfileComponent {
       .subscribe({
         next: (updated) => {
           if (!updated) {
-            this.error.set('تم الحفظ لكن لم تُرجع الواجهة بيانات محدثة.');
+            const msg = 'تم الحفظ لكن لم تُرجع الواجهة بيانات محدثة.';
+            this.error.set(msg);
+            this.notify.info(msg);
             return;
           }
           this.company.set(updated);
           this.patchForm(updated);
           this.editMode.set(false);
+          this.notify.success('تم حفظ التعديلات بنجاح.');
         },
         error: err => {
-          this.error.set(err?.error?.message || 'تعذّر حفظ التعديلات');
+          const msg = err?.error?.message || 'تعذّر حفظ التعديلات';
+          this.error.set(msg);
+          this.notify.error(msg);
         }
       });
   }
@@ -159,8 +175,18 @@ export class CompanyProfileComponent {
     const file = input.files[0];
 
     const okTypes = ['image/jpeg', 'image/png', 'image/webp'];
-    if (!okTypes.includes(file.type)){ this.error.set('اختر صورة JPG/PNG/WEBP'); return; }
-    if (file.size > 5*1024*1024){ this.error.set('الحجم الأقصى 5MB'); return; }
+    if (!okTypes.includes(file.type)){
+      const msg = 'اختر صورة JPG/PNG/WEBP';
+      this.error.set(msg);
+      this.notify.error(msg);
+      return;
+    }
+    if (file.size > 5*1024*1024){
+      const msg = 'الحجم الأقصى 5MB';
+      this.error.set(msg);
+      this.notify.error(msg);
+      return;
+    }
 
     const url = URL.createObjectURL(file);
     this.previewUrl.set(url);
@@ -176,15 +202,20 @@ export class CompanyProfileComponent {
           this.previewUrl.set(null);
 
           if (!updated) {
-            this.error.set('تم الرفع لكن لم تُرجع الواجهة بيانات محدثة.');
+            const msg = 'تم الرفع لكن لم تُرجع الواجهة بيانات محدثة.';
+            this.error.set(msg);
+            this.notify.info(msg);
             return;
           }
 
           this.company.set(updated);
           this.form.patchValue({ logoUrl: updated.logoUrl ?? '' }, { emitEvent:false });
+          this.notify.success('تم تحديث الشعار بنجاح.');
         },
         error: err => {
-          this.error.set(err?.error?.message || 'تعذّر رفع الشعار');
+          const msg = err?.error?.message || 'تعذّر رفع الشعار';
+          this.error.set(msg);
+          this.notify.error(msg);
         }
       });
   }
@@ -196,16 +227,19 @@ export class CompanyProfileComponent {
   }
 
   // تنقية رقم الهاتف إلى أرقام فقط + حد أقصى 9
-onPhoneInput(evt: Event) {
-  const el = evt.target as HTMLInputElement;
-  const digits = (el.value || '').replace(/\D+/g, '').slice(0, 9);
-  el.value = digits;
-  this.form.get('phone')?.setValue(digits, { emitEvent: false });
-}
+  onPhoneInput(evt: Event) {
+    const el = evt.target as HTMLInputElement;
+    const digits = (el.value || '').replace(/\D+/g, '').slice(0, 9);
+    el.value = digits;
+    this.form.get('phone')?.setValue(digits, { emitEvent: false });
+  }
 
-onSizePick(s: string, dd?: HTMLDetailsElement) {
-  this.form.get('sizeRange')?.setValue(s);
-  if (dd) dd.open = false; // يغلق الـ details بعد الاختيار
-}
+  onSizePick(s: string, dd?: HTMLDetailsElement) {
+    this.form.get('sizeRange')?.setValue(s);
+    if (dd) dd.open = false; // يغلق الـ details بعد الاختيار
+  }
 
+  back() {
+    this.router.navigate(['/company', this.companyId, 'dashboard', 'settings']);
+  }
 }

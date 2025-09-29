@@ -48,7 +48,7 @@
         </div>
 
         <div class="form-group" [class.invalid]="isInvalid('salaryMin')">
-          <label>الحد الأدنى للراتب *</label>
+          <label>الحد الأدنى للراتب $ *</label>
           <input type="number" formControlName="salaryMin" placeholder="2000" />
           <small *ngIf="isInvalid('salaryMin')" class="error"
             >هذا الحقل مطلوب.</small
@@ -56,7 +56,7 @@
         </div>
 
         <div class="form-group" [class.invalid]="isInvalid('salaryMax')">
-          <label>الحد الأعلى للراتب *</label>
+          <label>الحد الأعلى للراتب $ *</label>
           <input type="number" formControlName="salaryMax" placeholder="5000" />
           <small *ngIf="isInvalid('salaryMax')" class="error"
             >هذا الحقل مطلوب.</small

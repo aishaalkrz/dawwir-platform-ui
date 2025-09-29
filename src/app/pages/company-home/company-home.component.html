@@ -17,10 +17,10 @@
 <!-- Menu Template -->
 <ng-template #menuTpl>
   <ul class="menu-header">
-    <li (click)="scrollTo('search-job-sec')">الوظائف</li>
-    <li (click)="scrollTo('latest-jobs-sec')">الطلبات</li>
-    <li (click)="scrollTo('latest-jobs-sec')">الموظفين</li>
-    <li (click)="scrollTo('about-platform-sec')">عن منصة دوّر</li>
+    <li (click)="goToJobs()">الوظائف</li>
+    <li (click)="goToApplications()">الطلبات</li>
+    <li (click)="scrollTo('pricing-sec')">الخطط المتوفرة</li>
+    <li (click)="scrollTo('hiring-types-sec')">عن منصة دوّر</li>
     <li (click)="scrollTo('contact-us-sec')">تواصل معنا</li>
   </ul>
 </ng-template>
@@ -47,7 +47,7 @@
         <br />
         المرشحين مباشرة عبر المنصة
       </p>
-      <button (click)="goToCompanyDashboard()" class="cd-btn cd-btn-primary">انشر وظيفتك الآن</button>
+      <button (click)="goToCompanyDashboard()" class="cd-btn cd-btn-primary">قم بإدارة شركتك</button>
     </div>
 
     <!-- الرسومات (يسار) -->
@@ -180,7 +180,7 @@
 </section>
 <!-- _____________________________________________________________________-->
 <!-- ==================== CONTACT US / FOOTER ==================== -->
-<section class="contact-us" aria-labelledby="cu-title">
+<section id="contact-us-sec" class="contact-us" aria-labelledby="cu-title">
   <div class="contact-us__grid">
     <!-- عن دُوّر -->
     <div class="contact-us__col contact-us__about">

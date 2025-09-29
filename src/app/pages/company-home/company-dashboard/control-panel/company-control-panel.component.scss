@@ -509,19 +509,22 @@
 
 .drawer {
   position: fixed;
-  inset-inline-end: -420px;
+  inset-inline-start: -420px;
+  /* يمين في RTL */
   top: 0;
   width: 400px;
   height: 100%;
   background: #fff;
   box-shadow: -2px 0 16px rgba(0, 0, 0, .08);
-  transition: inset-inline-end .25s ease;
+  transition: inset-inline-start .25s ease;
+  /* حدّثنا الخاصية */
   z-index: 50;
   display: flex;
   flex-direction: column;
 
   &.drawer--open {
-    inset-inline-end: 0;
+    inset-inline-start: 0;
+    /* يدخل من اليمين */
   }
 
   .drawer__header {
@@ -590,6 +593,7 @@
     font-size: 12px;
   }
 }
+
 
 
 /* ===== Modal (Edit Role) ===== */
@@ -795,12 +799,12 @@
 /* ===== Generic buttons (تتماشى مع المودال) ===== */
 .btn {
   height: 36px;
-  padding: 0 14px;
+  padding: 0 16px;
   border-radius: 10px;
   border: 1px solid rgba(0, 0, 0, .08);
   background: $white-color;
   color: $black-color;
-  font-size: 12px;
+  font-size: 14px;
   font-weight: 800;
   cursor: pointer;
   transition: background .18s ease, box-shadow .18s ease, transform .1s ease;
@@ -824,8 +828,9 @@
 }
 
 .btn-ghost {
-  background: rgba(0, 0, 0, .04);
+  background: rgba($gray-color, .7);
   color: $black-color;
+  border-color: rgba($gray-color, .22);
 }
 
 .btn-primary {
@@ -851,36 +856,48 @@
 /* === تكبير المودال تلقائيًا عند فتح قائمة "الصلاحية" وإلغاء سكرول اللوحة === */
 /* نستفيد من :has لاكتشاف فتح الـ select المخصص (.select2.is-open) */
 .modal__panel {
-  max-height: 88vh;         /* الافتراضي */
-  overflow: hidden;         /* منع سكرول اللوحة افتراضياً */
+  max-height: 88vh;
+  /* الافتراضي */
+  overflow: hidden;
+  /* منع سكرول اللوحة افتراضياً */
 }
 
 .modal__panel:has(.select2.is-open) {
-  max-height: 96vh;         /* اسمح بارتفاع أكبر أثناء فتح القائمة */
-  overflow: visible;        /* لا تقصّ القائمة خارج اللوحة */
+  max-height: 96vh;
+  /* اسمح بارتفاع أكبر أثناء فتح القائمة */
+  overflow: visible;
+  /* لا تقصّ القائمة خارج اللوحة */
 }
 
 .modal__panel:has(.select2.is-open) .modal__body {
-  max-height: none;         /* لا نحدّد ارتفاع الجسم أثناء فتح القائمة */
-  overflow: visible;        /* منع السّكرول داخل جسم المودال */
+  max-height: none;
+  /* لا نحدّد ارتفاع الجسم أثناء فتح القائمة */
+  overflow: visible;
+  /* منع السّكرول داخل جسم المودال */
 }
 
 /* نفس القائمة: اعطها مساحة كافية للعرض بدون قصّ، مع سكرول داخلها فقط لو طالت جداً */
 .select2__menu {
   max-height: clamp(220px, 65vh, 75vh);
   overflow: auto;
-  z-index: 2000;            /* فوق محتوى المودال */
-  box-shadow: 0 18px 48px rgba(0,0,0,.18);
+  z-index: 2000;
+  /* فوق محتوى المودال */
+  box-shadow: 0 18px 48px rgba(0, 0, 0, .18);
 }
 
 /* تحسين بصري عند الفتح (اختياري) */
 .select2.is-open .select2__btn {
   border-color: #3b82f6;
-  box-shadow: 0 0 0 3px rgba(59,130,246,.15);
+  box-shadow: 0 0 0 3px rgba(59, 130, 246, .15);
 }
 
 /* شاشات صغيرة */
 @media (max-width: 540px) {
-  .modal__panel { max-height: 90vh; }
-  .modal__panel:has(.select2.is-open) { max-height: 96vh; }
+  .modal__panel {
+    max-height: 90vh;
+  }
+
+  .modal__panel:has(.select2.is-open) {
+    max-height: 96vh;
+  }
 }

@@ -177,5 +177,25 @@ statusKey(s?: string): 'open'|'paused'|'closed'|'filled'|'cancelled'|'default' {
     default:          return 'default';
   }
 }
+salaryText(j: any): string | null {
+  if (!j) return null;
+
+  const min = j.salaryMin ?? j.salaryFrom ?? null;
+  const max = j.salaryMax ?? j.salaryTo   ?? null;
+
+  if (min == null && max == null) return null;
+
+  const fmt = (n: number) => {
+    try { return n.toLocaleString('en-US'); } catch { return String(n); }
+  };
+  const sym = '$'; // دولار دائمًا
+
+  if (min != null && max != null) {
+    return `${fmt(min)}–${fmt(max)} ${sym}`;
+  }
+
+  const one = fmt((min ?? max) as number);
+  return `${one} ${sym}`;
+}
 
 }

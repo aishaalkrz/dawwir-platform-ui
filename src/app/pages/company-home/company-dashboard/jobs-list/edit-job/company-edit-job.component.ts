@@ -171,31 +171,31 @@ private navigateToJobs(): void {
 
   // ===== Patch form from API =====
   private patchFormFromDetail(d: JobDetailDto) {
-    const jobTypeAR = this.rev.jobType[d.jobType] ?? d.jobType;
-    const statusAR  = this.rev.status[d.jobStatus] ?? d.jobStatus;
-    const expAR     = this.rev.exp[d.experienceLevel] ?? d.experienceLevel;
-    const eduAR     = this.rev.edu[d.educationLevel] ?? d.educationLevel;
+const jobTypeAR = this.rev.jobType[d.jobType] ?? d.jobType;
+  const statusAR  = this.rev.status[d.jobStatus] ?? d.jobStatus;
+  const expAR     = this.rev.exp[d.experienceLevel] ?? d.experienceLevel;
+  const eduAR     = this.rev.edu[d.educationLevel] ?? d.educationLevel;
 
-    // دعم الحقل بأي case
-    const deadline = (d as any).JobDeadline ?? (d as any).jobDeadline ?? '';
+  const rawDeadline = (d as any).JobDeadline ?? (d as any).jobDeadline ?? '';
+  const dateOnly = this.toDateInput(rawDeadline); // 👈
 
-    this.jobForm.patchValue({
-      title: d.title ?? '',
-      salaryMin: d.salaryMin ?? '',
-      salaryMax: d.salaryMax ?? '',
-      jobDeadline: deadline ?? '',
-      languagesRequired: d.languagesRequired ?? '',
-      locationCity: d.locationCity ?? '',
-      locationState: d.locationState ?? '',
-      locationCountry: d.locationCountry ?? '',
-      isRemote: !!d.isRemote,
-      experienceLevel: expAR ?? '',
-      benefits: d.benefits ?? '',
-      description: d.description ?? '',
-      jobType: jobTypeAR ?? '',
-      jobStatus: statusAR ?? '',
-      educationLevel: eduAR ?? '',
-    });
+  this.jobForm.patchValue({
+    title: d.title ?? '',
+    salaryMin: d.salaryMin ?? '',
+    salaryMax: d.salaryMax ?? '',
+    jobDeadline: dateOnly,                          // 👈 صار yyyy-MM-dd
+    languagesRequired: d.languagesRequired ?? '',
+    locationCity: d.locationCity ?? '',
+    locationState: d.locationState ?? '',
+    locationCountry: d.locationCountry ?? '',
+    isRemote: !!d.isRemote,
+    experienceLevel: expAR ?? '',
+    benefits: d.benefits ?? '',
+    description: d.description ?? '',
+    jobType: jobTypeAR ?? '',
+    jobStatus: statusAR ?? '',
+    educationLevel: eduAR ?? '',
+  });
 
     // Categories
     this.categoryNames = [...(d.categories ?? [])];
@@ -362,4 +362,28 @@ private navigateToJobs(): void {
     const v = (this.jobForm.get(ctrlName)?.value ?? '').toString().trim();
     return v ? v : label;
   }
+
+  private toDateInput(raw: any): string {
+  if (!raw) return '';
+  const s = String(raw).trim();
+
+  // جاهزة أصلاً
+  if (/^\d{4}-\d{2}-\d{2}$/.test(s)) return s;
+
+  // ISO أو "yyyy-MM-dd HH:mm:ss" → خذ الجزء الأول فقط
+  const t = s.indexOf('T');
+  if (t > 0) return s.slice(0, t);
+  if (/^\d{4}-\d{2}-\d{2}\s+\d{2}:\d{2}/.test(s)) return s.slice(0, 10);
+
+  // محاولة أخيرة عبر كائن Date (ننتبه للـ timezone)
+  const d = new Date(s);
+  if (!isNaN(d.getTime())) {
+    const yyyy = d.getFullYear();
+    const mm = String(d.getMonth() + 1).padStart(2, '0');
+    const dd = String(d.getDate()).padStart(2, '0');
+    return `${yyyy}-${mm}-${dd}`;
+  }
+  return '';
+}
+
 }

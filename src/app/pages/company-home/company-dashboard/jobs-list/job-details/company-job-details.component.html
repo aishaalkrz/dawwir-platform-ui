@@ -53,8 +53,56 @@
 
   <!-- المحتوى -->
   <div *ngIf="!loading() && job() as j" class="grid">
+
     <!-- الملخص: أضفنا نوع الدوام/الخبرة/طبيعة العمل هنا -->
-<section class="card">
+    <section class="card actionsCard">
+      <h3 class="card__title">إدارة الحالة</h3>
+
+      <!-- تنبيه عند انتهاء الموعد -->
+      <div class="callout callout--warn" *ngIf="isExpired()">
+        انتهى آخر موعد النشر. لا يمكن تغيير الحالة إلا بعد تعديل التاريخ.
+        <button class="callout__link" type="button" (click)="edit()">تعديل التاريخ</button>
+      </div>
+
+     
+  <div class="actionsRow">
+    <button class="btn ok"
+            type="button"
+            (click)="changeStatus('Open')"
+            [disabled]="statusBusy() || isExpired() || isClosed()">
+      فتح
+    </button>
+
+    <button class="btn warn"
+            type="button"
+            (click)="changeStatus('Paused')"
+            [disabled]="statusBusy() || isExpired() || isClosed()">
+      إيقاف مؤقت
+    </button>
+
+    <button class="btn neutral"
+            type="button"
+            (click)="changeStatus('Closed')"
+            [disabled]="statusBusy() || isExpired() || isClosed()">
+      إغلاق
+    </button>
+
+    <button class="btn filled"
+            type="button"
+            (click)="changeStatus('Filled')"
+            [disabled]="statusBusy() || isExpired() || isClosed()">
+      تم شَغْلها
+    </button>
+
+    <button class="btn danger"
+            type="button"
+            (click)="changeStatus('Cancelled')"
+            [disabled]="statusBusy() || isExpired() || isClosed()">
+      إلغاء
+    </button>
+  </div>
+    </section>
+    <section class="card">
   <h3 class="card__title">الملخص</h3>
 
   <div class="rows rows--2col">
@@ -67,7 +115,10 @@
     </span>
   </span>
 </div>
-
+<div class="row" *ngIf="salaryText(j) as sal">
+  <span class="label">الراتب</span>
+  <span class="value">{{ sal }}</span>
+</div>
     <div class="row" *ngIf="j.languagesRequired">
       <span class="label">اللغة</span>
       <span class="value">
@@ -149,52 +200,6 @@
       </ul>
     </section>
 
-    <section class="card actionsCard">
-      <h3 class="card__title">إدارة الحالة</h3>
 
-      <!-- تنبيه عند انتهاء الموعد -->
-      <div class="callout callout--warn" *ngIf="isExpired()">
-        انتهى آخر موعد النشر. لا يمكن تغيير الحالة إلا بعد تعديل التاريخ.
-        <button class="callout__link" type="button" (click)="edit()">تعديل التاريخ</button>
-      </div>
-
-     
-  <div class="actionsRow">
-    <button class="btn ok"
-            type="button"
-            (click)="changeStatus('Open')"
-            [disabled]="statusBusy() || isExpired() || isClosed()">
-      فتح
-    </button>
-
-    <button class="btn warn"
-            type="button"
-            (click)="changeStatus('Paused')"
-            [disabled]="statusBusy() || isExpired() || isClosed()">
-      إيقاف مؤقت
-    </button>
-
-    <button class="btn neutral"
-            type="button"
-            (click)="changeStatus('Closed')"
-            [disabled]="statusBusy() || isExpired() || isClosed()">
-      إغلاق
-    </button>
-
-    <button class="btn filled"
-            type="button"
-            (click)="changeStatus('Filled')"
-            [disabled]="statusBusy() || isExpired() || isClosed()">
-      تم شَغْلها
-    </button>
-
-    <button class="btn danger"
-            type="button"
-            (click)="changeStatus('Cancelled')"
-            [disabled]="statusBusy() || isExpired() || isClosed()">
-      إلغاء
-    </button>
-  </div>
-    </section>
   </div>
 </section>

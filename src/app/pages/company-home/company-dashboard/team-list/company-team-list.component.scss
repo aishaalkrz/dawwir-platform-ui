@@ -509,19 +509,19 @@ $dd-elev-menu: 0 16px 32px rgba(2, 6, 23, .12);
 
 .drawer {
   position: fixed;
-  inset-inline-end: -420px;
+  inset-inline-start: -420px; /* يمين في RTL */
   top: 0;
   width: 400px;
   height: 100%;
   background: #fff;
   box-shadow: -2px 0 16px rgba(0, 0, 0, .08);
-  transition: inset-inline-end .25s ease;
+  transition: inset-inline-start .25s ease; /* حدّثنا الخاصية */
   z-index: 50;
   display: flex;
   flex-direction: column;
 
   &.drawer--open {
-    inset-inline-end: 0;
+    inset-inline-start: 0; /* يدخل من اليمين */
   }
 
   .drawer__header {
@@ -544,15 +544,8 @@ $dd-elev-menu: 0 16px 32px rgba(2, 6, 23, .12);
     margin-bottom: 12px;
   }
 
-  .name {
-    font-weight: 700;
-  }
-
-  .email,
-  .sub {
-    color: #64748b;
-    font-size: 13px;
-  }
+  .name { font-weight: 700; }
+  .email, .sub { color: #64748b; font-size: 13px; }
 
   .profile-grid {
     display: grid;
@@ -560,33 +553,14 @@ $dd-elev-menu: 0 16px 32px rgba(2, 6, 23, .12);
     gap: 12px;
     margin: 12px 0;
 
-    .label {
-      font-size: 12px;
-      color: #6b7280;
-    }
-
-    .value {
-      font-weight: 500;
-    }
+    .label { font-size: 12px; color: #6b7280; }
+    .value { font-weight: 500; }
   }
 
-  .profile-section {
-    margin-top: 16px;
-  }
-
+  .profile-section { margin-top: 16px; }
   .chips {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 8px;
-    padding: 0;
-    margin: 8px 0 0;
-    list-style: none;
+    display: flex; flex-wrap: wrap; gap: 8px;
+    padding: 0; margin: 8px 0 0; list-style: none;
   }
-
-  .chip {
-    background: #f3f4f6;
-    border-radius: 999px;
-    padding: 6px 10px;
-    font-size: 12px;
-  }
+  .chip { background: #f3f4f6; border-radius: 999px; padding: 6px 10px; font-size: 12px; }
 }

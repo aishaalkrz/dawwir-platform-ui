@@ -5,13 +5,44 @@
     display: grid;
     gap: 16px;
     color: $black-color;
-    background: linear-gradient(180deg,
-            mix($white-color, $secoundry-white-color, 96%),
-            $white-color 60%);
+    background: linear-gradient(180deg, mix($white-color, $secoundry-white-color, 96%), $white-color 60%);
     padding: 14px 0;
 }
 
-/* ===== البطاقة (عرض) ===== */
+/* ====== Crumbs داخل الكارد العلوي ====== */
+.crumbs {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    color: mix($black-color, $gray-color, 50%);
+    font-weight: 600;
+}
+
+.crumbs--in-card {
+    padding: 0;
+    margin: 0 0 4px 0;
+}
+
+.crumbs .linkLike {
+    background: none;
+    font-size: 14px;
+    border: none;
+    padding: 0;
+    color: $dark-blue-color;
+    cursor: pointer;
+    text-decoration: none;
+}
+
+.crumbs .sep {
+    opacity: .5;
+}
+
+.crumbs .current {
+    font-size: 15px;
+    color: $black-color;
+}
+
+/* ===== البطاقة العامة ===== */
 .card {
     background: $white-color;
     border: 1px solid mix($white-color, $secoundry-white-color, 70%);
@@ -30,14 +61,12 @@
     }
 }
 
-/* زر القلم — يسار في RTL */
+/* زر القلم */
 .editBtn--plain {
     position: absolute;
-    top: 67px;
-    inset-inline-start: 12px;
-    /* في RTL = يسار */
+    top: 90px;
+    inset-inline-start: 55px;
     z-index: 5;
-    /* فوق العناصر */
     width: 36px;
     height: 36px;
     display: grid;
@@ -58,7 +87,7 @@
     }
 }
 
-/* رأس */
+/* رأس الملخص */
 .headCol {
     display: flex;
     align-items: center;
@@ -116,7 +145,7 @@
     opacity: .5;
 }
 
-/* صناديق الإحصائيات (مربعة) */
+/* إحصائيات مربعة */
 .stats--boxes {
     display: inline-grid;
     grid-auto-flow: column;
@@ -148,7 +177,54 @@
     }
 }
 
-/* قائمة معلومات عمود واحد */
+/* كارد الملخّص */
+.card--summary {
+    padding: 10px 12px 14px;
+
+    .card__head {
+        padding: 10px 0 0;
+        min-height: 0;
+    }
+
+    .sumRow {
+        display: grid;
+        grid-template-columns: 1fr auto;
+        gap: 16px;
+        align-items: center;
+        padding: 6px 14px 6px;
+    }
+
+    .sumExtra {
+        margin-top: 6px;
+        padding: 8px 14px 0;
+        border-top: 1px dashed mix($white-color, $secoundry-white-color, 60%);
+
+        .item {
+            display: flex;
+            gap: 8px;
+            align-items: center;
+
+            .label {
+                font-size: 12px;
+                font-weight: 800;
+                color: mix($black-color, $gray-color, 46%);
+            }
+
+            .value {
+                font-size: 14px;
+                font-weight: 700;
+                color: $black-color;
+            }
+        }
+    }
+}
+
+/* الكارد السفلي (التفاصيل) */
+.card--details {
+    padding-top: 8px;
+}
+
+/* قائمة معلومات */
 .infoList {
     padding: 0 14px 14px;
 }
@@ -307,7 +383,7 @@
     }
 }
 
-/* رفع الشعار (فقط في وضع التعديل) */
+/* رفع الشعار في وضع التعديل */
 .uploadRow {
     margin-top: 6px;
 }
@@ -342,12 +418,6 @@
 }
 
 /* أزرار عامة */
-.actions {
-    display: flex;
-    gap: 10px;
-    margin-top: 10px;
-}
-
 .btn {
     display: inline-flex;
     align-items: center;
@@ -371,24 +441,7 @@
     border-color: mix($secondry-color, $secondry-light-color, 60%);
 }
 
-/* Responsive */
-@media (max-width: 900px) {
-    .card__head {
-        grid-template-columns: 1fr;
-        gap: 10px;
-    }
-
-    .stats--boxes {
-        grid-auto-flow: row;
-        grid-template-columns: repeat(3, 1fr);
-    }
-
-    .grid {
-        grid-template-columns: 1fr;
-    }
-}
-
-/* ====== هاتف على نمط المثال ====== */
+/* هاتف */
 .form .phone-group {
     display: grid;
     gap: 6px;
@@ -397,7 +450,6 @@
 .phone-input {
     position: relative;
     display: grid;
-  
 }
 
 .phone-input input {
@@ -419,7 +471,6 @@
 .dial {
     position: absolute;
     inset-inline-end: 6px;
-    /* يسار في RTL */
     inset-inline-start: auto;
     top: 6px;
     bottom: 6px;
@@ -450,7 +501,7 @@
     color: mix($black-color, $gray-color, 48%);
 }
 
-/* ====== Dropdown مخصص (details) ====== */
+/* Dropdown */
 .is-dd {
     display: grid;
     gap: 6px;
@@ -466,7 +517,7 @@
     align-items: center;
     justify-content: space-between;
     gap: 10px;
-    width:96%;
+    width: 96%;
     height: 44px;
     padding: 0 12px;
     border: 1px solid $secoundry-white-color;
@@ -513,4 +564,27 @@
 
 .dd__item:hover {
     background: mix($white-color, $secoundry-white-color, 96%);
+}
+
+/* Responsive */
+@media (max-width: 900px) {
+    .card__head {
+        grid-template-columns: 1fr;
+        gap: 10px;
+    }
+
+    .card--summary .sumRow {
+        grid-template-columns: 1fr;
+        gap: 10px;
+    }
+
+    .stats--boxes {
+        grid-auto-flow: row;
+        grid-template-columns: repeat(3, 1fr);
+        justify-content: start;
+    }
+
+    .grid {
+        grid-template-columns: 1fr;
+    }
 }

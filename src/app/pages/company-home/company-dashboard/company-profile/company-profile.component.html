@@ -1,4 +1,6 @@
+<!-- eslint-disable @angular-eslint/template/label-has-associated-control -->
 <section class="cprof" dir="rtl" aria-label="بروفايل الشركة">
+
   <!-- Skeleton أثناء التحميل -->
   <div *ngIf="loading()" class="skeleton">
     <div class="sk-head"></div>
@@ -12,160 +14,195 @@
   <!-- حالة خطأ -->
   <div *ngIf="!loading() && error()" class="state state--error">{{ error() }}</div>
 
-  <!-- ===== عرض كبطاقة ===== -->
-  <article *ngIf="!loading() && company() as c" class="card" [hidden]="editMode()">
-    <header class="card__head">
-      <!-- قلم تعديل بلا خلفية -->
-      <button class="editBtn--plain" type="button" aria-label="تعديل" (click)="toggleEdit()">
-        <img src="/icons/edit.svg" alt="" />
-      </button>
+  <!-- ===== عرض (بطاقتان) ===== -->
+  <ng-container *ngIf="!loading() && company() as c">
 
-      <div class="headCol">
-        <!-- شعار دائري + قلم صغير يظهر فقط أثناء التعديل (اختياري) -->
-        <div class="avatar">
-          <img class="logo" [src]="previewUrl() || fileUrl(c.logoUrl)" alt="شعار الشركة" />
-          <input #logoInput type="file" accept="image/png,image/jpeg,image/webp" (change)="onLogoSelected($event)" hidden />
+    <!-- الكارد العلوي: ملخّص + رجوع للإعدادات + سنة التأسيس -->
+    <article class="card card--summary" [hidden]="editMode()">
+      <header class="card__head">
+        <!-- رجوع للإعدادات داخل الكارد -->
+        <nav class="crumbs crumbs--in-card" aria-label="مسار التنقّل">
+          <button class="linkLike" type="button" (click)="back()">الإعدادات</button>
+          <span class="sep" aria-hidden="true">›</span>
+          <span class="current" aria-current="page">بروفايل الشركة</span>
+        </nav>
+
+        <!-- زر القلم (تعديل) -->
+        <button class="editBtn--plain" type="button" aria-label="تعديل" (click)="toggleEdit()">
+          <img src="/icons/edit.svg" alt="" />
+        </button>
+      </header>
+
+      <div class="sumRow">
+        <div class="headCol">
+          <div class="avatar">
+            <img class="logo" [src]="previewUrl() || fileUrl(c.logoUrl)" alt="شعار الشركة" />
+          </div>
+
+          <div class="titleBox">
+            <h2 class="name">{{ c.companyName || '—' }}</h2>
+         <div class="meta">
+  <a class="link" [href]="'mailto:'+c.email">{{ c.email || '—' }}</a>
+  <span class="dot" *ngIf="c.website">•</span>
+  <a class="link"
+     *ngIf="c.website"
+     [href]="normalizeUrl(c.website)"
+     target="_blank"
+     rel="noopener">
+    {{ c.website }}
+  </a>
+</div>
+          </div>
         </div>
 
-        <div class="titleBox">
-          <h2 class="name">{{ c.companyName || '—' }}</h2>
-
-          <div class="meta">
-            <a class="link" [href]="'mailto:'+c.email">{{ c.email }}</a>
-            <span class="dot">•</span>
-            <a class="link" [href]="normalizeUrl(c.website)" target="_blank" rel="noopener">
-              {{ c.website || '—' }}
-            </a>
+        <!-- إحصائيات مربعة -->
+        <div class="stats stats--boxes">
+          <div class="statBox">
+            <b>{{ c.jobsCount ?? 0 }}</b>
+            <span>وظائف</span>
+          </div>
+          <div class="statBox">
+            <b>{{ c.teamCount ?? 0 }}</b>
+            <span>فريق</span>
+          </div>
+          <div class="statBox">
+            <b>{{ c.avgRating ?? '—' }}</b>
+            <span>التقييم</span>
           </div>
         </div>
       </div>
 
-      <!-- إحصائيات بصناديق مربعة -->
-      <div class="stats stats--boxes">
-        <div class="statBox">
-          <b>{{ c.jobsCount ?? 0 }}</b>
-          <span>وظائف</span>
+      <!-- سنة التأسيس ضمن الكارد العلوي -->
+      <div class="sumExtra">
+        <div class="item">
+          <div class="label">سنة التأسيس</div>
+          <div class="value">{{ c.foundedYear || '—' }}</div>
         </div>
-        <div class="statBox">
-          <b>{{ c.teamCount ?? 0 }}</b>
-          <span>فريق</span>
+      </div>
+    </article>
+
+    <!-- الكارد السفلي: بقية التفاصيل -->
+    <article class="card card--details" [hidden]="editMode()">
+      <div class="infoList">
+        <div class="item">
+          <div class="label">القطاع</div>
+          <div class="value">{{ c.industry || '—' }}</div>
         </div>
-        <div class="statBox">
-          <b>{{ c.avgRating ?? '—' }}</b>
-          <span>التقييم</span>
+
+        <div class="item">
+          <div class="label">الهاتف</div>
+          <div class="value">{{ c.phone || '—' }}</div>
         </div>
+
+        <div class="item">
+          <div class="label">حجم الشركة</div>
+          <div class="value">{{ c.sizeRange || '—' }}</div>
+        </div>
+
+        <div class="item">
+          <div class="label">المدينة</div>
+          <div class="value">{{ c.addressCity || '—' }}</div>
+        </div>
+
+        <div class="item">
+          <div class="label">المحافظة</div>
+          <div class="value">{{ c.addressState || '—' }}</div>
+        </div>
+
+        <div class="item">
+          <div class="label">الدولة</div>
+          <div class="value">{{ c.addressCountry || '—' }}</div>
+        </div>
+
+        <div class="item">
+          <div class="label">نبذة عن الشركة</div>
+          <div class="value pre">{{ c.description || '—' }}</div>
+        </div>
+
+        <div class="item">
+          <div class="label">رابط الشعار</div>
+          <div class="value">
+            <a class="link" [href]="fileUrl(c.logoUrl)" target="_blank" rel="noopener">
+              {{ c.logoUrl || '—' }}
+            </a>
+          </div>
+        </div>
+      </div>
+    </article>
+
+  </ng-container>
+
+  <!-- ===== وضع التعديل (بدون تغيير) ===== -->
+  <form *ngIf="!loading() && editMode()" [formGroup]="form" class="form" (ngSubmit)="save()">
+    <header class="form__head">
+      <h3 class="form__title">تعديل بروفايل الشركة</h3>
+      <div class="form__actions">
+        <button type="button" class="btn" (click)="cancelEdit()" [disabled]="loading()">إلغاء</button>
+        <button type="submit" class="btn primary" [disabled]="loading()">حفظ</button>
       </div>
     </header>
 
-    <!-- قائمة معلومات عمود واحد (الكل تحت بعض) -->
-    <div class="infoList">
-      <div class="item"><div class="label">القطاع</div><div class="value">{{ c.industry || '—' }}</div></div>
-      <div class="item"><div class="label">الهاتف</div><div class="value">{{ c.phone || '—' }}</div></div>
-      <div class="item"><div class="label">حجم الشركة</div><div class="value">{{ c.sizeRange || '—' }}</div></div>
-      <div class="item"><div class="label">سنة التأسيس</div><div class="value">{{ c.foundedYear || '—' }}</div></div>
-      <div class="item"><div class="label">المدينة</div><div class="value">{{ c.addressCity || '—' }}</div></div>
-      <div class="item"><div class="label">المحافظة</div><div class="value">{{ c.addressState || '—' }}</div></div>
-      <div class="item"><div class="label">الدولة</div><div class="value">{{ c.addressCountry || '—' }}</div></div>
+    <div class="grid">
+      <label class="f"><span>اسم الشركة</span><input type="text" formControlName="companyName"></label>
+      <label class="f"><span>البريد الإلكتروني</span><input type="email" formControlName="email"></label>
 
-      <div class="item">
-        <div class="label">نبذة عن الشركة</div>
-        <div class="value pre">{{ c.description || '—' }}</div>
+      <!-- هاتف -->
+      <div class="form-group phone-group">
+        <label><span>الهاتف</span></label>
+        <div class="phone-input">
+          <div class="dial">
+            <img class="flag" src="/icons/Asia.svg" alt="SY" />
+            <span class="code"> 963 +</span>
+          </div>
+
+          <input type="tel" inputmode="numeric" formControlName="phone"
+                 placeholder="مثال: 9xxxxxxxx" (input)="onPhoneInput($event)" />
+        </div>
+        <div class="hint">
+          لسوريا: اكتب 8–9 أرقام بدون الصفر الأول (مثال: <code>9xxxxxxxx</code>).
+        </div>
       </div>
 
-      <div class="item">
-        <div class="label">رابط الشعار</div>
-        <div class="value">
-          <a class="link" [href]="fileUrl(c.logoUrl)" target="_blank" rel="noopener">
-            {{ c.logoUrl || '—' }}
-          </a>
+      <label class="f"><span>النشاط/القطاع</span><input type="text" formControlName="industry"></label>
+
+      <label class="f"><span>الموقع الإلكتروني</span><input type="url" formControlName="website" placeholder="https://example.com"></label>
+      <label class="f"><span>رابط الشعار (Logo URL)</span><input type="url" formControlName="logoUrl" placeholder="https://…/logo.png"></label>
+
+      <label class="f"><span>المدينة</span><input type="text" formControlName="addressCity"></label>
+      <label class="f"><span>الولاية/المنطقة</span><input type="text" formControlName="addressState"></label>
+      <label class="f"><span>الدولة</span><input type="text" formControlName="addressCountry"></label>
+
+      <div class="f is-dd">
+        <span>حجم الشركة (عدد الموظفين)</span>
+        <details #sizeDd class="dd">
+          <summary class="dd__btn" aria-haspopup="listbox">
+            {{ form.get('sizeRange')?.value || 'اختر الحجم' }}
+          </summary>
+          <div class="dd__menu" role="listbox">
+            <button class="dd__item" type="button"
+                    *ngFor="let s of sizeOptions"
+                    [attr.aria-selected]="form.get('sizeRange')?.value === s ? 'true' : 'false'"
+                    (click)="onSizePick(s, sizeDd)">
+              {{ s }}
+            </button>
+          </div>
+        </details>
+      </div>
+
+      <label class="f"><span>سنة التأسيس</span><input type="number" formControlName="foundedYear" placeholder="مثال: 2010"></label>
+      <label class="f f--full"><span>نبذة عن الشركة</span><textarea rows="5" formControlName="description"></textarea></label>
+    </div>
+
+    <!-- رفع الشعار: يظهر فقط في وضع التعديل -->
+    <div class="uploadRow">
+      <div class="uploader">
+        <img class="logo" [src]="previewUrl() || fileUrl(company()?.logoUrl)" alt="">
+        <div class="uploader__controls">
+          <input #logoInput2 type="file" accept="image/png,image/jpeg,image/webp" (change)="onLogoSelected($event)" hidden>
+          <button class="btn" type="button" (click)="logoInput2.click()" [disabled]="loading()">رفع الشعار</button>
         </div>
       </div>
     </div>
-  </article>
-
-  <!-- ===== وضع التعديل ===== -->
-<!-- ===== وضع التعديل ===== -->
-<form *ngIf="!loading() && editMode()" [formGroup]="form" class="form" (ngSubmit)="save()">
-  <header class="form__head">
-    <h3 class="form__title">تعديل بروفايل الشركة</h3>
-    <div class="form__actions">
-      <button type="button" class="btn" (click)="cancelEdit()" [disabled]="loading()">إلغاء</button>
-      <button type="submit" class="btn primary" [disabled]="loading()">حفظ</button>
-    </div>
-  </header>
-
-  <div class="grid">
-    <label class="f"><span>اسم الشركة</span><input type="text" formControlName="companyName"></label>
-    <label class="f"><span>البريد الإلكتروني</span><input type="email" formControlName="email"></label>
-
-    <!-- هاتف (مطابق لتصميم المثال) -->
-    <div class="form-group phone-group">
-      <label><span>الهاتف</span></label>
-      <div class="phone-input">
-   <div class="dial">
-          <img class="flag" src="/icons/Asia.svg" alt="SY" />
-          <span class="code"> 963 +</span>
-        </div>
-
-        <input
-          type="tel"
-          inputmode="numeric"
-          formControlName="phone"
-          placeholder="مثال: 9xxxxxxxx"
-          (input)="onPhoneInput($event)"
-        />
-     
-      </div>
-      <div class="hint">
-        لسوريا: اكتب 8–9 أرقام بدون الصفر الأول (مثال: <code>9xxxxxxxx</code>).
-      </div>
-    </div>
-
-    <label class="f"><span>النشاط/القطاع</span><input type="text" formControlName="industry"></label>
-
-    <label class="f"><span>الموقع الإلكتروني</span><input type="url" formControlName="website" placeholder="https://example.com"></label>
-    <label class="f"><span>رابط الشعار (Logo URL)</span><input type="url" formControlName="logoUrl" placeholder="https://…/logo.png"></label>
-
-    <label class="f"><span>المدينة</span><input type="text" formControlName="addressCity"></label>
-    <label class="f"><span>الولاية/المنطقة</span><input type="text" formControlName="addressState"></label>
-
-    <label class="f"><span>الدولة</span><input type="text" formControlName="addressCountry"></label>
-
-   <div class="f is-dd">
-  <span>حجم الشركة (عدد الموظفين)</span>
-  <details #sizeDd class="dd">
-    <summary class="dd__btn" aria-haspopup="listbox">
-      {{ form.get('sizeRange')?.value || 'اختر الحجم' }}
-    </summary>
-    <div class="dd__menu" role="listbox">
-      <button
-        class="dd__item"
-        type="button"
-        *ngFor="let s of sizeOptions"
-        [attr.aria-selected]="form.get('sizeRange')?.value === s ? 'true' : 'false'"
-        (click)="onSizePick(s, sizeDd)"
-      >
-        {{ s }}
-      </button>
-    </div>
-  </details>
-</div>
-
-
-    <label class="f"><span>سنة التأسيس</span><input type="number" formControlName="foundedYear" placeholder="مثال: 2010"></label>
-    <label class="f f--full"><span>نبذة عن الشركة</span><textarea rows="5" formControlName="description"></textarea></label>
-  </div>
-
-  <!-- رفع الشعار: يظهر فقط في وضع التعديل -->
-  <div class="uploadRow">
-    <div class="uploader">
-      <img class="logo" [src]="previewUrl() || fileUrl(company()?.logoUrl)" alt="">
-      <div class="uploader__controls">
-        <input #logoInput2 type="file" accept="image/png,image/jpeg,image/webp" (change)="onLogoSelected($event)" hidden>
-        <button class="btn" type="button" (click)="logoInput2.click()" [disabled]="loading()">رفع الشعار</button>
-      </div>
-    </div>
-  </div>
-</form>
+  </form>
 
 </section>

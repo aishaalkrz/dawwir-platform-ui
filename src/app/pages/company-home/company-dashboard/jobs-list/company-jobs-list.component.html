@@ -121,12 +121,13 @@
 
     <td>{{ j.locationCity || '—' }}</td>
 
-    <td>
-      <ng-container *ngIf="j.salaryMin || j.salaryMax; else dash">
-        {{ j.salaryMin || '—' }} - {{ j.salaryMax || '—' }}
-      </ng-container>
-      <ng-template #dash>—</ng-template>
-    </td>
+   <td>
+  <ng-container *ngIf="salaryText(j) as sal; else dash">
+    {{ sal }}
+  </ng-container>
+  <ng-template #dash>—</ng-template>
+</td>
+
 
     <td>{{ toArType(j.jobType) }}</td>
 

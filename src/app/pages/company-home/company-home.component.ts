@@ -1,5 +1,5 @@
 /* eslint-disable @angular-eslint/prefer-inject */
-import { Component, DOCUMENT, Inject } from '@angular/core';
+import { Component, DOCUMENT, Inject, signal } from '@angular/core';
 import { Router } from '@angular/router';
 import { AuthService } from 'libs/data-access/auth/auth.service';
 import { HeaderComponent } from 'libs/shared/ui/header/header.component';
@@ -14,8 +14,9 @@ export class CompanyHomeComponent {
     private headerOffset = 80; 
    constructor(private router : Router, @Inject(DOCUMENT) private document: Document, private auth: AuthService){}
 
+    companyId = signal<number>(0);
  goToCompanyDashboard() {
-    // اختَر أول دور نطاقه Company
+    
     const roles = this.auth.getRoles() || [];
     const companyRole = roles.find(r => r.roleScope?.toLowerCase() === 'company' && !!r.companyId);
 
@@ -32,10 +33,20 @@ export class CompanyHomeComponent {
     this.router.navigate(['/login']);
   }
 
-   scrollTo(id: string) {
+  goToJobs() {
+    this.router.navigate(['/company', this.companyId, 'jobs']);
+  }
+
+  goToApplications() {
+    this.router.navigate(['/company', this.companyId, 'applications']);
+  }
+
+  // سكرول للأقسام الداخلية فقط (عن المنصة / تواصل معنا)
+  scrollTo(id: string) {
     const el = this.document.getElementById(id);
     if (!el) return;
     const y = el.getBoundingClientRect().top + window.pageYOffset - this.headerOffset;
     window.scrollTo({ top: y, behavior: 'smooth' });
   }
+
 }
