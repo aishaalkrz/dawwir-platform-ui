@@ -1,1 +1,165 @@
-<p>company-jobs.component works!</p>
+<!-- eslint-disable @angular-eslint/template/label-has-associated-control -->
+<section class="jobs" dir="rtl" aria-label="وظائف الشركة">
+  <!-- شريط الفلاتر -->
+  <header class="filters-card">
+    <div class="filters-grid">
+      <!-- بحث -->
+      <div class="f-item f-search">
+        <label>بحث</label>
+        <div class="search-box">
+          <input type="text" [ngModel]="search()" (ngModelChange)="search.set($event)" placeholder="عنوان الوظيفة، المدينة…" />
+          <button class="btn btn--primary" (click)="page.set(1); fetch()">تطبيق</button>
+        </div>
+      </div>
+
+      <!-- الحالة -->
+      <details class="dd">
+        <summary class="dd__btn">{{ statusLabel() }}</summary>
+        <div class="dd__menu">
+          <button class="dd__item" (click)="setStatus('')">الكل</button>
+          <button class="dd__item" *ngFor="let o of STATUS_OPTIONS" (click)="setStatus(o.value)">{{ o.label }}</button>
+        </div>
+      </details>
+
+      <!-- النوع -->
+      <details class="dd">
+        <summary class="dd__btn">{{ typeLabel() }}</summary>
+        <div class="dd__menu">
+          <button class="dd__item" (click)="setType('')">الكل</button>
+          <button class="dd__item" *ngFor="let o of TYPE_OPTIONS" (click)="setType(o.value)">{{ o.label }}</button>
+        </div>
+      </details>
+
+      <!-- المستوى -->
+      <details class="dd">
+        <summary class="dd__btn">{{ levelLabel() }}</summary>
+        <div class="dd__menu">
+          <button class="dd__item" (click)="setLevel('')">أي مستوى</button>
+          <button class="dd__item" *ngFor="let o of LEVEL_OPTIONS" (click)="setLevel(o.value)">{{ o.label }}</button>
+        </div>
+      </details>
+
+      <!-- المدينة -->
+      <details class="dd f-city">
+        <summary class="dd__btn">المدينة: {{ city() || 'الكل' }}</summary>
+        <div class="dd__menu dd__menu--form">
+          <input type="text" [ngModel]="city()" (ngModelChange)="city.set($event)" placeholder="مثال: الرياض" />
+          <div class="row-actions">
+            <button class="btn btn--primary" (click)="applyCity(city())">تطبيق</button>
+            <button class="btn btn--ghost" (click)="city.set(''); applyCity('')">مسح</button>
+          </div>
+        </div>
+      </details>
+
+      <!-- نمط العمل -->
+      <details class="dd">
+        <summary class="dd__btn">{{ remoteLabel() }}</summary>
+        <div class="dd__menu">
+          <button class="dd__item" (click)="setRemote('')">الكل</button>
+          <button class="dd__item" (click)="setRemote('true')">عن بُعد</button>
+          <button class="dd__item" (click)="setRemote('false')">حضوري</button>
+        </div>
+      </details>
+
+      <!-- الفرز -->
+      <details class="dd">
+        <summary class="dd__btn">{{ sortLabel() }}</summary>
+        <div class="dd__menu">
+          <button class="dd__item" (click)="setSort('newest')">الأحدث</button>
+          <button class="dd__item" (click)="setSort('oldest')">الأقدم</button>
+          <button class="dd__item" (click)="setSort('salaryDesc')">الراتب الأعلى</button>
+          <button class="dd__item" (click)="setSort('salaryAsc')">الراتب الأدنى</button>
+        </div>
+      </details>
+
+      <div class="f-actions">
+        <button class="btn btn--ghost" (click)="resetAll()">إعادة ضبط</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- رأس القائمة -->
+  <div class="list-head">
+    <h2>وظائف الشركة</h2>
+    <span class="muted" *ngIf="result().total as c">{{ c }} وظيفة</span>
+  </div>
+
+  <!-- شبكة الكاردات -->
+  <div class="cards" *ngIf="!loading(); else loadingTpl">
+    <article class="card" *ngFor="let j of result().items">
+      <!-- العنوان يمين / الحالة يسار -->
+      <header class="card__header">
+        <h3 class="card__title">{{ j.title }}</h3>
+        <span class="badge" [class]="'badge--' + statusKey(j.jobStatus)">{{ toArStatus(j.jobStatus) }}</span>
+      </header>
+
+      <!-- سطر المكان + نمط العمل بأيقونة -->
+      <div class="meta-line">
+        <span class="meta">
+          <img class="meta__icon" src="/icons/Asia.svg" alt="" />
+          {{ cityLine(j) }}
+        </span>
+        <span class="meta">
+          <img class="meta__icon" [src]="workModeIcon(j)" alt="" />
+          {{ workModeText(j) }}
+        </span>
+        <span class="meta">
+          <img class="meta__icon" src="/icons/briefcase.svg" alt="" />
+          {{ toArType(j.jobType) }}
+        </span>
+        <span class="meta">
+          <img class="meta__icon" src="/icons/levels.svg" alt="" />
+          {{ toArLevel(j.experienceLevel) }}
+        </span>
+      </div>
+
+      <!-- الجسم: راتب + آخر موعد -->
+      <div class="card__body">
+        <div class="rows">
+          <div class="row">
+            <span class="row__label">الراتب</span>
+            <span class="row__value">
+              <ng-container *ngIf="j.salaryMin || j.salaryMax; else noSalary">
+                {{ formatSalary(j.salaryMin, j.salaryMax) }}
+              </ng-container>
+              <ng-template #noSalary>غير محدد</ng-template>
+            </span>
+          </div>
+
+          <div class="row" *ngIf="deadlineText(j) as deadline">
+            <span class="row__label">التقديم</span>
+            <span class="row__value">{{ deadline }}</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- أزرار -->
+      <footer class="card__footer">
+        <button class="btn btn--link" (click)="gotoJob(j)">عرض التفاصيل</button>
+        <div class="spacer"></div>
+        <span class="applicants" *ngIf="isOwner">
+          <img src="/icons/users.svg" alt="" />
+          {{ j.ordersCount || 0 }} متقدم
+        </span>
+        <ng-container *ngIf="isOwner">
+          <button class="btn btn--ghost" (click)="edit(j)">تعديل</button>
+          <button class="btn btn--ghost" (click)="applicants(j)">المتقدمون</button>
+          <button class="btn btn--ghost" (click)="toggleStatus(j)">{{ j.jobStatus==='Open' ? 'إيقاف' : 'فتح' }}</button>
+          <button class="btn btn--danger" (click)="delete(j)">حذف</button>
+        </ng-container>
+      </footer>
+    </article>
+
+    <div class="empty" *ngIf="result().items.length === 0">لا توجد وظائف مطابقة.</div>
+  </div>
+
+  <ng-template #loadingTpl><div class="loading">جاري التحميل…</div></ng-template>
+
+  <div class="pagination" *ngIf="totalPages() > 1">
+    <button class="pg" [disabled]="page()===1" (click)="page.set(page()-1); fetch()">السابق</button>
+    <span class="pg__info">صفحة {{ page() }} من {{ totalPages() }}</span>
+    <button class="pg" [disabled]="page()===totalPages()" (click)="page.set(page()+1); fetch()">التالي</button>
+  </div>
+
+  <div class="error" *ngIf="error()">{{ error() }}</div>
+</section>
