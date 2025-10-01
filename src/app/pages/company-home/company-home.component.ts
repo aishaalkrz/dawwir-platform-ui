@@ -1,26 +1,75 @@
 /* eslint-disable @angular-eslint/prefer-inject */
-import { Component, DOCUMENT, Inject, signal, OnInit } from '@angular/core';
+import { Component, DOCUMENT, Inject, signal, OnInit, computed } from '@angular/core';
+import { CommonModule } from '@angular/common';
 import { Router } from '@angular/router';
-import { AuthService } from 'libs/data-access/auth/auth.service';
+
 import { HeaderComponent } from 'libs/shared/ui/header/header.component';
+import { AccountSwitcherComponent } from 'libs/shared/ui/account-switcher/account-switcher.component';
+
+import { AuthService } from 'libs/data-access/auth/auth.service';
+import { CompanyService } from 'src/app/services/company.service';
+import { CompanyDetailDto } from 'src/app/pages/company-home/company.models';
+import { fileUrl } from 'src/environments/environment';
+
+type CompanyRef = { id: number; name: string; logoUrl?: string | null };
 
 @Component({
   selector: 'app-company-home',
-  imports: [HeaderComponent],
+  standalone: true,
+  imports: [CommonModule, HeaderComponent, AccountSwitcherComponent],
   templateUrl: './company-home.component.html',
   styleUrl: './company-home.component.scss',
 })
 export class CompanyHomeComponent implements OnInit {
-  private headerOffset = 80; 
+  private headerOffset = 80;
+
   constructor(
     private router: Router,
     @Inject(DOCUMENT) private document: Document,
-    private auth: AuthService
+    private auth: AuthService,
+    private companySvc: CompanyService
   ) {}
 
-  companyId = signal<number>(0);
+  accountMode = signal<'personal' | 'company'>('company');
 
-  // ✅ دالة موحّدة لاستخراج CompanyId
+  companyId  = signal<number>(0);
+  companies  = signal<CompanyRef[]>([]);
+  userAvatar = signal<string>('/icons/user.svg');
+  userName   = signal<string | null>(null);
+
+  company = signal<CompanyDetailDto | null>(null);
+  companyLogo = computed(() => {
+    const raw = (this.company()?.logoUrl || '').trim();
+    return raw ? fileUrl(raw) : '/icons/building.svg';
+  });
+
+  // ========= إقلاع =========
+  ngOnInit(): void {
+    // 1) حددي الشركة النشطة
+    const cid = this.resolveCompanyId();
+    this.companyId.set(cid);
+    if (cid) this.loadCompanyHeader(cid);
+
+    // 2) ابنِ قائمة الشركات من الأدوار
+    const roles = this.auth.getRoles() || [];
+    const uniq = new Map<number, CompanyRef>();
+    for (const r of roles) {
+      if ((r.roleScope || '').toLowerCase() === 'company' && r.companyId) {
+        uniq.set(Number(r.companyId), {
+          id: Number(r.companyId),
+          name: (r as any).companyName || r.roleName || `شركة #${r.companyId}`,
+          logoUrl: (r as any).companyLogoUrl || (r as any).logoUrl || null,
+        });
+      }
+    }
+    this.companies.set([...uniq.values()]);
+
+    // 3) اسم وأفتار المستخدم (إن كان عندك getters في AuthService؛ وإلا خلّي الافتراضيات)
+    this.userName.set((this.auth as any)?.getUserName?.() ?? null);
+    const avatar = (this.auth as any)?.getAvatarUrl?.();
+    if (avatar) this.userAvatar.set(avatar);
+  }
+
   private resolveCompanyId(): number {
     const roles = this.auth.getRoles() || [];
     const role  = roles.find(r => r.roleScope?.toLowerCase() === 'company' && !!r.companyId);
@@ -28,45 +77,64 @@ export class CompanyHomeComponent implements OnInit {
     return Number(cid) || 0;
   }
 
-  // ✅ عمّري السيجنال عند تحميل الصفحة
-  ngOnInit(): void {
-    this.companyId.set(this.resolveCompanyId());
+  private loadCompanyHeader(id: number) {
+    this.companySvc.getCompanyDetails(id).subscribe({
+      next: dto => this.company.set(dto || null),
+      error: () => this.company.set(null),
+    });
   }
 
-  goToCompanyDashboard() {
-    const cid = this.resolveCompanyId();
-    if (cid) {
-      this.router.navigate(['/company', cid, 'dashboard']);
+  // ========= أحداث AccountSwitcher =========
+  onModeChange(m: 'personal' | 'company') {
+    this.accountMode.set(m);
+    if (m === 'personal') {
+      this.router.navigate(['/user/home']);
     } else {
-      this.router.navigate(['/company/home']);
+      const cid = this.companyId() || this.resolveCompanyId();
+      if (cid) this.router.navigate(['/company', cid, 'dashboard']);
     }
   }
 
-  logout() {
+  onSwitchCompany(id: number) {
+    if (!id) return;
+    this.auth.setPrimaryCompanyId(id);
+    this.companyId.set(id);
+    this.loadCompanyHeader(id);
+    this.router.navigate(['/company', id, 'dashboard']);
+  }
+
+  onSettings() {
+    if (this.accountMode() === 'company') {
+      const cid = this.companyId() || this.resolveCompanyId();
+      if (cid) this.router.navigate(['/company', cid, 'dashboard', 'settings']);
+    } else {
+      // غيّري هذا لمسار إعدادات المستخدم عندك إن وُجد
+      this.router.navigate(['/user/home']);
+    }
+  }
+
+  onLogout() {
     this.auth.logout();
     this.router.navigate(['/login']);
   }
 
-  goToJobs() {
-    // ✅ لا تعتمد فقط على قيمة السيجنال، أعيدي الحساب كاحتياط
+  // ========= أزرار الهيرو =========
+  goToCompanyDashboard() {
     const cid = this.companyId() || this.resolveCompanyId();
-    if (cid) {
-      this.router.navigate(['/company', cid, 'jobs']);
-    } else {
-      this.router.navigate(['/company/home']);
-    }
+    this.router.navigate(cid ? ['/company', cid, 'dashboard'] : ['/company/home']);
+  }
+
+  goToJobs() {
+    const cid = this.companyId() || this.resolveCompanyId();
+    this.router.navigate(cid ? ['/company', cid, 'jobs'] : ['/company/home']);
   }
 
   goToApplications() {
     const cid = this.companyId() || this.resolveCompanyId();
-    if (cid) {
-      this.router.navigate(['/company', cid, 'applications']);
-    } else {
-      this.router.navigate(['/company/home']);
-    }
+    this.router.navigate(cid ? ['/company', cid, 'applications'] : ['/company/home']);
   }
 
-  // سكرول للأقسام الداخلية فقط (عن المنصة / تواصل معنا)
+  // ========= سكرول داخلي =========
   scrollTo(id: string) {
     const el = this.document.getElementById(id);
     if (!el) return;

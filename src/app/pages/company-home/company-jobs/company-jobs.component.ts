@@ -1,3 +1,4 @@
+// company-jobs.component.ts
 import { Component, OnDestroy, OnInit, computed, effect, inject, signal } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
@@ -8,9 +9,7 @@ import {
   JobQuery,
   JobSummaryDto,
   PagedResult,
-  STATUS_OPTIONS,
-  TYPE_OPTIONS,
-  LEVEL_OPTIONS,
+  // لاحظ: لا نحتاج STATUS_OPTIONS/TYPE_OPTIONS/LEVEL_OPTIONS الآن
   STATUS_LABELS,
   TYPE_LABELS,
   LEVEL_LABELS,
@@ -26,30 +25,19 @@ import { Subscription } from 'rxjs';
   styleUrls: ['./company-jobs.component.scss'],
 })
 export class CompanyJobsComponent implements OnInit, OnDestroy {
+  // ====== DI ======
   private route = inject(ActivatedRoute);
   private router = inject(Router);
   private api    = inject(JobApiService);
 
-  // مصفوفات خيارات للفلاتر
-  public STATUS_OPTIONS = STATUS_OPTIONS;
-  public TYPE_OPTIONS   = TYPE_OPTIONS;
-  public LEVEL_OPTIONS  = LEVEL_OPTIONS;
-
-  // ====== Route / Auth context ======
+  // ====== Route context ======
   companyId = 0;
-  isOwner = false;
 
-  // ====== Filters / Paging ======
-  search    = signal<string>('');
-  status    = signal<string>('');
-  type      = signal<string>('');
-  level     = signal<string>('');
-  city      = signal<string>('');
-  isRemote  = signal<boolean | null>(null);
-  sort      = signal<JobQuery['sort']>('newest');
-
-  page      = signal<number>(1);
-  pageSize  = signal<number>(12);
+  // ====== Filters / Paging (فقط ما يُستخدم في القالب) ======
+  search   = signal<string>('');
+  sort     = signal<JobQuery['sort']>('newest'); // افتراضي للأحدث
+  page     = signal<number>(1);
+  pageSize = signal<number>(12);
 
   // ====== Data ======
   loading = signal<boolean>(false);
@@ -68,34 +56,25 @@ export class CompanyJobsComponent implements OnInit, OnDestroy {
   private qpSub!: Subscription;
 
   ngOnInit(): void {
+    // companyId من المسار الأب/الحالي (حسب بنية راؤتك)
     this.companyId =
       Number(this.route.parent?.snapshot.paramMap.get('id') ??
              this.route.snapshot.paramMap.get('id')) || 0;
 
-    this.isOwner = !!this.route.snapshot.data['isOwner'];
-
+    // Hydrate من الـ Query Params المستخدمة فقط
     this.qpSub = this.route.queryParamMap.subscribe((qp) => {
       this.page.set(Number(qp.get('page')) || 1);
       this.search.set(qp.get('q') || '');
-      this.status.set(qp.get('status') || '');
-      this.type.set(qp.get('type') || '');
-      this.level.set(qp.get('level') || '');
-      this.city.set(qp.get('city') || '');
-      const remote = qp.get('remote');
-      this.isRemote.set(remote === null ? null : remote === 'true');
-      this.sort.set((qp.get('sort') as JobQuery['sort']) || 'newest');
+      const srt = (qp.get('sort') as JobQuery['sort']) || 'newest';
+      this.sort.set(srt);
       this.fetch();
     });
 
+    // مزامنة (page, q, sort) إلى URL
     effect(() => {
       const q: any = {
         page: this.page(),
         q: this.search() || undefined,
-        status: this.status() || undefined,
-        type: this.type() || undefined,
-        level: this.level() || undefined,
-        city: this.city() || undefined,
-        remote: this.isRemote() === null ? undefined : String(this.isRemote()),
         sort: this.sort() || undefined,
       };
       this.router.navigate([], {
@@ -116,13 +95,8 @@ export class CompanyJobsComponent implements OnInit, OnDestroy {
       page: this.page(),
       pageSize: this.pageSize(),
       search: this.search() || undefined,
-      status: this.status() || undefined,
-      type: this.type() || undefined,
-      level: this.level() || undefined,
-      city: this.city() || undefined,
-      isRemote: this.isRemote(),
       sort: this.sort(),
-      includeOrdersCount: this.isOwner,
+      // باقي الحقول (status/type/level/city/isRemote) غير مستخدمة الآن فنتركها
     };
 
     this.loading.set(true);
@@ -134,68 +108,35 @@ export class CompanyJobsComponent implements OnInit, OnDestroy {
     });
   }
 
-  // ====== Helpers عامة ======
+  // ====== تنقل ======
+  // يذهب إلى route: jobs/:jobId كنَفْس تعريفك
+  gotoJob(job: JobSummaryDto) {
+    this.router.navigate(['company', 'jobs ',job.jobId]);
+  }
+
+  // ====== Helpers للعرض ======
   formatSalary(min?: number | null, max?: number | null) {
     if (min == null && max == null) return 'غير محدد';
     if (min != null && max != null) return `${min.toLocaleString()} - ${max.toLocaleString()}`;
     return (min ?? max)!.toLocaleString();
   }
-  relative(dateIso: string) {
-    const d = new Date(dateIso);
-    const diff = Date.now() - d.getTime();
-    const days = Math.floor(diff / 86400000);
-    if (days <= 0)  return 'اليوم';
-    if (days === 1) return 'أمس';
-    if (days < 30)  return `${days} يوم`;
-    const months = Math.floor(days / 30);
-    if (months < 12) return `${months} شهر`;
-    return `${Math.floor(months / 12)} سنة`;
-  }
 
-  // ====== تنقلات ======
-  gotoJob(job: JobSummaryDto) { this.router.navigate(['/jobs', job.jobId]); }
-  edit(job: JobSummaryDto)    { this.router.navigate(['../jobs', job.jobId, 'edit'], { relativeTo: this.route }); }
-  applicants(job: JobSummaryDto) { this.router.navigate(['../jobs', job.jobId, 'applicants'], { relativeTo: this.route }); }
-  toggleStatus(job: JobSummaryDto) {
-    const next = job.jobStatus === 'Open' ? 'Paused' : 'Open';
-    this.api.updateJobStatus(job.jobId, { jobStatus: next }).subscribe({ next: () => this.fetch() });
-  }
-  delete(job: JobSummaryDto) {
-    if (!confirm(`حذف الوظيفة "${job.title}"؟`)) return;
-    this.api.deleteJob(job.jobId).subscribe({ next: () => this.fetch() });
-  }
-
-  // ====== Helpers للعرض (عربي + أيقونات + آخر موعد) ======
   toArStatus(en?: string) { return en ? (STATUS_LABELS[en] ?? en) : ''; }
   toArType(en?: string)   { return en ? (TYPE_LABELS[en]   ?? en) : ''; }
   toArLevel(en?: string)  { return en ? (LEVEL_LABELS[en]  ?? en) : ''; }
 
-  /** نص سطر المكان (مدينة فقط في الملخص، أو مدينة + محافظة إن كانت موجودة في الـ API) */
-  cityLine(j: JobSummaryDto): string {
-    const city = j.locationCity || 'غير محدد';
-    // إن كان عندك locationState ضمن الملخص أضفه هنا:
-    const state = (j as any).locationState as string | undefined;
-    return state ? `${city}، ${state}` : city;
-  }
-
-  /** أيقونة نمط العمل */
-  workModeIcon(j: JobSummaryDto): string {
-    return j.isRemote ? '/icons/remote.svg' : '/icons/onsite.svg'; // استبدل المسارات بأيقوناتك
-  }
-  workModeText(j: JobSummaryDto): string { return j.isRemote ? 'عن بُعد' : 'حضوري'; }
-
-  /** “آخر يوم للتقديم: 12‏/08‏/2025” إن توفرت jobDeadline/JobDeadline */
+  /** “آخر يوم للتقديم …” إن وُجد، أو عبارة منتهية */
   deadlineText(j: any): string | null {
     const iso = j?.jobDeadline ?? j?.JobDeadline ?? null;
     if (!iso) return null;
     const end = new Date(iso);
     if (isNaN(end.getTime())) return null;
     const s = end.toLocaleDateString('ar-EG', { year: 'numeric', month: 'long', day: '2-digit' });
-    // إن كانت الوظيفة مغلقة/ملغاة نوضح أنها انتهت
     const closed = ['closed', 'cancelled', 'filled'].includes(String(j?.jobStatus || '').toLowerCase());
     return closed ? `انتهى التقديم: ${s}` : `آخر يوم للتقديم: ${s}`;
   }
 
+  /** خريطة الحالات الخمس للـ data-status */
   statusKey(s?: string): 'open'|'paused'|'closed'|'filled'|'cancelled'|'default' {
     switch ((s ?? '').toLowerCase()) {
       case 'open': return 'open';
@@ -207,31 +148,6 @@ export class CompanyJobsComponent implements OnInit, OnDestroy {
     }
   }
 
-  statusLabel(): string { return this.toArStatus(this.status()) || 'الحالة: الكل'; }
-  typeLabel():   string { return this.toArType(this.type())     || 'النوع: الكل'; }
-  levelLabel():  string { return this.toArLevel(this.level())   || 'المستوى: أي مستوى'; }
-  remoteLabel(): string { return this.isRemote() === null ? 'نمط العمل: الكل' : (this.isRemote() ? 'عن بُعد' : 'حضوري'); }
-  sortLabel(): string {
-    switch (this.sort()) {
-      case 'newest': return 'الفرز: الأحدث';
-      case 'oldest': return 'الفرز: الأقدم';
-      case 'salaryDesc': return 'الراتب الأعلى';
-      case 'salaryAsc':  return 'الراتب الأدنى';
-      default: return 'الفرز';
-    }
-  }
-
-  closeDropdowns() { document.querySelectorAll('details.dd[open]').forEach((el) => el.removeAttribute('open')); }
-  setStatus(v: string) { this.status.set(v || ''); this.page.set(1); this.fetch(); this.closeDropdowns(); }
-  setType(v: string)   { this.type.set(v || '');   this.page.set(1); this.fetch(); this.closeDropdowns(); }
-  setLevel(v: string)  { this.level.set(v || '');  this.page.set(1); this.fetch(); this.closeDropdowns(); }
-  setRemote(v: ''|'true'|'false') {
-    this.isRemote.set(v === '' ? null : v === 'true'); this.page.set(1); this.fetch(); this.closeDropdowns();
-  }
-  setSort(v: NonNullable<JobQuery['sort']>) { this.sort.set(v); this.page.set(1); this.fetch(); this.closeDropdowns(); }
-  applyCity(val: string) { this.city.set((val||'').trim()); this.page.set(1); this.fetch(); this.closeDropdowns(); }
-  resetAll() {
-    this.search.set(''); this.status.set(''); this.type.set(''); this.level.set('');
-    this.city.set(''); this.isRemote.set(null); this.sort.set('newest'); this.page.set(1); this.fetch(); this.closeDropdowns();
-  }
+  // trackBy
+  trackByJobId = (_: number, j: JobSummaryDto) => j.jobId;
 }

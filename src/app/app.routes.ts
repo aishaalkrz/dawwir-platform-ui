@@ -41,7 +41,6 @@ export const appRoutes: Route[] = [
       path: ':id',
       canActivate: [authGuard],
       children: [
-        // ✅ صفحة ملخص الوظائف خارج الداشبورد
         {
           path: 'jobs',
           loadComponent: () =>
@@ -80,7 +79,6 @@ export const appRoutes: Route[] = [
             },
             { path: 'team/add', component: CompanyAddMemberComponent, title: 'Add Team Member' },
 
-            // ✅ وظائف الإدارة داخل الداشبورد
             {
               path: 'jobs',
               loadComponent: () =>

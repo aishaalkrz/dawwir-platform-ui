@@ -1,0 +1,44 @@
+<!-- eslint-disable @angular-eslint/template/interactive-supports-focus -->
+<!-- eslint-disable @angular-eslint/template/click-events-have-key-events -->
+<!-- libs/shared/ui/account-switcher/account-switcher.component.html -->
+<details class="ctx-dd" dir="rtl">
+  <summary class="ctx-btn ctx-only-avatar" aria-label="فتح قائمة الحساب">
+    <img
+      class="ctx-avatar"
+      [src]="mode === 'company'
+                ? resolvedCompanyLogo
+                : (avatarUrl || '/icons/user.svg')"
+      [attr.alt]="mode === 'company' ? 'شعار الشركة' : 'صورة الحساب'"
+    />
+  </summary>
+
+  <div class="ctx-menu" (click)="$event.stopPropagation()">
+    <div class="ctx-sec">
+      <div class="ctx-sec__title">الوضع</div>
+
+      <button class="ctx-item" [class.active]="mode==='personal'" (click)="toPersonal()">
+        <img class="ctx-ico" src="/icons/user.svg" alt="" />
+        <span>ملفي الشخصي</span>
+        <span class="ctx-check" *ngIf="mode==='personal'"></span>
+      </button>
+
+      <button class="ctx-item" [class.active]="mode==='company'" (click)="toCompany()">
+        <img class="ctx-ico" [src]="resolvedCompanyLogo" alt="" />
+        <span>شركتي</span>
+        <span class="ctx-check" *ngIf="mode==='company'"></span>
+      </button>
+    </div>
+
+<div class="ctx-sec ctx-actions">
+  <button class="ctx-item" (click)="onSettings()">
+    <img class="ctx-ico" src="/icons/stting.svg" alt="" />
+    <span>إعدادات الحساب</span>
+  </button>
+
+  <button class="ctx-item danger" (click)="onLogout()">
+    <img class="ctx-ico" src="/icons/logout.svg" alt="" />
+    <span>تسجيل الخروج</span>
+  </button>
+</div>
+  </div>
+</details>

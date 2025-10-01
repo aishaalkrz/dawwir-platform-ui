@@ -27,10 +27,29 @@
 
 <!-- Auth Buttons Template -->
 <ng-template #authTpl>
-  <div class="auth-buttons-header">
-    <button (click)="logout()" class="logout">تسجيل خروج</button>
-  </div>
+  <ng-container *ngIf="companies().length > 0; else onlyPersonal">
+    <app-account-switcher
+      [mode]="accountMode()"
+      [avatarUrl]="userAvatar()"
+      [userName]="userName()"
+      [companies]="companies()"
+      [activeId]="companyId()"
+      [activeCompanyLogo]="companyLogo()"
+      (modeChange)="onModeChange($event)"
+      (selectCompany)="onSwitchCompany($event)"
+      (settings)="onSettings()"
+      (logout)="onLogout()">
+    </app-account-switcher>
+  </ng-container>
+
+  <ng-template #onlyPersonal>
+    <button class="ctx-btn ctx-only-avatar" type="button" (click)="onSettings()" aria-label="إعدادات الحساب">
+      <img class="ctx-avatar" [src]="userAvatar()" alt="صورة حسابي" />
+    </button>
+  </ng-template>
 </ng-template>
+
+
 
 </section>
 

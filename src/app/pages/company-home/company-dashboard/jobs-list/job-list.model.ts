@@ -38,7 +38,7 @@ export interface JobSkillInputDto {
   isMandatory: boolean;
 }
 
-// ملخص وظيفة (للجداول/القوائم)
+
 export interface JobSummaryDto {
   jobId: number;
   title: string;
