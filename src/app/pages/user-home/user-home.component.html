@@ -1,1 +1,218 @@
-<p>user-dashboard works!</p>
+<header class="main-header">
+  <div class="container header-grid">
+    <!-- الشعار -->
+    <div class="logo">
+      <a href="#">
+        <img src="assets/images/logo.png" alt="دور" />
+      </a>
+    </div>
+
+    <!-- الروابط -->
+    <nav class="nav-links">
+      <a href="#footer"> عن دوّر </a>
+      <a href="#testimonials">التقديم على وظيفة </a>
+      <a href="#plans">الباقات</a>
+      <a href="#features">كل ما تحتاجه</a>
+      <a href="#recommended">الوظائف الموصى بها </a>
+    </nav>
+
+    <!-- الأزرار -->
+    <div class="header-actions">
+      <button class="btn btn-outline">إنشاء حساب</button>
+      <button class="btn btn-primary">تسجيل الدخول</button>
+    </div>
+
+    <!-- زر الموبايل -->
+    <div class="mobile-menu-toggle">&#9776;</div>
+  </div>
+</header>
+
+
+<section class="hero">
+  <div class="hero__content">
+    <h1 class="hero__title">
+      وظيفتك  
+      عند أفضل <br /><span class="highlight">الشركات !
+        <img src="/svgs/underline.svg" class="hero__underline" alt="underline" />
+      </span>
+    </h1>
+    <p class="hero__subtitle">
+      استكشف فرص عمل مناسبة لك، وقدم بلمسة زر — مصممة لتناسب احتياجات المستخدمين.
+    </p>
+  <div class="hero__actions">
+  <button class="hero__secondary">استكشف الفرص 
+     <img src="/icons/search.svg" alt="search" class="hero__cta-icon" />
+  </button>
+</div>
+
+  </div>
+    <!-- الدائرة الكبيرة -->
+    <img src="/svgs/circle2.svg" alt="big circle" class="hero__circle-big" />
+
+    <!-- الدائرة الصغيرة -->
+    <img src="/svgs/circle.svg" alt="small circle" class="hero__circle-small" />
+
+    
+  <div class="hero__image">
+    <!-- صورة الشخص -->
+    <img src="/images/hero-person.png" alt="Professional" class="hero__person" />
+
+    <img src="/svgs/Rectangle.svg" alt="Rectangle" class="hero__rectengle" />
+    <!-- الشبكة خلف الشخص -->
+    <img src="/svgs/Pattern.svg" alt="grid background" class="hero__bg-grid" />
+
+
+
+    <!-- الأيقونات حول الرأس -->
+    <img src="/icons/teamwork.svg" alt="group left" class="hero__icon-right" />
+    <img src="/icons/identity.svg" alt="group right" class="hero__icon-left" />
+  </div>
+</section>
+
+
+
+
+
+<section class="jobs-section" id="recommended">
+  <h2 class="section-title">الوظائف المتاحة والموصى بها</h2>
+
+  <div class="jobs-grid">
+  <div class="job-card" *ngFor="let job of recommendedJobs; trackBy: trackByJobId">
+    <div class="job-info">
+      <h4 class="job-title">{{ job.title }}</h4>
+      <p class="company">{{ job.company }}</p>
+      <p class="location">{{ job.location }} • {{ job.type }}</p>
+      <p class="salary">{{ job.salary }}</p>
+      <p class="status" [class.available]="job.jobStatus === 'متاح'" [class.unavailable]="job.jobStatus !== 'متاح'">
+        {{ job.jobStatus }}
+      </p>
+      <p class="remote">{{ job.isRemote ? 'عن بُعد' : 'مكتبي' }}</p>
+      <p class="experience">خبرة: {{ job.experienceLevel }}</p>
+      <p class="postedAt">نُشرت بتاريخ: {{ job.postedAt | date: 'MM/dd/yyyy' }}</p>
+    </div>
+    <button class="btn primary" [routerLink]="['/jobs', job.jobId]">مشاهدة التفاصيل</button>
+  </div>
+</div>
+
+<button *ngIf="!showAllJobs" class="btn show-more" (click)="showMore()">المزيد</button>
+
+</section>
+
+
+
+<section id="features-sec" class="cd-sec cd-features" aria-label="Features" id="features">
+  <div class="features-wrap">
+    <!-- شبكة خفيفة خلف النص -->
+    <img class="f-art f-network"  src="/svgs/network2.svg" alt="" />
+
+    <!-- أيقونات بسيطة حول النص -->
+    <img class="f-art f-circles"  src="/svgs/Circles.svg"  alt="" />
+    <img class="f-art f-tri-r"    src="/svgs/triangleR.svg" alt="" />
+    <img class="f-art f-tri-l"    src="/svgs/triangleL.svg" alt="" />
+    <img class="f-art f-star"     src="/svgs/star.svg"      alt="" />
+    <img class="f-art f-circle3"  src="/svgs/circle3.svg"   alt="" />
+
+    <h2 class="f-title">كل ما تحتاجه </h2>
+    <p class="f-text">
+        وظائف مفلترة حسب مهاراتك، رسائل سريعة، وإدارة التقديمات
+    </p>
+
+    <h3 class="f-title">مناسب للجميع</h3>
+    <p class="f-text">من طلاب إلى مهنيين — واجهة سهلة وسريعة.</p>
+
+    <button class="cd-btn f-btn">تواصل الآن</button>
+  </div>
+</section>
+
+
+
+<section class="cd-pricing" id="plans">
+<section id="pricing-sec" class="cd-sec cd-pricing" aria-label="Pricing">
+  <div class="pricing-wrap">
+    <!-- زخارف القسم -->
+    <img class="p-art p-circle2" src="/svgs/circle2.svg" alt="" />
+    <img class="p-art p-circle3" src="/svgs/circle3.svg" alt="" />
+    <img class="p-art p-circle"  src="/svgs/circle.svg"  alt="" />
+    <img class="p-art p-tri"     src="/svgs/triangle.svg" alt="" />
+
+    <h2 class="p-title">الباقات الخاصة مع منصة دَوْر</h2>
+
+    <div class="cards">
+      <!-- 1) الاحترافية -->
+      <article class="card">
+        <span class="badge badge-red">100$</span>
+        <h3 class="card-title">الباقة الاحترافية</h3>
+        <p class="card-text">
+          باشتراكك بهذه الخدمة ستحصل على<br />
+          رصيد 3 من الوظائف المتاحة للنشر
+        </p>
+        <p class="card-note note-red">ثلاث وظائف</p>
+        
+        <button class="cd-btn card-btn">شراء</button>
+      </article>
+      <!-- 2) الأساسية -->
+      <article class="card">
+        <span class="badge badge-red">50$</span>
+        <h3 class="card-title">الباقة الأساسية</h3>
+        <p class="card-text">
+          باشتراكك بهذه الخدمة ستحصل على<br />
+          رصيد 1 من الوظائف المتاحة للنشر
+        </p>
+        <p class="card-note note-red">وظيفة واحدة فقط</p>
+        <button class="cd-btn card-btn">شراء</button>
+      </article>
+      <!-- 3) المجانية -->
+      <article class="card">
+        <span class="badge badge-green">مجانا</span>
+        <h3 class="card-title">الباقة المجانية</h3>
+        <p class="card-text">
+          بمجرد تسجيلك في الموقع ستحصل<br />
+          على باقة مجانية لوظيفة واحدة
+        </p>
+        <p class="card-note note-green">اشترك الآن واحصل على وظيفة واحدة مجانا</p>
+        <button class="cd-btn card-btn">الاشتراك الآن</button>
+      </article>
+    </div>
+  </div>
+</section>
+
+
+
+
+<section class="cta container" id="testimonials">
+  <div class="cta-inner">
+    <h3>هل تريد أن تتقدم لوظيفة الآن؟</h3>
+    <p>اضغط للتقديم أو احفظ الفرصة للعودة لاحقًا.</p>
+    <button class="btn primary large">استعرض الفرص</button>
+  </div>
+</section>
+
+
+<footer class="contact-us" id="footer">
+  <div class="contact-us__grid">
+    <div class="footer-logo">
+      <h4>خدمات منصة دوّر</h4>
+      <p>منصة دور لتسهيل الوصول للوظائف المناسبة لك بسرعة وسهولة</p>
+    </div>
+    <div class="footer-links">
+      <h4>روابط سريعة</h4>
+      <ul>
+        <li><a href="#recommended">الوظائف الموصى بها</a></li>
+        <li><a href="#features">المزايا</a></li>
+        <li><a href="#plans">الباقات</a></li>
+        <li><a href="#testimonials">تقييم المستخدمين</a></li>
+      </ul>
+    </div>
+    <div class="footer-contact">
+      <h4>تواصل معنا</h4>
+      <p>البريد الإلكتروني: info@door.com</p>
+      <p>الهاتف: 1234-567-890</p>
+      <div class="contact-us__social">
+    <a href="#" aria-label="X"><img src="/icons/x.svg" alt="X" /></a>
+    <a href="#" aria-label="Facebook"><img src="/icons/facebook.svg" alt="Facebook" /></a>
+    <a href="#" aria-label="Instagram"><img src="/icons/instagram.svg" alt="Instagram" /></a>
+    <a href="#" aria-label="Website"><img src="/icons/world.svg" alt="Website" /></a>
+      </div>
+    </div>
+  </div>
+</footer>

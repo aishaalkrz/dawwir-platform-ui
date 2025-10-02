@@ -706,40 +706,171 @@
       }
     }
   }
+}
+/* ===================== */
+/* Mobile Responsive  */
+/* ===================== */
 
-  /* تجاوب */
-  @media (max-width: 1024px) {
-    &__grid {
-      grid-template-columns: 1fr 1fr;
-      gap: 36px 28px;
+@media (max-width: 768px) {
+  /* ===== HERO ===== */
+  .cd-hero__container {
+    grid-template-columns: 1fr; /* عمود واحد */
+    text-align: center;
+    height: auto;
+  }
+
+  .cd-hero__copy {
+    position: static;
+    order: 1;
+    margin: 0;
+    text-align: center;
+
+    .cd-hero__title {
+      margin: 80px 40px 20px 0 !important;
+      font-size: 30px !important;
     }
 
-    &__text {
-      max-width: none;
+    .cd-hero__subtitle {
+      margin: 20px 100px 16px 0 !important;
+      font-size: 20px !important;
+      line-height: 1.6;
+    }
+
+    .cd-btn {
+      margin: 24px 140px 0 auto;
+      display: inline-block;
+      width: 100%;
+      max-width: 260px;
     }
   }
 
-  @media (max-width: 640px) {
-    padding: 32px 16px 72px;
+  .cd-hero__art {
+
+    img {
+      display: none;
+    }
+  }
+
+  /* ===== FEATURES ===== */
+  .cd-features .features-wrap {
+    padding: 24px 12px;
+
+    .f-title {
+      font-size: 24px;
+    }
+    .f-text {
+      font-size: 16px;
+    }
+
+    .f-btn {
+      width: 100%;
+      max-width: 220px;
+    }
+
+    .f-art {
+      display: none; /* إخفاء الزخارف على الموبايل */
+    }
+  }
+
+  /* ===== PRICING ===== */
+  .cd-pricing .cards {
+    grid-template-columns: 1fr; /* عمود واحد */
+    gap: 16px;
+
+    .card {
+      padding: 24px 16px;
+
+      .card-title {
+        font-size: 18px;
+      }
+
+      .card-text {
+        font-size: 16px;
+      }
+
+      .card-btn {
+        width: 100%;
+        margin: 20px auto 0;
+      }
+    }
+  }
+     .cd-pricing .p-art {
+        display: none !important;
+}
+
+  /* ===== HIRING TYPES ===== */
+  #hiring-types-sec {
+    padding: 24px 12px;
+    min-height: auto;
+
+    .h-col {
+      position: static;
+      width: 100%;
+      text-align: center;
+      margin-bottom: 24px;
+    }
+
+    .h-box {
+      position: static !important;
+      width: 100% !important;
+      margin: 12px auto;
+    }
+
+    .h-hand {
+      display: none; /* نخفي اليدين بالموبايل */
+    }
+
+    .h-list li {
+      justify-content: center;
+      font-size: 16px;
+    }
+
+    .h-title,
+    .hh-title {
+      position: static;
+      right: auto;
+      left: auto;
+      text-align: center;
+      font-size: 20px;
+      margin-bottom: 12px;
+    }
+
+    .h-net,
+    .h-star-c,
+    .h-star-r,
+    .h-circ-r,
+    .h-tri-r {
+      display: none; /* إخفاء زخارف الخلفية */
+    }
+  }
+
+
+  /* ======= Footer Newsletter Form ======= */
+  .contact-us{
+    padding: 28px 16px 64px;
 
     &__grid {
-      grid-template-columns: 1fr;
+      grid-template-columns: 1fr;        // عمود واحد
       gap: 24px;
       text-align: right;
     }
 
+    /* فورم الاشتراك فوق بعض */
     .newsletter__form {
       flex-direction: column;
-      align-items: stretch;
+      max-width: 100%;
+      gap: 10px;
     }
 
     .newsletter__input,
     .newsletter__btn {
       width: 100%;
-      height: 52px;
+      height: 40px;
       border-radius: 12px;
+      font-size: 15px;
     }
 
+    /* الأيقونات أسفل يسار */
     &__social {
       inset-inline-start: 16px;
       inset-block-end: 12px;
@@ -750,5 +881,33 @@
         height: 18px;
       }
     }
+
+    /* تصغير العناوين والنص */
+    &__heading {
+      font-size: clamp(16px, 4vw, 20px);
+    }
+
+    &__links li,
+    &__text {
+      font-size: 14px;
+    }
+  }
+  }
+ 
+  
+
+
+@media (max-width: 480px) {
+  .cd-hero__copy .cd-hero__title {
+    font-size: 22px;
+  }
+  .cd-hero__copy .cd-hero__subtitle {
+    font-size: 16px;
+  }
+  .cd-pricing .p-title {
+    font-size: 24px;
+  }
+  .cd-features .f-title {
+    font-size: 20px;
   }
 }

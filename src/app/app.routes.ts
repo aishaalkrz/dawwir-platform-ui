@@ -28,56 +28,42 @@ export const appRoutes: Route[] = [
   { path: 'user/home', component: UserHomeComponent },
   { path: 'admin/dashboard', component: AdminDashboardComponent },
 
-{
-  path: 'company',
-  children: [
-    {
-      path: 'home',
-      canActivate: [authGuard],
-      component: CompanyHomeComponent,
-      title: 'Company Home',
-    },
-    {
-      path: ':id',
-      canActivate: [authGuard],
-      children: [
-        {
-          path: 'jobs',
-          loadComponent: () =>
-            import('./pages/company-home/company-jobs/company-jobs.component')
-              .then(m => m.CompanyJobsComponent),
-          title: 'Company Jobs'
-        },
+  
+  {
+    path: 'company',
+    children: [
+      { path: 'home', canActivate: [authGuard], component: CompanyHomeComponent, title: 'Company Home' },
 
-        {
-          path: 'applications',
-          loadComponent: () =>
-            import('./pages/company-home/company-applications/company-applications.component')
-              .then(m => m.CompanyApplicationsComponent),
-          title: 'Company Applications'
-        },
+      // نجمع كل شيء تحت :id
+      {
+        path: ':id',
+        canActivate: [authGuard],
+        children: [
+          // الغلاف: الداشبورد فيه الهيدر + السايدبار + <router-outlet>
+          {
+            path: 'dashboard',
+            component: CompanyDashboardComponent,
+            title: 'Company Dashboard',
+            children: [
+              // الافتراضي داخل الداشبورد -> control-panel
+              { path: '', pathMatch: 'full', redirectTo: 'control-panel' },
 
-        {
-          path: 'dashboard',
-          component: CompanyDashboardComponent,
-          title: 'Company Dashboard',
-          children: [
-            { path: '', pathMatch: 'full', redirectTo: 'control-panel' },
-            {
-              path: 'control-panel',
-              loadComponent: () =>
-                import('./pages/company-home/company-dashboard/control-panel/company-control-panel.component')
-                  .then(m => m.CompanyControlPanelComponent),
-              title: 'Company Control Panel',
-            },
-            {
-              path: 'team',
-              loadComponent: () =>
-                import('./pages/company-home/company-dashboard/team-list/company-team-list.component')
-                  .then(m => m.CompanyTeamListComponent),
-              title: 'Team',
-            },
-            { path: 'team/add', component: CompanyAddMemberComponent, title: 'Add Team Member' },
+              {
+                path: 'control-panel',
+                loadComponent: () =>
+                  import('./pages/company-home/company-dashboard/control-panel/company-control-panel.component')
+                    .then(m => m.CompanyControlPanelComponent),
+                title: 'Company Control Panel',
+              },
+
+              {
+                path: 'team',
+                loadComponent: () =>
+                  import('./pages/company-home/company-dashboard/team-list/company-team-list.component')
+                    .then(m => m.CompanyTeamListComponent),
+                title: 'Team',
+              },
+              { path: 'team/add', component: CompanyAddMemberComponent, title: 'Add Team Member' },
 
             {
               path: 'jobs',

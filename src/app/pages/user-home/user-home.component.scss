@@ -1,0 +1,1007 @@
+// ================== VARIABLES ==================
+@use '../../../variables' as *;
+$primary: #0b63d6;
+$primary-dark: #064fa8;
+$accent: #0ea5a4;
+$muted: #6b7280;
+$bg: #f7fbff;
+$container: 1200px;
+$secondary-color: #1e88e5;
+$secondary-light-color: #90caf9;
+$sky-color: #e3f2fd;
+$white-color: #fff;
+$black-color: #000;
+$red-color: #e53935;
+
+// ================== GLOBAL ==================
+:root {
+  font-family: 'Cairo', system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial;
+  direction: rtl;
+  text-align: right;
+}
+
+
+
+// ================== HEADER ==================
+
+.main-header {
+  width: 100%;
+  background: linear-gradient(to right, #e6f2ff, #e6f0fa);;
+  border-bottom: 1px solid #e5e7eb;
+  position: sticky;
+  top: 0;
+  z-index: 999;
+}
+
+.header-grid {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 1rem 2rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-direction: row-reverse;
+  gap: 2rem;
+}
+
+/* الشعار */
+.logo img {
+  height: 50px;
+  max-width: 100%;
+}
+
+/* الروابط */
+.nav-links {
+  display: flex;
+  gap: 1.5rem;
+}
+
+.nav-links a {
+  color: #1f2937;
+  text-decoration: none;
+  font-weight: 500;
+  transition: 0.3s;
+}
+
+.nav-links a:hover {
+  color: #0b63d6;
+  border-bottom: 2px solid #0b63d6;
+  padding-bottom: 4px;
+}
+
+/* الأزرار */
+.header-actions {
+  display: flex;
+  gap: 0.75rem;
+}
+
+.btn {
+  padding: 0.5rem 1.25rem;
+  border-radius: 8px;
+  font-size: 0.9rem;
+  cursor: pointer;
+  font-weight: 600;
+  transition: all 0.3s ease;
+}
+
+.btn-primary {
+  background: #0b63d6;
+  color: #fff;
+  border: none;
+}
+
+.btn-primary:hover {
+  background: #064fa8;
+}
+
+.btn-outline {
+  background: transparent;
+  color: #0b63d6;
+  border: 2px solid #0b63d6;
+}
+
+.btn-outline:hover {
+  background: #0b63d6;
+  color: #fff;
+}
+
+/* زر الموبايل */
+.mobile-menu-toggle {
+  display: none;
+  font-size: 1.8rem;
+  cursor: pointer;
+}
+
+/* RESPONSIVE */
+@media (max-width: 992px) {
+  .nav-links {
+    display: none;
+    flex-direction: column;
+    background: #fff;
+    position: absolute;
+    top: 70px;
+    right: 0;
+    width: 100%;
+    padding: 1rem 2rem;
+    border-top: 1px solid #eee;
+  }
+
+  .nav-links.active {
+    display: flex;
+  }
+
+  .mobile-menu-toggle {
+    display: block;
+  }
+
+  .header-actions {
+    display: none;
+  }
+}
+
+
+// ================== HERO ==================
+.hero {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 96px 0 64px; // إزالة padding أفقي من الهيرو نفسه
+  position: relative;
+  overflow: hidden;
+  direction: rtl;
+  background: linear-gradient(to bottom right, #e6f2ff 0%, #ffffff 100%);
+  box-sizing: border-box;
+  width: 100%; // يغطي العرض الكامل
+
+  &__content {
+    max-width: 50%;
+    padding: 0 32px; // هنا نضع padding أفقي
+    position: relative;
+    z-index: 2;
+
+    .hero__title {
+      font-size: 64px;
+      font-weight: 700;
+      line-height: 1.4;
+
+      .highlight {
+        color: #1B57AA;
+        position: relative;
+
+        .hero__underline {
+          position: absolute;
+          bottom: -10px;
+          left: -50px;
+          width: 190px;
+        }
+      }
+    }
+
+    .hero__subtitle {
+      margin-top: 33px;
+      font-size: 20px;
+      font-weight: 400;
+      color: #555;
+    }
+
+    .hero__actions {
+      display: flex;
+      gap: 16px;
+      margin-top: 24px;
+    }
+  }
+
+  .hero__image {
+    max-width: 50%;
+    position: relative;
+
+    .hero__person {
+      position: relative;
+      z-index: 2;
+      max-width: 700px;
+      left: 45px; 
+      display: block;
+    }
+
+    .hero__rectengle {
+      position: relative;   
+      left: 128px;        
+      width: 120%;     
+      opacity: 0.8;   
+    }
+
+    .hero__bg-grid {
+      position: absolute;
+      top: -30%;
+      left: 46px;
+      width: 114%;
+      height: 150%;
+      opacity: 0.9;
+    }
+
+    .hero__icon-left {
+      position: absolute;
+      top: 55%;
+      left: 60px; 
+      transform: translateY(-50%);
+      z-index: 3;
+      width: 50px;
+      height: auto;
+    }
+
+    .hero__icon-right {
+      position: absolute;
+      top: 20%;
+      right: -20px; 
+      width: 60px;
+      height: auto;
+      z-index: 3;
+    }
+  }
+
+  .hero__circle-big {
+    position: absolute;
+    top: 190px;
+    right: 580px;
+  }
+
+  .hero__circle-small {
+    position: absolute;
+    bottom: 60px;
+    right: 750px;
+  }
+
+  .hero__cta {
+    background-color: #007bff;
+    color: #fff;
+    border: none;
+    padding: 12px 24px;
+    border-radius: 8px;
+    font-size: 16px;
+    font-weight: 800;
+    cursor: pointer;
+    transition: 0.3s ease;
+
+    &:hover {
+      background-color: darken(#007bff, 10%);
+    }
+  }
+
+  .hero__secondary {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    background-color: #fff;
+    color: #007bff;
+    border: 2px solid #007bff;
+    padding: 12px 24px;
+    border-radius: 8px;
+    font-size: 16px;
+    font-weight: 800;
+    cursor: pointer;
+    transition: 0.3s ease;
+
+    &:hover {
+      background-color: #007bff;
+      color: #fff;
+
+      img {
+        filter: brightness(0) invert(1);
+      }
+    }
+  }
+}
+
+
+/*======================CSS Responsive========================*/
+/*  الموبايل */
+@media (max-width: 768px) {
+  .hero {
+    flex-direction: column; /* المحتوى يصبح عمودي */
+    padding: 48px 16px; 
+
+    &__content {
+      max-width: 100%;
+      text-align: center;
+      padding: 0;
+
+      .hero__title {
+        font-size: 32px; /* تصغير الخط */
+        line-height: 1.5;
+        margin-bottom: 16px;
+
+        .highlight {
+          .hero__underline {
+            display: none; 
+          }
+        }
+      }
+
+      .hero__subtitle {
+        font-size: 16px;
+        margin-top: 16px;
+        margin-bottom: 24px;
+      }
+
+      .hero__actions {
+        justify-content: center; 
+        flex-direction: column; 
+        gap: 12px;
+
+        .hero__cta,
+        .hero__secondary {
+          width: 100%;
+          max-width: 260px; /* عرض مناسب للأزرار */
+          margin: 0 auto;
+        }
+      }
+    }
+
+    /*  نخفي الصورة بالكامل  */
+    .hero__image,
+    .hero__circle-big,
+    .hero__circle-small {
+      display: none;
+    }
+  }
+}
+
+/*  التابلت */
+@media (min-width: 769px) and (max-width: 1024px) {
+  .hero {
+    padding: 64px 24px;
+
+    &__content {
+      max-width: 60%;
+
+      .hero__title {
+        font-size: 48px;
+      }
+      .hero__subtitle {
+        font-size: 18px;
+      }
+    }
+
+    .hero__image {
+      max-width: 40%;
+      .hero__person {
+        max-width: 400px;
+      }
+    }
+  }
+}
+
+
+
+// ================== FEATURES ==================
+.cd-features {
+  width: 100vw; // كامل عرض الشاشة
+  min-height: var(--features-h);
+  background: $secondry-color;
+  color: #fff;
+  position: relative; // للـ absolute children
+  overflow: hidden; // إذا أردنا عدم تجاوز العناصر للحدود
+
+  .features-wrap {
+    position: relative;
+    width: 96%;
+    margin: 0 auto;
+    text-align: center;
+    padding: 36px 16px;
+    /* يضمن وجود مساحة فوق/تحت */
+  }
+
+  /* العنوان، النص، الزر */
+  .f-title {
+    margin: 60px 0 10px;
+    font-size: 34px;
+    font-weight: 800;
+  }
+
+  .f-text {
+    margin: 0 0 18px;
+    font-size: 18px;
+    opacity: .9;
+    line-height: 1.9;
+  }
+
+  .f-btn {
+    background: #fff;
+    color: $secondry-color;
+    border-radius: 10px;
+    padding: 12px 20px;
+    border: 0;
+    width: 160px;
+    font-size: 18px;
+    font-weight: 500;
+  }
+
+  /*أيقونات وخلفية الشبكة  */
+  .f-art {
+    position: absolute;
+    opacity: .0;
+  }
+
+  /* الشبكة خلف النص في الوسط  */
+  .f-network {
+    top: 10px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 55%;
+    opacity: .60;
+  }
+
+  /* أعلى اليسار */
+  .f-circles {
+    top: 40px;
+    left: 24px;
+    width: 30px;
+    opacity: .8;
+  }
+
+  /* مثلث صغير  */
+  .f-tri-r {
+    top: 22px;
+    left: 55%;
+    width: 20px;
+    transform: translateX(-20%);
+    opacity: .8;
+  }
+
+  /* مثلث صغير تحت النص */
+  .f-tri-l {
+    bottom: 60px;
+    left: 37%;
+    width: 10px;
+    opacity: .85;
+  }
+
+  /* نجمة  */
+  .f-star {
+    right: 300px;
+    bottom: 65px;
+    width: 10px;
+    opacity: .95;
+  }
+
+  /* دائرة صغيرة  */
+  .f-circle3 {
+    top: 30px;
+    right: 24px;
+    width: 18px;
+    opacity: .9;
+  }
+}
+
+// ================== PLANS ==================
+.cd-pricing {
+  min-height: var(--pricing-h);
+  background: #f5f8fd;
+
+  .pricing-wrap {
+    position: relative;
+    width: min(1120px, 96%);
+    margin: 0 auto;
+    text-align: center;
+    padding: 34px 19px;
+  }
+
+  .p-title {
+    margin: 0 0 28px;
+    font-size: 34px;
+    font-weight: 800;
+    color: $secondry-color;
+  }
+
+  /* شبكة البطاقات */
+  .cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 28px;
+  }
+
+  /* شكل البطاقة */
+  .card {
+    background: $sky-color;
+    border-radius: 16px;
+    padding: 18px;
+    text-align: center;
+    box-shadow: 0 6px 20px rgba(17, 40, 73, .08);
+    position: relative;
+
+
+    /* أنيميشن سلس */
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
+
+    &:hover {
+      transform: scale(1.05);
+      box-shadow: 0 10px 28px rgba(17, 40, 73, .15);
+    }
+
+  }
+
+  .card-title {
+    text-align: right;
+    font-size: 20px;
+    color: $secondry-color;
+    font-weight: 700;
+  }
+
+  .card-text {
+    text-align: right;
+    font-size: 20px;
+    color: #000000;
+    line-height: 1.9;
+    font-weight: 300;
+  }
+
+  .card-btn {
+    cursor: pointer;
+    background: linear-gradient(80deg, $secondry-light-color 10%, $secondry-color 80%);
+    color: #fff;
+    border-radius: 10px;
+    padding: 10px 18px;
+    border: 0;
+    width: 80%;
+    margin: 40px;
+  }
+
+  /* البادج المائل على يسار أعلى البطاقة */
+  .badge {
+    position: absolute;
+    top: -11px;
+    left: -11px;
+    transform: rotate(-35deg);
+    display: inline-block;
+    padding: 10px 25px;
+    color: #fff;
+    font-weight: 800;
+    border-radius: 6px;
+    font-size: 14px;
+  }
+
+  .card-note {
+    text-align: right;
+    font-size: 13px;
+    font-weight: 600;
+  }
+
+  .note-red {
+    color: $red-color;
+  }
+
+  .note-green {
+    color: $green-color;
+  }
+
+  .badge-red {
+    background: $red-color;
+  }
+
+  .badge-green {
+    background: $green-color;
+  }
+
+  /* زخارف القسم */
+  .p-art {
+    position: absolute;
+  }
+
+  .p-circle2 {
+    top: 40px;
+    right: 200px;
+    width: 30px;
+  }
+
+  .p-circle3 {
+    top: 40px;
+    left: 0px;
+    width: 20px;
+  }
+
+  .p-circle {
+    bottom: 20px;
+    left: -25px;
+    width: 30px;
+  }
+
+  .p-tri {
+    bottom: -5px;
+    right: 250px;
+    width: 26px;
+  }
+}
+
+// ================== RECOMMENDED JOBS ==================
+.jobs-section {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 4rem 1rem;
+  background: $sky-color;
+
+  .section-title {
+    text-align: center;
+    font-size: 2.4rem;
+    font-weight: 900;
+    color: $primary-dark;
+    margin-bottom: 3.5rem;
+    position: relative;
+
+  }
+
+  .jobs-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 2rem;
+    justify-items: center;
+    direction: rtl; 
+  }
+
+  .jobs-grid .job-card.hidden {
+  display: none;
+}
+
+.show-more {
+  margin: 2rem auto 0;
+  display: block;
+  padding: 0.8rem 2rem;
+  border: none;
+  border-radius: 8px;
+  background: $primary;
+  color: $white-color;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+  .job-card {
+    background: $white-color;
+    border-radius: 20px;
+    padding: 1.8rem 1.5rem;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.08);
+    transition: all 0.4s ease;
+    width: 100%;
+    max-width: 320px;
+    box-sizing: border-box;
+    cursor: pointer;
+
+    &:hover {
+      transform: translateY(-8px);
+      box-shadow: 0 18px 35px rgba(0, 0, 0, 0.15);
+    }
+
+
+    .job-info h4 {
+      font-size: 1.2rem;
+      color: $primary-dark;
+      font-weight: 700;
+      margin-bottom: 0.4rem;
+    }
+
+    .job-info .company,
+    .job-info .location {
+      color: $muted;
+      font-size: 0.95rem;
+      margin-bottom: 0.3rem;
+    }
+
+    .job-info .salary {
+      color: $secondary-color;
+      font-weight: 700;
+      font-size: 1rem;
+    }
+
+    .status {
+      margin-top: 0.5rem;
+      font-weight: 600;
+      &.available { color: green; }
+      &.unavailable { color: red; }
+    }
+
+    .remote, .experience, .postedAt {
+      font-size: 0.9rem;
+      color: $muted;
+      margin-bottom: 0.3rem;
+    }
+
+    .btn.primary {
+      width: 100%;
+      padding: 0.75rem 0;
+      border-radius: 12px;
+      background: $primary;
+      color: $white-color;
+      font-weight: 600;
+      margin-top: 1rem;
+      transition: all 0.3s ease;
+      border: none;       // يحذف أي إطار
+      outline: none;      // يحذف حدود التركيز عند الضغط
+
+      &:hover {
+        background: $primary-dark;
+        transform: translateY(-2px);
+      }
+    }
+  }
+
+}
+
+// تجاوب كامل للشاشات الصغيرة
+@media (max-width: 480px) {
+  .jobs-section {
+    padding: 3rem 0.5rem;
+
+    .section-title {
+      font-size: 2rem;
+    }
+
+    .job-card {
+      max-width: 100%;
+      padding: 1.2rem;
+    }
+  }
+}
+
+
+
+
+
+
+// ================== CTA ==================
+.cta {
+  background: linear-gradient(135deg, $primary, $primary-dark);
+  color: $white-color;
+  padding: 3rem 1.5rem;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+
+
+  .cta-inner {
+    max-width: 700px;
+    margin: 0 auto;
+  }
+
+  h3 {
+    font-size: 2rem;
+    font-weight: 800;
+    margin-bottom: 1rem;
+    line-height: 1.3;
+  }
+
+  p {
+    font-size: 1.1rem;
+    opacity: 0.9;
+    margin-bottom: 2rem;
+  }
+
+  .btn.large {
+    padding: 0.9rem 2rem;
+    font-size: 1.1rem;
+    border-radius: 12px;
+    background: $white-color;
+    color: $primary-dark;
+    font-weight: 700;
+    transition: all 0.3s ease;
+    border: none;       // يحذف أي إطار
+    outline: none;      // يحذف حدود التركيز عند الضغط
+
+    &:hover {
+      background: lighten($white-color, 10%);
+      color: $primary;
+      transform: translateY(-2px);
+      box-shadow: 0 6px 15px rgba(0, 0, 0, 0.1);
+    }
+  }
+
+  // عناصر زخرفية ناعمة (اختياري)
+  &::before {
+    content: "";
+    position: absolute;
+    top: -50%;
+    left: -50%;
+    width: 200%;
+    height: 200%;
+    background: radial-gradient(circle at center, rgba($white-color, 0.1) 0%, transparent 70%);
+    transform: rotate(25deg);
+    pointer-events: none;
+  }
+}
+
+// ✅ Media Queries لتحسين تجربة الهواتف
+@media (max-width: 480px) {
+  .cta {
+    padding: 2rem 1rem;
+
+    h3 {
+      font-size: 1.6rem;
+    }
+
+    p {
+      font-size: 1rem;
+    }
+
+    .btn.large {
+      padding: 0.8rem 1.5rem;
+      font-size: 1rem;
+    }
+  }
+}
+
+// ================== FOOTER ==================
+.contact-us {
+  background: $secondry-color;
+  color: $white-color;
+  padding: 3rem 2rem 2rem;
+  font-size: 0.95rem;
+
+  .contact-us__grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 2.5rem;
+    align-items: start;
+    text-align: right;
+  }
+
+  .footer-logo {
+    img {
+      max-width: 120px;
+      margin-bottom: 1rem;
+    }
+    p {
+      color: rgba($white-color, 0.85);
+      line-height: 1.6;
+    }
+  }
+
+  h4 {
+    margin-bottom: 1rem;
+    font-size: 1.2rem;
+    color: $bg;
+  }
+
+  .footer-links ul {
+    list-style: none;
+    padding: 0;
+    li {
+      margin-bottom: 0.6rem;
+      a {
+        color: rgba($white-color, 0.9);
+        text-decoration: none;
+        transition: color 0.3s;
+      }
+    }
+  }
+
+  .footer-contact {
+    display: flex;
+    flex-direction: column; //يجعل كل العناصر تحت بعضها
+    align-items: flex-end;//محاذاة لليمين
+    gap: 0.5rem;
+
+    p {
+      margin: 0.4rem 0;
+      color: rgba($white-color, 0.85);
+    }
+    .contact-us__social {
+      margin-top: 1rem;
+      display: flex;
+      gap: 0.8rem;
+      justify-content: flex-end;
+
+      a {
+        display: inline-flex;
+        width: 38px;
+        height: 38px;
+        background: rgba($white-color, 0.1);
+        border-radius: 50%;
+        justify-content: center;
+        align-items: center;
+        transition: all 0.3s;
+        img {
+          width: 18px;
+          height: 18px;
+        }
+        &:hover {
+          background: $primary-dark;
+          transform: translateY(-3px);
+        }
+      }
+    }
+  }
+
+  //  خط أسفل الفوتر
+  &::after {
+    content: "© 2025 منصة دور - جميع الحقوق محفوظة";
+    display: block;
+    margin-top: 2rem;
+    text-align: center;
+    font-size: 0.85rem;
+    color: rgba($white-color, 0.7);
+  }
+}
+
+// ================== RESPONSIVE ==================
+@media (max-width: 992px) {
+  .nav-links {
+    display: none;
+    flex-direction: column;
+    background: #fff;
+    position: absolute;
+    top: 70px;
+    right: 0;
+    width: 100%;
+    padding: 1rem 2rem;
+    border-top: 1px solid #eee;
+    z-index: 998;
+  }
+
+  .nav-links.active {
+    display: flex;
+  }
+
+  .mobile-menu-toggle {
+    display: block;
+  }
+
+  .header-actions {
+    display: none;
+  }
+}
+
+@media (max-width: 768px) {
+  .hero {
+    flex-direction: column;
+    padding: 48px 16px;
+
+    &__content {
+      max-width: 100%;
+      text-align: center;
+      padding: 0;
+
+      .hero__title {
+        font-size: 32px;
+      }
+
+      .hero__subtitle {
+        font-size: 16px;
+      }
+
+      .hero__actions {
+        flex-direction: column;
+        gap: 12px;
+      }
+    }
+
+    .hero__image,
+    .hero__circle-big,
+    .hero__circle-small {
+      display: none;
+    }
+  }
+
+  .cards {
+    grid-template-columns: 1fr !important;
+    gap: 16px;
+  }
+
+  .card {
+    width: 100%;
+    padding: 1rem;
+  }
+
+  .jobs-grid {
+    grid-template-columns: 1fr;
+    gap: 1.5rem;
+  }
+
+  .cta h3 {
+    font-size: 1.6rem;
+  }
+
+  .cta p {
+    font-size: 1rem;
+  }
+}
