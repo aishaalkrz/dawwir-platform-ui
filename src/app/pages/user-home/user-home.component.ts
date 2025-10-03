@@ -1,7 +1,11 @@
 
 import { CommonModule } from '@angular/common';
-import { Component,AfterViewInit  } from '@angular/core';
+import { Component,AfterViewInit ,Input, OnChanges, OnInit, SimpleChanges ,HostListener } from '@angular/core';
 import { RouterModule } from '@angular/router';
+import { JobSummaryDto } from 'libs/models/latest-jobs.model';
+import { JobSearchDto } from 'libs/models/search-jobs.model';
+import { JobsService } from 'src/app/services/latest-jobs.service';
+
 
 interface Job {
   jobId: number;
@@ -23,39 +27,7 @@ interface Job {
   templateUrl: './user-home.component.html',
   styleUrls: ['./user-home.component.scss']
 })
-export class UserHomeComponent implements AfterViewInit{
-
-  // أمثلة بيانات للعرض — بدلها ببيانات حقيقية من API لاحقًا
-  promos = [
-    { title: 'الباقة الأساسية', price: 'مجّاناً', desc: 'مناسب للمستخدمين الجدد', badge: 'الأكثر شيوعاً' },
-    { title: 'باقة برو', price: '$6/شهر', desc: 'ميزات إضافية وإحصائيات', badge: 'شائع' },
-    { title: 'باقة بريميوم', price: '$12/شهر', desc: 'مزايا كاملة ودعم مميز', badge: 'الأفضل' }
-  ];
-
-
-    // كل الوظائف سواء الموصى بها أو أحدث
-   jobs: Job[] = [
-    { jobId: 1, title: 'مهندس برمجيات', company: 'شركة التقنية العربية', location: 'عمّان', type: 'دوام كامل', salary: '800–1200 $', logo: '/svgs/Vector.svg', jobStatus: 'متاح', isRemote: true, experienceLevel: 'متوسط', postedAt: new Date('2025-09-30') },
-    { jobId: 2, title: 'مصمم UI/UX', company: 'ستارت أب ديزاين', location: 'الرياض', type: 'دوام جزئي', salary: '500–800 $', logo: '/svgs/Vector.svg', jobStatus: 'متاح', isRemote: false, experienceLevel: 'مبتدئ', postedAt: new Date('2025-09-28') },
-    { jobId: 3, title: 'محلل بيانات', company: 'حلول البيانات', location: 'دبي', type: 'دوام كامل', salary: '900–1300 $', logo: '/svgs/Vector.svg', jobStatus: 'متاح', isRemote: true, experienceLevel: 'متقدم', postedAt: new Date('2025-09-25') },
-    { jobId: 4, title: 'مدير مشروع', company: 'شركة الريادة', location: 'الدوحة', type: 'دوام كامل', salary: '1000–1500 $', logo: '/svgs/Vector.svg', jobStatus: 'متاح', isRemote: false, experienceLevel: 'متقدم', postedAt: new Date('2025-09-20') }
-  ];
-
-  
-
-  showAllJobs = false;
-
-  trackByJobId(index: number, job: Job) {
-    return job.jobId;
-  }
-
-  get recommendedJobs() {
-  return this.showAllJobs ? this.jobs : this.jobs.slice(0, 2);
-}
-
-showMore() {
-  this.showAllJobs = true;
-}
+export class UserHomeComponent implements  OnInit, OnChanges ,AfterViewInit{
 
   ngAfterViewInit() {
   const menuToggle = document.querySelector<HTMLElement>('.mobile-menu-toggle');
@@ -67,5 +39,137 @@ showMore() {
 }
 
 
+
+  @Input() criteria?: JobSearchDto;   
+
+  jobs: JobSummaryDto[] = [];
+  visibleJobsCount: number = 3;
+  isSmallScreen: boolean = false;
+
+  loading = false;
+  error?: string;
+
+  constructor(private jobsService: JobsService) {}
+
+  ngOnInit(): void {
+    this.fetchLatest();
+    this.checkScreenSize();
+  }
+ ngOnChanges(changes: SimpleChanges): void {
+  if (changes['criteria']) {
+    if (this.isEmptyCriteria(this.criteria)) {
+      this.fetchLatest();         
+    } else {
+      this.fetchSearch(this.criteria!);
+    }
+  }
 }
+
+private isEmptyCriteria(c?: JobSearchDto): boolean {
+  if (!c) return true;
+  return !c.keyword && !c.city && !c.jobType && c.minSalary == null && c.isRemote == null;
+}
+
+  private fetchLatest(): void {
+    this.loading = true; this.error = undefined;
+    this.jobsService.getLatest(20).subscribe({
+      next: (data) => {
+        this.jobs = (data ?? []).map(j => {
+          const fixed = this.ensureMin(j.salaryMin, j.salaryMax);
+          return {
+            ...j,
+            jobStatus: this.translateStatus(j.jobStatus),
+            jobType: this.translateJobType(j.jobType),
+            experienceLevel: this.translateExperience(j.experienceLevel),
+            salaryMin: fixed.min,
+            salaryMax: fixed.max,
+          };
+        });
+        this.checkScreenSize();
+        this.loading = false;
+      },
+      error: (err) => {
+        console.error(err);
+        this.error = 'حدث خطأ أثناء جلب أحدث الوظائف.';
+        this.loading = false;
+      }
+    });
+  }
+
+  private fetchSearch(c: JobSearchDto): void {
+    this.loading = true; this.error = undefined;
+    this.jobsService.searchJobs(c).subscribe({
+      next: (data) => {
+        this.jobs = (data ?? []).map(j => {
+          const fixed = this.ensureMin(j.salaryMin, j.salaryMax);
+          return {
+            ...j,
+            jobStatus: this.translateStatus(j.jobStatus),
+            jobType: this.translateJobType(j.jobType),
+            experienceLevel: this.translateExperience(j.experienceLevel),
+            salaryMin: fixed.min,
+            salaryMax: fixed.max,
+          };
+        });
+        // في وضع البحث: اعرض كل النتائج على الشاشات الكبيرة، وأول 3 على الصغيرة
+        this.visibleJobsCount = this.isSmallScreen ? Math.min(3, this.jobs.length) : this.jobs.length;
+        this.loading = false;
+      },
+      error: (err) => {
+        console.error(err);
+        this.error = 'حدث خطأ أثناء البحث عن الوظائف.';
+        this.loading = false;
+      }
+    });
+  }
+
+  private translateStatus(status: string): string {
+    switch ((status || '').toLowerCase()) {
+      case 'open': return 'متاح';
+      case 'closed': return 'غير متاحة';
+      case 'paused': return 'موقوفة مؤقتاً';
+      case 'filled': return 'تم التوظيف';
+      case 'cancelled': return 'أُلغيت';
+      case 'draft': return 'مسودة';
+      default: return status || 'متاح';
+    }
+  }
+  private translateJobType(t: string): string {
+    switch ((t || '').toLowerCase()) {
+      case 'full-time': return 'دوام كامل';
+      case 'part-time': return 'دوام جزئي';
+      case 'internship': return 'تدريب';
+      case 'freelance': return 'عمل حر';
+      default: return t || '';
+    }
+  }
+  private translateExperience(x: string): string {
+    switch ((x || '').toLowerCase()) {
+      case 'entry': return 'Junior';
+      case 'mid': return 'Mid';
+      case 'senior': return 'Senior';
+      case 'any': return 'Any';
+      default: return x || 'Any';
+    }
+  }
+  private ensureMin(min?: number, max?: number): { min?: number; max?: number } {
+    if (min == null || max == null) return { min, max };
+    return min <= max ? { min, max } : { min: max, max: min };
+  }
+
+  @HostListener('window:resize') onResize(): void { this.checkScreenSize(); }
+  checkScreenSize() {
+    this.isSmallScreen = window.innerWidth <= 768;
+    this.visibleJobsCount = this.isSmallScreen ? Math.min(3, this.jobs.length) : this.jobs.length;
+  }
+  get visibleJobs(): JobSummaryDto[] { return this.jobs.slice(0, this.visibleJobsCount); }
+  showMore(): void { this.visibleJobsCount = this.jobs.length; }
+  trackByJobId = (_: number, item: JobSummaryDto) => item.jobId;
+
+ 
+}
+
+
+
+
 
