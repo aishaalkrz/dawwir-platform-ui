@@ -204,10 +204,12 @@
     <ng-container *ngIf="profile() as u; else emptyProfileTpl">
       <div class="profile-head">
         <img
-          class="avatar avatar--lg"
-          [src]="u.profilePhoto || '/icons/user.svg'"
-          [alt]="u.fullName"
-        />
+  class="avatar avatar--lg"
+  [src]="profileAvatar(u)"
+  [alt]="u.fullName"
+  (error)="onProfileImgError($event)"
+/>
+
         <div>
           <div class="name">{{ u.fullName }}</div>
           <div class="email">{{ u.email }}</div>

@@ -1,7 +1,7 @@
 /* eslint-disable @typescript-eslint/no-non-null-assertion */
 /* eslint-disable @typescript-eslint/no-inferrable-types */
 /* eslint-disable @angular-eslint/prefer-inject */
-import { Component } from '@angular/core';
+import { Component, OnInit } from '@angular/core';
 import { Router, ActivatedRoute } from '@angular/router';
 import {
   FormBuilder,
@@ -19,7 +19,7 @@ import { CommonModule } from '@angular/common';
   styleUrls: ['./login-form.component.scss'],
   imports: [CommonModule, ReactiveFormsModule],
 })
-export class LoginFormComponent {
+export class LoginFormComponent implements OnInit {
   loginForm: FormGroup;
   errorMessage: string | null = null;
   showPassword: boolean = false;
@@ -46,31 +46,34 @@ export class LoginFormComponent {
       // تم التوجيه حسب returnUrl
     }
   }
+  ngOnInit(): void {
+      this.authService.logout();
+  }
 
   togglePasswordVisibility() {
     this.showPassword = !this.showPassword;
   }
 
-  submit() {
-    this.loginForm.markAllAsTouched();
-    if (!this.loginForm.dirty || this.loginForm.invalid) return;
+ submit() {
+  this.loginForm.markAllAsTouched();
+  if (!this.loginForm.dirty || this.loginForm.invalid) return;
 
-    const request: LoginRequest = this.loginForm.value;
+  const request: LoginRequest = this.loginForm.value;
 
-    this.authService.login(request, this.rememberMe).subscribe({
-      next: (res) => {
-        // 1) لو في returnUrl صالح، استخدمه
-        if (!this.tryReturnUrl()) {
-          // 2) وإلا استخدم التوجيه حسب الأدوار كما عندك
-          this.redirectByRoles(res.data!.roles);
-        }
-      },
-      error: () => {
-        this.errorMessage = 'البريد الإلكتروني أو كلمة المرور غير صحيحة';
-        this.loginForm.get('password')?.reset();
-      },
-    });
-  }
+  this.authService.login(request, this.rememberMe).subscribe({
+    next: (res) => {
+      // نجاح حقيقي هنا فقط
+      if (!this.tryReturnUrl()) {
+        this.redirectByRoles(res.data?.roles ?? []);
+      }
+    },
+    error: () => {
+      this.errorMessage = 'البريد الإلكتروني أو كلمة المرور غير صحيحة';
+      this.loginForm.get('password')?.reset();
+    },
+  });
+}
+
 
   // يحاول التوجيه إلى returnUrl إن كان داخليًّا وآمنًا
   private tryReturnUrl(): boolean {

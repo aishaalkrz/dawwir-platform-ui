@@ -7,6 +7,7 @@ import { CompanyTeamMemberDto } from '../../../../models/company.models';
 import { AuthService } from 'libs/data-access/auth/auth.service';
 import { UserProfileDto } from 'src/app/models/user.model';
 import { PagedResult } from 'src/app/models/shared.model';
+import { fileUrl } from 'src/environments/environment';
 
 function getParamDeep(route: ActivatedRoute, key: string): string | null {
   let r: ActivatedRoute | null = route;
@@ -26,7 +27,15 @@ export class CompanyTeamListComponent {
   private svc    = inject(CompanyService);
   private notify = inject(NotificationService);
   private auth   = inject(AuthService);
+  
+   fileUrl = fileUrl
 
+profileOpen     = signal(false);
+loadingProfile  = signal(false);
+profile         = signal<UserProfileDto | null>(null);
+
+// جديد: العضو الذي فتحنا بروفايله
+selectedMember  = signal<CompanyTeamMemberDto | null>(null);
   // لإغلاق <details> بعد الاختيار
   private r2   = inject(Renderer2);
   private host = inject(ElementRef<HTMLElement>);
@@ -135,12 +144,16 @@ export class CompanyTeamListComponent {
       },
     });
   }
+getAvatar(m: any): string {
+  const src = m?.profilePhoto ?? m?.avatarUrl ?? m?.photoUrl ?? null;
+  return fileUrl(src);
+}
 
-  // Helpers
-  getAvatar(m: CompanyTeamMemberDto): string {
-    const anym = m as any;
-    return anym.profilePhoto || anym.avatarUrl || anym.photoUrl || '/icons/user.svg';
-  }
+// سقوط جميل لو فشل التحميل
+onImgError(ev: Event) {
+  (ev.target as HTMLImageElement).src = '/icons/user.svg';
+}
+
   getJoinDate(m: CompanyTeamMemberDto): string | null {
     const anym = m as any;
     return anym.joinedAt || anym.assignedAt || anym.createdAt || null;
@@ -176,24 +189,7 @@ export class CompanyTeamListComponent {
     return this.items().filter(x => x.companyUserId !== h.companyUserId);
   });
 
-  // ========= جديد: تفاصيل/بروفايل =========
-  profileOpen = signal(false);
-  loadingProfile = signal(false);
-  profile = signal<UserProfileDto | null>(null);
 
-  onView(m: CompanyTeamMemberDto) {
-    this.profileOpen.set(true);
-    this.loadingProfile.set(true);
-    this.svc.getCompanyUserProfile(this.companyId(), m.userId).subscribe({
-      next: p => { this.profile.set(p); this.loadingProfile.set(false); },
-      error: err => {
-        this.loadingProfile.set(false);
-        this.profileOpen.set(false);
-        this.notify.error(err?.error?.message || 'تعذر جلب البروفايل');
-      }
-    });
-  }
-  closeProfile() { this.profileOpen.set(false); this.profile.set(null); }
 
   getSkillLabel(s: any): string {
   return (s?.skillName ?? s?.name ?? '').toString();
@@ -219,4 +215,24 @@ calcAge(dateIso?: string | null): number | null {
   return age;
 }
 
+onView(m: CompanyTeamMemberDto) {
+  this.selectedMember.set(m);           // <-- مهم
+  this.profileOpen.set(true);
+  this.loadingProfile.set(true);
+  this.svc.getCompanyUserProfile(this.companyId(), m.userId).subscribe({
+    next: p => { this.profile.set(p); this.loadingProfile.set(false); },
+    error: err => {
+      this.loadingProfile.set(false);
+      this.profileOpen.set(false);
+      this.selectedMember.set(null);    // تنظيف عند الفشل
+      this.notify.error(err?.error?.message || 'تعذر جلب البروفايل');
+    }
+  });
+}
+
+closeProfile() {
+  this.profileOpen.set(false);
+  this.profile.set(null);
+  this.selectedMember.set(null);        // تنظيف عند الإغلاق
+}
 }

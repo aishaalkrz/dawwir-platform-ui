@@ -1,5 +1,16 @@
-@use '../../../../../variables.scss' as *; // ← عدّل المسار لو لزم
+@use '../../../../../variables.scss' as *; 
 
+$shadow-sm: 0 1px 3px rgba(2, 6, 23, .08), 0 1px 2px rgba(2, 6, 23, .06);
+$shadow-md: 0 4px 12px rgba(2, 6, 23, .08), 0 2px 6px rgba(2, 6, 23, .04);
+$shadow-lg: 0 8px 24px rgba(2, 6, 23, .12), 0 4px 8px rgba(2, 6, 23, .06);
+$shadow-xl: 0 16px 48px rgba(2, 6, 23, .16), 0 8px 16px rgba(2, 6, 23, .08);
+
+$drawer-width: min(520px, 94vw);
+$drawer-z: 50;
+$backdrop-z: 49;
+
+$transition-base: .2s ease;
+$transition-smooth: .32s cubic-bezier(.25, .46, .45, .94);
 /* ===== Summary / Stats ===== */
 .sumSection {
   background: transparent;
@@ -839,65 +850,434 @@
   border-color: $secondry-color;
 }
 
-/* ===== Drawer keeps working as before ===== */
+// ===== Enhanced Drawer (same style) =====
 .drawer {
-  z-index: 50;
+  // Already defined above, just add profile specific styles
 }
 
-/* ===== Responsive for small screens ===== */
-@media (max-width: 540px) {
-  .modal__panel {
-    width: calc(100% - 24px);
-    max-height: 85vh;
-    border-radius: 14px;
+.profile-head {
+  display: flex;
+  gap: 16px;
+  align-items: center;
+  padding: 16px;
+  background: linear-gradient(135deg, #f8fafc 0%, #ffffff 100%);
+  border: 1px solid rgba(2, 6, 23, .08);
+  border-radius: 16px;
+  margin-bottom: 20px;
+  box-shadow: $shadow-sm;
+
+  .avatar--lg {
+    width: 80px;
+    height: 80px;
+  }
+
+  .name {
+    font-weight: 800;
+    font-size: 18px;
+    color: #0d1b4c;
+    margin-bottom: 4px;
+  }
+
+  .email {
+    font-size: 14px;
+    color: #64748b;
+    margin-bottom: 8px;
+  }
+
+  .meta {
+    display: flex;
+    gap: 8px;
+    font-size: 13px;
+
+    a {
+      color: $light-blue-color;
+      text-decoration: none;
+      font-weight: 600;
+
+      &:hover {
+        text-decoration: underline;
+      }
+    }
   }
 }
 
-/* === تكبير المودال تلقائيًا عند فتح قائمة "الصلاحية" وإلغاء سكرول اللوحة === */
-/* نستفيد من :has لاكتشاف فتح الـ select المخصص (.select2.is-open) */
-.modal__panel {
-  max-height: 88vh;
-  /* الافتراضي */
-  overflow: hidden;
-  /* منع سكرول اللوحة افتراضياً */
+.profile-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 16px;
+  margin-bottom: 20px;
+
+  > div {
+    padding: 14px;
+    background: rgba(248, 250, 252, .5);
+    border-radius: 12px;
+    border: 1px solid rgba(2, 6, 23, .06);
+    transition: all .2s ease;
+
+    &:hover {
+      background: rgba(241, 245, 249, .7);
+      transform: translateY(-2px);
+      box-shadow: $shadow-sm;
+    }
+  }
+
+  .label {
+    font-size: 11px;
+    font-weight: 700;
+    color: #64748b;
+    text-transform: uppercase;
+    letter-spacing: .04em;
+    margin-bottom: 6px;
+  }
+
+  .value {
+    font-weight: 600;
+    color: #0f172a;
+    font-size: 14px;
+  }
 }
 
-.modal__panel:has(.select2.is-open) {
-  max-height: 96vh;
-  /* اسمح بارتفاع أكبر أثناء فتح القائمة */
-  overflow: visible;
-  /* لا تقصّ القائمة خارج اللوحة */
+.profile-section {
+  margin-top: 24px;
+  padding-top: 16px;
+  border-top: 1px solid rgba(2, 6, 23, .08);
+
+  h4 {
+    font-size: 11px;
+    letter-spacing: .06em;
+    color: #64748b;
+    margin: 0 0 12px;
+    font-weight: 800;
+    text-transform: uppercase;
+  }
+
+  p {
+    line-height: 1.7;
+    color: #334155;
+    font-size: 14px;
+    margin: 0;
+  }
+
+  a {
+    color: $light-blue-color;
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 14px;
+
+    &:hover {
+      text-decoration: underline;
+    }
+  }
 }
 
-.modal__panel:has(.select2.is-open) .modal__body {
-  max-height: none;
-  /* لا نحدّد ارتفاع الجسم أثناء فتح القائمة */
-  overflow: visible;
-  /* منع السّكرول داخل جسم المودال */
-}
+// ===== Modal (Edit Role) =====
+.modal {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
 
-/* نفس القائمة: اعطها مساحة كافية للعرض بدون قصّ، مع سكرول داخلها فقط لو طالت جداً */
-.select2__menu {
-  max-height: clamp(220px, 65vh, 75vh);
-  overflow: auto;
-  z-index: 2000;
-  /* فوق محتوى المودال */
-  box-shadow: 0 18px 48px rgba(0, 0, 0, .18);
-}
+  &__backdrop {
+    position: absolute;
+    inset: 0;
+    background: rgba(2, 6, 23, .48);
+    backdrop-filter: blur(6px);
+    -webkit-backdrop-filter: blur(6px);
+    animation: fadeIn .26s ease;
+  }
 
-/* تحسين بصري عند الفتح (اختياري) */
-.select2.is-open .select2__btn {
-  border-color: #3b82f6;
-  box-shadow: 0 0 0 3px rgba(59, 130, 246, .15);
-}
-
-/* شاشات صغيرة */
-@media (max-width: 540px) {
-  .modal__panel {
+  &__panel {
+    position: relative;
+    z-index: 1;
+    width: 100%;
+    max-width: 500px;
+    background: #fff;
+    border-radius: 20px;
+    box-shadow: $shadow-xl;
+    animation: modalSlideUp .3s cubic-bezier(.25, .46, .45, .94);
+    display: grid;
+    grid-template-rows: auto 1fr auto;
     max-height: 90vh;
+    overflow: hidden;
   }
 
-  .modal__panel:has(.select2.is-open) {
-    max-height: 96vh;
+  &--menu-open &__panel {
+    overflow: visible;
+  }
+
+  &__header {
+    padding: 20px 24px;
+    border-bottom: 1px solid rgba(2, 6, 23, .08);
+    background: linear-gradient(180deg, #fafbfc 0%, #ffffff 100%);
+
+    h3 {
+      margin: 0;
+      font-size: 18px;
+      font-weight: 800;
+      color: #0d1b4c;
+      letter-spacing: -.02em;
+    }
+  }
+
+  &__body {
+    padding: 24px;
+    overflow-y: auto;
+    scrollbar-width: thin;
+
+    &::-webkit-scrollbar {
+      width: 8px;
+    }
+
+    &::-webkit-scrollbar-thumb {
+      background: rgba(2, 6, 23, .14);
+      border-radius: 999px;
+    }
+  }
+
+  &__footer {
+    padding: 16px 24px;
+    border-top: 1px solid rgba(2, 6, 23, .08);
+    display: flex;
+    gap: 10px;
+    justify-content: flex-end;
+    background: linear-gradient(0deg, #fafbfc 0%, #ffffff 100%);
+  }
+}
+
+// ===== Form Elements =====
+.formRow {
+  margin-bottom: 20px;
+}
+
+.formLabel {
+  display: block;
+  font-size: 13px;
+  font-weight: 700;
+  color: #475569;
+  margin-bottom: 8px;
+  text-transform: uppercase;
+  letter-spacing: .03em;
+}
+
+// ===== Custom Select (Select2 style) =====
+.select2 {
+  position: relative;
+
+  &__btn {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    width: 100%;
+    height: 48px;
+    padding: 0 16px;
+    background: #fff;
+    border: 1px solid rgba(2, 6, 23, .12);
+    border-radius: 12px;
+    cursor: pointer;
+    transition: all .2s ease;
+    font-size: 14px;
+    font-weight: 500;
+    color: #0f172a;
+    text-align: right;
+
+    &:hover {
+      border-color: rgba(2, 6, 23, .2);
+    }
+
+    &:focus {
+      outline: none;
+      border-color: $primary-color;
+      box-shadow: 0 0 0 4px rgba($primary-color, .12);
+    }
+  }
+
+  &.is-open &__btn {
+    border-color: $primary-color;
+    box-shadow: 0 0 0 4px rgba($primary-color, .12);
+  }
+
+  &__chev {
+    width: 20px;
+    height: 20px;
+    color: #64748b;
+    transition: transform .2s ease;
+    flex-shrink: 0;
+  }
+
+  &.is-open &__chev {
+    transform: rotate(180deg);
+  }
+
+  &__menu {
+    position: absolute;
+    top: calc(100% + 8px);
+    left: 0;
+    right: 0;
+    z-index: 50;
+    background: #fff;
+    border: 1px solid rgba(2, 6, 23, .12);
+    border-radius: 12px;
+    box-shadow: $shadow-lg;
+    max-height: 280px;
+    overflow-y: auto;
+    padding: 8px;
+    list-style: none;
+    margin: 0;
+    animation: dropdownIn .18s ease-out;
+
+    scrollbar-width: thin;
+
+    &::-webkit-scrollbar {
+      width: 8px;
+    }
+
+    &::-webkit-scrollbar-thumb {
+      background: rgba(2, 6, 23, .14);
+      border-radius: 999px;
+    }
+  }
+
+  &__item {
+    padding: 12px 14px;
+    border-radius: 10px;
+    cursor: pointer;
+    transition: all .15s ease;
+    font-size: 14px;
+    color: #0f172a;
+    font-weight: 500;
+
+    &:hover {
+      background: #f1f5f9;
+    }
+
+    &.is-selected {
+      background: rgba($primary-color, .08);
+      color: $primary-color;
+      font-weight: 600;
+    }
+
+    &--placeholder {
+      color: #94a3b8;
+      font-style: italic;
+    }
+  }
+}
+
+// ===== Alert =====
+.alert {
+  padding: 14px 16px;
+  border-radius: 12px;
+  margin-top: 16px;
+  font-size: 14px;
+  font-weight: 500;
+
+  &--error {
+    background: #fef2f2;
+    color: #dc2626;
+    border: 1px solid #fecaca;
+  }
+
+  &--success {
+    background: #f0fdf4;
+    color: #16a34a;
+    border: 1px solid #bbf7d0;
+  }
+
+  &--warning {
+    background: #fffbeb;
+    color: #d97706;
+    border: 1px solid #fde68a;
+  }
+
+  &--info {
+    background: #eff6ff;
+    color: #2563eb;
+    border: 1px solid #bfdbfe;
+  }
+}
+
+// ===== Animations =====
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes modalSlideUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px) scale(.96);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+// ===== Responsive (Table) =====
+@media (max-width: 768px) {
+  .empTable {
+    thead {
+      display: none;
+    }
+
+    tbody tr {
+      display: block;
+      margin-bottom: 12px;
+      border: 1px solid rgba(2, 6, 23, .08);
+      border-radius: 12px;
+      overflow: hidden;
+    }
+
+    tbody td {
+      display: block;
+      text-align: right;
+      border-bottom: 1px solid rgba(2, 6, 23, .04);
+
+      &:last-child {
+        border-bottom: none;
+      }
+    }
+  }
+
+  .empActions {
+    justify-content: flex-start;
+    padding: 12px 0;
+  }
+
+  .sumGrid {
+    grid-template-columns: 1fr;
+  }
+
+  .modal__panel {
+    max-width: 100%;
+    margin: 0 10px;
+  }
+}
+
+// ===== Print Styles =====
+@media print {
+  .toolbar,
+  .pager,
+  .empPager,
+  .drawer-backdrop,
+  .drawer,
+  .modal,
+  .btn {
+    display: none !important;
+  }
+
+  .hero,
+  .card,
+  .sumCard,
+  .empCard {
+    box-shadow: none !important;
+    border: 1px solid #ccc !important;
   }
 }

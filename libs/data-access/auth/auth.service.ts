@@ -18,18 +18,38 @@ export class AuthService {
   token$ = this.tokenSubject.asObservable();
   roles$ = this.rolesSubject.asObservable();
 
-  // --- Login كما هو لديك
-  login(credentials: LoginRequest, rememberMe: boolean): Observable<LoginResponse> {
-    return this.http.post<LoginResponse>(`${this.authBase}/login`, credentials).pipe(
-      tap(res => {
-        const storage = rememberMe ? localStorage : sessionStorage;
-        storage.setItem('authToken', res.data.token);
-        storage.setItem('roles', JSON.stringify(res.data.roles));
-        this.tokenSubject.next(res.data.token);
-        this.rolesSubject.next(res.data.roles);
-      })
-    );
-  }
+// auth.service.ts
+login(credentials: LoginRequest, rememberMe: boolean): Observable<LoginResponse> {
+  return this.http.post<LoginResponse>(`${this.authBase}/login`, credentials).pipe(
+    map(res => {
+      // تحقق صارم من النجاح
+      const ok = !!res && res.success === true && !!res.data && !!res.data.token;
+      if (!ok) {
+        // ارمي خطأ ليدخل فرع error في الـ component
+        throw new Error('INVALID_CREDENTIALS');
+      }
+
+      const token = res.data.token;
+      const roles = res.data.roles ?? [];
+
+      // اختر التخزين وفق rememberMe، ونظّف الآخر
+      const keep = rememberMe ? localStorage : sessionStorage;
+      const drop = rememberMe ? sessionStorage : localStorage;
+
+      keep.setItem('authToken', token);
+      keep.setItem('roles', JSON.stringify(roles));
+
+      drop.removeItem('authToken');
+      drop.removeItem('roles');
+
+      this.tokenSubject.next(token);
+      this.rolesSubject.next(roles);
+
+      return res; // مرّر الـ response ليستخدمه الـ component
+    })
+  );
+}
+
   registerUser(payload: RegisterUserRequest): Observable<string> {
     return this.http
       .post<{ message?: string }>(`${this.authBase}/register-user`, payload)
@@ -42,13 +62,32 @@ export class AuthService {
     this.tokenSubject.next(null); this.rolesSubject.next([]);
   }
 
-  getToken(): string | null {
-    return localStorage.getItem('authToken') || sessionStorage.getItem('authToken');
-  }
+getToken(): string | null {
+  const raw = localStorage.getItem('authToken') ?? sessionStorage.getItem('authToken');
+  if (!raw || raw === 'undefined' || raw === 'null' || raw.trim() === '') return null;
+  return raw;
+}
 
-  isAuthenticated(): boolean {
-    return !!this.getToken();
+isAuthenticated(): boolean {
+  const token = this.getToken();
+  if (!token || token === 'undefined' || token === 'null') {
+    this.logout();
+    return false;
   }
+  try {
+    const payload = JSON.parse(atob(token.split('.')[1] || ''));
+    const exp = Number(payload?.exp);
+    if (Number.isFinite(exp) && Date.now() / 1000 >= exp) {
+      this.logout();
+      return false;
+    }
+    return true;
+  } catch {
+    this.logout();
+    return false;
+  }
+}
+
 
   setRoles(roles: Role[], rememberMe: boolean) {
     const storage = rememberMe ? localStorage : sessionStorage;

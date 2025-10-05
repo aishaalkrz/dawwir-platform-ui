@@ -1,3 +1,5 @@
+<!-- eslint-disable @angular-eslint/template/interactive-supports-focus -->
+<!-- eslint-disable @angular-eslint/template/click-events-have-key-events -->
 <!-- eslint-disable @angular-eslint/template/eqeqeq -->
 <section class="team" dir="rtl" aria-label="فريق الشركة">
   <!-- شريط الأدوات -->
@@ -143,43 +145,57 @@
     <button class="pager__btn" (click)="goToPage(pageIndex() + 1)" aria-label="التالي">›</button>
   </nav>
 
-  <!-- Profile Drawer -->
-  <aside class="drawer" [class.drawer--open]="profileOpen()">
-    <div class="drawer__header">
-      <h3>بروفايل الموظف</h3>
-      <button class="btn btn-close" (click)="closeProfile()">إغلاق</button>
-    </div>
+ <!-- Backdrop -->
+<div class="drawer-backdrop" [class.drawer-backdrop--visible]="profileOpen()" (click)="closeProfile()"></div>
 
-    <div class="drawer__body" *ngIf="!loadingProfile(); else loadingProfileTpl">
-      <ng-container *ngIf="profile() as u; else emptyProfileTpl">
-        <div class="profile-head">
-          <img class="avatar avatar--lg" [src]="u.profilePhoto || '/icons/user.svg'" [alt]="u.fullName" />
-          <div>
-            <div class="name">{{ u.fullName }}</div>
-            <div class="email">{{ u.email }}</div>
-            <div class="meta" *ngIf="u.linkedInUrl || u.gitHubUrl">
-              <a *ngIf="u.linkedInUrl" [href]="u.linkedInUrl" target="_blank" rel="noopener">LinkedIn</a>
-              <span *ngIf="u.linkedInUrl && u.gitHubUrl"> • </span>
-              <a *ngIf="u.gitHubUrl" [href]="u.gitHubUrl" target="_blank" rel="noopener">GitHub</a>
-            </div>
+<!-- Drawer -->
+<aside class="drawer" [class.drawer--open]="profileOpen()" role="dialog" aria-modal="true" aria-labelledby="drawerTitle">
+  <!-- شريط السحب للأجهزة اللمسية (جمالي) -->
+  <div class="drawer__grip" aria-hidden="true"></div>
+
+  <!-- Header -->
+  <div class="drawer__header">
+    <div class="drawer__titlewrap">
+      <h3 id="drawerTitle" class="drawer__title">بروفايل الموظف</h3>
+      <p class="drawer__subtitle" *ngIf="profile() as u">{{ u?.fullName || '—' }}</p>
+    </div>
+    <button class="btn btn-icon btn-plain" type="button" (click)="closeProfile()" aria-label="إغلاق">
+      ✕
+    </button>
+  </div>
+
+  <!-- Body -->
+  <div class="drawer__body" *ngIf="!loadingProfile(); else loadingProfileTpl">
+    <ng-container *ngIf="profile() as u; else emptyProfileTpl">
+      <header class="profile-head profile-head--rich">
+        <img class="avatar avatar--xl" [src]="fileUrl(u.profilePhoto)" [alt]="u.fullName" (error)="onImgError($event)" />
+        <div class="profile-head__meta">
+          <div class="name">
+            {{ u.fullName }}
+            <span class="chip chip--owner"
+      *ngIf="selectedMember() && isOwnerRow(selectedMember()!)">مالك</span>
+
+          </div>
+          <div class="email">{{ u.email }}</div>
+          <div class="links" *ngIf="u.linkedInUrl || u.gitHubUrl">
+            <a *ngIf="u.linkedInUrl" [href]="u.linkedInUrl" target="_blank" rel="noopener">LinkedIn</a>
+            <span *ngIf="u.linkedInUrl && u.gitHubUrl"> • </span>
+            <a *ngIf="u.gitHubUrl" [href]="u.gitHubUrl" target="_blank" rel="noopener">GitHub</a>
           </div>
         </div>
+      </header>
 
-        <!-- شبكة معلومات شاملة لكل الحقول -->
-        <div class="profile-grid">
-          <!-- الحالة الوظيفية -->
+      <section class="drawer__section">
+        <h4 class="section__title">البيانات الأساسية</h4>
+        <div class="profile-grid profile-grid--cozy">
           <div>
             <div class="label">الحالة الوظيفية</div>
             <div class="value">{{ u.employmentStatus || 'غير محددة' }}</div>
           </div>
-
-          <!-- الجنس -->
           <div *ngIf="u.gender != null && u.gender !== ''">
             <div class="label">الجنس</div>
             <div class="value">{{ toArGender(u.gender) }}</div>
           </div>
-
-          <!-- تاريخ الميلاد + العمر -->
           <div *ngIf="u.dateOfBirth">
             <div class="label">تاريخ الميلاد</div>
             <div class="value">
@@ -187,8 +203,6 @@
               <span *ngIf="calcAge(u.dateOfBirth) as age"> ({{ age }} سنة)</span>
             </div>
           </div>
-
-          <!-- الموقع -->
           <div *ngIf="u.addressCity || u.addressState || u.addressCountry">
             <div class="label">الموقع</div>
             <div class="value">
@@ -199,8 +213,12 @@
               {{ u.addressCountry || '' }}
             </div>
           </div>
+        </div>
+      </section>
 
-          <!-- التعليم -->
+      <section class="drawer__section" *ngIf="u.educationLevel || u.educationField || u.salaryMin != null">
+        <h4 class="section__title">التعليم والراتب</h4>
+        <div class="profile-grid profile-grid--cozy">
           <div *ngIf="u.educationLevel || u.educationField">
             <div class="label">التعليم</div>
             <div class="value">
@@ -208,53 +226,47 @@
               <span *ngIf="u.educationField">— {{ u.educationField }}</span>
             </div>
           </div>
-
-          <!-- الراتب الأدنى -->
           <div *ngIf="u.salaryMin != null">
             <div class="label">الراتب الأدنى</div>
             <div class="value">{{ u.salaryMin | number }}</div>
           </div>
         </div>
+      </section>
 
-        <!-- نبذة -->
-        <div class="profile-section" *ngIf="u.bio">
-          <h4>نبذة</h4>
-          <p>{{ u.bio }}</p>
-        </div>
+      <section class="drawer__section" *ngIf="u.bio">
+        <h4 class="section__title">نبذة</h4>
+        <p class="paragraph">{{ u.bio }}</p>
+      </section>
 
-        <!-- المهارات -->
-        <div class="profile-section" *ngIf="u.skills?.length">
-          <h4>المهارات</h4>
-          <ul class="chips">
-            <li class="chip" *ngFor="let s of u.skills">{{ getSkillLabel(s) }}</li>
-          </ul>
-        </div>
+      <section class="drawer__section" *ngIf="u.skills?.length">
+        <h4 class="section__title">المهارات</h4>
+        <ul class="chips">
+          <li class="chip" *ngFor="let s of u.skills">{{ getSkillLabel(s) }}</li>
+        </ul>
+      </section>
 
-        <!-- اللغات -->
-        <div class="profile-section" *ngIf="u.languages?.length">
-          <h4>اللغات</h4>
-          <ul class="chips">
-            <li class="chip" *ngFor="let l of u.languages">{{ l }}</li>
-          </ul>
-        </div>
+      <section class="drawer__section" *ngIf="u.languages?.length">
+        <h4 class="section__title">اللغات</h4>
+        <ul class="chips">
+          <li class="chip" *ngFor="let l of u.languages">{{ l }}</li>
+        </ul>
+      </section>
 
-        <!-- السيرة الذاتية -->
-        <div class="profile-section" *ngIf="u.resumePath">
-          <h4>السيرة الذاتية</h4>
-          <a [href]="u.resumePath" target="_blank" rel="noopener">فتح السيرة</a>
-          <div class="sub" *ngIf="u.resumeUploadedAt">
-            تم الرفع: {{ u.resumeUploadedAt | date:'yyyy/MM/dd' }}
-          </div>
-        </div>
-      </ng-container>
-    </div>
+      <section class="drawer__section" *ngIf="u.resumePath">
+        <h4 class="section__title">السيرة الذاتية</h4>
+        <a class="link" [href]="u.resumePath" target="_blank" rel="noopener">فتح السيرة</a>
+        <div class="sub" *ngIf="u.resumeUploadedAt">تم الرفع: {{ u.resumeUploadedAt | date:'yyyy/MM/dd' }}</div>
+      </section>
+    </ng-container>
+  </div>
 
-    <ng-template #loadingProfileTpl>
-      <div class="state state--loading" style="padding: 16px;">جارٍ تحميل البروفايل…</div>
-    </ng-template>
 
-    <ng-template #emptyProfileTpl>
-      <div style="padding: 16px;">لا توجد بيانات للعرض.</div>
-    </ng-template>
-  </aside>
-</section>
+  <ng-template #loadingProfileTpl>
+  <div class="state state--loading" style="padding: 16px;">جارٍ تحميل البروفايل…</div>
+</ng-template>
+
+<ng-template #emptyProfileTpl>
+  <div style="padding: 16px;">لا توجد بيانات للعرض.</div>
+</ng-template>
+
+</aside>

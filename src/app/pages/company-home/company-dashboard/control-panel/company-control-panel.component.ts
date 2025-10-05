@@ -239,6 +239,20 @@ export class CompanyControlPanelComponent {
     });
   }
 
+  // صورة بروفايل المستخدم في الـ drawer
+profileAvatar(u: UserProfileDto | null): string {
+  const raw = (u?.profilePhoto ?? '').trim();
+  if (!raw) return '/icons/user.svg';
+  // اسمح بروابط كاملة أو data URI، وإلا لفّها بـ fileUrl
+  if (/^https?:\/\//i.test(raw) || raw.startsWith('data:')) return raw;
+  return this.fileUrl(raw);
+}
+
+// سقوط لطيف إذا فشلت الصورة
+onProfileImgError(ev: Event) {
+  (ev.target as HTMLImageElement).src = '/icons/user.svg';
+}
+
   closeEdit() {
     this.editOpen.set(false);
     this.editTarget.set(null);
