@@ -2,16 +2,9 @@ import { Injectable, inject } from '@angular/core';
 import { HttpClient, HttpParams } from '@angular/common/http';
 import { environment } from 'src/environments/environment';
 import { Observable, map } from 'rxjs';
-import {
-  CreateJobRequestDto,
-  JobDetailDto,
-  JobQuery,
-  JobSummaryDto,
-  UpdateJobFullDto,
-  UpdateJobStatusDto,
-} from '../pages/company-home/company-dashboard/jobs-list/job-list.model';
-import { PagedResult } from '../pages/user-home/user.model';
-import { ApiResponse } from '../pages/company-home/company.models';
+
+import { PagedResult , ApiResponse } from '../models/shared.model';
+import { CreateJobRequestDto, JobDetailDto, JobQuery, JobSummaryDto, UpdateJobFullDto, UpdateJobStatusDto } from '../models/jobs.model';
 
 
 export function pickPayload<T>(

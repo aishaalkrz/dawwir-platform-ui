@@ -3,17 +3,11 @@ import { CommonModule } from '@angular/common';
 import { Component, computed, effect, inject, signal } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { ActivatedRoute, Router, RouterLink } from '@angular/router';
-import {
-  JobQuery,
-  JobSummaryDto,
-  STATUS_LABELS,
-  TYPE_LABELS,
-  LEVEL_LABELS,
-} from 'src/app/pages/company-home/company-dashboard/jobs-list/job-list.model';
 import { JobApiService } from 'src/app/services/job-api.service';
-import { PagedResult } from '../../user.model';
+import { LEVEL_LABELS, PagedResult, STATUS_LABELS, TYPE_LABELS } from '../../../../models/shared.model';
 import { NotificationService } from 'libs/shared/ui/notification';
 import { forkJoin } from 'rxjs';
+import { JobQuery, JobSummaryDto} from 'src/app/models/jobs.model';
 
 @Component({
   selector: 'app-user-jobs',

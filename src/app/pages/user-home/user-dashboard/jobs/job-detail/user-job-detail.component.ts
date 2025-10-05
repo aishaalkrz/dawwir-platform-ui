@@ -5,15 +5,10 @@ import { FormsModule } from '@angular/forms';
 import { ActivatedRoute, Router, RouterLink } from '@angular/router';
 import { NotificationService } from 'libs/shared/ui/notification/notification.service';
 import { AuthService } from 'libs/data-access/auth/auth.service';
-import {
-  EDU_LABELS,
-  JobDetailDto,
-  LEVEL_LABELS,
-  STATUS_LABELS,
-  TYPE_LABELS
-} from 'src/app/pages/company-home/company-dashboard/jobs-list/job-list.model';
 import { JobApiService } from 'src/app/services/job-api.service';
 import { UserOrdersService } from 'src/app/services/user-orders.service';
+import { JobDetailDto} from 'src/app/models/jobs.model';
+import { EDU_LABELS, LEVEL_LABELS, STATUS_LABELS, TYPE_LABELS } from 'src/app/models/shared.model';
 
 @Component({
   selector: 'app-user-job-detail',

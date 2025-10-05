@@ -6,14 +6,13 @@ import { Component, AfterViewInit, Input, OnChanges, OnInit, SimpleChanges, Host
 import { Router, RouterModule } from '@angular/router';
 import { DOCUMENT } from '@angular/common';
 import { AuthService } from 'libs/data-access/auth/auth.service';
-import { JobSearchDto } from 'libs/models/search-jobs.model';
 import { AccountSwitcherComponent } from 'libs/shared/ui/account-switcher/account-switcher.component';
 import { HeaderComponent } from 'libs/shared/ui/header/header.component';
 import { CompanyService } from 'src/app/services/company.service';
 import { JobsService } from 'src/app/services/latest-jobs.service';
-import { CompanyDetailDto } from '../company-home/company.models';
+import { CompanyDetailDto } from '../../models/company.models';
 import { fileUrl } from 'src/environments/environment';
-import { JobSummaryDto } from '../company-home/company-dashboard/jobs-list/job-list.model';
+import { JobSearchDto, JobSummaryDto } from 'src/app/models/jobs.model';
 
 type CompanyRef = { id: number; name: string; logoUrl?: string | null };
 

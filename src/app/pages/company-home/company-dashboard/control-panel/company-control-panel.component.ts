@@ -8,10 +8,11 @@ import { AuthService } from 'libs/data-access/auth/auth.service';
 import {
   CompanyDetailDto,
   CompanyTeamMemberDto,
-} from '../../company.models';
+} from '../../../../models/company.models';
 import { NotificationService } from 'libs/shared/ui/notification/notification.service';
 import { fileUrl } from 'src/environments/environment';
-import { PagedResult, UserProfileDto } from 'src/app/pages/user-home/user.model';
+import { UserProfileDto } from 'src/app/models/user.model';
+import { PagedResult } from 'src/app/models/shared.model';
 
 type RoleOption = { id: number; name: string; scope: string };
 

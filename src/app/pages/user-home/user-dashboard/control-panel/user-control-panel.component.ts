@@ -2,17 +2,12 @@ import { CommonModule } from '@angular/common';
 import { Component, computed, inject, signal } from '@angular/core';
 import { ActivatedRoute, RouterLink } from '@angular/router';
 import { AuthService } from 'libs/data-access/auth/auth.service';
-import { OrderDetailDto, OrderSummaryDto } from '../../user.model';
 import { UserOrdersService } from 'src/app/services/user-orders.service';
-import {
-  EDU_LABELS,
-  JobDetailDto,
-  LEVEL_LABELS,
-  STATUS_LABELS,
-  TYPE_LABELS,
-} from 'src/app/pages/company-home/company-dashboard/jobs-list/job-list.model';
 import { JobApiService } from 'src/app/services/job-api.service';
 import { NotificationService } from 'libs/shared/ui/notification/notification.service';
+import { OrderDetailDto, OrderSummaryDto } from 'src/app/models/order.model';
+import { JobDetailDto } from 'src/app/models/jobs.model';
+import { EDU_LABELS, LEVEL_LABELS, STATUS_LABELS, TYPE_LABELS } from 'src/app/models/shared.model';
 
 @Component({
   selector: 'app-user-control-panel',

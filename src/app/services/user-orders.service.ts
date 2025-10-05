@@ -1,16 +1,10 @@
 // src/app/services/user-orders.service.ts
 import { HttpClient } from '@angular/common/http';
 import { inject, Injectable } from '@angular/core';
-import {
-  CreateOrderRequest,
-  OrderDetailDto,
-  OrderSummaryDto,
-  PagedResult,
-  UpdateOrderStatusRequest,
-} from '../pages/user-home/user.model';
-import { ApiResponse } from '../pages/company-home/company.models';
+import { ApiResponse } from '../models/shared.model';
 import { map, Observable } from 'rxjs';
 import { environment } from 'src/environments/environment';
+import { CreateOrderRequest, OrderDetailDto, OrderSummaryDto, UpdateOrderStatusRequest } from '../models/order.model';
 
 @Injectable({ providedIn: 'root' })
 export class UserOrdersService {

@@ -5,16 +5,10 @@ import { FormsModule } from '@angular/forms';
 import { ActivatedRoute, Router, RouterModule } from '@angular/router';
 
 import { JobApiService } from 'src/app/services/job-api.service';
-import {
-  JobQuery,
-  JobSummaryDto,
-  STATUS_LABELS,
-  TYPE_LABELS,
-  LEVEL_LABELS,
-} from 'src/app/pages/company-home/company-dashboard/jobs-list/job-list.model';
 
 import { Subscription } from 'rxjs';
-import { PagedResult } from '../../user-home/user.model';
+import { JobQuery, JobSummaryDto } from 'src/app/models/jobs.model';
+import { EDU_LABELS, LEVEL_LABELS, PagedResult, STATUS_LABELS, TYPE_LABELS } from 'src/app/models/shared.model';
 
 @Component({
   selector: 'app-company-jobs',

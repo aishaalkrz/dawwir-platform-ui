@@ -3,7 +3,7 @@ import { Injectable, inject } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
 import { environment } from 'src/environments/environment';
 import { Observable, map } from 'rxjs';
-import { NamedId } from '../pages/company-home/company-dashboard/jobs-list/job-list.model';
+import { NamedId } from '../models/shared.model';
 
 
 @Injectable({ providedIn: 'root' })

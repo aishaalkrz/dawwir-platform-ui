@@ -3,9 +3,8 @@ import { HttpClient, HttpParams } from '@angular/common/http';
 import { map } from 'rxjs/operators';
 import { Observable } from 'rxjs';
 import { environment } from '../../environments/environment';
-import { JobSearchDto } from 'libs/models/search-jobs.model';
-import { ApiResponse } from '../pages/company-home/company.models';
-import { JobSummaryDto } from '../pages/company-home/company-dashboard/jobs-list/job-list.model';
+import { ApiResponse } from '../models/shared.model';
+import { JobSearchDto, JobSummaryDto } from '../models/jobs.model';
 
 
 

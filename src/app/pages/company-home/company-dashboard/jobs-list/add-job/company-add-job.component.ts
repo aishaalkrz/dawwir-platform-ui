@@ -15,11 +15,9 @@ import { SkillApiService } from 'src/app/services/skill-api.service';
 import { JobCategoryApiService } from 'src/app/services/job-category-api.service';
 import {
   CreateJobRequestDto,
-  JobSkillInputDto,
-  mapEdu, mapExp, mapJobType, mapStatus,
-  NamedId
-} from '../job-list.model';
+  JobSkillInputDto,} from '../../../../../models/jobs.model';
 import { NotificationService } from 'libs/shared/ui/notification/notification.service';
+import { mapEdu, mapExp, mapJobType, mapStatus, NamedId } from 'src/app/models/shared.model';
 
 function getParamDeep(route: ActivatedRoute, key: string): string | null {
   let r: ActivatedRoute | null = route;

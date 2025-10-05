@@ -2,13 +2,9 @@ import { CommonModule } from '@angular/common';
 import { Component, inject, signal } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { NotificationService } from 'libs/shared/ui/notification/notification.service';
-import {
-  JobSummaryDto,
-  STATUS_LABELS,
-  TYPE_LABELS,
-  LEVEL_LABELS,
-} from 'src/app/pages/company-home/company-dashboard/jobs-list/job-list.model';
+import { JobSummaryDto } from 'src/app/models/jobs.model';
 import { JobApiService } from 'src/app/services/job-api.service';
+import { EDU_LABELS, LEVEL_LABELS, STATUS_LABELS, TYPE_LABELS } from 'src/app/models/shared.model';
 
 @Component({
   selector: 'app-user-saved-jobs',

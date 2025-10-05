@@ -3,8 +3,8 @@ import { inject, Injectable } from '@angular/core';
 import { HttpClient, HttpErrorResponse } from '@angular/common/http';
 import { map, catchError, throwError, Observable } from 'rxjs';
 import { environment, fileUrl } from 'src/environments/environment';
-import { ApiResponse } from '../pages/company-home/company.models';
-import { AddUserSkillDto, UserSkillDto } from '../pages/user-home/user.model';
+import { ApiResponse } from '../models/shared.model';
+import { AddUserSkillDto, UserSkillDto } from '../models/user.model';
 import { AuthService } from 'libs/data-access/auth/auth.service';
 
 // مرنة: تقبل ApiResponse<T> أو T مباشرة

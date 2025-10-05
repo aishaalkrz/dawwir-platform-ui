@@ -4,14 +4,8 @@ import { CommonModule } from '@angular/common';
 import { ActivatedRoute, Router, RouterLink } from '@angular/router';
 import { NotificationService } from 'libs/shared/ui/notification/notification.service';
 import { JobApiService } from 'src/app/services/job-api.service';
-import {
-  JobDetailDto,
-  LEVEL_LABELS,
-  STATUS_LABELS,
-  TYPE_LABELS,
-  UpdateJobStatusDto,
-  EDU_LABELS,
-} from '../job-list.model';
+import {JobDetailDto,UpdateJobStatusDto,} from '../../../../../models/jobs.model';
+import { EDU_LABELS, LEVEL_LABELS, STATUS_LABELS, TYPE_LABELS } from 'src/app/models/shared.model';
 
 function getParamDeep(route: ActivatedRoute, key: string): string | null {
   let r: ActivatedRoute | null = route;

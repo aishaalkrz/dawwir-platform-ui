@@ -4,13 +4,14 @@ import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { ActivatedRoute, RouterLink } from '@angular/router';
 import { JobApiService } from '../../../../services/job-api.service';
+import { JobSummaryDto, JobQuery } from '../../../../models/jobs.model';
+import { NotificationService } from 'libs/shared/ui/notification/notification.service';
+
 import {
-  JobSummaryDto, JobQuery,
+  PagedResult,
   STATUS_OPTIONS, TYPE_OPTIONS, LEVEL_OPTIONS, SORT_OPTIONS,
   STATUS_LABELS, TYPE_LABELS, LEVEL_LABELS
-} from './job-list.model';
-import { NotificationService } from 'libs/shared/ui/notification/notification.service';
-import { PagedResult } from 'src/app/pages/user-home/user.model';
+} from '../../../../models/shared.model';
 
 @Component({
   selector: 'app-company-jobs-list',
@@ -42,7 +43,7 @@ export class CompanyJobsListComponent implements OnInit {
     includeOrdersCount: true,
   };
 
-  // خيارات
+  // خيارات (من shared)
   STATUS_OPTIONS = STATUS_OPTIONS;
   TYPE_OPTIONS   = TYPE_OPTIONS;
   LEVEL_OPTIONS  = LEVEL_OPTIONS;
@@ -93,7 +94,6 @@ export class CompanyJobsListComponent implements OnInit {
   setStatusFilter(v: string) { this.q.status = v; this.load(1); this.closeDropdowns(); }
   setTypeFilter(v: string)   { this.q.type   = v; this.load(1); this.closeDropdowns(); }
   setLevelFilter(v: string)  { this.q.level  = v; this.load(1); this.closeDropdowns(); }
-  setSort(v: NonNullable<JobQuery['sort']>) { this.q.sort = v; this.load(1); this.closeDropdowns(); }
 
   // زر "تطبيق" للمدينة/البحث
   applyFilters() { this.load(1); }
@@ -104,6 +104,7 @@ export class CompanyJobsListComponent implements OnInit {
     };
     this.load(1);
   }
+
   // ترقيم
   pageCount(): number {
     const total = this.total() || 0;
@@ -124,7 +125,7 @@ export class CompanyJobsListComponent implements OnInit {
     });
   }
 
-  // حذف (تأكيد SweetAlert + توست)
+  // حذف (تأكيد + توست)
   async confirmDelete(job: JobSummaryDto) {
     const ok = await this.notify.confirm(`هل تريد حذف وظيفة "${job.title}"؟`, 'تأكيد الحذف');
     if (!ok) return;
@@ -132,13 +133,19 @@ export class CompanyJobsListComponent implements OnInit {
     this.jobApi.deleteJob(job.jobId).subscribe({
       next: () => {
         this.notify.success('تم حذف الوظيفة.');
-        // لو آخر عنصر بالصفحة الحالية، ارجع صفحة للخلف
         if (this.jobs().length === 1 && this.page() > 1) this.page.set(this.page() - 1);
         this.load(this.page());
       },
       error: () => this.notify.error('تعذر حذف الوظيفة.'),
     });
   }
+
+  setSort(v: string) {
+  this.q.sort = (v as NonNullable<JobQuery['sort']>);
+  this.load(1);
+  this.closeDropdowns();
+}
+
 
   // شارة الحالة
   statusVariant(s: string): 'open'|'paused'|'closed'|'filled'|'cancelled'|'default' {
@@ -153,50 +160,42 @@ export class CompanyJobsListComponent implements OnInit {
 
   // إغلاق أي <details> مفتوح بعد الاختيار
   private closeDropdowns() {
+    // لو عندك حاوية خاصة بالكومبوننت، استبدل '.jobs' بها (مثلاً '.company-jobs')
     const host = document.querySelector('.jobs') ?? document;
     host.querySelectorAll('details.dd[open]').forEach((el) => el.removeAttribute('open'));
   }
-  // أغلق كارد الفلاتر (أقرب <details>)
-closeFilters(ev?: Event) {
-  const el = (ev?.target as HTMLElement | undefined)?.closest('details');
-  if (el) (el as HTMLDetailsElement).open = false;
-}
 
-// (اختياري) لو أردت زر الفلاتر يقرأ الحالة الحالية نصيًا
-getSortLabel(): string {
-  const found = this.SORT_OPTIONS.find(x => x.value === this.q.sort);
-  return found?.label ?? 'الأحدث';
-}
-
-statusKey(s?: string): 'open'|'paused'|'closed'|'filled'|'cancelled'|'default' {
-  switch ((s ?? '').toLowerCase()) {
-    case 'open':      return 'open';
-    case 'paused':    return 'paused';
-    case 'closed':    return 'closed';
-    case 'filled':    return 'filled';
-    case 'cancelled': return 'cancelled';
-    default:          return 'default';
-  }
-}
-salaryText(j: any): string | null {
-  if (!j) return null;
-
-  const min = j.salaryMin ?? j.salaryFrom ?? null;
-  const max = j.salaryMax ?? j.salaryTo   ?? null;
-
-  if (min == null && max == null) return null;
-
-  const fmt = (n: number) => {
-    try { return n.toLocaleString('en-US'); } catch { return String(n); }
-  };
-  const sym = '$'; // دولار دائمًا
-
-  if (min != null && max != null) {
-    return `${fmt(min)}–${fmt(max)} ${sym}`;
+  closeFilters(ev?: Event) {
+    const el = (ev?.target as HTMLElement | undefined)?.closest('details');
+    if (el) (el as HTMLDetailsElement).open = false;
   }
 
-  const one = fmt((min ?? max) as number);
-  return `${one} ${sym}`;
-}
+  getSortLabel(): string {
+    const found = this.SORT_OPTIONS.find(x => x.value === this.q.sort);
+    return found?.label ?? 'الأحدث';
+  }
 
+  statusKey(s?: string): 'open'|'paused'|'closed'|'filled'|'cancelled'|'default' {
+    switch ((s ?? '').toLowerCase()) {
+      case 'open':      return 'open';
+      case 'paused':    return 'paused';
+      case 'closed':    return 'closed';
+      case 'filled':    return 'filled';
+      case 'cancelled': return 'cancelled';
+      default:          return 'default';
+    }
+  }
+
+  salaryText(j: any): string | null {
+    if (!j) return null;
+    const min = j.salaryMin ?? j.salaryFrom ?? null;
+    const max = j.salaryMax ?? j.salaryTo   ?? null;
+    if (min == null && max == null) return null;
+
+    const fmt = (n: number) => { try { return n.toLocaleString('en-US'); } catch { return String(n); } };
+    const sym = '$';
+    if (min != null && max != null) return `${fmt(min)}–${fmt(max)} ${sym}`;
+    const one = fmt((min ?? max) as number);
+    return `${one} ${sym}`;
+  }
 }

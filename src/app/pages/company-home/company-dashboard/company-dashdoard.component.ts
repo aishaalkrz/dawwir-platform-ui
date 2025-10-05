@@ -1,7 +1,7 @@
 import { Component, computed, HostBinding, inject, signal } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { ActivatedRoute, Router, RouterLink, RouterLinkActive, RouterOutlet } from '@angular/router';
-import { CompanyDetailDto } from '../company.models';
+import { CompanyDetailDto } from '../../../models/company.models';
 import { CompanyService } from '../../../services/company.service';
 import { AuthService } from 'libs/data-access/auth/auth.service';
 import { fileUrl } from 'src/environments/environment';

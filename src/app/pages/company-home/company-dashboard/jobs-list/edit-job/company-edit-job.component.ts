@@ -17,11 +17,11 @@ import {
   UpdateJobRequestDto,
   JobSkillInputDto,
   JobDetailDto,
-  mapEdu, mapExp, mapJobType, mapStatus,
-  NamedId,
-  UpdateJobFullDto, // ⬅️ أضفناه في الموديل (انظر القسم 3)
-} from '../job-list.model';
+  UpdateJobFullDto,
+} from '../../../../../models/jobs.model';
+
 import { NotificationService } from 'libs/shared/ui/notification/notification.service';
+import { mapEdu, mapExp, mapJobType, mapStatus, NamedId } from 'src/app/models/shared.model';
 
 function getParamDeep(route: ActivatedRoute, key: string): string | null {
   let r: ActivatedRoute | null = route;

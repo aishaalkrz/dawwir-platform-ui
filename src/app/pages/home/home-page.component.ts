@@ -8,7 +8,7 @@ import { SearchJobComponent } from './search-job/search-job.component';
 import { LatestJobsComponent } from './latest-jobs/latest-jobs.component';
 import { StatisticsComponent } from './statistics-platform/statistics-platform.component';
 import { ContactUsComponent } from './contact-us/contact-us.component';
-import { JobSearchDto } from 'libs/models/search-jobs.model';
+import { JobSearchDto } from 'src/app/models/jobs.model';
 
 @Component({
   selector: 'app-home-page',

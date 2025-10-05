@@ -60,7 +60,9 @@
             class="dd__item"
             *ngFor="let s of SORT_OPTIONS"
             [attr.aria-selected]="q.sort === s.value ? 'true' : 'false'"
-            (click)="setSort(s.value!)"
+            (click)="setSort(s.value)"
+
+
           >
             {{ s.label }}
           </button>

@@ -3,10 +3,9 @@
 /* eslint-disable @typescript-eslint/no-inferrable-types */
 import { CommonModule } from '@angular/common';
 import { Component, HostListener, Input, OnChanges, OnInit, SimpleChanges } from '@angular/core';
-import { JobSearchDto } from 'libs/models/search-jobs.model';
 import { JobsService } from 'src/app/services/latest-jobs.service';
 import { RouterModule } from '@angular/router';
-import { JobSummaryDto } from '../../company-home/company-dashboard/jobs-list/job-list.model';
+import { JobSearchDto, JobSummaryDto } from 'src/app/models/jobs.model';
 
 @Component({
   selector: 'app-latest-jobs',

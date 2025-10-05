@@ -3,10 +3,11 @@ import { DOCUMENT, Inject, Injectable, inject } from '@angular/core';
 import { HttpClient, HttpParams } from '@angular/common/http';
 import { Observable, map } from 'rxjs';
 import { environment } from '../../environments/environment'
-import { CompanyTeamMemberDto , ApiResponse ,AddCompanyUserDto ,CompanyDetailDto, UpdateCompanyDto} from '../pages/company-home/company.models';
+import { CompanyTeamMemberDto ,AddCompanyUserDto ,CompanyDetailDto, UpdateCompanyDto} from '../models/company.models';
 import { Router } from '@angular/router';
 import { AuthService } from '../../../libs/data-access/auth/auth.service';
-import { PagedResult, UserProfileDto } from '../pages/user-home/user.model';
+import { UserProfileDto } from '../models/user.model';
+import { ApiResponse, PagedResult } from '../models/shared.model';
 
 @Injectable({ providedIn: 'root' })
 export class CompanyService {

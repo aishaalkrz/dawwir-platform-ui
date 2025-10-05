@@ -8,7 +8,7 @@ import { AccountSwitcherComponent } from 'libs/shared/ui/account-switcher/accoun
 
 import { AuthService } from 'libs/data-access/auth/auth.service';
 import { CompanyService } from 'src/app/services/company.service';
-import { CompanyDetailDto } from 'src/app/pages/company-home/company.models';
+import { CompanyDetailDto } from 'src/app/models/company.models';
 import { fileUrl } from 'src/environments/environment';
 
 type CompanyRef = { id: number; name: string; logoUrl?: string | null };

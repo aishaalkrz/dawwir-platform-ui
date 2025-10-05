@@ -1,48 +1,13 @@
-export interface ApiResponse<T> {
-  success?: boolean;       // حسب ApiResponse عندك، أحيانًا Success/Message/Data
-  message?: string;
-  data?: T;
-  // احتياط لو السيرفر يرجّع camelCase:
-  Success?: boolean;
-  Message?: string;
-  Data?: T;
-}
 
-
-export interface CompanyTeamMemberDto {
-  companyUserId: number;
-  userId: number;
-  fullName: string;
-  email: string;
-  roleId: number;
-  roleName: string;
-  joinedAt: string;
-   profilePhoto?: string | null;
-}
 
 export interface AddCompanyUserDto {
   email?: string;   
   userId?: number;  
   roleId: number;
 }
-export interface CompanyDetailDto {
-  companyId: number;
-  companyName: string;
-  email: string;
-  logoUrl?: string | null;
-
-  industry?: string | null;
-  addressCity?: string | null;
-  addressState?: string | null;
-  addressCountry?: string | null;
-  sizeRange: string;
-  foundedYear?: number | null;
-  description?: string | null;
-}
 
 
 
-export interface UpdateCompanyUserRoleDto { roleId: number; }
 
 export interface Role {
   roleName: string;
@@ -66,7 +31,7 @@ export interface CompanyDetailDto {
   website?: string | null;
   logoUrl?: string | null;
 
-  sizeRange: string;          // مثال: "1-10" / "11-50" ...
+  sizeRange: string;         
   foundedYear?: number | null;
   description?: string | null;
 
@@ -88,4 +53,27 @@ export interface UpdateCompanyDto {
   sizeRange?: string | null;      
   foundedYear?: number | null;
   description?: string | null;
+}
+
+
+
+
+
+
+export interface CompanyTeamMemberDto {
+  companyUserId: number;
+  userId: number;
+  fullName: string;
+  email: string;
+  roleId: number;
+  roleName: string;
+  joinedAt: string;
+  profilePhoto?: string | null;
+}
+
+
+
+
+export interface UpdateCompanyUserRoleDto {
+  roleId: number;
 }

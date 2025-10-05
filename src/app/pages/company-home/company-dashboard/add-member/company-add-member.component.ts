@@ -3,7 +3,7 @@ import { CommonModule } from '@angular/common';
 import { ReactiveFormsModule, FormBuilder, Validators } from '@angular/forms';
 import { ActivatedRoute, Router } from '@angular/router';
 import { CompanyService } from '../../../../services/company.service';
-import { AddCompanyUserDto } from '../../company.models';
+import { AddCompanyUserDto } from '../../../../models/company.models';
 import { finalize } from 'rxjs';
 import { NotificationService } from 'libs/shared/ui/notification/notification.service';
 

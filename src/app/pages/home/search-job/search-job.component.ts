@@ -2,7 +2,7 @@
 import { Component, EventEmitter, Output } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
-import { JobSearchDto } from 'libs/models/search-jobs.model';
+import { JobSearchDto } from 'src/app/models/jobs.model';
 
 @Component({
   selector: 'app-search-job',
