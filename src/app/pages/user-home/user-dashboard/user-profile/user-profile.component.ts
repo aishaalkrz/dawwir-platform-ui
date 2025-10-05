@@ -1,3 +1,5 @@
+/* eslint-disable @typescript-eslint/no-explicit-any */
+/* eslint-disable @angular-eslint/use-lifecycle-interface */
 import { CommonModule } from '@angular/common';
 import { Component, inject, signal } from '@angular/core';
 import { FormsModule } from '@angular/forms';
@@ -5,7 +7,7 @@ import { ProfileApiService, UserProfileDto, UpdateUserProfileDto } from 'src/app
 import { NotificationService } from 'libs/shared/ui/notification';
 import { fileUrl } from 'src/environments/environment';
 import { firstValueFrom, of } from 'rxjs';
-import { catchError, map } from 'rxjs/operators';
+import { catchError } from 'rxjs/operators';
 import { SkillApiService } from 'src/app/services/skill-api.service';
 
 @Component({

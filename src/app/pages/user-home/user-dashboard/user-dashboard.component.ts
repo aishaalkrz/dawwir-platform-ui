@@ -1,3 +1,5 @@
+/* eslint-disable @angular-eslint/use-lifecycle-interface */
+/* eslint-disable @typescript-eslint/no-explicit-any */
 import { Component, computed, inject, signal } from '@angular/core';
 import { Router, RouterLinkActive, RouterModule } from '@angular/router';
 import { AuthService } from 'libs/data-access/auth/auth.service';
