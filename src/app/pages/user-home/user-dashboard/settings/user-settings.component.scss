@@ -1,0 +1,100 @@
+@use '../../../../../variables.scss' as *;
+
+/* ===== الحاوية ===== */
+.settings {
+  display: grid;
+  gap: 20px;
+  min-height: 60vh;
+  color: $black-color;
+  background: mix($white-color, $secoundry-white-color, 88%);
+  padding: 12px 0;
+}
+
+.settings__head {
+  display: flex;
+  justify-content: flex-start;
+  padding-inline: 8px;
+}
+
+/* ===== البحث ===== */
+.search {
+  position: relative;
+  display: inline-block;
+}
+.search__input {
+  width: 320px;
+  max-width: 100%;
+  height: 42px;
+  padding: 0 40px 0 22px; // RTL
+  border: 1px solid $secoundry-white-color;
+  border-radius: 10px;
+  background: $white-color;
+  color: $black-color;
+  box-shadow: 0 1px 2px rgba($black-color, .06);
+  outline: none;
+  transition: box-shadow .16s ease, border-color .16s ease;
+
+  &::placeholder { color: mix($black-color, $gray-color, 35%); }
+  &:focus { box-shadow: 0 0 0 2px rgba($dark-blue-color, .22); }
+}
+.search__icon {
+  position: absolute;
+  right: 10px; // RTL
+  top: 25%;
+  transform: translateY(-50%);
+  width: 18px; height: 18px;
+  opacity: .9; pointer-events: none;
+}
+
+/* ===== الشبكة ===== */
+.settings__grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(240px, 1fr));
+  gap: 18px;
+  padding: 0 8px;
+}
+
+/* ===== البطاقة ===== */
+.tile {
+  display: inline-flex;
+  align-items: center;
+  justify-content: right;
+  gap: 20px;
+  flex-direction: row;
+  height: 96px;
+  padding: 12px;
+  border: 1px solid $secoundry-white-color;
+  border-radius: 14px;
+  background: $white-color;
+  box-shadow: 0 8px 22px rgba($black-color, .06);
+  color: $black-color;
+  text-decoration: none;
+  transition: transform .12s ease, box-shadow .18s ease, background .18s ease, border-color .18s ease;
+
+  &:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 14px 32px rgba($black-color, .08);
+    background: mix($white-color, $secoundry-white-color, 96%);
+    border-color: mix($secoundry-white-color, $gray-color, 60%);
+  }
+  &:focus-visible {
+    outline: 2px solid rgba($secondry-light-color, .30);
+    outline-offset: 2px;
+  }
+}
+.tile__title {
+  font-size: 18px; font-weight: 500; margin: 0; white-space: nowrap; color: $black-color;
+}
+.tile__icon {
+  width: 28px; height: 28px; display: grid; margin-right: 30px;
+  img { width: 30px; height: 30px; display: block; }
+}
+
+/* ===== Responsive ===== */
+@media (max-width: 1100px) {
+  .settings__grid { grid-template-columns: repeat(2, minmax(220px, 1fr)); }
+}
+@media (max-width: 640px) {
+  .settings__grid { grid-template-columns: 1fr; }
+  .search__input  { width: 100%; }
+}

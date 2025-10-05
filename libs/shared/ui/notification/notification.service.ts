@@ -19,28 +19,27 @@ export class NotificationService {
 
   constructor(private toastr: ToastrService) {}
 
-  // 🌟 رسائل سريعة (Toasts)
-  success(
-    message: string,
-    title: string = 'نجاح',
-    options?: Partial<IndividualConfig> & { positionClass?: ToastPosition }
-  ) {
-    this.toastr.success(message, title, {
-      positionClass: options?.positionClass || 'toast-top-right',
-      timeOut: options?.timeOut ?? 3000,
-      closeButton: true,
-      progressBar: true,
-      enableHtml: true,
-      ...options
-    });
-  }
+success(
+  message: string,
+  title?: string,
+  options?: Partial<IndividualConfig> & { positionClass?: ToastPosition }
+) {
+  this.toastr.success(message, title || '', {
+    positionClass: options?.positionClass || 'toast-top-right',
+    timeOut: options?.timeOut ?? 3000,
+    closeButton: true,
+    progressBar: true,
+    enableHtml: true,
+    ...options
+  });
+}
 
   error(
     message: string,
-    title: string = 'خطأ',
+      title?: string,
     options?: Partial<IndividualConfig> & { positionClass?: ToastPosition }
   ) {
-    this.toastr.error(message, title, {
+    this.toastr.error(message, title || '',  {
       positionClass: options?.positionClass || 'toast-top-right',
       timeOut: options?.timeOut ?? 4000,
       closeButton: true,
@@ -53,10 +52,10 @@ export class NotificationService {
 
   warning(
     message: string,
-    title: string = 'تحذير',
+      title?: string,
     options?: Partial<IndividualConfig> & { positionClass?: ToastPosition }
   ) {
-    this.toastr.warning(message, title, {
+    this.toastr.warning(message, title || '', {
       positionClass: options?.positionClass || 'toast-top-right',
       timeOut: options?.timeOut ?? 3500,
       closeButton: true,
@@ -68,10 +67,10 @@ export class NotificationService {
 
   info(
     message: string,
-    title: string = 'معلومة',
+      title?: string,
     options?: Partial<IndividualConfig> & { positionClass?: ToastPosition }
   ) {
-    this.toastr.info(message, title, {
+    this.toastr.info(message, title || '', {
       positionClass: options?.positionClass || 'toast-top-right',
       timeOut: options?.timeOut ?? 3000,
       closeButton: true,

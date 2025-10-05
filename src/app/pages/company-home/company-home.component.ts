@@ -123,16 +123,28 @@ export class CompanyHomeComponent implements OnInit {
     const cid = this.companyId() || this.resolveCompanyId();
     this.router.navigate(cid ? ['/company', cid, 'dashboard'] : ['/company/home']);
   }
+goToJobs() {
+  // حاول أخذ الـ id من السيجنال الحالية أو من الـ Auth كـ fallback
+  const cid =
+    this.companyId?.() ||
+    (this as any).resolveCompanyId?.() ||
+    (this.auth.getPrimaryCompanyId?.() ?? 0);
 
-  goToJobs() {
-    const cid = this.companyId() || this.resolveCompanyId();
-    this.router.navigate(cid ? ['/company', cid, 'jobs'] : ['/company/home']);
+  if (!cid) {
+    // اعرض تنبيه مناسب إذا لم توجد شركة فعّالة
+    // مثال: this.toast.warn('لا توجد شركة فعّالة');
+    return;
   }
 
-  goToApplications() {
-    const cid = this.companyId() || this.resolveCompanyId();
-    this.router.navigate(cid ? ['/company', cid, 'applications'] : ['/company/home']);
-  }
+  this.router.navigate(['/company', cid, 'jobs']);
+}
+
+
+ goToApplications() {
+  const cid = this.companyId() || this.resolveCompanyId();
+  if (cid) this.router.navigate(['/company', cid, 'dashboard', 'orders']);
+}
+
 
   // ========= سكرول داخلي =========
   scrollTo(id: string) {

@@ -16,14 +16,15 @@ export const appConfig: ApplicationConfig = {
     provideHttpClient(withInterceptors([authInterceptor])),
     provideAnimations(),
     provideToastr({
-      positionClass: 'toast-top-right', // مكان الظهور
+      positionClass: 'toast-top-center', 
+      
       closeButton: true,
       progressBar: true,
       timeOut: 5000,
       extendedTimeOut: 2000,
       tapToDismiss: true,
       preventDuplicates: true,
-      easeTime: 300, // وقت الانيميشن
+      easeTime: 300, 
       enableHtml: true,
     }),
   ],

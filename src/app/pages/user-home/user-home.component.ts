@@ -1,175 +1,192 @@
+/* eslint-disable @angular-eslint/prefer-inject */
+/* eslint-disable @typescript-eslint/no-inferrable-types */
 
 import { CommonModule } from '@angular/common';
-import { Component,AfterViewInit ,Input, OnChanges, OnInit, SimpleChanges ,HostListener } from '@angular/core';
-import { RouterModule } from '@angular/router';
-import { JobSummaryDto } from 'libs/models/latest-jobs.model';
+import { Component, AfterViewInit, Input, OnChanges, OnInit, SimpleChanges, HostListener, signal, computed, Inject } from '@angular/core';
+import { Router, RouterModule } from '@angular/router';
+import { DOCUMENT } from '@angular/common';
+import { AuthService } from 'libs/data-access/auth/auth.service';
 import { JobSearchDto } from 'libs/models/search-jobs.model';
+import { AccountSwitcherComponent } from 'libs/shared/ui/account-switcher/account-switcher.component';
+import { HeaderComponent } from 'libs/shared/ui/header/header.component';
+import { CompanyService } from 'src/app/services/company.service';
 import { JobsService } from 'src/app/services/latest-jobs.service';
+import { CompanyDetailDto } from '../company-home/company.models';
+import { fileUrl } from 'src/environments/environment';
+import { JobSummaryDto } from '../company-home/company-dashboard/jobs-list/job-list.model';
 
-
-interface Job {
-  jobId: number;
-  title: string;
-  company: string;
-  location: string;
-  type: string;
-  salary: string;
-  jobStatus: string;
-  logo:string;
-  isRemote: boolean;
-  experienceLevel: string;
-  postedAt: Date;
-}
+type CompanyRef = { id: number; name: string; logoUrl?: string | null };
 
 @Component({
   selector: 'app-user-home',
-  imports:[CommonModule,RouterModule],
+  standalone: true,
+  imports: [CommonModule, RouterModule, HeaderComponent, AccountSwitcherComponent],
   templateUrl: './user-home.component.html',
   styleUrls: ['./user-home.component.scss']
 })
-export class UserHomeComponent implements  OnInit, OnChanges ,AfterViewInit{
+export class UserHomeComponent implements OnInit, AfterViewInit {
 
-  ngAfterViewInit() {
-  const menuToggle = document.querySelector<HTMLElement>('.mobile-menu-toggle');
-  const navLinks = document.querySelector<HTMLElement>('.nav-links');
+  constructor(
+    private router: Router,
+    private auth: AuthService,
+    private companySvc: CompanyService,
+    @Inject(DOCUMENT) private document: Document
+  ) {}
 
-  menuToggle?.addEventListener('click', () => {
-    navLinks?.classList.toggle('active');
+  @Input() criteria?: JobSearchDto;
+
+    private headerOffset = 80;
+
+  // ===== حساب/شركة للهيدر =====
+  accountMode = signal<'personal' | 'company'>('personal');
+  company   = signal<CompanyDetailDto | null>(null);
+  companyId = signal<number>(0);
+  userId = signal<number>(0);
+  companies = signal<CompanyRef[]>([]);
+  userAvatar = signal<string>('/icons/user.svg');
+  userName   = signal<string | null>(null);
+
+  companyLogo = computed(() => {
+    const raw = (this.company()?.logoUrl || '').trim();
+    return raw ? fileUrl(raw) : '/icons/building.svg';
   });
-}
 
-
-
-  @Input() criteria?: JobSearchDto;   
-
-  jobs: JobSummaryDto[] = [];
+  // ===== وظائف القسم =====
   visibleJobsCount: number = 3;
   isSmallScreen: boolean = false;
-
   loading = false;
   error?: string;
 
-  constructor(private jobsService: JobsService) {}
+  ngAfterViewInit() {
+    const menuToggle = this.document.querySelector<HTMLElement>('.mobile-menu-toggle');
+    const navLinks   = this.document.querySelector<HTMLElement>('.nav-links');
+    menuToggle?.addEventListener('click', () => navLinks?.classList.toggle('active'));
+  }
 
   ngOnInit(): void {
-    this.fetchLatest();
-    this.checkScreenSize();
+    this.bootstrapHeaderData();
+  this.userId.set(this.resolveUserId());
+  
   }
- ngOnChanges(changes: SimpleChanges): void {
-  if (changes['criteria']) {
-    if (this.isEmptyCriteria(this.criteria)) {
-      this.fetchLatest();         
+
+
+
+  // ========= Header helpers =========
+  private bootstrapHeaderData() {
+    // شركات من الأدوار
+    const roles = this.auth.getRoles() || [];
+    const uniq = new Map<number, CompanyRef>();
+    for (const r of roles) {
+      if ((r.roleScope || '').toLowerCase() === 'company' && r.companyId) {
+        uniq.set(Number(r.companyId), {
+          id: Number(r.companyId),
+          name: (r as any).companyName || r.roleName || `شركة #${r.companyId}`,
+          logoUrl: (r as any).companyLogoUrl || (r as any).logoUrl || null,
+        });
+      }
+    }
+    this.companies.set([...uniq.values()]);
+
+    // اختر شركة فعّالة (لما ينتقل لوضع company)
+    const cid = this.resolveCompanyId();
+    if (cid) {
+      this.companyId.set(cid);
+      this.loadCompanyHeader(cid);
+    }
+
+    // بيانات المستخدم
+    this.userName.set((this.auth as any)?.getUserName?.() ?? null);
+    const avatar = (this.auth as any)?.getAvatarUrl?.();
+    if (avatar) this.userAvatar.set(avatar);
+  }
+
+  private resolveCompanyId(): number {
+    const roles = this.auth.getRoles() || [];
+    const role  = roles.find(r => r.roleScope?.toLowerCase() === 'company' && !!r.companyId);
+    const cid   = role?.companyId ?? (this.auth.getPrimaryCompanyId?.() as any) ?? 0;
+    return Number(cid) || 0;
+  }
+
+private resolveUserId(): number {
+  return this.auth.getUserId() ?? 0;  
+}
+
+  private loadCompanyHeader(id: number) {
+    this.companySvc.getCompanyDetails(id).subscribe({
+      next: dto => this.company.set(dto || null),
+      error: () => this.company.set(null),
+    });
+  }
+
+  // ========= AccountSwitcher events =========
+  onModeChange(m: 'personal' | 'company') {
+    this.accountMode.set(m);
+    if (m === 'personal') {
+      this.router.navigate(['/user/home']);
     } else {
-      this.fetchSearch(this.criteria!);
+      const cid = this.companyId() || this.resolveCompanyId();
+      if (cid) this.router.navigate(['/company', cid, 'dashboard']);
     }
+  }
+
+  onSwitchCompany(id: number) {
+    if (!id) return;
+    this.auth.setPrimaryCompanyId(id);
+    this.companyId.set(id);
+    this.loadCompanyHeader(id);
+    this.accountMode.set('company');
+    this.router.navigate(['/company', id, 'dashboard']);
+  }
+onSettings() {
+  if (this.accountMode() === 'company') {
+    const cid = this.companyId() || this.resolveCompanyId();
+    if (cid) this.router.navigate(['/company', cid, 'dashboard', 'settings']);
+  } else {
+    this.router.navigate(['/user/dashboard/settings']); 
   }
 }
 
-private isEmptyCriteria(c?: JobSearchDto): boolean {
-  if (!c) return true;
-  return !c.keyword && !c.city && !c.jobType && c.minSalary == null && c.isRemote == null;
-}
 
-  private fetchLatest(): void {
-    this.loading = true; this.error = undefined;
-    this.jobsService.getLatest(20).subscribe({
-      next: (data) => {
-        this.jobs = (data ?? []).map(j => {
-          const fixed = this.ensureMin(j.salaryMin, j.salaryMax);
-          return {
-            ...j,
-            jobStatus: this.translateStatus(j.jobStatus),
-            jobType: this.translateJobType(j.jobType),
-            experienceLevel: this.translateExperience(j.experienceLevel),
-            salaryMin: fixed.min,
-            salaryMax: fixed.max,
-          };
-        });
-        this.checkScreenSize();
-        this.loading = false;
-      },
-      error: (err) => {
-        console.error(err);
-        this.error = 'حدث خطأ أثناء جلب أحدث الوظائف.';
-        this.loading = false;
-      }
-    });
+  onLogout() {
+    this.auth.logout();
+    this.router.navigate(['/login']);
   }
 
-  private fetchSearch(c: JobSearchDto): void {
-    this.loading = true; this.error = undefined;
-    this.jobsService.searchJobs(c).subscribe({
-      next: (data) => {
-        this.jobs = (data ?? []).map(j => {
-          const fixed = this.ensureMin(j.salaryMin, j.salaryMax);
-          return {
-            ...j,
-            jobStatus: this.translateStatus(j.jobStatus),
-            jobType: this.translateJobType(j.jobType),
-            experienceLevel: this.translateExperience(j.experienceLevel),
-            salaryMin: fixed.min,
-            salaryMax: fixed.max,
-          };
-        });
-        // في وضع البحث: اعرض كل النتائج على الشاشات الكبيرة، وأول 3 على الصغيرة
-        this.visibleJobsCount = this.isSmallScreen ? Math.min(3, this.jobs.length) : this.jobs.length;
-        this.loading = false;
-      },
-      error: (err) => {
-        console.error(err);
-        this.error = 'حدث خطأ أثناء البحث عن الوظائف.';
-        this.loading = false;
-      }
-    });
-  }
-
-  private translateStatus(status: string): string {
-    switch ((status || '').toLowerCase()) {
-      case 'open': return 'متاح';
-      case 'closed': return 'غير متاحة';
-      case 'paused': return 'موقوفة مؤقتاً';
-      case 'filled': return 'تم التوظيف';
-      case 'cancelled': return 'أُلغيت';
-      case 'draft': return 'مسودة';
-      default: return status || 'متاح';
+  onLogoClick() {
+    if (this.accountMode() === 'personal') {
+      this.router.navigate(['/user/home']); 
+    } else {
+      const cid = this.companyId() || this.resolveCompanyId();
+      this.router.navigate(cid ? ['/company', cid, 'dashboard'] : ['/company/home']);
     }
   }
-  private translateJobType(t: string): string {
-    switch ((t || '').toLowerCase()) {
-      case 'full-time': return 'دوام كامل';
-      case 'part-time': return 'دوام جزئي';
-      case 'internship': return 'تدريب';
-      case 'freelance': return 'عمل حر';
-      default: return t || '';
-    }
-  }
-  private translateExperience(x: string): string {
-    switch ((x || '').toLowerCase()) {
-      case 'entry': return 'Junior';
-      case 'mid': return 'Mid';
-      case 'senior': return 'Senior';
-      case 'any': return 'Any';
-      default: return x || 'Any';
-    }
-  }
-  private ensureMin(min?: number, max?: number): { min?: number; max?: number } {
-    if (min == null || max == null) return { min, max };
-    return min <= max ? { min, max } : { min: max, max: min };
-  }
 
-  @HostListener('window:resize') onResize(): void { this.checkScreenSize(); }
-  checkScreenSize() {
-    this.isSmallScreen = window.innerWidth <= 768;
-    this.visibleJobsCount = this.isSmallScreen ? Math.min(3, this.jobs.length) : this.jobs.length;
+  // ========= Jobs fetching =========
+  private isEmptyCriteria(c?: JobSearchDto): boolean {
+    if (!c) return true;
+    return !c.keyword && !c.city && !c.jobType && c.minSalary == null && c.isRemote == null;
   }
-  get visibleJobs(): JobSummaryDto[] { return this.jobs.slice(0, this.visibleJobsCount); }
-  showMore(): void { this.visibleJobsCount = this.jobs.length; }
-  trackByJobId = (_: number, item: JobSummaryDto) => item.jobId;
 
  
+  trackByJobId = (_: number, item: JobSummaryDto) => item.jobId;
+
+
+    // ========= سكرول داخلي =========
+  scrollTo(id: string) {
+    const el = this.document.getElementById(id);
+    if (!el) return;
+    const y = el.getBoundingClientRect().top + window.pageYOffset - this.headerOffset;
+    window.scrollTo({ top: y, behavior: 'smooth' });
+  }
+
+ goToUserDashboard() {
+  const uid = this.userId();
+  if (uid) this.router.navigate(['/user', uid, 'dashboard']);
 }
 
 
+goToJobs() {
+  this.router.navigate(['/user', 'home', 'jobs']);
+}
 
-
-
+}

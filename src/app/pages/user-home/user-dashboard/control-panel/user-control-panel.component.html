@@ -1,0 +1,228 @@
+<!-- قسم الإحصائيات -->
+<section class="sumSection" dir="rtl" aria-label="احصائيات سريعة">
+  <div class="sumSection__top"></div>
+
+  <div class="sumGrid">
+    <article class="sumCard">
+      <div class="sumCard__icon sumCard__icon--sky"><img src="/icons/invoice.svg" alt=""></div>
+      <div class="sumCard__body">
+        <div class="sumCard__title">إجمالي الطلبات</div>
+        <div class="sumCard__value">+{{ totalSubmitted() }}</div>
+        <div class="sumCard__meta">طلبات</div>
+      </div>
+    </article>
+
+    <article class="sumCard">
+      <div class="sumCard__icon sumCard__icon--gold"><img src="/icons/invoice.svg" alt=""></div>
+      <div class="sumCard__body">
+        <div class="sumCard__title">قيد المراجعة</div>
+        <div class="sumCard__value">+{{ totalUnderReview() }}</div>
+        <div class="sumCard__meta">طلبات</div>
+      </div>
+    </article>
+
+    <article class="sumCard">
+      <div class="sumCard__icon sumCard__icon--mint"><img src="/icons/invoice.svg" alt=""></div>
+      <div class="sumCard__body">
+        <div class="sumCard__title">تم التوظيف</div>
+        <div class="sumCard__value">+{{ totalHired() }}</div>
+        <div class="sumCard__meta">طلبات</div>
+      </div>
+    </article>
+
+    <article class="sumCard">
+      <div class="sumCard__icon sumCard__icon--pink"><img src="/icons/invoice.svg" alt=""></div>
+      <div class="sumCard__body">
+        <div class="sumCard__title">المرفوضة</div>
+        <div class="sumCard__value">+{{ totalRejected() }}</div>
+        <div class="sumCard__meta">طلبات</div>
+      </div>
+    </article>
+  </div>
+</section>
+
+<!-- جدول الطلبات -->
+<!-- جدول الطلبات -->
+<section class="empTableSection" dir="rtl" aria-label="طلبات التقديم">
+  <!-- رأس القسم: عنوان + وصف + عدّاد -->
+  <header class="empHeader">
+    <div class="empHeader__titles">
+      <h2 class="empHeader__title">طلباتي</h2>
+      <p class="empHeader__sub">قائمة طلبات التقديم التي قمت بإرسالها</p>
+    </div>
+
+  </header>
+
+  <div class="empCard">
+    <div *ngIf="loading()" class="empTable__loading">جارٍ التحميل…</div>
+    <div *ngIf="!loading() && errorMsg()" class="empTable__error">{{ errorMsg() }}</div>
+
+    <div class="empTable__scroll" *ngIf="!loading()">
+      <table class="empTable" role="table">
+
+
+        <thead>
+          <tr>
+            <th scope="col">الوظيفة</th>
+            <th scope="col">تاريخ التقديم</th>
+            <th scope="col">الحالة</th>
+            <th scope="col" class="empTable__colActions">الإجراءات</th>
+          </tr>
+        </thead>
+
+        <tbody>
+          <tr *ngFor="let o of items(); trackBy: trackById">
+            <td data-label="الوظيفة">{{ o.jobTitle }}</td>
+            <td data-label="التاريخ">{{ o.submittedAt | date:'yyyy/MM/dd - h:mm a' }}</td>
+            <td data-label="الحالة">
+              <span class="empChip empChip--neutral">{{ arStatus(o.orderStatus) }}</span>
+            </td>
+            <td class="empActions" data-label="الإجراءات" (click)="$event.stopPropagation()">
+              <button class="empBtn empBtn--info" (click)="openDetail(o)">تفاصيل</button>
+              <button class="empBtn empBtn--danger" (click)="cancel(o)">إلغاء الطلب</button>
+            </td>
+          </tr>
+
+          <tr *ngIf="items().length === 0">
+            <td colspan="4" class="empTable__empty">لا توجد طلبات حاليًا.</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <!-- Pager -->
+    <nav class="empPager" role="navigation" aria-label="ترقيم الصفحات" *ngIf="pages().length > 1">
+      <button class="empPager__page empPager__page--nav" aria-label="السابق" (click)="prevPage()">
+        <img src="/icons/arrow-right.svg" alt="" />
+      </button>
+
+      <button
+        class="empPager__page"
+        *ngFor="let p of pages()"
+        [class.empPager__page--current]="p === pageIndex()"
+        (click)="goToPage(p)"
+      >
+        {{ p }}
+      </button>
+
+      <button class="empPager__page empPager__page--nav" aria-label="التالي" (click)="nextPage()">
+        <img style="width: 5px" src="/icons/arrow-left.svg" alt="" />
+      </button>
+    </nav>
+  </div>
+</section>
+
+<!-- Drawer لتفاصيل الوظيفة -->
+<aside class="drawer" [class.drawer--open]="drawerOpen()">
+  <div class="drawer__header">
+    <h3>تفاصيل الوظيفة</h3>
+    <button class="btn btn-ghost" (click)="closeDetail()">إغلاق</button>
+  </div>
+
+  <div class="drawer__body" *ngIf="!loadingDetail(); else loadingDetailTpl">
+    <ng-container *ngIf="jobDetail() as j; else noDetail">
+
+      <div class="profile-grid">
+        <div>
+          <div class="label">العنوان</div>
+          <div class="value">{{ j.title }}</div>
+        </div>
+
+        <div *ngIf="j.companyName">
+          <div class="label">الشركة</div>
+          <div class="value">{{ j.companyName }}</div>
+        </div>
+
+        <div>
+          <div class="label">الموقع</div>
+          <div class="value">
+            <ng-container *ngIf="j.locationCity">{{ j.locationCity }}</ng-container>
+            <ng-container *ngIf="j.locationState">، {{ j.locationState }}</ng-container>
+            <ng-container *ngIf="j.locationCountry">، {{ j.locationCountry }}</ng-container>
+          </div>
+        </div>
+
+        <div>
+          <div class="label">نمط العمل</div>
+          <div class="value">{{ j.isRemote ? 'عن بُعد' : 'من المكتب' }}</div>
+        </div>
+
+        <div *ngIf="j.jobType">
+          <div class="label">نوع الوظيفة</div>
+          <div class="value">{{ typeLbl[j.jobType] || j.jobType }}</div>
+        </div>
+
+        <div *ngIf="j.experienceLevel">
+          <div class="label">مستوى الخبرة</div>
+          <div class="value">{{ levelLbl[j.experienceLevel] || j.experienceLevel }}</div>
+        </div>
+
+        <div *ngIf="j.educationLevel">
+          <div class="label">المؤهل</div>
+          <div class="value">{{ eduLbl[j.educationLevel] || j.educationLevel }}</div>
+        </div>
+
+        <div *ngIf="j.jobStatus">
+          <div class="label">حالة الوظيفة</div>
+          <div class="value">{{ statusLbl[j.jobStatus] || j.jobStatus }}</div>
+        </div>
+
+        <div *ngIf="j.languagesRequired">
+          <div class="label">اللغات المطلوبة</div>
+          <div class="value">{{ j.languagesRequired }}</div>
+        </div>
+
+        <div *ngIf="j.postedAt">
+          <div class="label">تاريخ النشر</div>
+          <div class="value">{{ j.postedAt | date:'yyyy/MM/dd - h:mm a' }}</div>
+        </div>
+
+        <div *ngIf="j.JobDeadline">
+          <div class="label">آخر موعد للتقديم</div>
+          <div class="value">{{ j.JobDeadline | date:'yyyy/MM/dd' }}</div>
+        </div>
+
+        <div *ngIf="j.salaryMin || j.salaryMax">
+          <div class="label">الراتب</div>
+          <div class="value">
+            <ng-container *ngIf="j.salaryMin">{{ j.salaryMin | number:'1.0-0' }}</ng-container>
+            <ng-container *ngIf="j.salaryMin && j.salaryMax">–</ng-container>
+            <ng-container *ngIf="j.salaryMax">{{ j.salaryMax | number:'1.0-0' }}</ng-container>
+          </div>
+        </div>
+
+        <div *ngIf="j.categories?.length">
+          <div class="label">التصنيفات</div>
+          <div class="value">{{ j.categories.join('، ') }}</div>
+        </div>
+
+        <div *ngIf="j.skills?.length">
+          <div class="label">المهارات</div>
+          <div class="value">{{ j.skills.join('، ') }}</div>
+        </div>
+
+        <div *ngIf="j.benefits">
+          <div class="label">المزايا</div>
+          <div class="value">{{ j.benefits }}</div>
+        </div>
+
+        <div *ngIf="j.description">
+          <div class="label">الوصف</div>
+          <div class="value" [innerHTML]="j.description"></div>
+        </div>
+      </div>
+
+      <div class="drawer__footer" style="margin-top:12px">
+        <a class="empBtn empBtn--info" [routerLink]="['/user','jobs', j.jobId]">فتح صفحة الوظيفة</a>
+      </div>
+
+    </ng-container>
+  </div>
+
+  <ng-template #loadingDetailTpl>
+    <div class="state state--loading" style="padding:16px">جارٍ التحميل…</div>
+  </ng-template>
+  <ng-template #noDetail>
+    <div style="padding:16px">لا توجد بيانات.</div>
+  </ng-template>
+</aside>

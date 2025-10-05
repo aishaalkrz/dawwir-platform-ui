@@ -1,0 +1,385 @@
+@use '../../../../variables.scss' as *;
+
+/* ===== Header ===== */
+.dashHeader {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background: $white-color;
+    border: none;
+    border-radius: 12px 12px 0 0;
+    padding-inline: 16px;
+    height: 56px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, .06);
+    font-family: 'Tajawal', system-ui, -apple-system, Segoe UI, Arial, sans-serif;
+
+    &__right,
+    &__left {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+    }
+
+    &__accountBtn {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        background: none;
+        border: 0;
+        cursor: pointer;
+        font-weight: 700;
+        font-size: 15px;
+        color: $black-color;
+
+        .dashHeader__arrow {
+            width: 16px;
+            height: 16px;
+            opacity: .8;
+            transition: transform .2s;
+        }
+
+        &:focus-visible {
+            outline: 2px solid $secondry-color;
+            outline-offset: 2px;
+            border-radius: 8px;
+        }
+    }
+
+    &__langBtn,
+    &__iconBtn {
+        display: grid;
+        place-items: center;
+        inline-size: 40px;
+        block-size: 40px;
+        border-radius: 50%;
+        border: 0;
+        cursor: pointer;
+        background: mix($white-color, $secondry-light-color, 95%);
+        transition: background .2s, box-shadow .2s;
+
+        img {
+            inline-size: 18px;
+            block-size: 18px;
+        }
+
+        &:hover {
+            background: mix($white-color, $secondry-light-color, 90%);
+            box-shadow: 0 2px 8px rgba(0, 0, 0, .06);
+        }
+
+        &:focus-visible {
+            outline: 2px solid $secondry-color;
+            outline-offset: 2px;
+        }
+    }
+}
+
+/* ===== Shell & Main ===== */
+.dashShell {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    align-items: start;
+    gap: 20px;
+    padding: 20px;
+}
+
+.dashMain {
+    grid-column: 2 / -1;
+    display: grid;
+    gap: 16px;
+    align-content: start;
+}
+
+/* ===== Sidebar ===== */
+.dashSide {
+    position: sticky;
+    top: 20px;
+    align-self: start;
+    min-height: 650px;
+    --avatar-offset: 80px;
+
+    &__pinBtn {
+        position: absolute;
+        inset-inline-start: calc(255px + 12px);
+        /* بدل right */
+        inset-block-start: 26px;
+        inline-size: 32px;
+        block-size: 32px;
+        border-radius: 999px;
+        border: 0;
+        cursor: pointer;
+        background: $white-color;
+        color: $secondry-color;
+        box-shadow: 0 6px 16px rgba(0, 0, 0, .08);
+        display: grid;
+        place-items: center;
+        font-weight: 800;
+        transition: transform .2s, box-shadow .2s;
+        z-index: 5;
+
+        img {
+            inline-size: 18px;
+            block-size: 18px;
+            transition: transform .2s;
+            display: block;
+        }
+
+        &:hover {
+            transform: translateX(1px);
+            box-shadow: 0 8px 18px rgba(0, 0, 0, .12);
+        }
+    }
+
+    &[data-state="compact"] &__pinBtn {
+        inset-inline-start: calc(62px + 12px);
+    }
+
+    &[data-state="compact"] &__pinBtn img {
+        transform: rotate(180deg);
+    }
+
+    &[data-state="expanded"] &__card {
+        display: block;
+    }
+
+    &[data-state="expanded"] &__rail {
+        display: none;
+    }
+
+    &[data-state="compact"] &__card {
+        display: none;
+    }
+
+    &[data-state="compact"] &__rail {
+        display: flex;
+    }
+
+    &__card {
+        inline-size: 260px;
+        min-height: 760px;
+        padding: 16px 12px;
+        padding-block-start: var(--avatar-offset) !important;
+        border-radius: 18px;
+        color: $white-color;
+        margin: 0;
+        box-shadow: 0 10px 26px rgba(0, 0, 0, .08);
+        background-color: $secondry-color;
+        background-origin: border-box;
+        background-clip: padding-box, border-box;
+
+        & .dashSide__divider {
+            margin: 16px;
+            margin-block-end: 20px;
+            max-width: 100%;
+        }
+    }
+
+    &__profile {
+        display: flex;
+        flex-direction: row-reverse;
+        align-items: center;
+        justify-content: flex-end;
+        gap: 16px;
+        margin: 0 4px 20px 0 !important;
+    }
+
+    &__avatarLink {
+        display: inline-block;
+        position: relative;
+        z-index: 2;
+    }
+
+    &__avatar {
+        margin: 0 !important;
+        inline-size: 45px;
+        block-size: 45px;
+        border-radius: 50%;
+        object-fit: cover;
+        box-shadow: 0 0 0 2px rgba(255, 255, 255, .25);
+        cursor: pointer;
+
+        &:hover {
+            background: rgba(255, 255, 255, .12);
+            transform: translateY(-1px);
+        }
+
+        &:focus-visible {
+            outline: 2px solid rgba(255, 255, 255, .6);
+            outline-offset: 2px;
+        }
+    }
+
+    &__profileInfo {
+        display: grid;
+        gap: 6px;
+        text-align: end;
+    }
+
+    &__name {
+        font-weight: 700;
+        line-height: 1.1;
+        font-size: 16px;
+        text-align: right;
+    }
+
+    &__email {
+        font-size: 13px;
+        direction: ltr;
+        font-weight: 300;
+    }
+
+    &__menu {
+        display: grid;
+        margin-block-start: 6px;
+    }
+
+    &__menuItem {
+        cursor: pointer;
+        display: inline-flex;
+        align-items: center;
+        gap: 22px;
+        padding: 10px 12px;
+        min-height: 24px;
+        margin-block-end: 20px;
+        border-radius: 12px;
+        color: $white-color;
+        text-decoration: none;
+        font-weight: 400;
+        font-size: 14px;
+        transition: background .18s, transform .1s, opacity .18s;
+
+        .dashSide__ico {
+            inline-size: 20px;
+            block-size: 20px;
+            display: block;
+            object-fit: contain;
+        }
+
+        &:hover {
+            background: rgba(255, 255, 255, .12);
+            transform: translateY(-1px);
+        }
+
+        &:focus-visible {
+            outline: 2px solid rgba(255, 255, 255, .6);
+            outline-offset: 2px;
+        }
+    }
+
+    &__menuItem--active,
+    &__menuItem[aria-current="page"] {
+        background: rgba(255, 255, 255, .18);
+        box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .22);
+    }
+
+    /* Rail */
+    &__rail {
+        flex-direction: column;
+        align-items: center;
+        gap: 14px;
+        inline-size: 72px;
+        min-height: 770px;
+        padding: 16px 8px;
+        padding-block-start: var(--avatar-offset) !important;
+        background: linear-gradient(180deg, $secondry-color 0%, $deep-blue-color 100%);
+        border-radius: 18px;
+        box-shadow: 0 10px 26px rgba(0, 0, 0, .08);
+    }
+
+    &__railMenu {
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+        margin-block-start: 8px;
+    }
+
+    &__railItem {
+        cursor: pointer;
+        inline-size: 44px;
+        block-size: 44px;
+        border-radius: 50px;
+        display: grid;
+        place-items: center;
+        background: transparent;
+        border: 1px solid rgba(255, 255, 255, .18);
+        transition: background .18s, transform .1s, opacity .18s;
+
+        img {
+            inline-size: 20px;
+            block-size: 20px;
+            display: block;
+            object-fit: contain;
+            filter: brightness(0) invert(1);
+        }
+
+        &:hover {
+            background: rgba(255, 255, 255, .12);
+            transform: translateY(-1px);
+            opacity: 1;
+        }
+
+        &:focus-visible {
+            outline: 2px solid rgba(255, 255, 255, .6);
+            outline-offset: 2px;
+        }
+    }
+
+    &__railItem--active {
+        background: rgba(255, 255, 255, .18);
+        box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .22);
+    }
+}
+
+/* ===== Responsive ===== */
+@media (max-width: 992px) {
+    .dashShell {
+        gap: 16px;
+        padding: 16px;
+    }
+
+    .dashSide .dashSide__card {
+        inline-size: 248px;
+    }
+
+    .dashSide .dashSide__pinBtn {
+        inset-inline-start: calc(248px + 12px);
+    }
+
+    .dashSide[data-state="compact"] .dashSide__pinBtn {
+        inset-inline-start: calc(72px + 12px);
+    }
+}
+
+@media (max-width: 640px) {
+    .dashShell {
+        grid-template-columns: 1fr;
+    }
+
+    .dashMain {
+        grid-column: 1 / -1;
+    }
+
+    .dashSide {
+        position: relative;
+        top: 0;
+        min-height: auto;
+    }
+
+    .dashSide .dashSide__pinBtn {
+        inset-inline-start: 8px;
+        inset-block-start: 8px;
+    }
+
+    .dashSide .dashSide__card,
+    .dashSide .dashSide__rail {
+        inline-size: 100%;
+        min-height: auto;
+        border-radius: 12px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    * {
+        transition: none !important;
+    }
+}

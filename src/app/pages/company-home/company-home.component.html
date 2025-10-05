@@ -27,27 +27,20 @@
 
 <!-- Auth Buttons Template -->
 <ng-template #authTpl>
-  <ng-container *ngIf="companies().length > 0; else onlyPersonal">
-    <app-account-switcher
-      [mode]="accountMode()"
-      [avatarUrl]="userAvatar()"
-      [userName]="userName()"
-      [companies]="companies()"
-      [activeId]="companyId()"
-      [activeCompanyLogo]="companyLogo()"
-      (modeChange)="onModeChange($event)"
-      (selectCompany)="onSwitchCompany($event)"
-      (settings)="onSettings()"
-      (logout)="onLogout()">
-    </app-account-switcher>
-  </ng-container>
-
-  <ng-template #onlyPersonal>
-    <button class="ctx-btn ctx-only-avatar" type="button" (click)="onSettings()" aria-label="إعدادات الحساب">
-      <img class="ctx-avatar" [src]="userAvatar()" alt="صورة حسابي" />
-    </button>
-  </ng-template>
+  <app-account-switcher
+    [mode]="accountMode()"
+    [avatarUrl]="userAvatar()"
+    [userName]="userName()"
+    [companies]="companies()"             
+    [activeId]="companyId() || 0"
+    [activeCompanyLogo]="companyLogo()"
+    (modeChange)="onModeChange($event)"
+    (selectCompany)="onSwitchCompany($event)"
+    (settings)="onSettings()"
+    (logout)="onLogout()">
+  </app-account-switcher>
 </ng-template>
+
 
 
 
@@ -199,7 +192,7 @@
 </section>
 <!-- _____________________________________________________________________-->
 <!-- ==================== CONTACT US / FOOTER ==================== -->
-<section class="contact-us" aria-labelledby="cu-title">
+<section class="contact-us" aria-labelledby="cu-title" id="contact-us-sec">
   <div class="contact-us__grid">
     <!-- عن دُوّر -->
     <div class="contact-us__col contact-us__about">

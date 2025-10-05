@@ -8,11 +8,10 @@ import { AuthService } from 'libs/data-access/auth/auth.service';
 import {
   CompanyDetailDto,
   CompanyTeamMemberDto,
-  PagedResult,
-  UserProfileDto
 } from '../../company.models';
 import { NotificationService } from 'libs/shared/ui/notification/notification.service';
 import { fileUrl } from 'src/environments/environment';
+import { PagedResult, UserProfileDto } from 'src/app/pages/user-home/user.model';
 
 type RoleOption = { id: number; name: string; scope: string };
 
@@ -202,7 +201,7 @@ export class CompanyControlPanelComponent {
         const normalized = {
           ...u,
           skills: (u?.skills ?? []).map((x: any) => ({ name: x?.name ?? x?.skillName ?? '' })),
-        } as UserProfileDto;
+        } as unknown as UserProfileDto;
         this.profile.set(normalized);
         this.loadingProfile.set(false);
       },

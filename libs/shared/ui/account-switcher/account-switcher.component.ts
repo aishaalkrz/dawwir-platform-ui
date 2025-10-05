@@ -13,7 +13,6 @@ export type CompanyRef = { id: number; name: string; logoUrl?: string | null };
   styleUrls: ['./account-switcher.component.scss'],
 })
 export class AccountSwitcherComponent {
-  // السياق الحالي
   @Input() mode: 'personal' | 'company' = 'company';
 
   // بيانات المستخدم
@@ -23,7 +22,6 @@ export class AccountSwitcherComponent {
   // بيانات الشركات
   @Input() companies: CompanyRef[] = [];
   @Input() activeId?: number;
-  // نمرّر الشعار الجاهز (بعد fileUrl) من الأب
   @Input() activeCompanyLogo?: string | null = null;
 
   // أحداث
@@ -32,14 +30,31 @@ export class AccountSwitcherComponent {
   @Output() settings = new EventEmitter<void>();
   @Output() logout = new EventEmitter<void>();
 
+  get hasCompanies(): boolean {
+    return (this.companies?.length || 0) > 0;
+  }
+  get multipleCompanies(): boolean {
+    return (this.companies?.length || 0) > 1;
+  }
+
   get activeCompanyName(): string | null {
     return this.companies.find(x => x.id === this.activeId)?.name ?? null;
   }
 
   get resolvedCompanyLogo(): string {
-    const raw = (this.activeCompanyLogo || this.companies.find(x => x.id === this.activeId)?.logoUrl || '') + '';
+    const raw =
+      (this.activeCompanyLogo ||
+        this.companies.find(x => x.id === this.activeId)?.logoUrl ||
+        '') + '';
+    return this.toLogo(raw);
+  }
+
+  logoOf(c: CompanyRef): string {
+    return this.toLogo(c.logoUrl || '');
+  }
+
+  private toLogo(raw: string): string {
     if (!raw) return '/icons/building.svg';
-    // إن كانت نسبية استخدم fileUrl
     const abs = /^(https?:)?\/\//i.test(raw) || raw.startsWith('data:');
     return abs ? raw : fileUrl(raw);
   }
@@ -68,5 +83,4 @@ export class AccountSwitcherComponent {
     const el = document.querySelector<HTMLDetailsElement>('details.ctx-dd[open]');
     if (el) el.open = false;
   }
-
 }

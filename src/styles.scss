@@ -1,6 +1,13 @@
 @use 'variables' as *;
 @use "node_modules/ngx-toastr/toastr.css";
 
+#toast-container {
+  &.toast-top-center,
+  &.toast-top-right,
+  &.toast-top-left {
+    top: 30px; // المسافة من أعلى الشاشة
+  }
+}
 
 /* تحميل جميع أوزان خط Tajawal */
 @font-face {

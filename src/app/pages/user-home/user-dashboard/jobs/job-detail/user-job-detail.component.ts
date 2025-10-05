@@ -1,0 +1,239 @@
+import { CommonModule } from '@angular/common';
+import { HttpErrorResponse } from '@angular/common/http';
+import { Component, computed, inject, signal } from '@angular/core';
+import { FormsModule } from '@angular/forms';
+import { ActivatedRoute, Router, RouterLink } from '@angular/router';
+import { NotificationService } from 'libs/shared/ui/notification/notification.service';
+import { AuthService } from 'libs/data-access/auth/auth.service';
+import {
+  EDU_LABELS,
+  JobDetailDto,
+  LEVEL_LABELS,
+  STATUS_LABELS,
+  TYPE_LABELS
+} from 'src/app/pages/company-home/company-dashboard/jobs-list/job-list.model';
+import { JobApiService } from 'src/app/services/job-api.service';
+import { UserOrdersService } from 'src/app/services/user-orders.service';
+
+@Component({
+  selector: 'app-user-job-detail',
+  standalone: true,
+  imports: [CommonModule, RouterLink, FormsModule],
+  templateUrl: './user-job-detail.component.html',
+  styleUrls: ['./user-job-detail.component.scss'],
+})
+export class UserJobDetailComponent {
+  private route = inject(ActivatedRoute);
+  private router = inject(Router);
+  private api = inject(JobApiService);
+  private orders = inject(UserOrdersService);
+  private notify = inject(NotificationService);
+  private auth = inject(AuthService);
+
+  statusLbl = STATUS_LABELS;
+  typeLbl   = TYPE_LABELS;
+  levelLbl  = LEVEL_LABELS;
+  eduLbl    = EDU_LABELS;
+
+  jobId = Number(this.route.snapshot.paramMap.get('jobId') ?? 0);
+
+  loading = signal(false);
+  error = signal<string | null>(null);
+  job = signal<JobDetailDto | null>(null);
+
+  // تقديم
+  isApplyOpen = signal(false);
+  applyBusy = signal(false);
+  applyError = signal<string | null>(null);
+  applySuccess = signal(false);
+  appliedAlready = signal(false); // ✅ منع التقديم المكرر
+
+  coverLetter = '';
+  cvFile = signal<File | null>(null);
+
+  // ====== Dates & helpers ======
+  private normalizeDateString(d: string | null | undefined): Date | null {
+    if (!d) return null;
+    if (/\dT\d/.test(d)) return new Date(d);
+    const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(d);
+    if (m) {
+      const [, y, mo, da] = m;
+      return new Date(+y, +mo - 1, +da, 0, 0, 0, 0);
+    }
+    return new Date(String(d).replace(' ', 'T'));
+  }
+
+  deadlineDate = computed<Date | null>(() => {
+    const j = this.job();
+    const raw =
+      (j as any)?.jobDeadline ??
+      (j as any)?.JobDeadline ??
+      (j as any)?.deadline ??
+      (j as any)?.applicationDeadline ??
+      null;
+
+    return this.normalizeDateString(raw);
+  });
+
+  isExpired = computed<boolean>(() => {
+    const end = this.deadlineDate();
+    if (!end) return false;
+    const eod = new Date(end);
+    eod.setHours(23, 59, 59, 999);
+    return eod.getTime() < Date.now();
+  });
+
+  remainingText = computed<string | null>(() => {
+    const end = this.deadlineDate();
+    if (!end) return null;
+    const eod = new Date(end);
+    eod.setHours(23, 59, 59, 999);
+    const ms = eod.getTime() - Date.now();
+    if (ms <= 0) return 'انتهت مدة التقديم';
+    const hours = Math.floor(ms / 36e5);
+    const days = Math.floor(hours / 24);
+    return days > 0
+      ? hours % 24
+        ? `متبقّي: ${days} يوم و ${hours % 24} ساعة`
+        : `متبقّي: ${days} يوم`
+      : `متبقّي: ${hours} ساعة`;
+  });
+
+  // ====== Init ======
+  ngOnInit() {
+    this.load();
+  }
+
+  private load() {
+    this.loading.set(true);
+    this.error.set(null);
+
+    this.api.getJobById(this.jobId).subscribe({
+      next: (dto: any) => {
+        const fixed: any = {
+          ...dto,
+          postedAt: dto?.postedAt ?? dto?.posted_at ?? dto?.createdAt ?? dto?.created_at ?? null,
+          jobDeadline: dto?.jobDeadline ?? dto?.JobDeadline ?? dto?.deadline ?? dto?.applicationDeadline ?? null,
+          skills: Array.isArray(dto?.skills) ? dto.skills : [],
+          categories: Array.isArray(dto?.categories) ? dto.categories : [],
+        };
+        fixed.JobDeadline = fixed.jobDeadline;
+
+        this.job.set(fixed);
+        this.loading.set(false);
+
+        // بعد تحميل الوظيفة، تحقق إن كان المستخدم قدّم عليها مسبقًا
+        this.checkAppliedState();
+      },
+      error: (err) => {
+        this.error.set(err?.error?.message || 'تعذر تحميل تفاصيل الوظيفة');
+        this.loading.set(false);
+      },
+    });
+  }
+
+  /** يفحص من الخادم إن كان المستخدم قدّم على هذه الوظيفة */
+  private checkAppliedState() {
+    const uid = this.auth.getUserId?.() ?? null;
+    if (!uid) { this.appliedAlready.set(false); return; } // غير مسجل دخول
+
+    this.orders.getMyOrders().subscribe({
+      next: (res: any) => {
+        // قد تكون الاستجابة { data: OrderSummaryDto[] } أو مباشرة Array
+        const arr: any[] = Array.isArray(res) ? res : (res?.data ?? []);
+        const found = arr.some(o => o?.jobId === this.jobId);
+        this.appliedAlready.set(found);
+      },
+      error: () => this.appliedAlready.set(false),
+    });
+  }
+
+  // ====== عرض/إخفاء مودال التقديم ======
+  openApply() {
+    if (this.appliedAlready()) {
+      this.notify.info('لقد قدّمت لهذه الوظيفة سابقًا');
+      return;
+    }
+    this.applyError.set(null);
+    this.applySuccess.set(false);
+    this.isApplyOpen.set(true);
+  }
+
+  closeApply() {
+    if (this.applyBusy()) return;
+    this.isApplyOpen.set(false);
+  }
+
+  // ====== اختيار ملف السيرة الذاتية ======
+  onCvChange(e: Event) {
+    this.applyError.set(null);
+    const input = e.target as HTMLInputElement;
+    const file = (input.files && input.files[0]) || null;
+    if (!file) { this.cvFile.set(null); return; }
+
+    const okExt = ['pdf', 'doc', 'docx', 'rtf'];
+    const ext = file.name.toLowerCase().split('.').pop() || '';
+    const maxBytes = 5 * 1024 * 1024;
+    if (file.size > maxBytes) { this.applyError.set('حجم الملف أكبر من 5MB'); this.cvFile.set(null); return; }
+    if (!okExt.includes(ext)) { this.applyError.set('نوع الملف غير مسموح'); this.cvFile.set(null); return; }
+
+    this.cvFile.set(file);
+  }
+
+  // ====== تنسيق الراتب ======
+  formatSalary(min?: number | null, max?: number | null) {
+    if (min == null && max == null) return null;
+    const fmt = (n: number) => {
+      try { return n.toLocaleString('en-US'); } catch { return String(n); }
+    };
+    if (min != null && max != null) return `${fmt(min)}–${fmt(max)} USD`;
+    return `${fmt((min ?? max) as number)} USD`;
+  }
+
+  // ====== إرسال الطلب ======
+  private validateForm(): string | null {
+    if (!this.cvFile()) return 'السيرة الذاتية مطلوبة';
+    return null;
+  }
+
+  submitApplication() {
+    this.applyError.set(null);
+    this.applySuccess.set(false);
+    const err = this.validateForm();
+    if (err) { this.applyError.set(err); this.notify.warning(err); return; }
+
+    this.applyBusy.set(true);
+
+    this.orders
+      .submitOrderWithFile(this.jobId, this.cvFile() as File, this.coverLetter || null)
+      .subscribe({
+        next: () => {
+          this.applyBusy.set(false);
+          this.applySuccess.set(true);
+
+          // منع إعادة التقديم مباشرة
+          this.appliedAlready.set(true);
+
+          this.notify.success('تم إرسال طلبك بنجاح');
+          this.cvFile.set(null);
+          this.coverLetter = '';
+          setTimeout(() => this.closeApply(), 600);
+        },
+        error: (e: HttpErrorResponse) => {
+          this.applyBusy.set(false);
+          const msg =
+            e?.error?.message ||
+            (e.status === 401 ? 'الرجاء تسجيل الدخول' :
+             e.status === 413 ? 'الملف كبير جدًا' :
+             'تعذر إرسال الطلب');
+          this.applyError.set(msg);
+          this.notify.error(msg);
+        },
+      });
+  }
+
+  // مسار بديل لو أردت الانتقال لصفحة التقديم
+  apply() {
+    this.router.navigate(['/user', 'jobs', this.jobId, 'apply']);
+  }
+}

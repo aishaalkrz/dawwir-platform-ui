@@ -1,12 +1,4 @@
-// 🔹 ========== Common ==========
 
-// نتيجة مقسمة صفحات
-export interface PagedResult<T> {
-  items: T[];
-  total: number;
-  page: number;
-  pageSize: number;
-}
 
 // NamedId بسيط (للتصنيفات/المهارات)
 export interface NamedId {
@@ -48,10 +40,11 @@ export interface JobSummaryDto {
   experienceLevel: string;
   jobStatus: string;
   postedAt: string;
-  salaryMin?: number | null;
-  salaryMax?: number | null;
+  salaryMin?: number;
+  salaryMax?: number;
   isRemote: boolean;
   ordersCount : number;
+  isSaved?: boolean;
 }
 
 // تفاصيل وظيفة كاملة
@@ -69,13 +62,14 @@ export interface JobDetailDto {
   educationLevel: string;
   jobStatus: string;
   postedAt: string;
-  salaryMin?: number | null;
-  salaryMax?: number | null;
+  salaryMin?: number;
+  salaryMax?: number;
   description?: string;
-JobDeadline?: string | null;
+  JobDeadline?: string | null;
   benefits?: string;
   categories: string[];
   skills: string[];
+  isSaved?: boolean;
 }
 
 // تحديث وظيفة

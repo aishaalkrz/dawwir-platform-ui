@@ -8,14 +8,13 @@ import { JobApiService } from 'src/app/services/job-api.service';
 import {
   JobQuery,
   JobSummaryDto,
-  PagedResult,
-  // لاحظ: لا نحتاج STATUS_OPTIONS/TYPE_OPTIONS/LEVEL_OPTIONS الآن
   STATUS_LABELS,
   TYPE_LABELS,
   LEVEL_LABELS,
 } from 'src/app/pages/company-home/company-dashboard/jobs-list/job-list.model';
 
 import { Subscription } from 'rxjs';
+import { PagedResult } from '../../user-home/user.model';
 
 @Component({
   selector: 'app-company-jobs',
@@ -44,13 +43,13 @@ export class CompanyJobsComponent implements OnInit, OnDestroy {
   error   = signal<string | null>(null);
   result  = signal<PagedResult<JobSummaryDto>>({
     items: [],
-    total: 0,
-    page: 1,
+    totalCount: 0,
+    pageIndex: 1,
     pageSize: 12,
   });
 
   totalPages = computed(() =>
-    Math.max(1, Math.ceil((this.result().total || 0) / (this.pageSize() || 1)))
+    Math.max(1, Math.ceil((this.result().totalCount || 0) / (this.pageSize() || 1)))
   );
 
   private qpSub!: Subscription;

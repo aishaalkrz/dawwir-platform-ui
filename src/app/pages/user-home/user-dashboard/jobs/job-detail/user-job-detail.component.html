@@ -1,0 +1,185 @@
+<!-- eslint-disable @angular-eslint/template/label-has-associated-control -->
+<!-- eslint-disable @angular-eslint/template/click-events-have-key-events -->
+<section class="jobView" dir="rtl" aria-label="تفاصيل الوظيفة">
+  <div class="jobCard">
+
+    <!-- رأس الكارد -->
+    <div class="headRow">
+      <a class="btn-back" [routerLink]="['/user/jobs']" aria-label="رجوع إلى قائمة الوظائف">
+        <img src="/icons/arrow-right.svg" alt="" width="18" height="18" />
+      </a>
+
+      <div class="titleBox">
+        <h1 class="title">{{ job()?.title || '—' }}</h1>
+        <div class="metaLine" *ngIf="job() as j">
+          <span class="meta">{{ j.companyName }}</span>
+          <span class="dot">•</span>
+          <span class="meta">
+            {{ j.locationCity }}{{ j.locationState ? ('، ' + j.locationState) : '' }}
+            {{ j.locationCountry ? ('/ ' + j.locationCountry) : '' }}
+          </span>
+        </div>
+      </div>
+
+      <button
+        class="applyBtn"
+        type="button"
+        (click)="openApply()"
+        [disabled]="isExpired() || ((job()?.jobStatus || '').toLowerCase() !== 'open') || appliedAlready()"
+        [attr.title]="appliedAlready() ? 'لقد قدّمت لهذه الوظيفة سابقًا' : null">
+        قدّم الآن
+      </button>
+    </div>
+
+    <!-- سطر التواريخ والحالة -->
+    <div class="statusLine" *ngIf="job() as j">
+      <span class="tag muted" *ngIf="j.postedAt">نُشرت: {{ j.postedAt | date:'yyyy/MM/dd' }}</span>
+      <span class="tag end" *ngIf="deadlineDate()">آخر موعد: {{ deadlineDate() | date:'yyyy/MM/dd' }}</span>
+      <span class="badge" *ngIf="remainingText()">{{ remainingText() }}</span>
+    </div>
+
+    <!-- حالة: سبق التقديم -->
+    <div class="state state--info" *ngIf="appliedAlready()" aria-live="polite">
+      لقد قدّمت لهذه الوظيفة سابقًا 
+    </div>
+
+    <!-- حالات التحميل / الخطأ داخل الكارد -->
+    <div *ngIf="loading()" class="state state--loading">… جاري التحميل</div>
+    <div *ngIf="!loading() && error()" class="state state--error">{{ error() }}</div>
+
+    <!-- الأقسام داخل كارد واحد -->
+    <div class="sections" *ngIf="!loading() && !error() && job() as j">
+
+      <!-- القسم: الملخص -->
+      <section class="section">
+        <h3 class="section__title">الملخص</h3>
+        <div class="rows rows--2col">
+
+          <div class="row" *ngIf="j.jobStatus">
+            <span class="label">الحالة</span>
+            <span class="value">
+              <span class="statusChip" [attr.data-status]="statusLbl[j.jobStatus]">
+                {{ statusLbl[j.jobStatus] || j.jobStatus }}
+              </span>
+            </span>
+          </div>
+
+          <div class="row" *ngIf="formatSalary(j.salaryMin, j.salaryMax) as sal">
+            <span class="label">الراتب</span>
+            <span class="value">{{ sal }}</span>
+          </div>
+
+          <div class="row" *ngIf="j.jobType">
+            <span class="label">نوع الدوام</span>
+            <span class="value">{{ typeLbl[j.jobType] || j.jobType }}</span>
+          </div>
+
+          <div class="row" *ngIf="j.experienceLevel">
+            <span class="label">الخبرة</span>
+            <span class="value">{{ levelLbl[j.experienceLevel] || j.experienceLevel }}</span>
+          </div>
+
+          <div class="row">
+            <span class="label">طبيعة العمل</span>
+            <span class="value">{{ j.isRemote ? 'عن بُعد' : 'مكتبي' }}</span>
+          </div>
+
+          <div class="row">
+            <span class="label">الموقع</span>
+            <span class="value">
+              {{ j.locationCity }} {{ j.locationState ? ('- ' + j.locationState) : '' }}
+              {{ j.locationCountry ? ('/ ' + j.locationCountry) : '' }}
+            </span>
+          </div>
+
+          <div class="row" *ngIf="deadlineDate()">
+            <span class="label">آخر موعد</span>
+            <span class="value">
+              {{ deadlineDate() | date:'yyyy/MM/dd' }} — {{ remainingText() }}
+            </span>
+          </div>
+
+        </div>
+      </section>
+
+      <!-- القسم: الوصف -->
+      <section class="section">
+        <h3 class="section__title">الوصف</h3>
+        <div class="text" [innerText]="j.description || '—'"></div>
+      </section>
+
+      <!-- القسم: المزايا -->
+      <section class="section" *ngIf="(j.benefits || '').trim() as b">
+        <h3 class="section__title">المزايا</h3>
+        <ul class="bullets">
+          <li *ngFor="let line of b.split('\n')">{{ line }}</li>
+        </ul>
+      </section>
+
+      <!-- القسم: التصنيفات -->
+      <section class="section" *ngIf="(j.categories?.length || 0) > 0">
+        <h3 class="section__title">التصنيفات</h3>
+        <div class="chipRow">
+          <span class="chip" *ngFor="let c of j.categories">{{ c }}</span>
+        </div>
+      </section>
+
+      <!-- القسم: المهارات -->
+      <section class="section" *ngIf="(j.skills?.length || 0) > 0">
+        <h3 class="section__title">المهارات</h3>
+        <ul class="bullets">
+          <li *ngFor="let s of j.skills">
+            <span>{{ s }}</span>
+          </li>
+        </ul>
+      </section>
+
+    </div>
+
+    <!-- مودال التقديم (CV + رسالة اختيارية) -->
+    <div
+      class="applyModal"
+      *ngIf="isApplyOpen()"
+      (click)="closeApply()"
+      (keydown.escape)="closeApply()"
+      tabindex="-1"
+    >
+      <div class="dialog" role="dialog" aria-modal="true" aria-labelledby="applyTitle" (click)="$event.stopPropagation()">
+        <header class="dialog__head">
+          <h3 id="applyTitle">التقديم على الوظيفة</h3>
+          <button class="closeBtn" type="button" (click)="closeApply()" aria-label="إغلاق">✕</button>
+        </header>
+
+        <form class="applyForm" (ngSubmit)="submitApplication()" novalidate>
+          <div class="formGrid">
+            <div class="field field--full">
+              <label>السيرة الذاتية (PDF/Docx) <span class="req">*</span></label>
+
+              <label class="fileBox">
+                <input type="file" (change)="onCvChange($event)" accept=".pdf,.doc,.docx,.rtf" hidden />
+                <span class="fileBox__btn">رفع السيرة الذاتية</span>
+                <span class="fileBox__name">{{ cvFile()?.name || 'لم يتم اختيار ملف' }}</span>
+              </label>
+
+              <div class="hint">الحد الأقصى 5MB. الصيغ المسموحة: PDF, DOC, DOCX, RTF.</div>
+            </div>
+
+            <div class="field field--full">
+              <label>رسالة مرافقة (اختياري)</label>
+              <textarea [(ngModel)]="coverLetter" name="coverLetter" rows="5" placeholder="عرّف بنفسك باختصار…"></textarea>
+            </div>
+          </div>
+
+          <div class="formActions">
+            <button class="btnPrimary" type="submit" [disabled]="applyBusy() || !cvFile()">إرسال الطلب</button>
+            <button class="btnGhost" type="button" (click)="closeApply()" [disabled]="applyBusy()">إلغاء</button>
+          </div>
+
+          <p class="applyMsg ok" *ngIf="applySuccess()">تم إرسال طلبك بنجاح ✅</p>
+          <p class="applyMsg err" *ngIf="applyError()">{{ applyError() }}</p>
+        </form>
+      </div>
+    </div>
+
+  </div>
+</section>

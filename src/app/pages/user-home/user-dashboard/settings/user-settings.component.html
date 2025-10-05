@@ -1,0 +1,38 @@
+<!-- eslint-disable @angular-eslint/template/interactive-supports-focus -->
+<!-- eslint-disable @angular-eslint/template/click-events-have-key-events -->
+<section class="settings" dir="rtl" aria-label="الإعدادات">
+  <!-- رأس البحث -->
+  <header class="settings__head">
+    <label class="search" aria-label="بحث في الإعدادات">
+      <input class="search__input" type="search" placeholder="بحث في الإعدادات" />
+      <img class="search__icon" src="/icons/search.svg" alt="" />
+    </label>
+  </header>
+
+  <div class="settings__grid">
+    <!-- إعدادات الحساب (Profile) -->
+    <a class="tile" [routerLink]="['/user', userId(), 'dashboard', 'profile']">
+      <span class="tile__icon"><img src="/icons/profile.svg" alt="" /></span>
+      <span class="tile__title">إعدادات الحساب</span>
+    </a>
+
+
+    <!-- السيرة الذاتية -->
+    <a class="tile" [routerLink]="['/user', userId(), 'dashboard', 'resume']">
+      <span class="tile__icon"><img src="/icons/document.svg" alt="" /></span>
+      <span class="tile__title">السيرة الذاتية</span>
+    </a>
+
+    <!-- التنبيهات -->
+    <a class="tile" [routerLink]="['/user', userId(), 'dashboard', 'notifications']">
+      <span class="tile__icon"><img src="/icons/notify.svg" alt="" /></span>
+      <span class="tile__title">التنبيهات</span>
+    </a>
+
+    <!-- اللغة -->
+    <a class="tile" [routerLink]="['/user', userId(), 'dashboard', 'language']">
+      <span class="tile__icon"><img src="/icons/lang.svg" alt="" /></span>
+      <span class="tile__title">اللغة</span>
+    </a>
+  </div>
+</section>

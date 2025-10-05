@@ -1,1 +1,106 @@
-<p>user-dashboard works!</p>
+<!-- eslint-disable @angular-eslint/template/interactive-supports-focus -->
+<!-- eslint-disable @angular-eslint/template/click-events-have-key-events -->
+<!-- user-dashboard.component.html -->
+<header class="dashHeader" role="banner" dir="rtl">
+  <div class="dashHeader__right">
+    <button class="dashHeader__accountBtn" type="button" aria-haspopup="menu">
+      <img src="/icons/arrow-right.svg" alt="" class="dashHeader__arrow"  (click)="goUserHome($event)" />
+      حساب باحث عن عمل
+    </button>
+  </div>
+
+  <div class="dashHeader__left">
+    <span class="dashHeader__langLabel">العربية</span>
+    <button class="dashHeader__langBtn" type="button" aria-label="تغيير اللغة">
+      <img src="/icons/lang.svg" alt="اللغة" />
+    </button>
+    <button class="dashHeader__iconBtn" type="button" aria-label="الإشعارات">
+      <img src="/icons/bill.svg" alt="الإشعارات" />
+    </button>
+  </div>
+</header>
+
+<div class="dashShell" role="region" aria-label="منطقة لوحة التحكم" dir="rtl">
+  <!-- Sidebar -->
+  <aside class="dashSide" [attr.data-state]="sideState()"
+         aria-label="لوحة التحكم" role="complementary">
+
+    <button class="dashSide__pinBtn" type="button" (click)="toggleSide()">
+      <img src="/icons/arrow-right.svg" alt="" />
+    </button>
+
+    <!-- Expanded card -->
+    <section class="dashSide__card">
+      <header class="dashSide__profile">
+        <div class="dashSide__profileInfo">
+          <strong class="dashSide__name">{{ userName() || 'حسابي' }}</strong>
+          <span class="dashSide__email">{{ userEmail() }}</span>
+        </div>
+
+        <a class="dashSide__avatarLink"
+           [routerLink]="['/user', userId(), 'dashboard', 'profile']">
+          <img class="dashSide__avatar" [src]="userAvatar()" alt="صورة الحساب" />
+        </a>
+      </header>
+
+      <img class="dashSide__divider" src="/icons/Divider.svg" alt="" />
+
+      <nav class="dashSide__menu" aria-label="روابط لوحة التحكم">
+        <a class="dashSide__menuItem"
+           routerLink="control-panel"
+           routerLinkActive="dashSide__menuItem--active"
+           [routerLinkActiveOptions]="{ exact: true }">
+          <img class="dashSide__ico" src="/icons/control-g.svg" alt="" />
+          لوحة التحكم
+        </a>
+
+        <a class="dashSide__menuItem"
+           [routerLink]="['/user', userId(), 'dashboard', 'jobs-saved']"
+           routerLinkActive="dashSide__menuItem--active">
+          <img class="dashSide__ico" src="/icons/task.svg" alt="" />
+          الوظائف المحفوظة
+        </a>
+
+   
+      
+
+        <a class="dashSide__menuItem"
+           [routerLink]="['/user', userId(), 'dashboard', 'settings']"
+           routerLinkActive="dashSide__menuItem--active">
+          <img class="dashSide__ico" src="/icons/setting.svg" alt="" />
+          الإعدادات
+        </a>
+      </nav>
+    </section>
+
+    <!-- Compact rail -->
+    <div class="dashSide__rail">
+      <a class="dashSide__avatarLink"
+         [routerLink]="['/user', userId(), 'dashboard', 'profile']">
+        <img class="dashSide__avatar" [src]="userAvatar()" alt="صورة الحساب" />
+      </a>
+
+      <nav class="dashSide__railMenu" aria-label="اختصارات">
+     <a class="dashSide__railItem" routerLink="control-panel" routerLinkActive="dashSide__railItem--active">
+          <img src="/icons/control-g.svg" alt="" />
+        </a>
+        <a class="dashSide__railItem"
+           [routerLink]="['/user', userId(), 'dashboard', 'jobs-saved']"
+           routerLinkActive="dashSide__railItem--active">
+          <img src="/icons/task.svg" alt="" />
+        </a>
+
+        <a class="dashSide__railItem"
+           [routerLink]="['/user', userId(), 'dashboard', 'settings']"
+           routerLinkActive="dashSide__railItem--active">
+          <img src="/icons/setting.svg" alt="" />
+        </a>
+      </nav>
+    </div>
+  </aside>
+
+  <!-- Content -->
+  <main class="dashMain">
+    <router-outlet></router-outlet>
+  </main>
+</div>

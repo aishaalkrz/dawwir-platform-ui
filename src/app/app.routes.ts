@@ -1,8 +1,7 @@
-// app.routes.ts
 import { Route } from '@angular/router';
 import { HomePageComponent } from './pages/home/home-page.component';
 import { LoginFormComponent } from '../../libs/features/auth/login-form/login-form.component';
-import { AdminDashboardComponent } from './pages/admin-dashboard/admin-dashboard.component';
+//import { AdminDashboardComponent } from './pages/admin-dashboard/admin-dashboard.component';
 import { CompanyHomeComponent } from './pages/company-home/company-home.component';
 import { RegisterComponent } from 'libs/features/auth/register/register.component';
 import { CompanyRegisterFormComponent } from 'libs/features/auth/register/company-register/company-register-form.component';
@@ -14,116 +13,212 @@ import { SearchJobComponent } from './pages/home/search-job/search-job.component
 import { LatestJobsComponent } from './pages/home/latest-jobs/latest-jobs.component';
 import { ContactUsComponent } from './pages/home/contact-us/contact-us.component';
 import { authGuard } from '../../libs/data-access/auth/auth.guard';
-
-// الغلاف
 import { CompanyDashboardComponent } from './pages/company-home/company-dashboard/company-dashdoard.component';
-// إضافة عضو (Standalone component)
 import { CompanyAddMemberComponent } from './pages/company-home/company-dashboard/add-member/company-add-member.component';
 import { UserHomeComponent } from './pages/user-home/user-home.component';
+import { AdminDashboardComponent } from './pages/admin-dashboard/admin-dashboard.component';
 
 export const appRoutes: Route[] = [
   { path: '', component: HomePageComponent, title: 'Homepage' },
   { path: 'login', component: LoginFormComponent },
   { path: 'register', component: RegisterComponent },
-  { path: 'user/home', component: UserHomeComponent },
-  { path: 'admin/dashboard', component: AdminDashboardComponent },
+  { path: 'admin', component: AdminDashboardComponent },
+  {
+    path: 'user',
+    canActivate: [authGuard],
+    children: [
+      { path: '', pathMatch: 'full', redirectTo: 'home' },
+      {
+        path: 'home',
+        component: UserHomeComponent,
+        title: 'User Home',
+        children: [],
+      },
+      {
+        path: 'jobs',
+        title: 'Jobs',
+        loadComponent: () =>
+          import(
+            './pages/user-home/user-dashboard/jobs/user-jobs.component'
+          ).then((m) => m.UserJobsComponent),
+      },
+         {
+        path: 'jobs/:jobId',
+        title: 'Job Details',
+        loadComponent: () =>
+          import('./pages/user-home/user-dashboard/jobs/job-detail/user-job-detail.component')
+            .then(m => m.UserJobDetailComponent),
+      },
+      {
+        path: ':id',
+        children: [
+          {
+            path: 'dashboard',
+            title: 'User Dashboard',
+            loadComponent: () =>
+              import(
+                './pages/user-home/user-dashboard/user-dashboard.component'
+              ).then((m) => m.UserDashboardComponent),
+            children: [
+              {
+                path: 'profile',
+                title: 'My Profile',
+                loadComponent: () =>
+                  import(
+                    './pages/user-home/user-dashboard/user-profile/user-profile.component'
+                  ).then((m) => m.UserProfileComponent),
+              },
+              {
+                path: 'settings',
+                title: 'User Settings',
+                loadComponent: () =>
+                  import(
+                    './pages/user-home/user-dashboard/settings/user-settings.component'
+                  ).then((m) => m.UserSettingsComponent),
+              },
+              {
+                path: 'control-panel',
+                title: 'User Control Panel',
+                loadComponent: () =>
+                  import(
+                    './pages/user-home/user-dashboard/control-panel/user-control-panel.component'
+                  ).then((m) => m.UserControlPanelComponent),
+              },
+  {
+                path: 'jobs-saved',
+                title: 'User Jobs Saved',
+                loadComponent: () =>
+                  import(
+                    './pages/user-home/user-dashboard/jobs-saved/user-saved-jobs.component'
+                  ).then((m) => m.UserSavedJobsComponent),
+              },
 
-  
+              { path: '', redirectTo: 'control-panel', pathMatch: 'full' },
+            ],
+          },
+        ],
+      },
+    ],
+  },
+
   {
     path: 'company',
     children: [
-      { path: 'home', canActivate: [authGuard], component: CompanyHomeComponent, title: 'Company Home' },
-
-      // نجمع كل شيء تحت :id
+      {
+        path: 'home',
+        canActivate: [authGuard],
+        component: CompanyHomeComponent,
+        title: 'Company Home',
+      },
+      {
+        path: ':id/jobs',
+        canActivate: [authGuard],
+        title: 'Company Jobs',
+        loadComponent: () =>
+          import(
+            './pages/company-home/company-jobs/company-jobs.component'
+          ).then((m) => m.CompanyJobsComponent),
+      },
       {
         path: ':id',
         canActivate: [authGuard],
         children: [
-          // الغلاف: الداشبورد فيه الهيدر + السايدبار + <router-outlet>
           {
             path: 'dashboard',
             component: CompanyDashboardComponent,
             title: 'Company Dashboard',
             children: [
-              // الافتراضي داخل الداشبورد -> control-panel
               { path: '', pathMatch: 'full', redirectTo: 'control-panel' },
 
               {
                 path: 'control-panel',
                 loadComponent: () =>
-                  import('./pages/company-home/company-dashboard/control-panel/company-control-panel.component')
-                    .then(m => m.CompanyControlPanelComponent),
+                  import(
+                    './pages/company-home/company-dashboard/control-panel/company-control-panel.component'
+                  ).then((m) => m.CompanyControlPanelComponent),
                 title: 'Company Control Panel',
               },
 
               {
                 path: 'team',
                 loadComponent: () =>
-                  import('./pages/company-home/company-dashboard/team-list/company-team-list.component')
-                    .then(m => m.CompanyTeamListComponent),
+                  import(
+                    './pages/company-home/company-dashboard/team-list/company-team-list.component'
+                  ).then((m) => m.CompanyTeamListComponent),
                 title: 'Team',
               },
-              { path: 'team/add', component: CompanyAddMemberComponent, title: 'Add Team Member' },
+              {
+                path: 'team/add',
+                component: CompanyAddMemberComponent,
+                title: 'Add Team Member',
+              },
 
-            {
-              path: 'jobs',
-              loadComponent: () =>
-                import('./pages/company-home/company-dashboard/jobs-list/company-jobs-list.component')
-                  .then(m => m.CompanyJobsListComponent),
-              title: 'Jobs',
-            },
-            {
-              path: 'jobs/add',
-              loadComponent: () =>
-                import('./pages/company-home/company-dashboard/jobs-list/add-job/company-add-job.component')
-                  .then(m => m.CompanyAddJobComponent),
-              title: 'Add Job',
-            },
-            {
-              path: 'jobs/:jobId/edit',
-              loadComponent: () =>
-                import('./pages/company-home/company-dashboard/jobs-list/edit-job/company-edit-job.component')
-                  .then(m => m.CompanyEditJobComponent),
-              title: 'Edit Job',
-            },
-            {
-              path: 'jobs/:jobId',
-              loadComponent: () =>
-                import('./pages/company-home/company-dashboard/jobs-list/job-details/company-job-details.component')
-                  .then(m => m.CompanyJobDetailsComponent),
-              title: 'Job Details',
-            },
+              {
+                path: 'jobs',
+                loadComponent: () =>
+                  import(
+                    './pages/company-home/company-dashboard/jobs-list/company-jobs-list.component'
+                  ).then((m) => m.CompanyJobsListComponent),
+                title: 'Jobs',
+              },
+              {
+                path: 'jobs/add',
+                loadComponent: () =>
+                  import(
+                    './pages/company-home/company-dashboard/jobs-list/add-job/company-add-job.component'
+                  ).then((m) => m.CompanyAddJobComponent),
+                title: 'Add Job',
+              },
+              {
+                path: 'jobs/:jobId/edit',
+                loadComponent: () =>
+                  import(
+                    './pages/company-home/company-dashboard/jobs-list/edit-job/company-edit-job.component'
+                  ).then((m) => m.CompanyEditJobComponent),
+                title: 'Edit Job',
+              },
+              {
+                path: 'jobs/:jobId',
+                loadComponent: () =>
+                  import(
+                    './pages/company-home/company-dashboard/jobs-list/job-details/company-job-details.component'
+                  ).then((m) => m.CompanyJobDetailsComponent),
+                title: 'Job Details',
+              },
 
-            {
-              path: 'orders',
-              loadComponent: () =>
-                import('./pages/company-home/company-dashboard/orders/company-orders.component')
-                  .then(m => m.CompanyOrdersComponent),
-              title: 'Orders',
-            },
-            {
-              path: 'settings',
-              loadComponent: () =>
-                import('./pages/company-home/company-dashboard/settings/company-settings.component')
-                  .then(m => m.CompanySettingsComponent),
-              title: 'Settings',
-            },
-            {
-              path: 'profile',
-              loadComponent: () =>
-                import('./pages/company-home/company-dashboard/company-profile/company-profile.component')
-                  .then(m => m.CompanyProfileComponent),
-              title: 'Company Profile',
-            },
-          ],
-        },
+              {
+                path: 'orders',
+                loadComponent: () =>
+                  import(
+                    './pages/company-home/company-dashboard/orders/company-orders.component'
+                  ).then((m) => m.CompanyOrdersComponent),
+                title: 'Orders',
+              },
+              {
+                path: 'settings',
+                loadComponent: () =>
+                  import(
+                    './pages/company-home/company-dashboard/settings/company-settings.component'
+                  ).then((m) => m.CompanySettingsComponent),
+                title: 'Settings',
+              },
+              {
+                path: 'profile',
+                loadComponent: () =>
+                  import(
+                    './pages/company-home/company-dashboard/company-profile/company-profile.component'
+                  ).then((m) => m.CompanyProfileComponent),
+                title: 'Company Profile',
+              },
+            ],
+          },
 
-        { path: '', pathMatch: 'full', redirectTo: 'dashboard' },
-      ],
-    },
-    { path: '', redirectTo: 'home', pathMatch: 'full' },
-  ],
-},
+          { path: '', pathMatch: 'full', redirectTo: 'dashboard' },
+        ],
+      },
+      { path: '', redirectTo: 'home', pathMatch: 'full' },
+    ],
+  },
 
   { path: 'user-register', component: UserRegisterFormComponent },
   { path: 'company-register', component: CompanyRegisterFormComponent },

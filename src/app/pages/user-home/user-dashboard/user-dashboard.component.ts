@@ -1,9 +1,71 @@
-import { Component } from '@angular/core';
+import { Component, computed, inject, signal } from '@angular/core';
+import { Router, RouterLinkActive, RouterModule } from '@angular/router';
+import { AuthService } from 'libs/data-access/auth/auth.service';
+import { ProfileApiService } from 'src/app/services/profile-api.service';
 
 @Component({
   selector: 'app-user-dashboard',
-  imports: [],
+  imports: [RouterModule,RouterLinkActive],
   templateUrl: './user-dashboard.component.html',
   styleUrl: './user-dashboard.component.scss',
 })
-export class UserDashboardComponent {}
+export class UserDashboardComponent {
+
+
+ private router = inject(Router);
+  private auth   = inject(AuthService);
+  private userSvc = inject(ProfileApiService);
+
+  // RTL sidebar state
+  private _sideState = signal<'expanded' | 'compact'>('expanded');
+  sideState = computed(() => this._sideState());
+
+  userId = signal<number>(0);
+  userName = signal<string | null>(null);
+  userEmail = signal<string | null>(null);
+  userAvatar = signal<string>('/icons/user.svg');
+
+  ngOnInit() {
+    this.userId.set(this.auth.getUserId() ?? 0);
+    this.loadUserHeader();
+  }
+
+  toggleSide() {
+    this._sideState.set(this._sideState() === 'expanded' ? 'compact' : 'expanded');
+  }
+
+private loadUserHeader() {
+  const uid = this.userId();
+  if (!uid) return;
+
+  this.userSvc.getProfile(uid).subscribe({
+    next: (res: any) => {
+      // تدعيم الحالتين: مع/بدون ApiResponse wrapper
+      const p = res?.data ?? res;
+      if (!p) return;
+
+      this.userName.set(p.fullName ?? null);
+      this.userEmail.set(p.email ?? null);
+
+      // إن كان اسم الحقل ProfilePhoto:
+      const raw = (p.profilePhoto || '').trim();
+      // لو عندك fileUrl حوله، وإلا استخدمه كما هو:
+      // const avatar = raw ? fileUrl(raw) : '/icons/user.svg';
+      const avatar = raw || '/icons/user.svg';
+      this.userAvatar.set(avatar);
+    },
+    error: () => {
+      // ممكن تحط Toast هنا لو حابب
+      this.userName.set(null);
+      this.userEmail.set(null);
+      this.userAvatar.set('/icons/user.svg');
+    }
+  });
+}
+
+    goUserHome(ev?: MouseEvent) {
+    if (ev) ev.stopPropagation();
+    this.router.navigate(['/user', 'home']);
+  }
+
+}

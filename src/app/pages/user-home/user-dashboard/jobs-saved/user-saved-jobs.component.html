@@ -1,0 +1,101 @@
+<section class="saved-jobs" dir="rtl" aria-label="الوظائف المحفوظة">
+  <!-- الهيدر -->
+  <div class="list-head">
+
+
+    <h2 class="section-title">الوظائف المحفوظة</h2>
+
+    <span class="jobs-count" *ngIf="items().length as c">
+      <span class="count-number">{{ c }}</span> وظيفة
+    </span>
+  </div>
+
+  <!-- حالات الصفحة -->
+  <div *ngIf="loading()" class="state-message loading" role="status" aria-live="polite">
+    <div class="spinner"></div>
+    جاري تحميل الوظائف...
+  </div>
+
+  <div *ngIf="!loading() && error()" class="state-message error" role="alert">
+    <span class="error-icon">⚠️</span>
+    {{ error() }}
+  </div>
+
+  <div *ngIf="!loading() && !error() && items().length === 0" class="state-message empty">
+    <img class="empty-illustration" src="/icons/empty.svg" alt="" />
+    <p>لا توجد وظائف محفوظة حتى الآن.</p>
+    <a class="retry-btn" [routerLink]="['/user','jobs']">استكشاف الوظائف</a>
+  </div>
+
+  <!-- جدول الوظائف -->
+  <div class="table-wrapper" *ngIf="!loading() && !error() && items().length">
+    <table class="jobs-table">
+      <thead>
+        <tr>
+          <th class="col-save" scope="col" aria-label="حفظ"></th>
+          <th scope="col">الوظيفة</th>
+          <th scope="col">الشركة</th>
+          <th scope="col">المدينة</th>
+          <th scope="col">الحالة</th>
+          <th class="col-actions" scope="col">الإجراءات</th>
+        </tr>
+      </thead>
+
+      <tbody>
+        <tr *ngFor="let j of items(); trackBy: trackById" [attr.aria-label]="'وظيفة: ' + j.title">
+          <td class="col-save">
+        <button
+  type="button"
+  class="save-btn"
+  [class.active]="j.isSaved"
+  [attr.aria-pressed]="j.isSaved"
+  (click)="toggleSave(j, $event)"
+  [attr.aria-label]="j.isSaved ? 'إزالة من المحفوظة' : 'حفظ الوظيفة'"
+  [attr.title]="j.isSaved ? 'إزالة من المحفوظة' : 'حفظ الوظيفة'"
+>
+
+              <img [src]="j.isSaved ? '/icons/fill-saved.svg' : '/icons/saved.svg'" alt="" />
+            </button>
+          </td>
+
+          <td class="col-title">
+            <div class="job-title" title="{{ j.title }}">{{ j.title }}</div>
+            <div class="meta">
+              <span class="type">{{ typeLabel(j.jobType) }}</span>
+              <span class="sep">•</span>
+              <span class="level">{{ levelLabel(j.experienceLevel) }}</span>
+              <span class="sep">•</span>
+            <span class="mode-badge"
+      [class.is-remote]="j.isRemote"
+      [class.is-office]="!j.isRemote">
+  {{ j.isRemote ? 'عن بُعد' : 'مكتبي' }}
+</span>
+
+            </div>
+          </td>
+
+          <td class="col-company" title="{{ j.companyName }}">{{ j.companyName || '—' }}</td>
+          <td class="col-city" title="{{ j.locationCity }}">{{ j.locationCity || '—' }}</td>
+
+          <td class="col-status">
+            <span class="status-badge" [attr.data-status]="statusKey(j.jobStatus)">
+              {{ statusLabel(j.jobStatus) }}
+            </span>
+          </td>
+
+          <td class="col-actions">
+ <a
+    class="empBtn empBtn--info empBtn--sm"
+    [routerLink]="['/user','jobs', j.jobId]"
+    [attr.aria-label]="'تفاصيل الوظيفة ' + j.title"
+  >
+    تفاصيل
+  </a>
+
+          
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</section>

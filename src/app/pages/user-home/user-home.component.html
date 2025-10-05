@@ -1,26 +1,49 @@
-<header class="main-header">
-  <div class="container header-grid">
-    <!-- الشعار -->
-    <div class="logo">
-      <a href="#">
-        <img src="assets/images/logo.png" alt="دور" />
-      </a>
-    </div>
+<section id="header-sec" class="cd-sec" aria-label="Header">
 
-    <!-- الروابط -->
-    <nav class="nav-links">
-      <a href="#footer"> عن دوّر </a>
-      <a href="#testimonials">التقديم على وظيفة </a>
-      <a href="#plans">الباقات</a>
-      <a href="#features">كل ما تحتاجه</a>
-      <a href="#recommended">الوظائف الموصى بها </a>
-    </nav>
 
-    <!-- زر الموبايل -->
-    <div class="mobile-menu-toggle">&#9776;</div>
-  </div>
-</header>
+<app-header
+  [logoTemplate]="logoTpl"
+  [menuTemplate]="menuTpl"
+  [authTemplate]="authTpl">
+</app-header>
 
+<!-- Logo Template -->
+<ng-template #logoTpl>
+  <div class="logo-header">MyPlatform</div>
+</ng-template>
+
+<!-- Menu Template -->
+<ng-template #menuTpl>
+  <ul class="menu-header">
+    <li [routerLink]="['/user','jobs']">الوظائف</li>
+
+    <li>الشركات</li>
+      <li (click)="scrollTo('recommended')">الوظائف الموصى بها </li>
+      <li (click)="scrollTo('plans')">الباقات</li>
+      <li (click)="scrollTo('features')">كل ما تحتاجه</li>
+      
+  </ul>
+</ng-template>
+
+<ng-template #authTpl>
+  <app-account-switcher
+    [mode]="accountMode()"
+    [avatarUrl]="userAvatar()"
+    [userName]="userName()"
+    [companies]="companies()"              
+    [activeId]="companyId() || 0"
+    [activeCompanyLogo]="companyLogo()"
+    (modeChange)="onModeChange($event)"
+    (selectCompany)="onSwitchCompany($event)"
+    (settings)="onSettings()"
+    (logout)="onLogout()">
+  </app-account-switcher>
+</ng-template>
+
+
+
+
+</section>
 
 <section class="hero">
   <div class="hero__content">
@@ -35,7 +58,7 @@
     <br> مصممة لتناسب احتياجات المستخدمين.
     </p>
   <div class="hero__actions">
-  <button class="hero__secondary">استكشف الفرص 
+  <button class="hero__secondary" (click)="goToUserDashboard()" >استكشف الفرص 
      <img src="/icons/search.svg" alt="search" class="hero__cta-icon" />
   </button>
 </div>
@@ -63,78 +86,6 @@
     <img src="/icons/identity.svg" alt="group right" class="hero__icon-left" />
   </div>
 </section>
-
-
-
-
-
-<div class="jobs-section" id="recommended">
-  <h2 class="section-title">  الوظائف الموصى بها لك</h2>
-
-  <!-- حالات التحميل/الخطأ/لا نتائج -->
-  <div *ngIf="loading" class="state loading">جاري التحميل...</div>
-  <div *ngIf="!loading && error" class="state error">{{ error }}</div>
-  <div *ngIf="!loading && !error && !jobs.length" class="state empty">لا توجد وظائف الآن.</div>
-
-  <div class="jobs-grid" *ngIf="!loading && !error && jobs.length">
-    <div class="job-card" *ngFor="let job of visibleJobs; trackBy: trackByJobId">
-      <!-- الشبكة خلف العناصر -->
-      <img src="/svgs/Patternjob.svg" alt="pattern-background grid" class="latest-bg-grid" />
-
-      <div class="job-header">
-        <span class="salary">
-          {{ job.salaryMin | number }} - {{ job.salaryMax | number }} دولار أمريكي
-        </span>
-        <span class="status" [class.available]="job.jobStatus === 'متاح'" [class.unavailable]="job.jobStatus !== 'متاح'">
-          {{ job.jobStatus }}
-        </span>
-      </div>
-
-      <div class="title-wrapper">
-        <h3 class="job-title">{{ job.title }}</h3>
-        <!-- الايقونة فوق العنوان -->
-        <img src="/icons/Pattern.svg" alt="pattern-icon" class="latest-icon-right" />
-      </div>
-
-      <div class="job-detailsLocation">
-        <div class="job-location">
-          <img src="/icons/Asia.svg" alt="Country flag" class="flag" />
-          <span>{{ job.locationCity || 'غير محددة' }}</span>
-        </div>
-        <div class="job-companyName">
-          <img src="/icons/Group.svg" alt="company name" class="company" />
-          <span>{{ job.companyName }}</span>
-        </div>
-      </div>
-
-      <div class="job-info">
-        <span class="job-type">{{ job.jobType }}</span>
-        <span class="job-remote" [ngClass]="{ remote: job.isRemote, office: !job.isRemote }">
-          {{ job.isRemote ? 'عن بُعد' : 'مكتبي' }}
-        </span>
-        <span class="experience">{{ job.experienceLevel }}</span>
-      </div>
-
-      <!-- بدّلنا الديدلاين الثابت بعرض تاريخ النشر الموجود فقط -->
-      <p class="deadline">
-        <ng-container *ngIf="job.jobStatus === 'متاح'; else notOpen">
-          نُشرت بتاريخ: {{ job.postedAt | date: 'MM/dd, h:mm a' }}
-        </ng-container>
-        <ng-template #notOpen>انتهى وقت التقديم على الوظيفة</ng-template>
-      </p>
-
-     <button class="details-btn" [routerLink]="['/jobs', job.jobId]">
-  مشاهدة التفاصيل
-</button>
-    </div>
-  </div>
-
-  <!-- يظهر زر المزيد فقط على الشاشات الصغيرة إذا لم تظهر كل الكروت -->
-  <div class="more-button" *ngIf="isSmallScreen && visibleJobsCount < jobs.length">
-    <button (click)="showMore()">المزيد</button>
-  </div>
-</div>
-
 
 
 

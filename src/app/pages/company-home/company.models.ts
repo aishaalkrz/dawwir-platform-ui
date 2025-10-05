@@ -8,12 +8,6 @@ export interface ApiResponse<T> {
   Data?: T;
 }
 
-export interface PagedResult<T> {
-  items: T[];
-  totalCount: number;
-  pageIndex: number;
-  pageSize: number;
-}
 
 export interface CompanyTeamMemberDto {
   companyUserId: number;
@@ -47,33 +41,7 @@ export interface CompanyDetailDto {
 }
 
 
-export interface UserProfileDto {
-  userId: number;
-  fullName: string;
-  email: string;
-  gender?: string | null;
-  dateOfBirth?: string | null;  
-  bio?: string | null;
-  linkedInUrl?: string | null;
-  gitHubUrl?: string | null;
-  profilePhoto?: string | null;
 
-  addressCity?: string | null;
-  addressState?: string | null;
-  addressCountry?: string | null;
-
-  employmentStatus: string;
-  educationLevel?: string | null;
-  educationField?: string | null;
-
-  resumePath?: string | null;
-  resumeUploadedAt?: string | null;
-
-  salaryMin?: number | null;
-
-  skills: { name: string }[];
-  languages: string[];
-}
 export interface UpdateCompanyUserRoleDto { roleId: number; }
 
 export interface Role {
@@ -82,12 +50,6 @@ export interface Role {
   companyId?: number | null;
 }
 
-export interface UserSkillDto {
-  skillId: number;
-  skillName: string;
-  proficiency: number;
-  yearsExperience: number;
-}
 
 
 export interface CompanyDetailDto {

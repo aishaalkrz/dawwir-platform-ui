@@ -5,11 +5,12 @@ import { FormsModule } from '@angular/forms';
 import { ActivatedRoute, RouterLink } from '@angular/router';
 import { JobApiService } from '../../../../services/job-api.service';
 import {
-  JobSummaryDto, JobQuery, PagedResult,
+  JobSummaryDto, JobQuery,
   STATUS_OPTIONS, TYPE_OPTIONS, LEVEL_OPTIONS, SORT_OPTIONS,
   STATUS_LABELS, TYPE_LABELS, LEVEL_LABELS
 } from './job-list.model';
 import { NotificationService } from 'libs/shared/ui/notification/notification.service';
+import { PagedResult } from 'src/app/pages/user-home/user.model';
 
 @Component({
   selector: 'app-company-jobs-list',
@@ -70,8 +71,8 @@ export class CompanyJobsListComponent implements OnInit {
     this.jobApi.getCompanyJobs(this.companyId, this.q).subscribe({
       next: (res: PagedResult<JobSummaryDto>) => {
         this.jobs.set(res.items);
-        this.total.set(res.total);
-        this.page.set(res.page);
+        this.total.set(res.totalCount);
+        this.page.set(res.pageIndex);
       },
       error: (err) => {
         const msg = err?.error?.message || 'تعذر تحميل الوظائف';
