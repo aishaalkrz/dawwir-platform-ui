@@ -1,100 +1,214 @@
 @use '../../../../../variables.scss' as *;
 
-/* ===== الحاوية ===== */
-.settings {
-  display: grid;
-  gap: 20px;
-  min-height: 60vh;
-  color: $black-color;
-  background: mix($white-color, $secoundry-white-color, 88%);
-  padding: 12px 0;
-}
-
-.settings__head {
-  display: flex;
-  justify-content: flex-start;
-  padding-inline: 8px;
-}
-
-/* ===== البحث ===== */
-.search {
-  position: relative;
-  display: inline-block;
-}
-.search__input {
-  width: 320px;
-  max-width: 100%;
-  height: 42px;
-  padding: 0 40px 0 22px; // RTL
-  border: 1px solid $secoundry-white-color;
-  border-radius: 10px;
-  background: $white-color;
-  color: $black-color;
-  box-shadow: 0 1px 2px rgba($black-color, .06);
-  outline: none;
-  transition: box-shadow .16s ease, border-color .16s ease;
-
-  &::placeholder { color: mix($black-color, $gray-color, 35%); }
-  &:focus { box-shadow: 0 0 0 2px rgba($dark-blue-color, .22); }
-}
-.search__icon {
-  position: absolute;
-  right: 10px; // RTL
-  top: 25%;
-  transform: translateY(-50%);
-  width: 18px; height: 18px;
-  opacity: .9; pointer-events: none;
-}
-
-/* ===== الشبكة ===== */
-.settings__grid {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(240px, 1fr));
-  gap: 18px;
-  padding: 0 8px;
-}
-
-/* ===== البطاقة ===== */
+/* ============= بطاقات الإعدادات ============= */
 .tile {
   display: inline-flex;
   align-items: center;
-  justify-content: right;
-  gap: 20px;
-  flex-direction: row;
+  gap: 12px;
   height: 96px;
-  padding: 12px;
+  padding: 14px 16px;
   border: 1px solid $secoundry-white-color;
-  border-radius: 14px;
+  border-radius: 16px;
   background: $white-color;
-  box-shadow: 0 8px 22px rgba($black-color, .06);
   color: $black-color;
   text-decoration: none;
-  transition: transform .12s ease, box-shadow .18s ease, background .18s ease, border-color .18s ease;
+  cursor: pointer;
+  box-shadow: 0 8px 22px rgba($black-color, .05);
+  transition: transform .16s ease, box-shadow .2s ease, border-color .2s ease, background .2s ease;
 
   &:hover {
     transform: translateY(-2px);
     box-shadow: 0 14px 32px rgba($black-color, .08);
-    background: mix($white-color, $secoundry-white-color, 96%);
     border-color: mix($secoundry-white-color, $gray-color, 60%);
+    background: mix($white-color, $secoundry-white-color, 96%);
   }
   &:focus-visible {
-    outline: 2px solid rgba($secondry-light-color, .30);
+    outline: 3px solid rgba($secondry-light-color, .35);
     outline-offset: 2px;
   }
 }
-.tile__title {
-  font-size: 18px; font-weight: 500; margin: 0; white-space: nowrap; color: $black-color;
-}
+
 .tile__icon {
-  width: 28px; height: 28px; display: grid; margin-right: 30px;
-  img { width: 30px; height: 30px; display: block; }
+  width: 36px; height: 36px; display: grid; place-items: center; margin-right: 10px;
+  img { width: 28px; height: 28px; display: block; }
+}
+.tile__title {
+  font-size: 18px; font-weight: 600; letter-spacing: .1px;
 }
 
-/* ===== Responsive ===== */
-@media (max-width: 1100px) {
-  .settings__grid { grid-template-columns: repeat(2, minmax(220px, 1fr)); }
+/* خطر */
+.tile--danger {
+  border-color: rgba(220, 38, 38, .25);
+  .tile__title { color: #b91c1c; }
 }
-@media (max-width: 640px) {
-  .settings__grid { grid-template-columns: 1fr; }
-  .search__input  { width: 100%; }
+
+/* ============= أزرار ============= */
+.btn {
+  height: 42px;
+  padding: 0 16px;
+  border-radius: 12px;
+  border: 1px solid transparent;
+  font-weight: 600;
+  letter-spacing: .2px;
+  background: $secondry-light-color;
+  color: #fff;
+  transition: transform .12s ease, box-shadow .2s ease, background .2s ease;
+
+  &:hover { transform: translateY(-1px); box-shadow: 0 8px 18px rgba(6,163,225,.25); }
+  &:disabled { opacity: .65; cursor: not-allowed; transform: none; box-shadow: none; }
+}
+.btn-ghost {
+  background: #fff;
+  color: #111827;
+  border-color: #e5e7eb;
+
+  &:hover { background: #f9fafb; }
+}
+.btn-danger {
+  background: #dc2626;
+  &:hover { background: #b91c1c; box-shadow: 0 8px 18px rgba(220,38,38,.25); }
+}
+
+/* زر أيقونة */
+.icon-btn {
+  appearance: none;
+  border: 0;
+  background: transparent;
+  font-size: 18px;
+  line-height: 1;
+  cursor: pointer;
+  color: #6b7280;
+  padding: 6px;
+  border-radius: 8px;
+
+  &:hover { background: #f3f4f6; color: #374151; }
+  &:focus-visible { outline: 2px solid rgba($secondry-light-color,.35); outline-offset: 2px; }
+}
+
+/* ============= Modal ============= */
+.modal {
+  position: fixed; inset: 0; z-index: 1000;
+  display: grid; place-items: center;
+  padding: 16px;
+}
+
+.modal__backdrop {
+  position: absolute; inset: 0;
+  background: rgba(0,0,0,.48);
+  backdrop-filter: blur(3px);
+}
+
+.modal__panel {
+  position: relative;
+  width: min(620px, 96vw);
+  background: #fff;
+  border-radius: 18px;
+  box-shadow: 0 24px 60px rgba(0,0,0,.18);
+  overflow: clip;
+  transform: translateY(10px) scale(.98);
+  opacity: 0;
+  animation: modalIn .18s ease forwards;
+}
+
+@keyframes modalIn {
+  to { transform: translateY(0) scale(1); opacity: 1; }
+}
+
+/* تقليل الحركة إن لزم */
+@media (prefers-reduced-motion: reduce) {
+  .modal__panel { animation: none; transform: none; opacity: 1; }
+}
+
+.modal__header {
+  display: flex; align-items: center; justify-content: space-between;
+  gap: 12px; padding: 14px 16px;
+  border-bottom: 1px solid #eef2f7;
+}
+.modal__title { margin: 0; font-size: 18px; font-weight: 700; color: #0f172a; }
+
+.modal__body {
+  padding: 16px; display: grid; gap: 14px;
+  color: #111827;
+}
+
+.modal__footer {
+  padding: 12px 16px;
+  display: flex; gap: 10px; justify-content: flex-end;
+  border-top: 1px solid #eef2f7;
+}
+
+/* ============= Inputs ============= */
+.input {
+  width: 96%; height: 42px;
+  border: 1px solid #e5e7eb; border-radius: 12px;
+  padding: 0 12px; outline: none; background: #fff;
+  transition: border-color .12s ease, box-shadow .12s ease;
+
+  &::placeholder { color: #9ca3af; }
+  &:focus { border-color: #93c5fd; box-shadow: 0 0 0 3px rgba(59,130,246,.15); }
+}
+.stack { display: grid; gap: 6px; }
+.label { font-size: 13px; color: #374151; }
+.muted { color: #6b7280; margin: 0; }
+
+/* ============= Segmented ============= */
+.segmented {
+  display: inline-flex; align-items: center;
+  background: #f3f4f6; border: 1px solid #e5e7eb;
+  border-radius: 12px; overflow: hidden;
+}
+.segmented__btn {
+  border: 0; background: transparent;
+  padding: 10px 14px; cursor: pointer; font-weight: 600;
+  color: #111827; transition: background .12s ease, box-shadow .12s ease;
+
+  &.is-active { background: #fff; box-shadow: inset 0 0 0 1px #e5e7eb; }
+}
+.segmented__btn--danger { color: #b91c1c; }
+
+/* ============= Panels / Lists / Alerts ============= */
+.pane { display: grid; gap: 12px; }
+.pane--danger { background: #fff1f2; border: 1px solid #fecaca; border-radius: 12px; padding: 12px; }
+
+.bullets { margin: 0; padding: 0 18px;
+  li { margin: 6px 0; }
+}
+.bullets--dense li { margin: 4px 0; }
+
+.alert { padding: 10px 12px; border-radius: 12px; font-size: 14px; }
+.alert--error { background: #fee2e2; color: #7f1d1d; border: 1px solid #fecaca; }
+
+/* ============= Grid الحاوية العامة (كما هي مع تحسين بسيط) ============= */
+.settings {
+  display: grid; gap: 20px; min-height: 60vh;
+  color: $black-color;
+  background: mix($white-color, $secoundry-white-color, 88%);
+  padding: 12px 0;
+}
+.settings__head { display: flex; justify-content: flex-start; padding-inline: 8px; }
+
+.settings__grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(240px, 1fr));
+  gap: 18px; padding: 0 8px;
+}
+
+@media (max-width: 1100px) { .settings__grid { grid-template-columns: repeat(2, minmax(220px, 1fr)); } }
+@media (max-width: 640px)  { .settings__grid { grid-template-columns: 1fr; } }
+
+/* حقل البحث */
+.search { position: relative; display: inline-block; }
+.search__input {
+  width: 320px; max-width: 100%; height: 42px; padding: 0 40px 0 22px;
+  border: 1px solid $secoundry-white-color; border-radius: 12px;
+  background: $white-color; color: $black-color;
+  box-shadow: 0 1px 2px rgba($black-color, .06);
+  outline: none; transition: box-shadow .16s ease, border-color .16s ease;
+
+  &::placeholder { color: mix($black-color, $gray-color, 35%); }
+  &:focus { box-shadow: 0 0 0 3px rgba($dark-blue-color, .18); }
+}
+.search__icon {
+  position: absolute; right: 10px; top: 25%; transform: translateY(-50%);
+  width: 18px; height: 18px; opacity: .9; pointer-events: none;
 }

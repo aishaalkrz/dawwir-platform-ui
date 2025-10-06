@@ -1,3 +1,7 @@
+<!-- eslint-disable @angular-eslint/template/role-has-required-aria -->
+<!-- eslint-disable @angular-eslint/template/click-events-have-key-events -->
+<!-- eslint-disable @angular-eslint/template/interactive-supports-focus -->
+<!-- eslint-disable @angular-eslint/template/label-has-associated-control -->
  
 <section class="uprofe" dir="rtl" aria-label="بروفايل المستخدم">
   <!-- Skeleton أثناء التحميل -->
@@ -20,7 +24,7 @@
       <header class="card__head">
         <!-- مسار تنقّل (اختياري) -->
         <nav class="crumbs crumbs--in-card" aria-label="مسار التنقّل">
-          <button class="linkLike" type="button">الإعدادات</button>
+          <button class="linkLike" type="button" (click)="back()" >الإعدادات</button>
           <span class="sep" aria-hidden="true">›</span>
           <span class="current" aria-current="page">ملفي الشخصي</span>
         </nav>
@@ -115,10 +119,11 @@
       <div class="value">{{ p.addressCity || '—' }}</div>
     </div>
 
-    <div class="row">
-      <div class="label">الحالة الوظيفية</div>
-      <div class="value">{{ p.employmentStatus || '—' }}</div>
-    </div>
+<div class="row">
+  <div class="label">الحالة الوظيفية</div>
+  <div class="value">{{ toArEmploymentStatus(p.employmentStatus) }}</div>
+</div>
+
 
     <div class="row">
       <div class="label">المؤهل</div>
@@ -162,8 +167,40 @@
       <label class="f"><span>الدولة</span><input type="text" [(ngModel)]="form.addressCountry" name="addressCountry"></label>
       <label class="f"><span>المحافظة</span><input type="text" [(ngModel)]="form.addressState" name="addressState"></label>
       <label class="f"><span>المدينة</span><input type="text" [(ngModel)]="form.addressCity" name="addressCity"></label>
+<label class="f">
+  <span>الحالة الوظيفية</span>
 
-      <label class="f"><span>الحالة الوظيفية</span><input type="text" [(ngModel)]="form.employmentStatus" name="employmentStatus"></label>
+  <div class="select2"
+       [class.is-open]="statusOpen()"
+       (keydown)="onStatusDdKeydown($event)"
+       (click)="$event.stopPropagation()"
+       dir="rtl">
+    <button type="button"
+            class="select2__btn"
+            (click)="toggleStatusDd(); $event.stopPropagation()"
+            aria-haspopup="listbox"
+            [attr.aria-expanded]="statusOpen()">
+      <span>{{ toArEmploymentStatus(form.employmentStatus) }}</span>
+      <svg class="select2__chev" viewBox="0 0 20 20" aria-hidden="true">
+        <path d="M5 7l5 6 5-6" fill="currentColor" />
+      </svg>
+    </button>
+
+    <ul class="select2__menu" *ngIf="statusOpen()" role="listbox">
+
+      <li class="select2__item"
+          *ngFor="let o of employmentStatusOptions; let i = index"
+          [class.is-selected]="o.value === form.employmentStatus"
+          role="option"
+          tabindex="0"
+          (click)="selectStatus(o.value); $event.stopPropagation()"
+          (keydown.enter)="selectStatus(o.value); $event.preventDefault()"
+          (keydown.space)="selectStatus(o.value); $event.preventDefault()">
+        {{ o.label }}
+      </li>
+    </ul>
+  </div>
+</label>
       <label class="f"><span>المؤهل</span><input type="text" [(ngModel)]="form.educationLevel" name="educationLevel"></label>
       <label class="f"><span>التخصص</span><input type="text" [(ngModel)]="form.educationField" name="educationField"></label>
 

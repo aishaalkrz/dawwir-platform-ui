@@ -26,18 +26,19 @@
 </ng-template>
 
 <ng-template #authTpl>
-  <app-account-switcher
-    [mode]="accountMode()"
-    [avatarUrl]="userAvatar()"
-    [userName]="userName()"
-    [companies]="companies()"              
-    [activeId]="companyId() || 0"
-    [activeCompanyLogo]="companyLogo()"
-    (modeChange)="onModeChange($event)"
-    (selectCompany)="onSwitchCompany($event)"
-    (settings)="onSettings()"
-    (logout)="onLogout()">
-  </app-account-switcher>
+<app-account-switcher
+  [mode]="accountMode()"
+  [avatarUrl]="userAvatar()"
+  [userName]="userName()"
+  [companies]="companies()"
+  [activeId]="companyId() || 0"
+  [activeCompanyLogo]="companyLogo()"
+  (modeChange)="onModeChange($event)"
+  (selectCompany)="onSwitchCompany($event)"
+  (settings)="onSettings()"
+  (logout)="onLogout()">
+</app-account-switcher>
+
 </ng-template>
 
 

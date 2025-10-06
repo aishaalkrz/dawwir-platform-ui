@@ -1,7 +1,8 @@
+/* eslint-disable @angular-eslint/prefer-inject */
 /* eslint-disable @typescript-eslint/no-explicit-any */
 /* eslint-disable @angular-eslint/use-lifecycle-interface */
 import { CommonModule } from '@angular/common';
-import { Component, inject, signal } from '@angular/core';
+import { Component, ElementRef, HostListener, inject, signal } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { ProfileApiService, UserProfileDto, UpdateUserProfileDto } from 'src/app/services/profile-api.service';
 import { NotificationService } from 'libs/shared/ui/notification';
@@ -9,6 +10,8 @@ import { fileUrl } from 'src/environments/environment';
 import { firstValueFrom, of } from 'rxjs';
 import { catchError } from 'rxjs/operators';
 import { SkillApiService } from 'src/app/services/skill-api.service';
+import { EMPLOYMENT_STATUS_OPTIONS, EmploymentStatus, employmentStatusToAr } from 'src/app/models/shared.model';
+import { ActivatedRoute, Router } from '@angular/router';
 
 @Component({
   selector: 'app-user-profile',
@@ -18,15 +21,26 @@ import { SkillApiService } from 'src/app/services/skill-api.service';
   styleUrls: ['./user-profile.component.scss']
 })
 export class UserProfileComponent {
+
+  employmentStatusOptions = EMPLOYMENT_STATUS_OPTIONS;
+
   private api = inject(ProfileApiService);
   private notify = inject(NotificationService);
+  private route  = inject(ActivatedRoute);
   private apiskill = inject(SkillApiService);
+  private router = inject(Router);
 
   toFileUrl = fileUrl;
   loading = signal(false);
   saving  = signal(false);
   isEdit  = signal(false);
 
+
+  userId = Number(
+    this.route.parent?.snapshot.paramMap.get('id')
+    ?? this.route.snapshot.paramMap.get('id')
+    ?? 0
+  );
   profile = signal<UserProfileDto | null>(null);
   error   = signal<string | null>(null);
 
@@ -52,11 +66,15 @@ export class UserProfileComponent {
       addressCity: p.addressCity ?? null,
       addressState: p.addressState ?? null,
       addressCountry: p.addressCountry ?? null,
-      employmentStatus: p.employmentStatus ?? null,
+       employmentStatus: (p?.employmentStatus as EmploymentStatus) ?? 'Not Set',
       educationLevel: p.educationLevel ?? null,
       educationField: p.educationField ?? null,
       salaryMin: p.salaryMin ?? null
     };
+  }
+
+  toArEmploymentStatus(v?: string | null) {
+    return employmentStatusToAr(v);
   }
 
   load() {
@@ -81,6 +99,7 @@ export class UserProfileComponent {
     if (!p) return;
     this.patchFormFromProfile(p);
     this.isEdit.set(true);
+    
   }
 
   cancelEdit() {
@@ -230,4 +249,48 @@ export class UserProfileComponent {
       error: () => this.notify.error('تعذر حذف المهارة')
     });
   }
+
+   statusOpen = signal(false);
+
+  constructor(private hostEl: ElementRef<HTMLElement>) {}
+
+  toggleStatusDd() { this.statusOpen.set(!this.statusOpen()); }
+  closeStatusDd()  { this.statusOpen.set(false); }
+
+selectStatus(val: EmploymentStatus) {
+  this.form.employmentStatus = val;
+  // استخدم setTimeout لتأخير الإغلاق قليلاً
+  setTimeout(() => {
+    this.closeStatusDd();
+  }, 0);
 }
+
+  // لوحة المفاتيح داخل القائمة
+  onStatusDdKeydown(e: KeyboardEvent) {
+    if (e.key === 'Escape') this.closeStatusDd();
+  }
+
+ @HostListener('document:click', ['$event'])
+onDocClick(ev: MouseEvent) {
+  const target = ev.target as Node;
+  const selectDiv = this.hostEl.nativeElement.querySelector('.select2');
+  
+  // إذا كان النقر داخل الـ select2، لا تفعل شيء
+  if (selectDiv && selectDiv.contains(target)) {
+    return;
+  }
+  
+  // إذا كان خارجها، أغلق
+  this.closeStatusDd();
+}
+
+  // إغلاق عند الضغط Esc على مستوى الصفحة
+  @HostListener('document:keydown.escape')
+  onEsc() { this.closeStatusDd(); }
+
+    back() {
+    this.router.navigate(['/user',this.userId ,'dashboard', 'settings']);
+  }
+}
+
+

@@ -58,3 +58,11 @@ export interface RegisterCompanyRequest {
   website: string;
   sizeRange: string;
 }
+
+
+export interface DeactivateAccountRequest {
+  reason?: string | null;
+}
+export interface DeleteAccountRequest {
+  reason?: string | null;
+}

@@ -53,6 +53,8 @@ export class CompanyControlPanelComponent {
   sortBy = signal<string>('JoinedAt');
   sortDir = signal<'asc' | 'desc'>('desc');
 
+  selectedMember  = signal<CompanyTeamMemberDto | null>(null);
+
   teamPaged = signal<PagedResult<CompanyTeamMemberDto> | null>(null);
   teamItems = computed(() => this.teamPaged()?.items ?? []);
   totalCount = computed(() => this.teamPaged()?.totalCount ?? 0);
@@ -260,7 +262,15 @@ onProfileImgError(ev: Event) {
     this.editError.set(null);
     this.roleDdOpen.set(false);
   }
+getAvatar(m: any): string {
+  const src = m?.profilePhoto ?? m?.avatarUrl ?? m?.photoUrl ?? null;
+  return fileUrl(src);
+}
 
+// سقوط جميل لو فشل التحميل
+onImgError(ev: Event) {
+  (ev.target as HTMLImageElement).src = '/icons/user.svg';
+}
   saveEdit() {
     const target = this.editTarget();
     const rid = this.editRoleId();

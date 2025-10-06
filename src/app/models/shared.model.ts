@@ -122,3 +122,38 @@ export const mapStatus: Record<string, string> = {
   'مكتملة': 'Filled',
   'ملغاة': 'Cancelled',
 };
+
+
+
+export type EmploymentStatus = 'OpenToWork' | 'NotLooking' | 'Employed' | 'Not Set';
+
+export const EMPLOYMENT_STATUS_OPTIONS: Array<{ value: EmploymentStatus; label: string }> = [
+  { value: 'OpenToWork', label: 'متاح للعمل' },
+  { value: 'NotLooking', label: 'غير باحث عن عمل' },
+  { value: 'Employed',   label: 'على رأس العمل' },
+  { value: 'Not Set',    label: 'غير محددة' },
+];
+
+export const EMPLOYMENT_STATUS_LABELS: Record<EmploymentStatus, string> =
+  Object.fromEntries(EMPLOYMENT_STATUS_OPTIONS.map(x => [x.value, x.label])) as
+  Record<EmploymentStatus, string>;
+
+/* عربي → إنجليزي (للحفظ) */
+export const mapEmploymentStatusArToEn: Record<string, EmploymentStatus> = {
+  'متاح للعمل':      'OpenToWork',
+  'غير باحث عن عمل': 'NotLooking',
+  'على رأس العمل':   'Employed',
+  'غير محددة':       'Not Set',
+};
+
+export const mapEmploymentStatusEnToAr: Record<EmploymentStatus, string> = EMPLOYMENT_STATUS_LABELS;
+
+export function employmentStatusToAr(v?: string | null): string {
+  const key = (v ?? 'Not Set') as EmploymentStatus;
+  return mapEmploymentStatusEnToAr[key] ?? 'غير محددة';
+}
+
+export function employmentStatusToEn(labelAr?: string | null): EmploymentStatus {
+  const k = (labelAr ?? '').trim();
+  return mapEmploymentStatusArToEn[k] ?? 'Not Set';
+}

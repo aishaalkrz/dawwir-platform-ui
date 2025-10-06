@@ -13,7 +13,7 @@ export type CompanyRef = { id: number; name: string; logoUrl?: string | null };
   styleUrls: ['./account-switcher.component.scss'],
 })
 export class AccountSwitcherComponent {
-  @Input() mode: 'personal' | 'company' = 'company';
+  @Input() mode: 'personal' | 'company' = 'personal';
 
   // بيانات المستخدم
   @Input() avatarUrl: string | null = null;
@@ -41,12 +41,18 @@ export class AccountSwitcherComponent {
     return this.companies.find(x => x.id === this.activeId)?.name ?? null;
   }
 
+  // === الشعار للشركة (قائم سابقاً)
   get resolvedCompanyLogo(): string {
     const raw =
       (this.activeCompanyLogo ||
         this.companies.find(x => x.id === this.activeId)?.logoUrl ||
         '') + '';
     return this.toLogo(raw);
+  }
+
+  // === الصورة للحساب (الجديد)
+  get resolvedAvatar(): string {
+    return this.toAvatar(this.avatarUrl);
   }
 
   logoOf(c: CompanyRef): string {
@@ -57,6 +63,17 @@ export class AccountSwitcherComponent {
     if (!raw) return '/icons/building.svg';
     const abs = /^(https?:)?\/\//i.test(raw) || raw.startsWith('data:');
     return abs ? raw : fileUrl(raw);
+  }
+
+  private toAvatar(raw: string | null | undefined): string {
+    const r = (raw || '').trim();
+    if (!r) return '/icons/user.svg';
+    const abs = /^(https?:)?\/\//i.test(r) || r.startsWith('data:');
+    return abs ? r : fileUrl(r);
+  }
+
+  onAvatarError(e: Event) {
+    (e.target as HTMLImageElement).src = '/icons/user.svg';
   }
 
   toPersonal(): void {

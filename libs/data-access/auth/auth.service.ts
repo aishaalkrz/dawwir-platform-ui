@@ -1,7 +1,7 @@
 import { Injectable, inject } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
 import { Observable, BehaviorSubject, tap, map } from 'rxjs';
-import { ForgotPasswordRequest, ForgotPasswordResponse, LoginRequest, LoginResponse, RegisterCompanyRequest, RegisterUserRequest, Role } from './auth.models';
+import { DeactivateAccountRequest, DeleteAccountRequest, ForgotPasswordRequest, ForgotPasswordResponse, LoginRequest, LoginResponse, RegisterCompanyRequest, RegisterUserRequest, Role } from './auth.models';
 import { environment } from '../../../src/environments/environment';
 
 @Injectable({ providedIn: 'root' })
@@ -152,6 +152,44 @@ getUserId(): number | null {
 registerCompany(payload: RegisterCompanyRequest): Observable<string> {
   const url = `${this.authBase}/register-company`; // => /api/auth/register-company
   return this.http.post<string>(url, payload, { responseType: 'text' as 'json' });
+}
+
+
+// 🔻 تعطيل الحساب (POST /api/auth/deactivate-account)
+deactivateAccount(reason?: string | null) {
+  const url = `${this.authBase}/deactivate-account`;
+  const body: DeactivateAccountRequest = { reason: (reason ?? '').trim() || null };
+  return this.http.post<{ success?: boolean; message?: string }>(url, body).pipe(
+    tap(() => {
+      // عادةً من المنطقي تسجيل الخروج بعد التعطيل
+      this.logout();
+    })
+  );
+}
+
+// 🔻 إعادة تفعيل الحساب (POST /api/auth/reactivate-account)
+reactivateAccount() {
+  const url = `${this.authBase}/reactivate-account`;
+  return this.http.post<{ success?: boolean; message?: string }>(url, {}).pipe(
+    tap(() => {
+      // لا نملك توكن هنا (المفترض أنه غير مسموح بالوصول أثناء التعطيل)
+// إذا كان لديك end-point منفصل يسمح بإعادة التفعيل بدون توكن، عدّل التدفق حسب تصميمك.
+    })
+  );
+}
+
+// 🔻 حذف الحساب (DELETE /api/auth/delete-account) مع Body
+deleteAccount(reason?: string | null) {
+  const url = `${this.authBase}/delete-account`;
+  const body: DeleteAccountRequest = { reason: (reason ?? '').trim() || null };
+
+  // ملاحظة مهمة: Angular يسمح بإرسال body مع DELETE عبر خيار { body }
+  return this.http.delete<{ success?: boolean; message?: string }>(url, { body }).pipe(
+    tap(() => {
+      // بعد الحذف ننظّف الجلسة محلياً
+      this.logout();
+    })
+  );
 }
 
 }
