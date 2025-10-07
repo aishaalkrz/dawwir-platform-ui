@@ -40,13 +40,12 @@ export const appRoutes: Route[] = [
   // ================= مستخدم (باحث عن عمل) =================
   {
     path: 'user',
-    canActivate: [authGuard],            // أي مستخدم مسجّل دخول
+    canActivate: [authGuard],           
     children: [
       { path: '', pathMatch: 'full', redirectTo: 'home' },
 
       { path: 'home', component: UserHomeComponent, title: 'User Home' },
 
-      // قوائم الوظائف وتفاصيلها
       {
         path: 'jobs',
         title: 'Jobs',
@@ -61,7 +60,6 @@ export const appRoutes: Route[] = [
             .then(m => m.UserJobDetailComponent),
       },
 
-      // لوحة المستخدم حسب المعرّف
       {
         path: ':id',
         children: [
@@ -110,7 +108,6 @@ export const appRoutes: Route[] = [
   // ================= الشركة =================
   {
     path: 'company',
-    // حماية كل منطقة الشركة بدور يبدأ بـ company:
     canActivate: [roleGuard(['company:'])],
     children: [
       { path: '', pathMatch: 'full', redirectTo: 'home' },

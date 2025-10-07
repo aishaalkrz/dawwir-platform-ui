@@ -1,9 +1,14 @@
 import { HttpInterceptorFn } from '@angular/common/http';
 
 export const authInterceptor: HttpInterceptorFn = (req, next) => {
-  const token = localStorage.getItem('authToken') || sessionStorage.getItem('authToken');
-  console.log('[AuthInterceptor] Token found:', !!token, 'URL:', req.url);
+  const isAuthEndpoint = /\/api\/auth\/(login|register-user|register-company|forgot-password|reset-password)$/i
+    .test(new URL(req.url, window.location.origin).pathname);
 
-  if (!token) return next(req);
+  const raw = localStorage.getItem('authToken') ?? sessionStorage.getItem('authToken');
+  const token = raw && raw !== 'undefined' && raw !== 'null' && raw.trim() !== '' ? raw : null;
+
+  if (!token || isAuthEndpoint) {
+    return next(req);
+  }
   return next(req.clone({ setHeaders: { Authorization: `Bearer ${token}` } }));
 };
