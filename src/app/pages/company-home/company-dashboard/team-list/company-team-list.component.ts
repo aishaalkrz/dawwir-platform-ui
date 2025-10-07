@@ -6,7 +6,7 @@ import { NotificationService } from 'libs/shared/ui/notification/notification.se
 import { CompanyTeamMemberDto } from '../../../../models/company.models';
 import { AuthService } from 'libs/data-access/auth/auth.service';
 import { UserProfileDto } from 'src/app/models/user.model';
-import { PagedResult } from 'src/app/models/shared.model';
+import { employmentStatusToAr, PagedResult } from 'src/app/models/shared.model';
 import { fileUrl } from 'src/environments/environment';
 
 function getParamDeep(route: ActivatedRoute, key: string): string | null {
@@ -34,12 +34,13 @@ profileOpen     = signal(false);
 loadingProfile  = signal(false);
 profile         = signal<UserProfileDto | null>(null);
 
-// جديد: العضو الذي فتحنا بروفايله
+
 selectedMember  = signal<CompanyTeamMemberDto | null>(null);
-  // لإغلاق <details> بعد الاختيار
+
   private r2   = inject(Renderer2);
   private host = inject(ElementRef<HTMLElement>);
 
+  employmentStatusToAr = employmentStatusToAr;
   companyId = signal<number>(Number(getParamDeep(this.route, 'id') ?? 0));
 
   loading = signal(false);

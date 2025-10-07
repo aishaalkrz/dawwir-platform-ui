@@ -86,9 +86,9 @@ export class CompanyAddMemberComponent {
 
   trackByRoleId = (_: number, r: RoleOption) => r.id;
 
-  private goBackToControlPanel(): void {
+  private goBackToTeamList(): void {
     this.router.navigate(
-      ['/company', this.companyId(), 'dashboard', 'control-panel'],
+      ['/company', this.companyId(), 'dashboard', 'team'],
       { replaceUrl: true, state: { refresh: true } }
     );
   }
@@ -123,7 +123,7 @@ export class CompanyAddMemberComponent {
         next: () => {
           this.successMsg.set('تمت إضافة العضو بنجاح.');
           this.notify.success('تمت إضافة العضو بنجاح.');
-          this.goBackToControlPanel();
+          this.goBackToTeamList();
         },
         error: (err) => {
           const msg = err?.error?.message || err?.error?.errors?.[0] || 'تعذّر إضافة العضو.';
@@ -133,5 +133,5 @@ export class CompanyAddMemberComponent {
       });
   }
 
-  cancel(): void { this.goBackToControlPanel(); }
+  cancel(): void { this.goBackToTeamList(); }
 }

@@ -2,7 +2,7 @@ import { CommonModule } from '@angular/common';
 import { Component, computed, inject, signal } from '@angular/core';
 import { ActivatedRoute, RouterLink } from '@angular/router';
 import { AuthService } from 'libs/data-access/auth/auth.service';
-import { UserOrdersService } from 'src/app/services/user-orders.service';
+import { OrdersService } from 'src/app/services/orders.service';
 import { JobApiService } from 'src/app/services/job-api.service';
 import { NotificationService } from 'libs/shared/ui/notification/notification.service';
 import { OrderDetailDto, OrderSummaryDto } from 'src/app/models/order.model';
@@ -19,7 +19,7 @@ import { EDU_LABELS, LEVEL_LABELS, STATUS_LABELS, TYPE_LABELS } from 'src/app/mo
 export class UserControlPanelComponent {
   private route = inject(ActivatedRoute);
   private auth = inject(AuthService);
-  private ordersSvc = inject(UserOrdersService);
+  private ordersSvc = inject(OrdersService);
   private jobs = inject(JobApiService);
   private notify = inject(NotificationService); // ✅ استخدمنا خدمة التنبيهات
 
@@ -128,7 +128,7 @@ async cancel(o: OrderSummaryDto) {
   const ok = await this.notify.confirm('هل تريد إلغاء هذا الطلب؟ سيتم حذفه نهائيًا.');
   if (!ok) return;
 
-  this.ordersSvc.withdraw(o.orderId).subscribe({
+  this.ordersSvc.deleteMyOrder(o.orderId).subscribe({
     next: () => {
       this.notify.success('تم إلغاء الطلب وحذفه.');
       this.loadOrders(); // يعيد تحميل القائمة

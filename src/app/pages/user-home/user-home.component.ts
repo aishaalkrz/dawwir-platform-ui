@@ -1,7 +1,15 @@
 /* eslint-disable @angular-eslint/prefer-inject */
 // user-home.component.ts
 import { CommonModule, DOCUMENT } from '@angular/common';
-import { Component, AfterViewInit, Input, OnInit, Inject, signal, computed } from '@angular/core';
+import {
+  Component,
+  AfterViewInit,
+  Input,
+  OnInit,
+  Inject,
+  signal,
+  computed,
+} from '@angular/core';
 import { Router, RouterModule } from '@angular/router';
 import { AuthService } from 'libs/data-access/auth/auth.service';
 import { AccountSwitcherComponent } from 'libs/shared/ui/account-switcher/account-switcher.component';
@@ -17,9 +25,14 @@ type CompanyRef = { id: number; name: string; logoUrl?: string | null };
 @Component({
   selector: 'app-user-home',
   standalone: true,
-  imports: [CommonModule, RouterModule, HeaderComponent, AccountSwitcherComponent],
+  imports: [
+    CommonModule,
+    RouterModule,
+    HeaderComponent,
+    AccountSwitcherComponent,
+  ],
   templateUrl: './user-home.component.html',
-  styleUrls: ['./user-home.component.scss']
+  styleUrls: ['./user-home.component.scss'],
 })
 export class UserHomeComponent implements OnInit, AfterViewInit {
   constructor(
@@ -48,9 +61,13 @@ export class UserHomeComponent implements OnInit, AfterViewInit {
   });
 
   ngAfterViewInit() {
-    const menuToggle = this.document.querySelector<HTMLElement>('.mobile-menu-toggle');
+    const menuToggle = this.document.querySelector<HTMLElement>(
+      '.mobile-menu-toggle'
+    );
     const navLinks = this.document.querySelector<HTMLElement>('.nav-links');
-    menuToggle?.addEventListener('click', () => navLinks?.classList.toggle('active'));
+    menuToggle?.addEventListener('click', () =>
+      navLinks?.classList.toggle('active')
+    );
   }
 
   ngOnInit(): void {
@@ -59,14 +76,14 @@ export class UserHomeComponent implements OnInit, AfterViewInit {
 
     // جلب صورة واسم المستخدم من صفحة البروفايل
     this.profileApi.getMyProfile().subscribe({
-      next: p => {
+      next: (p) => {
         this.userName.set(p.fullName || null);
         const raw = (p.profilePhoto || '').trim();
         this.userAvatar.set(raw ? fileUrl(raw) : '/icons/user.svg');
       },
       error: () => {
         this.userAvatar.set('/icons/user.svg');
-      }
+      },
     });
   }
 
@@ -77,8 +94,9 @@ export class UserHomeComponent implements OnInit, AfterViewInit {
       if ((r.roleScope || '').toLowerCase() === 'company' && r.companyId) {
         uniq.set(Number(r.companyId), {
           id: Number(r.companyId),
-          name: (r as any).companyName || r.roleName || `Company #${r.companyId}`,
-          logoUrl: (r as any).companyLogoUrl || (r as any).logoUrl || null
+          name:
+            (r as any).companyName || r.roleName || `Company #${r.companyId}`,
+          logoUrl: (r as any).companyLogoUrl || (r as any).logoUrl || null,
         });
       }
     }
@@ -93,8 +111,11 @@ export class UserHomeComponent implements OnInit, AfterViewInit {
 
   private resolveCompanyId(): number {
     const roles = this.auth.getRoles() || [];
-    const role = roles.find(r => r.roleScope?.toLowerCase() === 'company' && !!r.companyId);
-    const cid = role?.companyId ?? (this.auth.getPrimaryCompanyId?.() as any) ?? 0;
+    const role = roles.find(
+      (r) => r.roleScope?.toLowerCase() === 'company' && !!r.companyId
+    );
+    const cid =
+      role?.companyId ?? (this.auth.getPrimaryCompanyId?.() as any) ?? 0;
     return Number(cid) || 0;
   }
 
@@ -104,18 +125,20 @@ export class UserHomeComponent implements OnInit, AfterViewInit {
 
   private loadCompanyHeader(id: number) {
     this.companySvc.getCompanyDetails(id).subscribe({
-      next: dto => this.company.set(dto || null),
-      error: () => this.company.set(null)
+      next: (dto) => this.company.set(dto || null),
+      error: () => this.company.set(null),
     });
   }
+
+  // داخل UserHomeComponent
 
   onModeChange(m: 'personal' | 'company') {
     this.accountMode.set(m);
     if (m === 'personal') {
       this.router.navigate(['/user/home']);
     } else {
-      const cid = this.companyId() || this.resolveCompanyId();
-      if (cid) this.router.navigate(['/company', cid, 'dashboard']);
+      // ✅ إلى صفحة Company Home
+      this.router.navigate(['/company/home']);
     }
   }
 
@@ -125,7 +148,17 @@ export class UserHomeComponent implements OnInit, AfterViewInit {
     this.companyId.set(id);
     this.loadCompanyHeader(id);
     this.accountMode.set('company');
-    this.router.navigate(['/company', id, 'dashboard']);
+    // ✅ إلى صفحة Company Home
+    this.router.navigate(['/company/home']);
+  }
+
+  onLogoClick() {
+    if (this.accountMode() === 'personal') {
+      this.router.navigate(['/user/home']);
+    } else {
+      // ✅ إلى صفحة Company Home
+      this.router.navigate(['/company/home']);
+    }
   }
 
   // ✅ وجه إعدادات الحساب إلى صفحة إعدادات اليوزر مع :id
@@ -144,19 +177,11 @@ export class UserHomeComponent implements OnInit, AfterViewInit {
     this.router.navigate(['/login']);
   }
 
-  onLogoClick() {
-    if (this.accountMode() === 'personal') {
-      this.router.navigate(['/user/home']);
-    } else {
-      const cid = this.companyId() || this.resolveCompanyId();
-      this.router.navigate(cid ? ['/company', cid, 'dashboard'] : ['/company/home']);
-    }
-  }
-
   scrollTo(id: string) {
     const el = this.document.getElementById(id);
     if (!el) return;
-    const y = el.getBoundingClientRect().top + window.pageYOffset - this.headerOffset;
+    const y =
+      el.getBoundingClientRect().top + window.pageYOffset - this.headerOffset;
     window.scrollTo({ top: y, behavior: 'smooth' });
   }
 

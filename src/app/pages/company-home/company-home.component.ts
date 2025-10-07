@@ -8,6 +8,7 @@ import { AccountSwitcherComponent } from 'libs/shared/ui/account-switcher/accoun
 
 import { AuthService } from 'libs/data-access/auth/auth.service';
 import { CompanyService } from 'src/app/services/company.service';
+import { ProfileApiService } from 'src/app/services/profile-api.service';
 import { CompanyDetailDto } from 'src/app/models/company.models';
 import { fileUrl } from 'src/environments/environment';
 
@@ -18,7 +19,7 @@ type CompanyRef = { id: number; name: string; logoUrl?: string | null };
   standalone: true,
   imports: [CommonModule, HeaderComponent, AccountSwitcherComponent],
   templateUrl: './company-home.component.html',
-  styleUrl: './company-home.component.scss',
+  styleUrls: ['./company-home.component.scss'],
 })
 export class CompanyHomeComponent implements OnInit {
   private headerOffset = 80;
@@ -27,9 +28,11 @@ export class CompanyHomeComponent implements OnInit {
     private router: Router,
     @Inject(DOCUMENT) private document: Document,
     private auth: AuthService,
-    private companySvc: CompanyService
+    private companySvc: CompanyService,
+    private profileApi: ProfileApiService, // ✅ مثل user-home
   ) {}
 
+  // ===== حالة الهيدر / السويتشر =====
   accountMode = signal<'personal' | 'company'>('company');
 
   companyId  = signal<number>(0);
@@ -40,34 +43,49 @@ export class CompanyHomeComponent implements OnInit {
   company = signal<CompanyDetailDto | null>(null);
   companyLogo = computed(() => {
     const raw = (this.company()?.logoUrl || '').trim();
-    return raw ? fileUrl(raw) : '/icons/building.svg';
+    return raw ? this.toResolvedUrl(raw, '/icons/building.svg') : '/icons/building.svg';
   });
 
-  // ========= إقلاع =========
+  // ===== Helpers =====
+  private isAbs(u: string) { return /^(https?:)?\/\//i.test(u) || u.startsWith('data:'); }
+  private toResolvedUrl(raw: string | null | undefined, fallback: string): string {
+    const r = (raw || '').trim();
+    if (!r) return fallback;
+    return this.isAbs(r) ? r : fileUrl(r);
+  }
+
+  // ===== إقلاع =====
   ngOnInit(): void {
-    // 1) حددي الشركة النشطة
+    // 1) الشركة النشطة + تفاصيلها
     const cid = this.resolveCompanyId();
     this.companyId.set(cid);
     if (cid) this.loadCompanyHeader(cid);
 
-    // 2) ابنِ قائمة الشركات من الأدوار
+    // 2) بناء قائمة الشركات من أدوار المستخدم
     const roles = this.auth.getRoles() || [];
     const uniq = new Map<number, CompanyRef>();
     for (const r of roles) {
       if ((r.roleScope || '').toLowerCase() === 'company' && r.companyId) {
+        const logoRaw = (r as any).companyLogoUrl || (r as any).logoUrl || null;
         uniq.set(Number(r.companyId), {
           id: Number(r.companyId),
           name: (r as any).companyName || r.roleName || `شركة #${r.companyId}`,
-          logoUrl: (r as any).companyLogoUrl || (r as any).logoUrl || null,
+          logoUrl: logoRaw ? this.toResolvedUrl(logoRaw, '/icons/building.svg') : null,
         });
       }
     }
     this.companies.set([...uniq.values()]);
 
-    // 3) اسم وأفتار المستخدم (إن كان عندك getters في AuthService؛ وإلا خلّي الافتراضيات)
-    this.userName.set((this.auth as any)?.getUserName?.() ?? null);
-    const avatar = (this.auth as any)?.getAvatarUrl?.();
-    if (avatar) this.userAvatar.set(avatar);
+    // 3) جلب اسم وصورة المستخدم من الـ ProfileApi (نفس user-home)
+    this.profileApi.getMyProfile().subscribe({
+      next: p => {
+        this.userName.set(p.fullName || null);
+        this.userAvatar.set(this.toResolvedUrl(p.profilePhoto, '/icons/user.svg'));
+      },
+      error: () => {
+        this.userAvatar.set('/icons/user.svg');
+      }
+    });
   }
 
   private resolveCompanyId(): number {
@@ -84,7 +102,7 @@ export class CompanyHomeComponent implements OnInit {
     });
   }
 
-  // ========= أحداث AccountSwitcher =========
+  // ===== أحداث AccountSwitcher =====
   onModeChange(m: 'personal' | 'company') {
     this.accountMode.set(m);
     if (m === 'personal') {
@@ -108,8 +126,7 @@ export class CompanyHomeComponent implements OnInit {
       const cid = this.companyId() || this.resolveCompanyId();
       if (cid) this.router.navigate(['/company', cid, 'dashboard', 'settings']);
     } else {
-      // غيّري هذا لمسار إعدادات المستخدم عندك إن وُجد
-      this.router.navigate(['/user/home']);
+      this.router.navigate(['/user/home']); // بدّلي لمسار إعدادات المستخدم إن أردتِ
     }
   }
 
@@ -118,35 +135,27 @@ export class CompanyHomeComponent implements OnInit {
     this.router.navigate(['/login']);
   }
 
-  // ========= أزرار الهيرو =========
+  // ===== أزرار الهيرو =====
   goToCompanyDashboard() {
     const cid = this.companyId() || this.resolveCompanyId();
     this.router.navigate(cid ? ['/company', cid, 'dashboard'] : ['/company/home']);
   }
-goToJobs() {
-  // حاول أخذ الـ id من السيجنال الحالية أو من الـ Auth كـ fallback
-  const cid =
-    this.companyId?.() ||
-    (this as any).resolveCompanyId?.() ||
-    (this.auth.getPrimaryCompanyId?.() ?? 0);
 
-  if (!cid) {
-    // اعرض تنبيه مناسب إذا لم توجد شركة فعّالة
-    // مثال: this.toast.warn('لا توجد شركة فعّالة');
-    return;
+  goToJobs() {
+    const cid =
+      this.companyId?.() ||
+      (this as any).resolveCompanyId?.() ||
+      (this.auth.getPrimaryCompanyId?.() ?? 0);
+    if (!cid) return;
+    this.router.navigate(['/company', cid, 'jobs']);
   }
 
-  this.router.navigate(['/company', cid, 'jobs']);
-}
+  goToApplications() {
+    const cid = this.companyId() || this.resolveCompanyId();
+    if (cid) this.router.navigate(['/company', cid, 'dashboard', 'orders']);
+  }
 
-
- goToApplications() {
-  const cid = this.companyId() || this.resolveCompanyId();
-  if (cid) this.router.navigate(['/company', cid, 'dashboard', 'orders']);
-}
-
-
-  // ========= سكرول داخلي =========
+  // ===== سكرول داخلي =====
   scrollTo(id: string) {
     const el = this.document.getElementById(id);
     if (!el) return;

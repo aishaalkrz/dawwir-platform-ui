@@ -17,10 +17,8 @@
   <!-- ===== عرض (بطاقتان) ===== -->
   <ng-container *ngIf="!loading() && company() as c">
 
-    <!-- الكارد العلوي: ملخّص + رجوع للإعدادات + سنة التأسيس -->
     <article class="card card--summary" [hidden]="editMode()">
       <header class="card__head">
-        <!-- رجوع للإعدادات داخل الكارد -->
         <nav class="crumbs crumbs--in-card" aria-label="مسار التنقّل">
           <button class="linkLike" type="button" (click)="back()">الإعدادات</button>
           <span class="sep" aria-hidden="true">›</span>

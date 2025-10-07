@@ -15,7 +15,7 @@ import {
 import { NotificationService } from 'libs/shared/ui/notification/notification.service';
 import { fileUrl } from 'src/environments/environment';
 import { UserProfileDto } from 'src/app/models/user.model';
-import { PagedResult } from 'src/app/models/shared.model';
+import { employmentStatusToAr, PagedResult } from 'src/app/models/shared.model';
 
 type RoleOption = { id: number; name: string; scope: string };
 
@@ -43,6 +43,8 @@ export class CompanyControlPanelComponent {
 
   // ===== Cards =====
   employeesCount = signal<number>(0);
+
+  employmentStatusToAr = employmentStatusToAr;
 
   // ===== Table/paging =====
   loading = signal<boolean>(false);

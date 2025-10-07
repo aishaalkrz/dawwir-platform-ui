@@ -1,1 +1,88 @@
-<p>company-orders.component works!</p>
+<section class="orders" dir="rtl" aria-label="طلبات التوظيف">
+  <!-- أعلى: فلاتر + عدادات -->
+  <header class="orders__head">
+    <div class="filters">
+   <input
+  class="f-input"
+  type="search"
+  [ngModel]="q()"
+  (ngModelChange)="q.set($event)"
+  placeholder="ابحث بالاسم أو المسمّى…"
+/>
+
+<select
+  class="f-select"
+  [ngModel]="st()"
+  (ngModelChange)="st.set($event)"
+>
+  <option *ngFor="let s of statusOptions" [ngValue]="s.value">
+    {{ s.label }}
+  </option>
+</select>
+
+      <button class="btn" type="button" (click)="sortByDateDesc()">الأحدث أولاً</button>
+    </div>
+
+    <div class="summary">
+      <div class="s-card"><b>{{ totalCount() }}</b><span>الكل</span></div>
+      <div class="s-card"><b>{{ submittedCnt() }}</b><span>تم الإرسال</span></div>
+      <div class="s-card"><b>{{ reviewCnt() }}</b><span>قيد المراجعة</span></div>
+      <div class="s-card"><b>{{ interviewCnt() }}</b><span>مقابلة</span></div>
+      <div class="s-card"><b>{{ rejectedCnt() }}</b><span>مرفوض</span></div>
+      <div class="s-card"><b>{{ hiredCnt() }}</b><span>تم التوظيف</span></div>
+    </div>
+  </header>
+
+  <!-- حالات تحميل/خطأ -->
+  <div *ngIf="loading()" class="state state--loading">جارٍ التحميل…</div>
+  <div *ngIf="!loading() && errorMsg()" class="state state--error">{{ errorMsg() }}</div>
+
+  <!-- الجدول -->
+  <div class="tbl-wrap" *ngIf="!loading()">
+    <table class="tbl">
+      <thead>
+        <tr>
+          <th>المتقدم</th>
+          <th>الوظيفة</th>
+          <th>التاريخ</th>
+          <th>السيرة</th>
+          <th>الحالة</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let o of view()">
+          <td>
+            <div class="cell">
+              <div class="name">{{ o.applicantFullName }}</div>
+              <div class="sub">#{{ o.userId }}</div>
+            </div>
+          </td>
+          <td>{{ o.jobTitle }}</td>
+          <td>{{ o.submittedAt | date:'yyyy/MM/dd, HH:mm' }}</td>
+          <td>
+            <a *ngIf="resumeHref(o) as href" class="link" [href]="href" target="_blank" rel="noopener">السيرة الذاتية</a>
+            <span *ngIf="!resumeHref(o)" class="muted">—</span>
+          </td>
+          <td class="status-cell">
+            <select
+              class="st-select"
+              [ngModel]="o.orderStatus"
+              (ngModelChange)="onUpdateStatus(o, $event)"
+            >
+              <option value="Submitted">تم الإرسال</option>
+              <option value="UnderReview">قيد المراجعة</option>
+              <option value="Interview">مقابلة</option>
+              <option value="Rejected">مرفوض</option>
+              <option value="Hired">تم التوظيف</option>
+            </select>
+            <span class="chip" [class]="o.orderStatus">{{ toArStatus(o.orderStatus) }}</span>
+          </td>
+        </tr>
+
+        <tr *ngIf="view().length === 0">
+          <td colspan="5" class="empty">لا توجد طلبات مطابقة.</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</section>

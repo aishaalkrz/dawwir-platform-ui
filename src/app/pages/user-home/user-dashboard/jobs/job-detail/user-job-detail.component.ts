@@ -6,9 +6,10 @@ import { ActivatedRoute, Router, RouterLink } from '@angular/router';
 import { NotificationService } from 'libs/shared/ui/notification/notification.service';
 import { AuthService } from 'libs/data-access/auth/auth.service';
 import { JobApiService } from 'src/app/services/job-api.service';
-import { UserOrdersService } from 'src/app/services/user-orders.service';
+import { OrdersService } from 'src/app/services/orders.service';
 import { JobDetailDto} from 'src/app/models/jobs.model';
 import { EDU_LABELS, LEVEL_LABELS, STATUS_LABELS, TYPE_LABELS } from 'src/app/models/shared.model';
+import { UploadService } from 'src/app/services/upload.service';
 
 @Component({
   selector: 'app-user-job-detail',
@@ -21,9 +22,10 @@ export class UserJobDetailComponent {
   private route = inject(ActivatedRoute);
   private router = inject(Router);
   private api = inject(JobApiService);
-  private orders = inject(UserOrdersService);
+  private orders = inject(OrdersService);
   private notify = inject(NotificationService);
   private auth = inject(AuthService);
+   private upload = inject(UploadService);
 
   statusLbl = STATUS_LABELS;
   typeLbl   = TYPE_LABELS;
@@ -190,41 +192,49 @@ export class UserJobDetailComponent {
     if (!this.cvFile()) return 'السيرة الذاتية مطلوبة';
     return null;
   }
-
   submitApplication() {
     this.applyError.set(null);
     this.applySuccess.set(false);
-    const err = this.validateForm();
-    if (err) { this.applyError.set(err); this.notify.warning(err); return; }
+
+    const file = this.cvFile();
+    if (!file) {
+      this.applyError.set('الرجاء اختيار السيرة الذاتية');
+      this.notify.warning('الرجاء اختيار السيرة الذاتية');
+      return;
+    }
 
     this.applyBusy.set(true);
 
-    this.orders
-      .submitOrderWithFile(this.jobId, this.cvFile() as File, this.coverLetter || null)
-      .subscribe({
-        next: () => {
-          this.applyBusy.set(false);
-          this.applySuccess.set(true);
-
-          // منع إعادة التقديم مباشرة
-          this.appliedAlready.set(true);
-
-          this.notify.success('تم إرسال طلبك بنجاح');
-          this.cvFile.set(null);
-          this.coverLetter = '';
-          setTimeout(() => this.closeApply(), 600);
-        },
-        error: (e: HttpErrorResponse) => {
-          this.applyBusy.set(false);
-          const msg =
-            e?.error?.message ||
-            (e.status === 401 ? 'الرجاء تسجيل الدخول' :
-             e.status === 413 ? 'الملف كبير جدًا' :
-             'تعذر إرسال الطلب');
-          this.applyError.set(msg);
-          this.notify.error(msg);
-        },
-      });
+    // ① رفع الملف أولًا
+    this.upload.uploadResume(file).subscribe({
+      next: (res) => {
+        const resumePath = res.path;
+        // ② بعد الرفع، أرسل الطلب
+        this.orders.submitOrder(this.jobId, resumePath, this.coverLetter || null).subscribe({
+          next: () => {
+            this.applyBusy.set(false);
+            this.applySuccess.set(true);
+            this.appliedAlready.set(true);
+            this.notify.success('تم إرسال طلبك بنجاح ✅');
+            this.cvFile.set(null);
+            this.coverLetter = '';
+            setTimeout(() => this.closeApply(), 800);
+          },
+          error: (e: HttpErrorResponse) => {
+            this.applyBusy.set(false);
+            const msg = e.error?.message || 'حدث خطأ أثناء إرسال الطلب';
+            this.applyError.set(msg);
+            this.notify.error(msg);
+          }
+        });
+      },
+      error: (e: HttpErrorResponse) => {
+        this.applyBusy.set(false);
+        const msg = e.error?.message || 'تعذر رفع الملف، حاول لاحقًا';
+        this.applyError.set(msg);
+        this.notify.error(msg);
+      }
+    });
   }
 
   // مسار بديل لو أردت الانتقال لصفحة التقديم

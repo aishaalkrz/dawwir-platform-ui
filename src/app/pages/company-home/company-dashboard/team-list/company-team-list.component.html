@@ -190,7 +190,8 @@
         <div class="profile-grid profile-grid--cozy">
           <div>
             <div class="label">الحالة الوظيفية</div>
-            <div class="value">{{ u.employmentStatus || 'غير محددة' }}</div>
+            <div class="value">{{ employmentStatusToAr(u.employmentStatus) }}</div>
+
           </div>
           <div *ngIf="u.gender != null && u.gender !== ''">
             <div class="label">الجنس</div>
