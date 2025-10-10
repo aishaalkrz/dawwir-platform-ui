@@ -21,7 +21,7 @@ import { UserHomeComponent } from './pages/user-home/user-home.component';
 import { AdminDashboardComponent } from './pages/admin-dashboard/admin-dashboard.component';
 
 export const appRoutes: Route[] = [
-  // عام
+
   { path: '', component: HomePageComponent, title: 'Homepage' },
   { path: 'login', component: LoginFormComponent },
   { path: 'register', component: RegisterComponent },
@@ -34,10 +34,8 @@ export const appRoutes: Route[] = [
   { path: 'latest-jobs', component: LatestJobsComponent },
   { path: 'contact-us', component: ContactUsComponent },
 
-  // (اختياري) حارس للأدمن لاحقًا
   { path: 'admin', component: AdminDashboardComponent /*, canActivate: [roleGuard(['system:Admin'])]*/ },
 
-  // ================= مستخدم (باحث عن عمل) =================
   {
     path: 'user',
     canActivate: [authGuard],           
@@ -51,6 +49,12 @@ export const appRoutes: Route[] = [
         title: 'Jobs',
         loadComponent: () =>
           import('./pages/user-home/user-dashboard/jobs/user-jobs.component').then(m => m.UserJobsComponent),
+      },
+      {
+        path: 'companies',
+        title: 'Companies',
+        loadComponent: () =>
+          import('./pages/user-home/user-dashboard/companies/list-copmany.component').then(m => m.ListCopmanyComponent),
       },
       {
         path: 'jobs/:jobId',
