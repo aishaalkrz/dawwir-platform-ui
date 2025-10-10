@@ -192,4 +192,12 @@ deleteAccount(reason?: string | null) {
   );
 }
 
+getMyCompanyIds(): number[] {
+  const roles = this.getRoles() ?? [];
+  return roles
+    .filter(r => (r.roleScope || '').toLowerCase() === 'company' && r.companyId)
+    .map(r => Number(r.companyId));
+}
+
+
 }

@@ -21,7 +21,7 @@ export class UserControlPanelComponent {
   private auth = inject(AuthService);
   private ordersSvc = inject(OrdersService);
   private jobs = inject(JobApiService);
-  private notify = inject(NotificationService); // ✅ استخدمنا خدمة التنبيهات
+  private notify = inject(NotificationService);
 
   userId = signal<number>(0);
 
@@ -32,6 +32,7 @@ export class UserControlPanelComponent {
 
   jobDetail = signal<JobDetailDto | null>(null);
 
+  // إجماليات حسب الحالة
   totalSubmitted = signal<number>(0);
   totalUnderReview = signal<number>(0);
   totalRejected = signal<number>(0);
@@ -42,8 +43,8 @@ export class UserControlPanelComponent {
   errorMsg = signal<string | null>(null);
   pageIndex = signal<number>(1);
   pageSize = signal<number>(10);
-  search = signal<string>('');                         // (للبحث لاحقًا)
-  status = signal<string | undefined>(undefined);      // (لفلترة الحالة لاحقًا)
+  search = signal<string>('');                    // (للبحث لاحقًا)
+  status = signal<string | undefined>(undefined); // (لفلترة الحالة لاحقًا)
 
   paged = signal<{ items: OrderSummaryDto[]; totalCount: number } | null>(null);
   items = computed(() => this.paged()?.items ?? []);
@@ -88,18 +89,22 @@ export class UserControlPanelComponent {
 
         const norm = (s: string) => (s || '').toLowerCase().replace(/\s|_/g, '');
 
-        // إجماليات
-        this.totalSubmitted.set(arr.length);
-
-        // ✅ اعتبر Submitted ضمن "قيد المراجعة"
-        this.totalUnderReview.set(
-          arr.filter(x =>
-            ['submitted', 'underreview', 'pending', 'inreview'].includes(norm(x.orderStatus))
-          ).length
+        // ✅ إجماليات دقيقة حسب الحالة
+        this.totalSubmitted.set(
+          arr.filter(x => norm(x.orderStatus) === 'submitted').length
         );
 
-        this.totalRejected.set(arr.filter(x => norm(x.orderStatus) === 'rejected').length);
-        this.totalHired.set(arr.filter(x => norm(x.orderStatus) === 'hired').length);
+        this.totalUnderReview.set(
+          arr.filter(x => ['underreview', 'pending', 'inreview'].includes(norm(x.orderStatus))).length
+        );
+
+        this.totalRejected.set(
+          arr.filter(x => norm(x.orderStatus) === 'rejected').length
+        );
+
+        this.totalHired.set(
+          arr.filter(x => norm(x.orderStatus) === 'hired').length
+        );
 
         this.loading.set(false);
       },
@@ -122,26 +127,30 @@ export class UserControlPanelComponent {
     });
   }
 
-  closeDetail() { this.drawerOpen.set(false); this.jobDetail.set(null); }
+  closeDetail() {
+    this.drawerOpen.set(false);
+    this.jobDetail.set(null);
+  }
 
-async cancel(o: OrderSummaryDto) {
-  const ok = await this.notify.confirm('هل تريد إلغاء هذا الطلب؟ سيتم حذفه نهائيًا.');
-  if (!ok) return;
+  async cancel(o: OrderSummaryDto) {
+    const ok = await this.notify.confirm('هل تريد إلغاء هذا الطلب؟ سيتم حذفه نهائيًا.');
+    if (!ok) return;
 
-  this.ordersSvc.deleteMyOrder(o.orderId).subscribe({
-    next: () => {
-      this.notify.success('تم إلغاء الطلب وحذفه.');
-      this.loadOrders(); // يعيد تحميل القائمة
-    },
-    error: () => this.notify.error('تعذر إلغاء الطلب')
-  });
-}
+    this.ordersSvc.deleteMyOrder(o.orderId).subscribe({
+      next: () => {
+        this.notify.success('تم إلغاء الطلب وحذفه.');
+        this.loadOrders(); // يعيد تحميل القائمة
+      },
+      error: () => this.notify.error('تعذر إلغاء الطلب'),
+    });
+  }
 
-
-  // ✅ Submitted = قيد المراجعة
+  // ✅ عرض الحالة بالعربية مع فصل Submitted عن UnderReview
   arStatus(s: string) {
     const k = (s || '').toLowerCase().replace(/\s|_/g, '');
-    if (['submitted','underreview','pending','inreview'].includes(k)) return 'قيد المراجعة';
+    if (k === 'submitted') return 'تم الإرسال';
+    if (['underreview', 'pending', 'inreview'].includes(k)) return 'قيد المراجعة';
+    if (k === 'interview') return 'مقابلة';
     if (k === 'rejected') return 'مرفوض';
     if (k === 'withdrawn') return 'مُسحب';
     if (k === 'hired') return 'تم التوظيف';
@@ -149,7 +158,11 @@ async cancel(o: OrderSummaryDto) {
   }
 
   // Paging
-  goToPage(n: number) { if (n < 1) return; this.pageIndex.set(n); this.loadOrders(); }
+  goToPage(n: number) {
+    if (n < 1) return;
+    this.pageIndex.set(n);
+    this.loadOrders();
+  }
   prevPage() { this.goToPage(this.pageIndex() - 1); }
   nextPage() { this.goToPage(this.pageIndex() + 1); }
 

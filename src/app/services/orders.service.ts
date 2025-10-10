@@ -16,25 +16,27 @@ export class OrdersService {
   return this.http.post<OrderDetailDto>(`${this.baseUrl}`, dto);
 }
 
-  submitOrderWithFile(jobId: number, file: File, coverLetter: string | null): Observable<OrderDetailDto> {
-    const form = new FormData();
-    form.append('jobId', jobId.toString());
-    form.append('resume', file, file.name);
-    if (coverLetter) form.append('coverLetter', coverLetter);
-    return this.http.post<OrderDetailDto>(`${this.baseUrl}`, form);
-  }
-
   // ========== [2] المستخدم (الباحث عن عمل) ==========
   /** جميع طلبات المستخدم */
   getMyOrders(): Observable<OrderSummaryDto[]> {
     return this.http.get<OrderSummaryDto[]>(`${this.baseUrl}/me/summaries`);
   }
 
+   getCompanySummaries(companyId: number, status?: string) {
+    const url = `${this.baseUrl}/company/${companyId}/summaries` + (status ? `?status=${status}` : '');
+    return this.http.get<OrderSummaryDto[]>(url);
+  }
+
+ 
+
   /** تفاصيل طلب واحد */
   getOrderDetail(orderId: number): Observable<OrderDetailDto> {
     return this.http.get<OrderDetailDto>(`${this.baseUrl}/${orderId}`);
   }
 
+  hasApplied(jobId: number) {
+  return this.http.get<{ applied: boolean }>(`${this.baseUrl}/me/has-applied`, { params: { jobId } as any });
+}
   /** إحصائيات المستخدم */
   getUserStats(): Observable<UserOrderStatsDto> {
     return this.http.get<UserOrderStatsDto>(`${this.baseUrl}/me/stats`);

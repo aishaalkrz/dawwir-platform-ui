@@ -27,6 +27,7 @@ export interface JobDetailDto {
   jobId: number;
   title: string;
   companyName: string;
+  companyId : number;
   locationCity: string;
   locationState: string;
   locationCountry: string;
@@ -44,6 +45,7 @@ export interface JobDetailDto {
   benefits?: string;
   categories: string[];
   skills: string[];
+  isOwnerOfCompany : boolean;
   isSaved?: boolean;
 }
 
@@ -118,7 +120,6 @@ export interface JobSkillInputDto {
   requiredProficiency: number;
   isMandatory: boolean;
 }
-
 
 
 // تحديث وظيفة

@@ -129,32 +129,41 @@ export class UserJobDetailComponent {
     });
   }
 
-  /** يفحص من الخادم إن كان المستخدم قدّم على هذه الوظيفة */
-  private checkAppliedState() {
-    const uid = this.auth.getUserId?.() ?? null;
-    if (!uid) { this.appliedAlready.set(false); return; } // غير مسجل دخول
+/** يفحص من الخادم إن كان المستخدم قدّم على هذه الوظيفة */
+private checkAppliedState() {
+  const uid = this.auth.getUserId?.() ?? null;
+  if (!uid) { this.appliedAlready.set(false); return; } // غير مسجل دخول
 
-    this.orders.getMyOrders().subscribe({
-      next: (res: any) => {
-        // قد تكون الاستجابة { data: OrderSummaryDto[] } أو مباشرة Array
-        const arr: any[] = Array.isArray(res) ? res : (res?.data ?? []);
-        const found = arr.some(o => o?.jobId === this.jobId);
-        this.appliedAlready.set(found);
-      },
-      error: () => this.appliedAlready.set(false),
-    });
-  }
+  this.orders.getMyOrders().subscribe({
+    next: (res: any) => {
+      // قد تأتي كـ Array مباشرة أو { data: [...] }
+      const arr: any[] = Array.isArray(res) ? res : (res?.data ?? []);
+      const found = arr.some(o => o?.jobId === this.jobId);
+      this.appliedAlready.set(found);
+    },
+    error: () => this.appliedAlready.set(false),
+  });
+}
 
-  // ====== عرض/إخفاء مودال التقديم ======
-  openApply() {
-    if (this.appliedAlready()) {
-      this.notify.info('لقد قدّمت لهذه الوظيفة سابقًا');
-      return;
-    }
-    this.applyError.set(null);
-    this.applySuccess.set(false);
-    this.isApplyOpen.set(true);
+
+ openApply() {
+  const uid = this.auth.getUserId?.() ?? null;
+  if (!uid) {
+    this.router.navigate(['/auth/login'], { queryParams: { returnUrl: this.router.url } });
+    return;
   }
+  if (this.appliedAlready()) {
+    this.notify.info('لقد قدّمت لهذه الوظيفة سابقًا');
+    return;
+  }
+  // (اختياري) إن كان عندك j.isOwnerOfCompany:
+  // if (this.job()?.isOwnerOfCompany) { this.notify.warning('لا يمكنك التقديم على وظائف شركتك'); return; }
+
+  this.applyError.set(null);
+  this.applySuccess.set(false);
+  this.isApplyOpen.set(true);
+}
+
 
   closeApply() {
     if (this.applyBusy()) return;
@@ -193,6 +202,25 @@ export class UserJobDetailComponent {
     return null;
   }
   submitApplication() {
+
+    // حواجز العميل قبل محاولة الإرسال
+if (this.isExpired()) {
+  this.notify.warning('انتهت مدة التقديم');
+  return;
+}
+const status = (this.job()?.jobStatus || '').toLowerCase();
+if (status && status !== 'open') {
+  this.notify.warning('هذه الوظيفة غير متاحة للتقديم');
+  return;
+}
+if (this.appliedAlready()) {
+  this.notify.info('لقد قدّمت لهذه الوظيفة سابقًا');
+  return;
+}
+
+// منع النقر المكرر احتياطًا
+if (this.applyBusy()) return;
+
     this.applyError.set(null);
     this.applySuccess.set(false);
 
@@ -215,7 +243,7 @@ export class UserJobDetailComponent {
             this.applyBusy.set(false);
             this.applySuccess.set(true);
             this.appliedAlready.set(true);
-            this.notify.success('تم إرسال طلبك بنجاح ✅');
+            this.notify.success('تم إرسال طلبك بنجاح ' ,'',{positionClass :'toast-top-center'});
             this.cvFile.set(null);
             this.coverLetter = '';
             setTimeout(() => this.closeApply(), 800);
@@ -228,14 +256,25 @@ export class UserJobDetailComponent {
           }
         });
       },
-      error: (e: HttpErrorResponse) => {
-        this.applyBusy.set(false);
-        const msg = e.error?.message || 'تعذر رفع الملف، حاول لاحقًا';
-        this.applyError.set(msg);
-        this.notify.error(msg);
-      }
+   error: (e: HttpErrorResponse) => {
+  this.applyBusy.set(false);
+  const msg = this.mapOrderError(e);
+  this.applyError.set(msg);
+  this.notify.error(msg);
+}
+
     });
   }
+
+mapOrderError(e: HttpErrorResponse) {
+  const key = (e?.error?.code || e?.error?.message || '').toString().toUpperCase();
+  if (e.status === 409 || key.includes('ALREADY_APPLIED')) return 'لقد قدّمت لهذه الوظيفة سابقًا';
+  if (e.status === 403 || key.includes('CANNOT_APPLY_TO_OWN_COMPANY')) return 'لا يمكنك التقديم على وظائف شركتك';
+  if (e.status === 404 || key.includes('JOB_NOT_FOUND')) return 'الوظيفة غير موجودة';
+  if (e.status === 422 || key.includes('DEADLINE_PASSED')) return 'انتهت مدة التقديم';
+  return 'حدث خطأ أثناء إرسال الطلب';
+}
+
 
   // مسار بديل لو أردت الانتقال لصفحة التقديم
   apply() {

@@ -20,15 +20,21 @@
           </span>
         </div>
       </div>
+<button
+  class="applyBtn"
+  type="button"
+  (click)="openApply()"
+  [disabled]="isExpired() || ((job()?.jobStatus || '').toLowerCase() !== 'open') || appliedAlready()"
+  [attr.aria-disabled]="isExpired() || ((job()?.jobStatus || '').toLowerCase() !== 'open') || appliedAlready()"
+  [ngClass]="{ 'is-applied': appliedAlready() }"
+  [attr.title]="
+    isExpired() ? 'انتهت مدة التقديم' :
+    ((job()?.jobStatus || '').toLowerCase() !== 'open') ? 'هذه الوظيفة غير متاحة للتقديم' :
+    appliedAlready() ? 'لقد قدّمت لهذه الوظيفة سابقًا' : 'قدّم الآن'
+  ">
+  {{ appliedAlready() ? 'تم التقديم ' : 'قدّم الآن' }}
+</button>
 
-      <button
-        class="applyBtn"
-        type="button"
-        (click)="openApply()"
-        [disabled]="isExpired() || ((job()?.jobStatus || '').toLowerCase() !== 'open') || appliedAlready()"
-        [attr.title]="appliedAlready() ? 'لقد قدّمت لهذه الوظيفة سابقًا' : null">
-        قدّم الآن
-      </button>
     </div>
 
     <!-- سطر التواريخ والحالة -->

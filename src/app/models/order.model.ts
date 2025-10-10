@@ -50,6 +50,7 @@ export interface OrderSummaryDto {
   jobTitle: string;
   applicantFullName: string;
   resumePath?: string | null;
+  coverLetter?: string | null;
   submittedAt: string; // DateTimeOffset → string
   orderStatus: string;
 }
@@ -63,6 +64,7 @@ export interface OrderDetailDto {
   userId: number;
   applicantFullName: string;
   resumePath?: string | null;
+  coverLetter?: string | null;
   submittedAt: string; // DateTimeOffset → string
   orderStatus: string;
   interviewAt?: string | null;

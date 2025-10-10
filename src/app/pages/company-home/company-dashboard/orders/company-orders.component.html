@@ -2,25 +2,25 @@
   <!-- أعلى: فلاتر + عدادات -->
   <header class="orders__head">
     <div class="filters">
-   <input
-  class="f-input"
-  type="search"
-  [ngModel]="q()"
-  (ngModelChange)="q.set($event)"
-  placeholder="ابحث بالاسم أو المسمّى…"
-/>
+      <input
+        class="f-input"
+        type="search"
+        [ngModel]="q()"
+        (ngModelChange)="q.set($event)"
+        placeholder="ابحث بالاسم أو المسمّى…"
+      />
 
-<select
-  class="f-select"
-  [ngModel]="st()"
-  (ngModelChange)="st.set($event)"
->
-  <option *ngFor="let s of statusOptions" [ngValue]="s.value">
-    {{ s.label }}
-  </option>
-</select>
+      <select
+        class="f-select"
+        [ngModel]="st()"
+        (ngModelChange)="st.set($event)"
+      >
+        <option *ngFor="let s of statusOptions" [ngValue]="s.value">
+          {{ s.label }}
+        </option>
+      </select>
 
-      <button class="btn" type="button" (click)="sortByDateDesc()">الأحدث أولاً</button>
+      <button class="btn btn--secondary" type="button" (click)="sortByDateDesc()">الأحدث أولاً</button>
     </div>
 
     <div class="summary">
@@ -47,6 +47,7 @@
           <th>التاريخ</th>
           <th>السيرة</th>
           <th>الحالة</th>
+          <th>تفاصيل</th>
         </tr>
       </thead>
       <tbody>
@@ -60,7 +61,11 @@
           <td>{{ o.jobTitle }}</td>
           <td>{{ o.submittedAt | date:'yyyy/MM/dd, HH:mm' }}</td>
           <td>
-            <a *ngIf="resumeHref(o) as href" class="link" [href]="href" target="_blank" rel="noopener">السيرة الذاتية</a>
+            <a *ngIf="resumeHref(o) as href"
+               class="link"
+               [attr.href]="href"
+               target="_blank"
+               rel="noopener noreferrer">السيرة الذاتية</a>
             <span *ngIf="!resumeHref(o)" class="muted">—</span>
           </td>
           <td class="status-cell">
@@ -77,12 +82,104 @@
             </select>
             <span class="chip" [class]="o.orderStatus">{{ toArStatus(o.orderStatus) }}</span>
           </td>
+          <td class="empTable__colActions">
+            <button type="button" class="btn btn--link" (click)="openDetail(o)">تفاصيل</button>
+          </td>
         </tr>
 
         <tr *ngIf="view().length === 0">
-          <td colspan="5" class="empty">لا توجد طلبات مطابقة.</td>
+          <td colspan="6" class="empty">لا توجد طلبات مطابقة.</td>
         </tr>
       </tbody>
     </table>
   </div>
 </section>
+
+<!-- ===== Backdrop (خلفية الدُّرَاور) ===== -->
+<div class="drawer-backdrop"
+     [class.drawer-backdrop--visible]="detailOpen()"
+     (click)="closeDetail()"></div>
+
+<!-- ===== Drawer: تفاصيل الطلب ===== -->
+<aside class="drawer"
+       dir="rtl"
+       role="dialog"
+       aria-label="تفاصيل الطلب"
+       [class.drawer--open]="detailOpen()">
+
+  <!-- قبضة للموبايل (اختياري) -->
+  <div class="drawer__grip"></div>
+
+  <!-- رأس -->
+  <header class="drawer__header">
+    <div class="drawer__titlewrap">
+      <h2 class="drawer__title">تفاصيل الطلب</h2>
+      <p class="drawer__subtitle" *ngIf="selected() as s">
+        {{ s.applicantFullName }} · {{ s.jobTitle }}
+      </p>
+    </div>
+    <button class="btn btn-plain" type="button" (click)="closeDetail()" aria-label="إغلاق">✕</button>
+  </header>
+
+  <!-- جسم -->
+  <div class="drawer__body">
+    <!-- تحميل / خطأ -->
+    <div *ngIf="detailLoad()" class="state state--loading">جارٍ تحميل التفاصيل…</div>
+    <div *ngIf="!detailLoad() && detailError()" class="state state--error">{{ detailError() }}</div>
+
+    <!-- محتوى التفاصيل -->
+    <ng-container *ngIf="!detailLoad() && !detailError()">
+      <ng-container *ngIf="detail() as d; else noDetail">
+      
+        <section class="drawer__section">
+          <h3 class="section__title">ملخص</h3>
+          <div class="info-grid">
+            <div>
+              <div class="label">المتقدم</div>
+              <div class="value">{{ d.applicantFullName }} (ID: {{ d.userId }})</div>
+            </div>
+            <div>
+              <div class="label">الوظيفة</div>
+              <div class="value">{{ d.jobTitle }} (ID: {{ d.jobId }})</div>
+            </div>
+            <div>
+              <div class="label">تاريخ التقديم</div>
+              <div class="value">{{ d.submittedAt | date:'yyyy/MM/dd, HH:mm' }}</div>
+            </div>
+            <div>
+              <div class="label">الحالة الحالية</div>
+              <div class="value">{{ toArStatus(d.orderStatus) }}</div>
+            </div>
+            <div>
+              <div class="label">السيرة الذاتية</div>
+              <div class="value">
+                <a *ngIf="resumeHref(d) as href" class="link" [attr.href]="href" target="_blank" rel="noopener noreferrer">
+                  فتح السيرة
+                </a>
+                <span *ngIf="!resumeHref(d)" class="muted">—</span>
+              </div>
+            </div>
+            <div *ngIf="d.note">
+              <div class="label">ملاحظة</div>
+              <div class="value">{{ d.note }}</div>
+            </div>
+            <div *ngIf="d.interviewAt">
+              <div class="label">موعد المقابلة</div>
+              <div class="value">{{ d.interviewAt | date:'yyyy/MM/dd, HH:mm' }}</div>
+            </div>
+            <div *ngIf="d.hiredAt">
+              <div class="label">تاريخ التوظيف</div>
+              <div class="value">{{ d.hiredAt | date:'yyyy/MM/dd, HH:mm' }}</div>
+            </div>
+          </div>
+        </section>
+
+      </ng-container>
+
+      <ng-template #noDetail>
+        <div class="state">لا توجد تفاصيل متاحة.</div>
+      </ng-template>
+    </ng-container>
+  </div>
+
+</aside>
