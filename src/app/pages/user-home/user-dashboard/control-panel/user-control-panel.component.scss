@@ -1,6 +1,70 @@
 @use '../../../../../variables.scss' as *; // ← عدّل المسار لو لزم
 
-/* ===== Summary / Stats ===== */
+/* ----------------------------- ألوان/ثوابت عامة ----------------------------- */
+$bg: #f8fafc;
+$card-bg: #ffffff;
+$text: #0f172a;
+$muted: #6b7280;
+$border: rgba(0, 0, 0, 0.08);
+$shadow: 0 6px 22px rgba(0, 0, 0, 0.06);
+$transition-fast: 0.2s ease;
+$primary: #06a3e1;
+$success: #10b981;
+$warning: #f59e0b;
+$danger: #ef4444;
+$info: #3b82f6;
+
+/* حالات موحّدة (مطابقة لشاشة الشركة) */
+$status-submitted: #3b82f6; // أزرق
+$status-under: #f59e0b; // برتقالي
+$status-interview: #06b6d4; // تركوازي
+$status-rejected: #ef4444; // أحمر
+$status-hired: #10b981; // أخضر
+
+/* ------------------------------- Badges (chips) ----------------------------- */
+.empChip {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 24px;
+  padding: 0 10px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 700;
+  border: 1px solid transparent;
+}
+
+@mixin chip-tone($c) {
+  background: rgba($c, .12);
+  color: darken($c, 12%);
+  border-color: rgba($c, .25);
+}
+
+.empChip--neutral {
+  @include chip-tone($secondry-light-color);
+}
+
+.empChip--submitted {
+  @include chip-tone($status-submitted);
+}
+
+.empChip--under {
+  @include chip-tone($status-under);
+}
+
+.empChip--interview {
+  @include chip-tone($status-interview);
+}
+
+.empChip--rejected {
+  @include chip-tone($status-rejected);
+}
+
+.empChip--hired {
+  @include chip-tone($status-hired);
+}
+
+/* ----------------------------- Summary / Stats ------------------------------ */
 .sumSection {
   background: transparent;
   padding: 12px 0;
@@ -10,7 +74,7 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
-  margin: 0 8px 14px 8px;
+  margin: 0 8px 14px;
 }
 
 .sumSection__actions {
@@ -36,7 +100,7 @@
   font-weight: 700;
   border: 1px solid transparent;
   cursor: pointer;
-  transition: background .18s ease, box-shadow .18s ease, transform .1s ease;
+  transition: background .18s, box-shadow .18s, transform .1s;
   background: $white-color;
   color: $secondry-color;
   box-shadow: 0 2px 8px rgba(0, 0, 0, .04);
@@ -81,7 +145,7 @@
   color: $black-color;
   cursor: pointer;
   box-shadow: 0 2px 8px rgba(0, 0, 0, .03);
-  transition: background .18s ease, box-shadow .18s ease;
+  transition: background .18s, box-shadow .18s;
 
   &__text {
     font-size: 13px;
@@ -125,7 +189,7 @@
   box-shadow: 0 8px 24px rgba(0, 0, 0, .06);
   text-align: center;
   overflow: hidden;
-  transition: transform .12s ease, box-shadow .18s ease;
+  transition: transform .12s, box-shadow .18s;
 
   &:hover {
     transform: translateY(-2px);
@@ -194,7 +258,7 @@
   }
 }
 
-/* ===== Employees Table ===== */
+/* ------------------------------- Employees Table ---------------------------- */
 .empTableSection {
   margin: 0 0 24px;
 }
@@ -252,10 +316,6 @@
   gap: 10px;
 }
 
-.empAcc__avatarLink {
-  display: inline-block;
-}
-
 .empAcc__avatar {
   width: 36px;
   height: 36px;
@@ -284,18 +344,6 @@
   direction: ltr;
 }
 
-.empChip {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  height: 24px;
-  padding: 0 10px;
-  border-radius: 999px;
-  font-size: 12px;
-  font-weight: 700;
-  border: 1px solid transparent;
-}
-
 .empChip--neutral {
   background: rgba($secondry-light-color, .12);
   color: $secondry-color;
@@ -321,7 +369,7 @@
   line-height: 1;
   display: grid;
   place-items: center;
-  transition: background .18s ease, box-shadow .18s ease, transform .1s ease;
+  transition: background .18s, box-shadow .18s, transform .1s;
 
   &:hover {
     background: rgba($gray-color, .35);
@@ -342,7 +390,7 @@
   font-size: 12px;
   font-weight: 800;
   cursor: pointer;
-  transition: background .18s ease, box-shadow .18s ease, transform .1s ease;
+  transition: background .18s, box-shadow .18s, transform .1s;
 
   &:hover {
     transform: translateY(-1px);
@@ -404,7 +452,7 @@
   font-size: 12px;
   font-weight: 800;
   cursor: pointer;
-  transition: background .18s ease, box-shadow .18s ease, transform .1s ease;
+  transition: background .18s, box-shadow .18s, transform .1s;
 
   img {
     width: 14px;
@@ -432,7 +480,7 @@
   font-size: 6px;
 }
 
-/* ===== Responsive ===== */
+/* ------------------------------- Responsive -------------------------------- */
 @media (max-width:1200px) {
   .sumGrid {
     grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -507,101 +555,68 @@
   }
 }
 
-.drawer {
-  position: fixed;
-  inset-inline-start: -420px;
-  /* يمين في RTL */
-  top: 0;
-  width: 400px;
-  height: 100%;
-  background: #fff;
-  box-shadow: -2px 0 16px rgba(0, 0, 0, .08);
-  transition: inset-inline-start .25s ease;
-  /* حدّثنا الخاصية */
-  z-index: 50;
-  display: flex;
-  flex-direction: column;
-
-  &.drawer--open {
-    inset-inline-start: 0;
-    /* يدخل من اليمين */
-  }
-
-  .drawer__header {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    padding: 12px 16px;
-    border-bottom: 1px solid #eee;
-  }
-
-  .drawer__body {
-    padding: 16px;
-    overflow: auto;
-  }
-
-  .profile-head {
-    display: flex;
-    gap: 12px;
-    align-items: center;
-    margin-bottom: 12px;
-  }
-
-  .name {
-    font-weight: 700;
-  }
-
-  .email,
-  .sub {
-    color: #64748b;
-    font-size: 13px;
-  }
-
-  .profile-grid {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 12px;
-    margin: 12px 0;
-
-    .label {
-      font-size: 12px;
-      color: #6b7280;
-    }
-
-    .value {
-      font-weight: 500;
-    }
-  }
-
-  .profile-section {
-    margin-top: 16px;
-  }
-
-  .chips {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 8px;
-    padding: 0;
-    margin: 8px 0 0;
-    list-style: none;
-  }
-
-  .chip {
-    background: #f3f4f6;
-    border-radius: 999px;
-    padding: 6px 10px;
-    font-size: 12px;
-  }
+/* === Backdrop موحّد === */
+.drawer-backdrop{
+  position:fixed; inset:0; background:rgba(2,6,23,.48);
+  backdrop-filter:blur(6px); -webkit-backdrop-filter:blur(6px);
+  z-index:1990; opacity:0; visibility:hidden; pointer-events:none;
+  transition:opacity .22s ease, visibility 0s linear .22s;
+  &.drawer-backdrop--visible{opacity:1; visibility:visible; pointer-events:auto; transition:opacity .22s ease;}
 }
 
+/* === Drawer container موحّد === */
+.drawer{
+  position:fixed; top:0; bottom:0; height:100vh;
+  width:min(520px,94vw);
+  inset-inline-start:calc(-1 * min(520px,94vw));
+  z-index:2000; transition:inset-inline-start .28s ease;
+  &.drawer--open{ inset-inline-start:0; }
+  [dir="ltr"] &{ inset-inline-end:calc(-1 * min(520px,94vw)); inset-inline-start:auto; &.drawer--open{ inset-inline-end:0; } }
+}
 
+/* === Panel + Sections === */
+.drawer, .drawer__panel, .drawer__body{ background:#fff !important; color:#0f172a; }
+.drawer__panel{
+  display:grid; grid-template-rows:auto 1fr auto; height:100%;
+  box-shadow:0 18px 48px rgba(2,6,23,.22), 0 8px 20px rgba(2,6,23,.10) !important;
+}
+.drawer__header{
+  position:sticky; top:0; z-index:2; background:#fff;
+  display:flex; align-items:center; justify-content:space-between; gap:12px;
+  padding:16px 18px; border-bottom:1px solid rgba(2,6,23,.08);
+  .drawer__title{ margin:0; font-size:18px; font-weight:900; color:#0d1b4c; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+  .drawer__subtitle{ margin:0; font-size:13px; color:#64748b; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+  .btn-plain{ width:40px; height:40px; border:1px solid rgba(2,6,23,.08); border-radius:10px; background:#fff; color:#64748b; cursor:pointer;
+    &:hover{ background:#f3f4f6; } &:focus-visible{ outline:2px solid #2563eb; outline-offset:2px; }
+  }
+}
+.drawer__body{
+  padding:16px; overflow:auto; scrollbar-width:thin; scrollbar-color:rgba(2,6,23,.18) transparent;
+  &::-webkit-scrollbar{ width:10px; } &::-webkit-scrollbar-thumb{ background:rgba(2,6,23,.18); border-radius:999px; }
+}
+.drawer__footer{
+  display:flex; align-items:center; justify-content:flex-end; gap:8px;
+  padding:12px 16px; border-top:1px solid rgba(2,6,23,.06); background:#fff !important;
+}
 
-/* ===== Modal (Edit Role) ===== */
+/* شبكة معلومات داخل الدرووَر */
+.profile-grid{
+  background:#fff; padding:6px; border-radius:12px;
+  display:grid; grid-template-columns:1fr 1fr; gap:12px; margin:12px 0;
+  @media(max-width:768px){ grid-template-columns:1fr; }
+  >div{ padding:12px; background:#fff; border:1px solid rgba(2,6,23,.08); border-radius:12px; }
+  .label{ font-size:11px; font-weight:800; color:#64748b; text-transform:uppercase; letter-spacing:.06em; margin-bottom:6px; }
+  .value{ font-weight:700; color:#0f172a; font-size:14px; }
+}
+
+/* حالة التحميل */
+.state.state--loading{ background:#f1f5f9; color:#475569; border-radius:12px; text-align:center; font-weight:600; padding:14px 16px; }
+
+/* ------------------------------- Modal (كما هو) ----------------------------- */
 .modal {
   position: fixed;
   inset: 0;
   z-index: 100;
-  /* أعلى من الـ drawer */
   display: grid;
   place-items: center;
 }
@@ -669,8 +684,6 @@
   border-top: 1px solid #eee;
 }
 
-/* ===== Simple form styles inside modal ===== */
-/* حقل عام */
 .formRow {
   display: grid;
   gap: 8px;
@@ -683,7 +696,6 @@
   color: #111827;
 }
 
-/* Select مخصص */
 .select2 {
   position: relative;
   width: 100%;
@@ -698,7 +710,6 @@
   justify-content: space-between;
   padding: 0 14px;
   padding-inline-end: 40px;
-  /* مساحة للسهم */
   background: #fff;
   color: #111827;
   border: 1px solid rgba(0, 0, 0, .12);
@@ -706,7 +717,7 @@
   box-shadow: 0 1px 3px rgba(0, 0, 0, .02);
   cursor: pointer;
   text-align: right;
-  transition: box-shadow .16s ease, border-color .16s ease;
+  transition: box-shadow .16s, border-color .16s;
 }
 
 .select2.is-open .select2__btn {
@@ -738,7 +749,6 @@
   overflow: auto;
   padding: 6px;
   z-index: 2000;
-  /* أعلى من محتوى المودال */
 }
 
 .select2__item {
@@ -761,7 +771,6 @@
   pointer-events: none;
 }
 
-
 .input {
   height: 40px;
   padding: 0 12px;
@@ -783,7 +792,6 @@
   }
 }
 
-/* alert للخطأ داخل المودال */
 .alert {
   padding: 10px 12px;
   border-radius: 10px;
@@ -796,7 +804,6 @@
   border: 1px solid rgba($red-color, .25);
 }
 
-/* ===== Generic buttons (تتماشى مع المودال) ===== */
 .btn {
   height: 36px;
   padding: 0 16px;
@@ -807,7 +814,7 @@
   font-size: 14px;
   font-weight: 800;
   cursor: pointer;
-  transition: background .18s ease, box-shadow .18s ease, transform .1s ease;
+  transition: background .18s, box-shadow .18s, transform .1s;
 
   &:hover {
     transform: translateY(-1px);
@@ -839,12 +846,7 @@
   border-color: $secondry-color;
 }
 
-/* ===== Drawer keeps working as before ===== */
-.drawer {
-  z-index: 50;
-}
-
-/* ===== Responsive for small screens ===== */
+/* Responsive للـ Modal */
 @media (max-width: 540px) {
   .modal__panel {
     width: calc(100% - 24px);
@@ -853,46 +855,30 @@
   }
 }
 
-/* === تكبير المودال تلقائيًا عند فتح قائمة "الصلاحية" وإلغاء سكرول اللوحة === */
-/* نستفيد من :has لاكتشاف فتح الـ select المخصص (.select2.is-open) */
+/* تكبير المودال تلقائيًا عند فتح قائمة role */
 .modal__panel {
   max-height: 88vh;
-  /* الافتراضي */
   overflow: hidden;
-  /* منع سكرول اللوحة افتراضياً */
 }
 
 .modal__panel:has(.select2.is-open) {
   max-height: 96vh;
-  /* اسمح بارتفاع أكبر أثناء فتح القائمة */
   overflow: visible;
-  /* لا تقصّ القائمة خارج اللوحة */
 }
 
 .modal__panel:has(.select2.is-open) .modal__body {
   max-height: none;
-  /* لا نحدّد ارتفاع الجسم أثناء فتح القائمة */
   overflow: visible;
-  /* منع السّكرول داخل جسم المودال */
 }
 
-/* نفس القائمة: اعطها مساحة كافية للعرض بدون قصّ، مع سكرول داخلها فقط لو طالت جداً */
 .select2__menu {
   max-height: clamp(220px, 65vh, 75vh);
   overflow: auto;
   z-index: 2000;
-  /* فوق محتوى المودال */
   box-shadow: 0 18px 48px rgba(0, 0, 0, .18);
 }
 
-/* تحسين بصري عند الفتح (اختياري) */
-.select2.is-open .select2__btn {
-  border-color: #3b82f6;
-  box-shadow: 0 0 0 3px rgba(59, 130, 246, .15);
-}
-
-/* شاشات صغيرة */
-@media (max-width: 540px) {
+@media (max-width:540px) {
   .modal__panel {
     max-height: 90vh;
   }

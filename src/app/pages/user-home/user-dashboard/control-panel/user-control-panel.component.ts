@@ -1,5 +1,5 @@
 import { CommonModule } from '@angular/common';
-import { Component, computed, inject, signal } from '@angular/core';
+import { Component, computed, inject, signal, effect } from '@angular/core';
 import { ActivatedRoute, RouterLink } from '@angular/router';
 import { AuthService } from 'libs/data-access/auth/auth.service';
 import { OrdersService } from 'src/app/services/orders.service';
@@ -8,6 +8,9 @@ import { NotificationService } from 'libs/shared/ui/notification/notification.se
 import { OrderDetailDto, OrderSummaryDto } from 'src/app/models/order.model';
 import { JobDetailDto } from 'src/app/models/jobs.model';
 import { EDU_LABELS, LEVEL_LABELS, STATUS_LABELS, TYPE_LABELS } from 'src/app/models/shared.model';
+import { NotificationsHubService } from 'src/app/services/notifications.hub.service'; // ⬅️ جديد
+import { NotificationsApiService, NotificationDto } from 'src/app/services/notifications.api.service'; // ⬅️ جديد
+import { toObservable } from '@angular/core/rxjs-interop'; // ⬅️ لمراقبة الإشارات
 
 @Component({
   selector: 'app-user-control-panel',
@@ -22,6 +25,8 @@ export class UserControlPanelComponent {
   private ordersSvc = inject(OrdersService);
   private jobs = inject(JobApiService);
   private notify = inject(NotificationService);
+  private hub = inject(NotificationsHubService);            // ⬅️ جديد
+  private notifsApi = inject(NotificationsApiService);      // ⬅️ جديد
 
   userId = signal<number>(0);
 
@@ -31,38 +36,30 @@ export class UserControlPanelComponent {
   eduLbl = EDU_LABELS;
 
   jobDetail = signal<JobDetailDto | null>(null);
-
-  // ✅ تخزين جميع الطلبات الأصلية
   allOrders = signal<OrderSummaryDto[]>([]);
 
-  // ✅ إجماليات محسوبة تلقائياً من جميع الطلبات
-  totalSubmitted = computed(() => {
-    const orders = this.allOrders();
-    return orders.filter(x => this.normalizeStatus(x.orderStatus) === 'submitted').length;
-  });
+  // ⬅️ عدّاد إشعارات غير مقروءة للمستخدم (للعرض في الهيدر/التبويب)
+  unread = signal<number>(0);
+  // (اختياري) آخر إشعارات لعرض سريعة
+  latestNotifs = signal<NotificationDto[]>([]);
 
+  totalSubmitted = computed(() =>
+    this.allOrders().filter(x => this.normalizeStatus(x.orderStatus) === 'submitted').length
+  );
   totalUnderReview = computed(() => {
-    const orders = this.allOrders();
     const norm = this.normalizeStatus;
-    return orders.filter(x => 
+    return this.allOrders().filter(x =>
       ['underreview', 'pending', 'inreview'].includes(norm(x.orderStatus))
     ).length;
   });
-
-  totalRejected = computed(() => {
-    const orders = this.allOrders();
-    return orders.filter(x => this.normalizeStatus(x.orderStatus) === 'rejected').length;
-  });
-
-  totalHired = computed(() => {
-    const orders = this.allOrders();
-    return orders.filter(x => this.normalizeStatus(x.orderStatus) === 'hired').length;
-  });
-
-  // ✅ إجمالي كل الطلبات
+  totalRejected = computed(() =>
+    this.allOrders().filter(x => this.normalizeStatus(x.orderStatus) === 'rejected').length
+  );
+  totalHired = computed(() =>
+    this.allOrders().filter(x => this.normalizeStatus(x.orderStatus) === 'hired').length
+  );
   totalOrders = computed(() => this.allOrders().length);
 
-  // Table
   loading = signal<boolean>(false);
   errorMsg = signal<string | null>(null);
   pageIndex = signal<number>(1);
@@ -80,13 +77,12 @@ export class UserControlPanelComponent {
     return Array.from({ length: count }, (_, i) => i + 1);
   });
 
-  // Drawer
   drawerOpen = signal<boolean>(false);
   loadingDetail = signal<boolean>(false);
   detail = signal<OrderDetailDto | null>(null);
 
   ngOnInit() {
-    // userId من المسار أو من التوكن
+    // استنتج userId
     let r: ActivatedRoute | null = this.route;
     while (r) {
       const v = r.snapshot.paramMap.get('id');
@@ -96,9 +92,32 @@ export class UserControlPanelComponent {
     if (!this.userId()) this.userId.set(this.auth.getUserId() ?? 0);
 
     this.loadOrders();
+    this.refreshUnread(); // ⬅️ أول تحميل لغير المقروء
+
+    // ⬅️ راقب أي Ping من الـ Hub ليُحدّث العدّاد/القائمة فورًا
+    const userPing$ = toObservable(this.hub.lastUserPing);
+    userPing$.subscribe(() => {
+      this.refreshUnread();
+      // لو عندك قائمة إشعارات في نفس الشاشة، حدّثها أيضًا هنا:
+      this.loadLatestNotifs();
+    });
   }
 
-  // ✅ دالة مساعدة لتوحيد صيغة الحالات
+  private refreshUnread() {
+    this.notifsApi.getMy(true).subscribe({
+      next: list => this.unread.set(list.length),
+      error: () => { /* تجاهل الصمت */ }
+    });
+  }
+
+  private loadLatestNotifs() {
+    // (اختياري) اجلب آخر N إشعارًا لعرض سريع
+    this.notifsApi.getMy(false).subscribe({
+      next: list => this.latestNotifs.set(list.slice(0, 10)),
+      error: () => { /* تجاهل الصمت */ }
+    });
+  }
+
   private normalizeStatus(status: string): string {
     return (status || '').toLowerCase().replace(/\s|_/g, '');
   }
@@ -109,26 +128,14 @@ export class UserControlPanelComponent {
 
     this.ordersSvc.getMyOrders().subscribe({
       next: (arr) => {
-        // ✅ حفظ جميع الطلبات
         this.allOrders.set(arr);
-
-        // ✅ تقسيم الصفحات
         const page = this.pageIndex();
         const size = this.pageSize();
         this.paged.set({
           items: arr.slice((page - 1) * size, page * size),
           totalCount: arr.length,
         });
-
         this.loading.set(false);
-
-        // ✅ طباعة للتأكد من البيانات (يمكن حذفها لاحقاً)
-        console.log('📊 إجماليات الطلبات:');
-        console.log('إجمالي الطلبات:', this.totalOrders());
-        console.log('تم الإرسال:', this.totalSubmitted());
-        console.log('قيد المراجعة:', this.totalUnderReview());
-        console.log('مرفوض:', this.totalRejected());
-        console.log('تم التوظيف:', this.totalHired());
       },
       error: () => {
         this.loading.set(false);
@@ -161,13 +168,12 @@ export class UserControlPanelComponent {
     this.ordersSvc.deleteMyOrder(o.orderId).subscribe({
       next: () => {
         this.notify.success('تم إلغاء الطلب وحذفه.');
-        this.loadOrders(); // ✅ سيعيد حساب الإجماليات تلقائياً
+        this.loadOrders();
       },
       error: () => this.notify.error('تعذر إلغاء الطلب'),
     });
   }
 
-  // ✅ عرض الحالة بالعربية
   arStatus(s: string) {
     const k = this.normalizeStatus(s);
     if (k === 'submitted') return 'تم الإرسال';
@@ -179,11 +185,30 @@ export class UserControlPanelComponent {
     return s || '—';
   }
 
-  // Paging
+  chipClass(s: string) {
+    const k = this.normalizeStatus(s);
+    if (k === 'submitted') return 'empChip--submitted';
+    if (['underreview','pending','inreview'].includes(k)) return 'empChip--under';
+    if (k === 'interview') return 'empChip--interview';
+    if (k === 'rejected') return 'empChip--rejected';
+    if (k === 'hired') return 'empChip--hired';
+    return 'empChip--neutral';
+  }
+
+  rowClass(s: string) {
+    const k = this.normalizeStatus(s);
+    return {
+      'is-submitted': k === 'submitted',
+      'is-under': ['underreview','pending','inreview'].includes(k),
+      'is-interview': k === 'interview',
+      'is-rejected': k === 'rejected',
+      'is-hired': k === 'hired'
+    };
+  }
+
   goToPage(n: number) {
     if (n < 1) return;
     this.pageIndex.set(n);
-    
     const arr = this.allOrders();
     const page = n;
     const size = this.pageSize();
@@ -192,9 +217,15 @@ export class UserControlPanelComponent {
       totalCount: arr.length,
     });
   }
-  
+
   prevPage() { this.goToPage(this.pageIndex() - 1); }
   nextPage() { this.goToPage(this.pageIndex() + 1); }
 
   trackById = (_: number, it: OrderSummaryDto) => it.orderId;
+
+  backdropClick(ev: MouseEvent) {
+    const target = ev.target as HTMLElement;
+    if (target.closest('.drawer__panel')) return;
+    this.closeDetail();
+  }
 }

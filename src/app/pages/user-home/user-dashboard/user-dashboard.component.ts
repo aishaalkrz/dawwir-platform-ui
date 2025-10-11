@@ -5,6 +5,7 @@ import { Router, RouterLinkActive, RouterModule } from '@angular/router';
 import { AuthService } from 'libs/data-access/auth/auth.service';
 import { ProfileApiService } from 'src/app/services/profile-api.service';
 import { NotificationsComponent } from "../../notifications/notifications.component";
+import { NotificationsHubService } from 'src/app/services/notifications.hub.service';
 
 @Component({
   selector: 'app-user-dashboard',
@@ -15,9 +16,10 @@ import { NotificationsComponent } from "../../notifications/notifications.compon
 export class UserDashboardComponent {
 
 
- private router = inject(Router);
+  private router = inject(Router);
   private auth   = inject(AuthService);
   private userSvc = inject(ProfileApiService);
+  private hub    = inject(NotificationsHubService);
 
   // RTL sidebar state
   private _sideState = signal<'expanded' | 'compact'>('expanded');
@@ -28,13 +30,19 @@ export class UserDashboardComponent {
   userEmail = signal<string | null>(null);
   userAvatar = signal<string>('/icons/user.svg');
 
-  ngOnInit() {
+  async ngOnInit() {
     this.userId.set(this.auth.getUserId() ?? 0);
     this.loadUserHeader();
+
+      await this.hub.connect();
   }
 
   toggleSide() {
     this._sideState.set(this._sideState() === 'expanded' ? 'compact' : 'expanded');
+  }
+
+    ngOnDestroy() {
+    this.hub.disconnect();
   }
 
 private loadUserHeader() {

@@ -1,16 +1,14 @@
+<!-- eslint-disable @angular-eslint/template/interactive-supports-focus -->
+<!-- eslint-disable @angular-eslint/template/click-events-have-key-events -->
+
 <section class="saved-jobs" dir="rtl" aria-label="الوظائف المحفوظة">
-  <!-- الهيدر -->
   <div class="list-head">
-
-
     <h2 class="section-title">الوظائف المحفوظة</h2>
-
     <span class="jobs-count" *ngIf="items().length as c">
       <span class="count-number">{{ c }}</span> وظيفة
     </span>
   </div>
 
-  <!-- حالات الصفحة -->
   <div *ngIf="loading()" class="state-message loading" role="status" aria-live="polite">
     <div class="spinner"></div>
     جاري تحميل الوظائف...
@@ -27,9 +25,8 @@
     <a class="retry-btn" [routerLink]="['/user','jobs']">استكشاف الوظائف</a>
   </div>
 
-  <!-- جدول الوظائف -->
   <div class="table-wrapper" *ngIf="!loading() && !error() && items().length">
-    <table class="jobs-table">
+    <table class="jobs-table" role="table">
       <thead>
         <tr>
           <th class="col-save" scope="col" aria-label="حفظ"></th>
@@ -44,33 +41,27 @@
       <tbody>
         <tr *ngFor="let j of items(); trackBy: trackById" [attr.aria-label]="'وظيفة: ' + j.title">
           <td class="col-save">
-        <button
-  type="button"
-  class="save-btn"
-  [class.active]="j.isSaved"
-  [attr.aria-pressed]="j.isSaved"
-  (click)="toggleSave(j, $event)"
-  [attr.aria-label]="j.isSaved ? 'إزالة من المحفوظة' : 'حفظ الوظيفة'"
-  [attr.title]="j.isSaved ? 'إزالة من المحفوظة' : 'حفظ الوظيفة'"
->
-
+            <button type="button"
+                    class="save-btn"
+                    [class.active]="j.isSaved"
+                    [attr.aria-pressed]="j.isSaved"
+                    (click)="toggleSave(j, $event)"
+                    [attr.aria-label]="j.isSaved ? 'إزالة من المحفوظة' : 'حفظ الوظيفة'"
+                    [attr.title]="j.isSaved ? 'إزالة من المحفوظة' : 'حفظ الوظيفة'">
               <img [src]="j.isSaved ? '/icons/fill-saved.svg' : '/icons/saved.svg'" alt="" />
             </button>
           </td>
 
-          <td class="col-title">
+          <td class="col-title" (click)="openDetail(j)" style="cursor:pointer">
             <div class="job-title" title="{{ j.title }}">{{ j.title }}</div>
             <div class="meta">
               <span class="type">{{ typeLabel(j.jobType) }}</span>
               <span class="sep">•</span>
               <span class="level">{{ levelLabel(j.experienceLevel) }}</span>
               <span class="sep">•</span>
-            <span class="mode-badge"
-      [class.is-remote]="j.isRemote"
-      [class.is-office]="!j.isRemote">
-  {{ j.isRemote ? 'عن بُعد' : 'مكتبي' }}
-</span>
-
+              <span class="mode-badge" [class.is-remote]="j.isRemote" [class.is-office]="!j.isRemote">
+                {{ j.isRemote ? 'عن بُعد' : 'مكتبي' }}
+              </span>
             </div>
           </td>
 
@@ -84,18 +75,81 @@
           </td>
 
           <td class="col-actions">
- <a
-    class="empBtn empBtn--info empBtn--sm"
-    [routerLink]="['/user','jobs', j.jobId]"
-    [attr.aria-label]="'تفاصيل الوظيفة ' + j.title"
-  >
-    تفاصيل
-  </a>
-
-          
+            <a class="empBtn empBtn--info empBtn--sm"
+               [attr.aria-label]="'تفاصيل الوظيفة ' + j.title"
+               (click)="openDetail(j)">
+              تفاصيل
+            </a>
           </td>
         </tr>
       </tbody>
     </table>
   </div>
 </section>
+
+<!-- Backdrop -->
+<div class="drawer-backdrop"
+     [class.drawer-backdrop--visible]="drawerOpen()"
+     (click)="backdropClick($event)">
+</div>
+
+<!-- Drawer -->
+<aside class="drawer" [class.drawer--open]="drawerOpen()">
+  <div class="drawer__panel">
+    <div class="drawer__header">
+      <div class="drawer__titlewrap">
+        <h3 class="drawer__title">تفاصيل الوظيفة</h3>
+        <p class="drawer__subtitle" *ngIf="jobDetail() as d">{{ d.companyName || '—' }}</p>
+      </div>
+      <button class="btn-plain" (click)="closeDetail()" aria-label="إغلاق">✕</button>
+    </div>
+
+    <div class="drawer__body" *ngIf="!loadingDetail(); else loadingDetailTpl">
+      <ng-container *ngIf="jobDetail() as j; else noDetail">
+        <div class="profile-grid">
+          <div><div class="label">العنوان</div><div class="value">{{ j.title }}</div></div>
+          <div *ngIf="j.companyName"><div class="label">الشركة</div><div class="value">{{ j.companyName }}</div></div>
+          <div>
+            <div class="label">الموقع</div>
+            <div class="value">
+              <ng-container *ngIf="j.locationCity">{{ j.locationCity }}</ng-container>
+              <ng-container *ngIf="j.locationState">، {{ j.locationState }}</ng-container>
+              <ng-container *ngIf="j.locationCountry">، {{ j.locationCountry }}</ng-container>
+            </div>
+          </div>
+          <div><div class="label">نمط العمل</div><div class="value">{{ j.isRemote ? 'عن بُعد' : 'من المكتب' }}</div></div>
+          <div *ngIf="j.jobType"><div class="label">نوع الوظيفة</div><div class="value">{{ TYPE[j.jobType] || j.jobType }}</div></div>
+          <div *ngIf="j.experienceLevel"><div class="label">مستوى الخبرة</div><div class="value">{{ LEVEL[j.experienceLevel] || j.experienceLevel }}</div></div>
+          <div *ngIf="j.educationLevel"><div class="label">المؤهل</div><div class="value">{{ EDU[j.educationLevel] || j.educationLevel }}</div></div>
+          <div *ngIf="j.jobStatus"><div class="label">حالة الوظيفة</div><div class="value">{{ STATUS[j.jobStatus] || j.jobStatus }}</div></div>
+          <div *ngIf="j.languagesRequired"><div class="label">اللغات المطلوبة</div><div class="value">{{ j.languagesRequired }}</div></div>
+          <div *ngIf="j.postedAt"><div class="label">تاريخ النشر</div><div class="value">{{ j.postedAt | date:'yyyy/MM/dd - h:mm a' }}</div></div>
+          <div *ngIf="j.JobDeadline"><div class="label">آخر موعد للتقديم</div><div class="value">{{ j.JobDeadline | date:'yyyy/MM/dd' }}</div></div>
+          <div *ngIf="j.salaryMin || j.salaryMax">
+            <div class="label">الراتب</div>
+            <div class="value">
+              <ng-container *ngIf="j.salaryMin">{{ j.salaryMin | number:'1.0-0' }}</ng-container>
+              <ng-container *ngIf="j.salaryMin && j.salaryMax">–</ng-container>
+              <ng-container *ngIf="j.salaryMax">{{ j.salaryMax | number:'1.0-0' }}</ng-container>
+            </div>
+          </div>
+          <div *ngIf="j.categories?.length"><div class="label">التصنيفات</div><div class="value">{{ j.categories.join('، ') }}</div></div>
+          <div *ngIf="j.skills?.length"><div class="label">المهارات</div><div class="value">{{ j.skills.join('، ') }}</div></div>
+          <div *ngIf="j.benefits"><div class="label">المزايا</div><div class="value">{{ j.benefits }}</div></div>
+          <div *ngIf="j.description"><div class="label">الوصف</div><div class="value" [innerHTML]="j.description"></div></div>
+        </div>
+
+        <div class="drawer__footer" style="margin-top:12px">
+          <a class="empBtn empBtn--info" [routerLink]="['/user','jobs', j.jobId]">فتح صفحة الوظيفة</a>
+        </div>
+      </ng-container>
+    </div>
+
+    <ng-template #loadingDetailTpl>
+      <div class="state state--loading" style="padding:16px">جارٍ التحميل…</div>
+    </ng-template>
+    <ng-template #noDetail>
+      <div style="padding:16px">لا توجد بيانات.</div>
+    </ng-template>
+  </div>
+</aside>

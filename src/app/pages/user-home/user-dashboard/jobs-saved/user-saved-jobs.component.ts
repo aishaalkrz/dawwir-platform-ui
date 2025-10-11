@@ -2,7 +2,7 @@ import { CommonModule } from '@angular/common';
 import { Component, inject, signal } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { NotificationService } from 'libs/shared/ui/notification/notification.service';
-import { JobSummaryDto } from 'src/app/models/jobs.model';
+import { JobSummaryDto, JobDetailDto } from 'src/app/models/jobs.model';
 import { JobApiService } from 'src/app/services/job-api.service';
 import { EDU_LABELS, LEVEL_LABELS, STATUS_LABELS, TYPE_LABELS } from 'src/app/models/shared.model';
 
@@ -20,6 +20,17 @@ export class UserSavedJobsComponent {
   loading = signal(false);
   error   = signal<string | null>(null);
   items   = signal<Array<JobSummaryDto & { isSaved?: boolean }>>([]);
+
+  // Drawer
+  drawerOpen    = signal(false);
+  loadingDetail = signal(false);
+  jobDetail     = signal<JobDetailDto | null>(null);
+
+  // labels for drawer
+  TYPE   = TYPE_LABELS;
+  LEVEL  = LEVEL_LABELS;
+  STATUS = STATUS_LABELS;
+  EDU    = EDU_LABELS;
 
   ngOnInit() { this.fetch(); }
 
@@ -47,70 +58,47 @@ export class UserSavedJobsComponent {
       next: () => {
         if (isSaved) {
           this.items.set(this.items().filter(x => x.jobId !== j.jobId));
-          this.notify.info('تمت الإزالة من المحفوظة');
+          this.notify.info('تمت الإزالة من المحفوظة', '', { positionClass: 'toast-top-center' });
         } else {
           j.isSaved = true;
-          this.notify.success('تمت الإضافة إلى المحفوظة');
+          this.items.set([...this.items()]);
+          this.notify.success('تمت الإضافة إلى المحفوظة', '', { positionClass: 'toast-top-center' });
         }
       },
-      error: () => this.notify.error('تعذر تنفيذ العملية')
+      error: () => this.notify.error('تعذر تنفيذ العملية', '', { positionClass: 'toast-top-center' })
     });
   }
 
-  // ====== مابينغ مع تطبيع المفتاح ======
+  // ====== mapping helpers ======
   private normalize(s?: string) {
     return (s ?? '').trim().toLowerCase().replace(/[\s\-_]/g, '');
   }
-
   private makeNormMap(src: Record<string, string>, synonyms: Record<string, string> = {}) {
-    // نبني قاموس: key(en normalized) -> label(ar)
     const out: Record<string, string> = {};
-    for (const [valueEn, labelAr] of Object.entries(src)) {
-      out[this.normalize(valueEn)] = labelAr;
-    }
-    // أضف المرادفات (القيمة هي "valueEn" من المصدر)
+    for (const [valueEn, labelAr] of Object.entries(src)) out[this.normalize(valueEn)] = labelAr;
     for (const [syn, target] of Object.entries(synonyms)) {
       const canon = this.normalize(target);
       if (out[canon]) out[this.normalize(syn)] = out[canon];
     }
     return out;
   }
-
-  // جاهزة للاستخدام
-  private STATUS_N = this.makeNormMap(STATUS_LABELS, {
-    canceled: 'Cancelled', // تهجئة أمريكية
+  private STATUS_N = this.makeNormMap(STATUS_LABELS, { canceled: 'Cancelled' });
+  private TYPE_N   = this.makeNormMap(TYPE_LABELS, {
+    fulltime: 'Full-Time', parttime: 'Part-Time',
+    intern: 'Internship', internship: 'Internship',
+    contract: 'Freelance', temporary: 'Freelance', project: 'Freelance',
   });
-  private TYPE_N = this.makeNormMap(TYPE_LABELS, {
-    fulltime: 'Full-Time',
-    parttime: 'Part-Time',
-    intern: 'Internship',
-    internship: 'Internship',
-    // في خياراتك ما عندك "Contract" — لو جاك "contract/temporary/project" نعرضه كلّه كـ Freelance:
-    contract: 'Freelance',
-    temporary: 'Freelance',
-    project: 'Freelance',
-  });
-  private LEVEL_N = this.makeNormMap(LEVEL_LABELS, {
+  private LEVEL_N  = this.makeNormMap(LEVEL_LABELS, {
     junior: 'Entry', entrylevel: 'Entry',
     middle: 'Mid', intermediate: 'Mid',
     sr: 'Senior', expert: 'Senior', lead: 'Senior',
     na: 'Any', none: 'Any',
   });
 
-  statusLabel(v?: string) {
-    const k = this.normalize(v);
-    return this.STATUS_N[k] ?? v ?? '—';
-  }
-  typeLabel(v?: string) {
-    const k = this.normalize(v);
-    return this.TYPE_N[k] ?? v ?? '—';
-  }
-  levelLabel(v?: string) {
-    const k = this.normalize(v);
-    return this.LEVEL_N[k] ?? v ?? '—';
-  }
+  statusLabel(v?: string) { return this.STATUS_N[this.normalize(v)] ?? v ?? '—'; }
+  typeLabel(v?: string)   { return this.TYPE_N[this.normalize(v)] ?? v ?? '—'; }
+  levelLabel(v?: string)  { return this.LEVEL_N[this.normalize(v)] ?? v ?? '—'; }
 
-  // للـ badge (data-status) نحتاج كود قياسي
   statusKey(s?: string): 'open'|'paused'|'closed'|'filled'|'cancelled'|'default' {
     switch (this.normalize(s)) {
       case 'open': return 'open';
@@ -123,12 +111,39 @@ export class UserSavedJobsComponent {
     }
   }
 
-  // تنسيق الراتب كما هو عندك
   formatSalary(min?: number | null, max?: number | null) {
     if (min == null && max == null) return 'غير محدد';
     const fmt = (n: number) => n.toLocaleString();
     if (min != null && max != null) return `${fmt(min)} - ${fmt(max)}`;
     return fmt((min ?? max) as number);
+  }
+
+  // ===== Drawer actions =====
+  openDetail(j: JobSummaryDto) {
+    this.drawerOpen.set(true);
+    this.loadingDetail.set(true);
+    this.jobDetail.set(null);
+
+    this.api.getJobById(j.jobId).subscribe({
+      next: (dto) => { this.jobDetail.set(dto); this.loadingDetail.set(false); },
+      error: () => {
+        this.loadingDetail.set(false);
+        this.notify.error('تعذر تحميل تفاصيل الوظيفة', '', { positionClass: 'toast-top-center' });
+      }
+    });
+  }
+
+  closeDetail() {
+    if (this.loadingDetail()) return;
+    this.drawerOpen.set(false);
+    this.jobDetail.set(null);
+  }
+
+  backdropClick(ev: MouseEvent) {
+    // امنع الإغلاق إذا النقر كان داخل اللوحة
+    const target = ev.target as HTMLElement;
+    if (target.closest('.drawer__panel')) return;
+    this.closeDetail();
   }
 
   trackById = (_: number, j: JobSummaryDto) => j.jobId;
