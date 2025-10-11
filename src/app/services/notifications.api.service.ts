@@ -1,6 +1,6 @@
 import { HttpClient, HttpParams } from '@angular/common/http';
 import { inject, Injectable } from '@angular/core';
-import { Observable } from 'rxjs';
+import { BehaviorSubject, tap } from 'rxjs';
 import { environment } from 'src/environments/environment';
 
 export interface NotificationDto {
@@ -10,7 +10,6 @@ export interface NotificationDto {
   message: string;
   isRead: boolean;
   sentAt: string;
-  // حقول خفيفة:
   actorUserId?: number;
   actorName?: string;
   jobId?: number;
@@ -24,16 +23,31 @@ export class NotificationsApiService {
   private http = inject(HttpClient);
   private base = `${environment.apiBase}/notifications`;
 
-  getMy(onlyUnread = false): Observable<NotificationDto[]> {
-    const params = new HttpParams().set('onlyUnread', String(!!onlyUnread));
+  // عدّاد غير المقروء (لإظهار شارة في الهيدر إن احتجت)
+  readonly unreadCount$ = new BehaviorSubject<number>(0);
+
+  // يطابق استعمالك في المكوّن
+  getMy(onlyUnread = false) {
+    const params = new HttpParams().set('onlyUnread', String(onlyUnread));
     return this.http.get<NotificationDto[]>(this.base, { params });
   }
 
-  markRead(notificationId: number): Observable<void> {
-    return this.http.put<void>(`${this.base}/${notificationId}/read`, {});
+  markRead(notificationId: number) {
+    return this.http.put<void>(`${this.base}/${notificationId}/read`, {}).pipe(
+      tap(() => this.unreadCount$.next(Math.max(0, this.unreadCount$.value - 1)))
+    );
   }
 
-  markAllRead(): Observable<void> {
-    return this.http.put<void>(`${this.base}/mark-all-read`, {});
+  markAllRead() {
+    return this.http.put<void>(`${this.base}/mark-all-read`, {}).pipe(
+      tap(() => this.unreadCount$.next(0))
+    );
+  }
+
+  // اختياري: لتحميل الشارة عند الإقلاع أو بعد اتصال الهب
+  loadUnreadCount() {
+    return this.http
+      .get<number>(`${this.base}/unread-count`)
+      .pipe(tap((c) => this.unreadCount$.next(c)));
   }
 }

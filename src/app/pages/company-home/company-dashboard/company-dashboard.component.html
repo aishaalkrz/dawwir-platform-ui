@@ -18,9 +18,7 @@
     <button class="dashHeader__langBtn" type="button" aria-label="تغيير اللغة">
       <img src="/icons/lang.svg" alt="اللغة" />
     </button>
-    <button class="dashHeader__iconBtn" type="button" aria-label="الإشعارات">
-      <img src="/icons/bill.svg" alt="الإشعارات" />
-    </button>
+<app-notifications [mode]="'company'" [companyId]="companyId()"></app-notifications>
   </div>
 </header>
 

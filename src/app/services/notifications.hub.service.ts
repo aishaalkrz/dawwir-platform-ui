@@ -1,115 +1,132 @@
-// src/app/services/notifications.hub.service.ts
-import { Injectable, inject, signal } from '@angular/core';
+/* eslint-disable @angular-eslint/prefer-inject */
+import { Injectable, NgZone, signal, computed, inject } from '@angular/core';
 import * as signalR from '@microsoft/signalr';
-import { signalR as cfg } from 'src/environments/environment';
+import { environment } from 'src/environments/environment';
+import { NotificationsApiService } from './notifications.api.service';
 import { AuthService } from 'libs/data-access/auth/auth.service';
-import { NotificationService as UiNotify } from 'libs/shared/ui/notification';
-import { NotificationsApiService, NotificationDto } from './notifications.api.service'; // ⬅️ أضف هذا
 
-export type HubConnectionState = 'disconnected' | 'connecting' | 'connected' | 'reconnecting';
+type UserEvent =
+  | 'OrderUnderReview'
+  | 'InterviewScheduled'
+  | 'OrderRejected'
+  | 'OrderHired'
+  | 'OrderStatusChanged'
+  | 'notifications:readChanged';
+
+export interface NewOrderSubmittedPayload {
+  companyId: number;
+  orderId: number;
+  applicantUserId: number;
+  applicantName: string;
+  jobId: number;
+  jobTitle: string;
+  notifIds?: number[];
+}
 
 @Injectable({ providedIn: 'root' })
 export class NotificationsHubService {
-  private auth  = inject(AuthService);
-  private toast = inject(UiNotify);
-  private api   = inject(NotificationsApiService); // ⬅️ API الإشعارات
+  private hub?: signalR.HubConnection;
 
-  private conn: signalR.HubConnection | null = null;
-  state = signal<HubConnectionState>('disconnected');
+  // نبض لأحداث المستخدم (باحث عمل)
+  readonly lastUserPing = signal<Date | null>(null);
 
-  // إشارات اختيارية للتتبّع الداخلي
-  lastCompanyPing = signal<any | null>(null);
-  lastUserPing    = signal<any | null>(null);
+  // نبض لأحداث الشركة مع الحمولة (طلب جديد)
+  readonly lastCompanyPing = signal<NewOrderSubmittedPayload | null>(null);
 
-  /** يجلب نصّ الإشعار الحقيقي من الـ API (يحمل اسم الشركة) ويعرضه كتوسط */
-  private toastFromNotif = (notifId?: number, fallback?: string) => {
-    if (!notifId) {
-      if (fallback) this.toast.info(fallback);
-      return;
-    }
-    this.api.getMy(true).subscribe({
-      next: (list: NotificationDto[]) => {
-        const n = list.find(x => x.notificationId === notifId);
-        if (n?.message?.trim()) {
-          // الرسالة مكتوبة من السيرفر وتتضمن "اسم الشركة"
-          this.toast.info(n.message);
-        } else if (fallback) {
-          this.toast.info(fallback);
-        }
-      },
-      error: () => {
-        if (fallback) this.toast.info(fallback);
-      }
-    });
-  };
+  // حالة الاتصال
+  private _state = signal<'disconnected' | 'connecting' | 'connected' | 'reconnecting'>('disconnected');
+  state = computed(() => this._state());
+
+  private auth = inject(AuthService);
+
+  constructor(private zone: NgZone, private api: NotificationsApiService) {}
 
   async connect(): Promise<void> {
-    if (this.conn || this.state() === 'connected' || this.state() === 'connecting') return;
+    if (this.hub?.state === signalR.HubConnectionState.Connected) return;
 
-    this.state.set('connecting');
+    this._state.set('connecting');
 
-    this.conn = new signalR.HubConnectionBuilder()
-      .withUrl(cfg.hubUrl, {
+     const hubUrl = (environment as any).signalR?.hubUrl
+
+    this.hub = new signalR.HubConnectionBuilder()
+      .withUrl(hubUrl, {
         accessTokenFactory: () => this.auth.getToken() ?? '',
-        transport: signalR.HttpTransportType.WebSockets | signalR.HttpTransportType.LongPolling,
-        withCredentials: true,
+        transport: signalR.HttpTransportType.WebSockets,
       })
-      .withAutomaticReconnect([0, 2000, 5000, 10000])
+      .withAutomaticReconnect()
       .build();
 
-    this.conn.onreconnecting(() => this.state.set('reconnecting'));
-    this.conn.onreconnected(() => this.state.set('connected'));
-    this.conn.onclose(() => { this.state.set('disconnected'); this.conn = null; });
-
-    /* ===================== أحداث الشركة ===================== */
-    this.conn.on('NewOrderSubmitted', payload => {
-      // لا تغيير هنا: إشعار الشركة يعرض اسم "المتقدّم"
-      this.lastCompanyPing.set(payload);
-      this.toast.info(`طلب جديد على "${payload?.jobTitle}" من ${payload?.applicantName}`);
+    // ===== أحداث الشركة =====
+    this.hub.on('NewOrderSubmitted', (payload: NewOrderSubmittedPayload) => {
+      this.zone.run(() => {
+        this.lastCompanyPing.set(payload);
+      });
     });
 
-    /* ===================== أحداث المستخدم ===================== */
-    // جميع هذه الأحداث يأتي معها notifId -> نسترجع الرسالة من الـ API
-    this.conn.on('OrderUnderReview', (p: { orderId: number; note?: string | null; notifId?: number }) => {
-      this.lastUserPing.set({ type: 'UnderReview', ...p });
-      // fallback عام لو ما قدرنا نجلب الرسالة:
-      const fallback = 'تم تحويل طلبك إلى قيد المراجعة.';
-      this.toastFromNotif(p?.notifId, fallback);
+    // ===== أحداث المستخدم =====
+    const onUser = (eventName: UserEvent, handler: (p: any) => void) => {
+      this.hub!.on(eventName, (payload) =>
+        this.zone.run(() => {
+          handler(payload);
+          this.lastUserPing.set(new Date());
+        })
+      );
+    };
+
+    onUser('OrderUnderReview',   () => this.bumpUnread(+1));
+    onUser('InterviewScheduled', () => this.bumpUnread(+1));
+    onUser('OrderRejected',      () => this.bumpUnread(+1));
+    onUser('OrderHired',         () => this.bumpUnread(+1));
+    onUser('OrderStatusChanged', () => this.bumpUnread(+1));
+
+    onUser('notifications:readChanged', (p) => {
+      if (typeof p?.unread === 'number') this.api.unreadCount$.next(p.unread);
     });
 
-    this.conn.on('InterviewScheduled', (p: { orderId: number; interviewAt?: string; note?: string | null; notifId?: number }) => {
-      this.lastUserPing.set({ type: 'Interview', ...p });
-      const when = p?.interviewAt ? new Date(p.interviewAt).toLocaleString() : '';
-      const fallback = when ? `تم تحديد موعد مقابلة بتاريخ ${when}.` : 'تم نقل طلبك إلى مرحلة المقابلة.';
-      this.toastFromNotif(p?.notifId, fallback);
-    });
+    this.hub.onreconnecting(() => this.zone.run(() => this._state.set('reconnecting')));
+    this.hub.onreconnected(() => this.zone.run(() => this._state.set('connected')));
+    this.hub.onclose(() => this.zone.run(() => this._state.set('disconnected')));
 
-    this.conn.on('OrderRejected', (p: { orderId: number; note?: string | null; notifId?: number }) => {
-      this.lastUserPing.set({ type: 'Rejected', ...p });
-      const fallback = 'نعتذر، لم يتم قبول طلبك.';
-      this.toastFromNotif(p?.notifId, fallback);
-    });
-
-    this.conn.on('OrderHired', (p: { orderId: number; companyId?: number; jobId?: number; note?: string | null; notifId?: number }) => {
-      this.lastUserPing.set({ type: 'Hired', ...p });
-      const fallback = 'مبروك! تم قبولك.';
-      this.toastFromNotif(p?.notifId, fallback);
-    });
-
-    // احتياطي: حدث عام
-    this.conn.on('OrderStatusChanged', (p: { orderId: number; status: string; notifId?: number }) => {
-      this.lastUserPing.set({ type: 'Changed', ...p });
-      const fallback = `تم تحديث حالة طلبك إلى: ${p?.status}`;
-      this.toastFromNotif(p?.notifId, fallback);
-    });
-
-    await this.conn.start();
-    this.state.set('connected');
+    await this.hub
+      .start()
+      .then(() => {
+        this._state.set('connected');
+        // تحميل شارة غير المقروء بعد الاتصال
+        this.api.loadUnreadCount().subscribe();
+      })
+      .catch((err) => {
+        this._state.set('disconnected');
+        // eslint-disable-next-line no-console
+        console.error('Hub start error', err);
+      });
   }
 
-  async disconnect(): Promise<void> {
-    if (!this.conn) return;
-    try { await this.conn.stop(); }
-    finally { this.conn = null; this.state.set('disconnected'); }
+  private bumpUnread(delta: number) {
+    this.api.unreadCount$.next(Math.max(0, this.api.unreadCount$.value + delta));
+  }
+
+  async joinCompany(companyId: number) {
+    if (!this.hub) return;
+    try {
+      await this.hub.invoke('JoinCompany', companyId);
+    } catch (e) {
+      // eslint-disable-next-line no-console
+      console.error('JoinCompany failed', e);
+    }
+  }
+
+  async leaveCompany(companyId: number) {
+    if (!this.hub) return;
+    try {
+      await this.hub.invoke('LeaveCompany', companyId);
+    } catch (e) {
+      // eslint-disable-next-line no-console
+      console.error('LeaveCompany failed', e);
+    }
+  }
+
+  disconnect() {
+    this.hub?.stop();
+    this._state.set('disconnected');
   }
 }

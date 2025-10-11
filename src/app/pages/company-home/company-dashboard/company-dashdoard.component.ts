@@ -5,17 +5,25 @@ import { CompanyDetailDto } from '../../../models/company.models';
 import { CompanyService } from '../../../services/company.service';
 import { AuthService } from 'libs/data-access/auth/auth.service';
 import { fileUrl } from 'src/environments/environment';
+import { NotificationsComponent } from "../../notifications/notifications.component";
+import { NotificationsHubService } from 'src/app/services/notifications.hub.service';
+import { Subject } from 'rxjs';
 
 type SideState = 'expanded' | 'compact';
 
 @Component({
   selector: 'app-company-dashboard',
   standalone: true,
-  imports: [CommonModule, RouterLink, RouterLinkActive, RouterOutlet],
+  imports: [CommonModule, RouterLink, RouterLinkActive, RouterOutlet, NotificationsComponent],
   templateUrl: './company-dashboard.component.html',
   styleUrls: ['./company-dashboard.component.scss'],
 })
 export class CompanyDashboardComponent {
+
+    private hub = inject(NotificationsHubService);
+  private destroy$ = new Subject<void>();
+
+  
   // ===== Layout / Sidebar =====
   readonly state = signal<SideState>('expanded');
   @HostBinding('attr.dir') dir = 'rtl';
@@ -46,15 +54,31 @@ export class CompanyDashboardComponent {
   });
 
   ngOnInit(): void {
-    const saved = localStorage.getItem('side-state') as SideState | null;
-    if (saved === 'expanded' || saved === 'compact') this.state.set(saved);
+  const saved = localStorage.getItem('side-state') as SideState | null;
+  if (saved === 'expanded' || saved === 'compact') this.state.set(saved);
 
-    const idParam = this.route.snapshot.paramMap.get('id');
-    const id = Number(idParam ?? 0);
-    this.companyId.set(id);
+  const idParam = this.route.snapshot.paramMap.get('id');
+  const id = Number(idParam ?? 0);
+  this.companyId.set(id);
 
-    this.loadCompanyHeader();
-  }
+  this.loadCompanyHeader();
+
+  // 🔔 SignalR: اتصال + انضمام لجروب الشركة
+  (async () => {
+    try {
+      await this.hub.connect();       // يتشارك نفس الاتصال مع <app-notifications>
+      if (id) await this.hub.joinCompany(id);
+    } catch (e) {
+      console.error('Hub connect/join error', e);
+    }
+  })();
+}
+ngOnDestroy(): void {
+  const cid = this.companyId();
+  if (cid) this.hub.leaveCompany(cid).catch(() => { /* empty */ });
+  this.destroy$.next();
+  this.destroy$.complete();
+}
 
   private loadCompanyHeader() {
     this.companyService.getCompanyDetails(this.companyId()).subscribe({
