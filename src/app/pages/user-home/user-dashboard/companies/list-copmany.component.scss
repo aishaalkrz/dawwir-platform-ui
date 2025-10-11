@@ -10,7 +10,7 @@
 /* حقل البحث */
 .search-wrap {
   display: flex;
-  justify-content: center; 
+  justify-content: flex-start; /* <<< اجعل الحقل ببداية الصفحة من جهة اليمين */
   margin-bottom: 16px;
 }
 
@@ -41,7 +41,7 @@
 
 .search__icon {
   position: absolute;
-  left: 14px; 
+  left: 14px; /* في RTL تبقى الأيقونة باليسار كما في اللقطة */
   top: 50%;
   transform: translateY(-50%);
   width: 18px;
@@ -79,7 +79,7 @@
 /* الكارد */
 .company-card {
   display: grid;
-  grid-template-columns: 64px 1fr; 
+  grid-template-columns: 64px 1fr; /* الصورة يمين، النص يسار (RTL) */
   grid-column-gap: 14px;
   align-items: center;
 
