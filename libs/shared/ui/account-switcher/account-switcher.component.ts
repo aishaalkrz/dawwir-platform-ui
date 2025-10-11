@@ -1,4 +1,4 @@
-// libs/shared/ui/account-switcher/account-switcher.component.ts
+/* eslint-disable @typescript-eslint/no-explicit-any */
 import { CommonModule } from '@angular/common';
 import { Component, EventEmitter, Input, Output } from '@angular/core';
 import { fileUrl } from 'src/environments/environment';
@@ -19,8 +19,13 @@ export class AccountSwitcherComponent {
   @Input() avatarUrl: string | null = null;
   @Input() userName?: string | null = null;
 
-  // بيانات الشركات
+  // كل الشركات التي ينتمي إليها المستخدم (قد يكون مجرد Employee في بعضها)
   @Input() companies: CompanyRef[] = [];
+
+  // الشركات القابلة للإدارة فقط (Owner/Admin/Recruiter/Manager...)
+  @Input() manageableCompanies: CompanyRef[] = [];
+
+  // الشركة النشطة
   @Input() activeId?: number;
   @Input() activeCompanyLogo?: string | null = null;
 
@@ -30,27 +35,33 @@ export class AccountSwitcherComponent {
   @Output() settings = new EventEmitter<void>();
   @Output() logout = new EventEmitter<void>();
 
+  // ===== مشتقات =====
   get hasCompanies(): boolean {
     return (this.companies?.length || 0) > 0;
   }
-  get multipleCompanies(): boolean {
-    return (this.companies?.length || 0) > 1;
+  get hasManageable(): boolean {
+    return (this.manageableCompanies?.length || 0) > 0;
+  }
+  get multipleManageable(): boolean {
+    return (this.manageableCompanies?.length || 0) > 1;
   }
 
   get activeCompanyName(): string | null {
-    return this.companies.find(x => x.id === this.activeId)?.name ?? null;
+    const src = this.hasManageable ? this.manageableCompanies : this.companies;
+    return src.find(x => x.id === this.activeId)?.name ?? null;
   }
 
-  // === الشعار للشركة (قائم سابقاً)
+  // شعار الشركة الحالية (يفضل من قائمة manageable، ثم العامة)
   get resolvedCompanyLogo(): string {
     const raw =
       (this.activeCompanyLogo ||
+        this.manageableCompanies.find(x => x.id === this.activeId)?.logoUrl ||
         this.companies.find(x => x.id === this.activeId)?.logoUrl ||
         '') + '';
     return this.toLogo(raw);
   }
 
-  // === الصورة للحساب (الجديد)
+  // صورة الحساب
   get resolvedAvatar(): string {
     return this.toAvatar(this.avatarUrl);
   }
@@ -76,6 +87,7 @@ export class AccountSwitcherComponent {
     (e.target as HTMLImageElement).src = '/icons/user.svg';
   }
 
+  // ===== تبديل الأوضاع =====
   toPersonal(): void {
     if (this.mode !== 'personal') {
       this.mode = 'personal';
@@ -85,11 +97,16 @@ export class AccountSwitcherComponent {
   }
 
   toCompany(c?: CompanyRef): void {
-    const id = c?.id ?? this.activeId;
-    if (!id) return;
+    const targetId = c?.id ?? this.activeId;
+    if (!targetId) { this.closeDetails(); return; }
+
+    // حارس: اسمح فقط إن كانت الشركة ضمن manageableCompanies
+    const allowed = this.manageableCompanies.some(x => x.id === targetId);
+    if (!allowed) { this.closeDetails(); return; }
+
     this.mode = 'company';
     this.modeChange.emit('company');
-    this.selectCompany.emit(id);
+    this.selectCompany.emit(targetId);
     this.closeDetails();
   }
 

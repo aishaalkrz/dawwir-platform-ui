@@ -13,15 +13,16 @@ import { LatestJobsComponent } from './pages/home/latest-jobs/latest-jobs.compon
 import { ContactUsComponent } from './pages/home/contact-us/contact-us.component';
 
 import { authGuard } from '../../libs/data-access/auth/auth.guard';
-import { roleGuard } from '../../libs/data-access/auth/role.guard';
-
+// import { roleGuard } from '../../libs/data-access/auth/role.guard'; // لم نعد نحتاجه هنا
 import { CompanyDashboardComponent } from './pages/company-home/company-dashboard/company-dashdoard.component';
 import { CompanyAddMemberComponent } from './pages/company-home/company-dashboard/add-member/company-add-member.component';
 import { UserHomeComponent } from './pages/user-home/user-home.component';
 import { AdminDashboardComponent } from './pages/admin-dashboard/admin-dashboard.component';
 
-export const appRoutes: Route[] = [
+// ★ الحارس الجديد
+import { CompanyManageGuard } from 'libs/data-access/auth/company-manage.guard';
 
+export const appRoutes: Route[] = [
   { path: '', component: HomePageComponent, title: 'Homepage' },
   { path: 'login', component: LoginFormComponent },
   { path: 'register', component: RegisterComponent },
@@ -34,14 +35,15 @@ export const appRoutes: Route[] = [
   { path: 'latest-jobs', component: LatestJobsComponent },
   { path: 'contact-us', component: ContactUsComponent },
 
-  { path: 'admin', component: AdminDashboardComponent /*, canActivate: [roleGuard(['system:Admin'])]*/ },
+  // مثال: حراسة الأدمن لاحقًا
+  // { path: 'admin', component: AdminDashboardComponent, canActivate: [roleGuard(['system:Admin'])] },
 
+  // ================= المستخدم =================
   {
     path: 'user',
-    canActivate: [authGuard],           
+    canActivate: [authGuard],
     children: [
       { path: '', pathMatch: 'full', redirectTo: 'home' },
-
       { path: 'home', component: UserHomeComponent, title: 'User Home' },
 
       {
@@ -63,7 +65,6 @@ export const appRoutes: Route[] = [
           import('./pages/user-home/user-dashboard/jobs/job-detail/user-job-detail.component')
             .then(m => m.UserJobDetailComponent),
       },
-
       {
         path: ':id',
         children: [
@@ -112,19 +113,21 @@ export const appRoutes: Route[] = [
   // ================= الشركة =================
   {
     path: 'company',
-    canActivate: [roleGuard(['company:'])],
+    canActivate: [CompanyManageGuard],       // ★ بدل roleGuard(['company:'])
+    canActivateChild: [CompanyManageGuard],  // ★ حماية الأبناء أيضًا
     children: [
       { path: '', pathMatch: 'full', redirectTo: 'home' },
 
+      // لا يوجد :id هنا → الحارس يسمح فقط لو عنده أي شركة يُديرها (Owner/Admin/Recruiter/Manager)
       { path: 'home', component: CompanyHomeComponent, title: 'Company Home' },
 
+      // مع :id → الحارس سيتأكد أن المستخدم يملك إدارة هذه الشركة بالتحديد
       {
         path: ':id/jobs',
         title: 'Company Jobs',
         loadComponent: () =>
           import('./pages/company-home/company-jobs/company-jobs.component').then(m => m.CompanyJobsComponent),
       },
-
       {
         path: ':id',
         children: [
@@ -134,7 +137,6 @@ export const appRoutes: Route[] = [
             title: 'Company Dashboard',
             children: [
               { path: '', pathMatch: 'full', redirectTo: 'control-panel' },
-
               {
                 path: 'control-panel',
                 loadComponent: () =>

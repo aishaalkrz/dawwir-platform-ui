@@ -4,7 +4,7 @@
 <header class="dashHeader" role="banner" dir="rtl">
   <div class="dashHeader__right">
     <button class="dashHeader__accountBtn" type="button" aria-haspopup="menu">
-      <img src="/icons/arrow-right.svg" alt="" class="dashHeader__arrow"  (click)="goUserHome($event)" />
+      <img src="/icons/arrow-right.svg" alt="" class="dashHeader__arrow" (click)="goUserHome($event)" />
       حساب باحث عن عمل
     </button>
   </div>
@@ -14,9 +14,9 @@
     <button class="dashHeader__langBtn" type="button" aria-label="تغيير اللغة">
       <img src="/icons/lang.svg" alt="اللغة" />
     </button>
-    <button class="dashHeader__iconBtn" type="button" aria-label="الإشعارات">
-      <img src="/icons/bill.svg" alt="الإشعارات" />
-    </button>
+    
+    <!-- مكون الإشعارات مباشرة بدون div wrapper -->
+    <app-notifications></app-notifications>
   </div>
 </header>
 
@@ -61,9 +61,6 @@
           الوظائف المحفوظة
         </a>
 
-   
-      
-
         <a class="dashSide__menuItem"
            [routerLink]="['/user', userId(), 'dashboard', 'settings']"
            routerLinkActive="dashSide__menuItem--active">
@@ -81,7 +78,7 @@
       </a>
 
       <nav class="dashSide__railMenu" aria-label="اختصارات">
-     <a class="dashSide__railItem" routerLink="control-panel" routerLinkActive="dashSide__railItem--active">
+        <a class="dashSide__railItem" routerLink="control-panel" routerLinkActive="dashSide__railItem--active">
           <img src="/icons/control-g.svg" alt="" />
         </a>
         <a class="dashSide__railItem"

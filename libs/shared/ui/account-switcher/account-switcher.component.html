@@ -1,25 +1,22 @@
 <!-- eslint-disable @angular-eslint/template/interactive-supports-focus -->
 <!-- eslint-disable @angular-eslint/template/click-events-have-key-events -->
-<!-- libs/shared/ui/account-switcher/account-switcher.component.html -->
 <details class="ctx-dd" dir="rtl">
   <summary class="ctx-btn ctx-only-avatar" aria-label="فتح قائمة الحساب">
     <img
       class="ctx-avatar"
-      [src]="mode === 'company' && hasCompanies ? resolvedCompanyLogo : resolvedAvatar"
-      [attr.alt]="mode === 'company' && hasCompanies ? 'شعار الشركة' : 'صورة الحساب'"
+[src]="mode === 'company' ? resolvedCompanyLogo : resolvedAvatar"
+[attr.alt]="mode === 'company' ? 'شعار الشركة' : 'صورة الحساب'"
+
       (error)="onAvatarError($event)"
     />
   </summary>
 
   <div class="ctx-menu" (click)="$event.stopPropagation()">
-    <!-- لا شركات: قائمة مختصرة -->
-    <ng-container *ngIf="!hasCompanies; else withCompanies">
+    <!-- لا شركات قابلة للإدارة: قائمة مختصرة (شخصي فقط) -->
+    <ng-container *ngIf="!hasManageable; else withManageable">
       <div class="ctx-sec">
         <button class="ctx-item has-avatar" [class.active]="mode==='personal'" (click)="toPersonal()">
-          <img class="ctx-ico ctx-ico--avatar"
-               [src]="resolvedAvatar"
-               alt=""
-               (error)="onAvatarError($event)" />
+          <img class="ctx-ico ctx-ico--avatar" [src]="resolvedAvatar" alt="" (error)="onAvatarError($event)" />
           <span>ملفي الشخصي</span>
           <span class="ctx-check" *ngIf="mode==='personal'"></span>
         </button>
@@ -38,38 +35,33 @@
       </div>
     </ng-container>
 
-    <!-- مع شركات: وضع + اختيار شركة + أكشنز -->
-    <ng-template #withCompanies>
+    <!-- مع شركات قابلة للإدارة فقط -->
+    <ng-template #withManageable>
       <div class="ctx-sec">
         <div class="ctx-sec__title">الوضع</div>
 
         <button class="ctx-item has-avatar" [class.active]="mode==='personal'" (click)="toPersonal()">
-          <img class="ctx-ico ctx-ico--avatar"
-               [src]="resolvedAvatar"
-               alt=""
-               (error)="onAvatarError($event)" />
+          <img class="ctx-ico ctx-ico--avatar" [src]="resolvedAvatar" alt="" (error)="onAvatarError($event)" />
           <span>ملفي الشخصي</span>
           <span class="ctx-check" *ngIf="mode==='personal'"></span>
         </button>
 
         <button class="ctx-item has-avatar" [class.active]="mode==='company'" (click)="toCompany()">
-          <!-- كبرنا شعار الشركة بنفس كلاس الأفاتار -->
           <img class="ctx-ico ctx-ico--avatar" [src]="resolvedCompanyLogo" alt="" />
           <span>شركتي</span>
           <span class="ctx-check" *ngIf="mode==='company'"></span>
         </button>
       </div>
 
-      <!-- قائمة الشركات عند توفر أكثر من شركة -->
-      <div class="ctx-sec" *ngIf="multipleCompanies">
+      <!-- قائمة الشركات القابلة للإدارة عند توفر أكثر من شركة -->
+      <div class="ctx-sec" *ngIf="multipleManageable">
         <div class="ctx-sec__title">اختر شركة</div>
         <button
           class="ctx-item has-avatar"
-          *ngFor="let c of companies"
+          *ngFor="let c of manageableCompanies"
           [class.active]="c.id === activeId"
           (click)="toCompany(c)"
         >
-          <!-- كذلك نُكبّر شعارات العناصر داخل القائمة -->
           <img class="ctx-ico ctx-ico--avatar" [src]="logoOf(c)" alt="" />
           <span>{{ c.name }}</span>
           <span class="ctx-check" *ngIf="c.id === activeId"></span>

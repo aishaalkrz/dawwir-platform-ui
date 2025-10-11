@@ -29,7 +29,7 @@ export class CompanyHomeComponent implements OnInit {
     @Inject(DOCUMENT) private document: Document,
     private auth: AuthService,
     private companySvc: CompanyService,
-    private profileApi: ProfileApiService, // ✅ مثل user-home
+    private profileApi: ProfileApiService,
   ) {}
 
   // ===== حالة الهيدر / السويتشر =====
@@ -37,6 +37,7 @@ export class CompanyHomeComponent implements OnInit {
 
   companyId  = signal<number>(0);
   companies  = signal<CompanyRef[]>([]);
+  manageableCompanies = signal<CompanyRef[]>([]);   // ★ مهم: الشركات القابلة للإدارة فقط
   userAvatar = signal<string>('/icons/user.svg');
   userName   = signal<string | null>(null);
 
@@ -56,43 +57,66 @@ export class CompanyHomeComponent implements OnInit {
 
   // ===== إقلاع =====
   ngOnInit(): void {
-    // 1) الشركة النشطة + تفاصيلها
-    const cid = this.resolveCompanyId();
-    this.companyId.set(cid);
-    if (cid) this.loadCompanyHeader(cid);
-
-    // 2) بناء قائمة الشركات من أدوار المستخدم
     const roles = this.auth.getRoles() || [];
-    const uniq = new Map<number, CompanyRef>();
+    const uniqAll = new Map<number, CompanyRef>();
+    const manageableNames = new Set(['owner','recruiter','hr','manager','admin']);
+
+    // 1) بناء قوائم الشركات (كل الشركات + القابلة للإدارة)
+    const allCompanies: CompanyRef[] = [];
+    const mngCompanies: CompanyRef[] = [];
+
     for (const r of roles) {
-      if ((r.roleScope || '').toLowerCase() === 'company' && r.companyId) {
-        const logoRaw = (r as any).companyLogoUrl || (r as any).logoUrl || null;
-        uniq.set(Number(r.companyId), {
-          id: Number(r.companyId),
-          name: (r as any).companyName || r.roleName || `شركة #${r.companyId}`,
-          logoUrl: logoRaw ? this.toResolvedUrl(logoRaw, '/icons/building.svg') : null,
-        });
+      if ((r.roleScope || '').toLowerCase() !== 'company' || !r.companyId) continue;
+
+      const companyId = Number(r.companyId);
+      const logoRaw = (r as any).companyLogoUrl || (r as any).logoUrl || null;
+      const item: CompanyRef = {
+        id: companyId,
+        name: (r as any).companyName || r.roleName || `شركة #${companyId}`,
+        logoUrl: logoRaw ? this.toResolvedUrl(logoRaw, '/icons/building.svg') : null,
+      };
+
+      if (!uniqAll.has(companyId)) {
+        uniqAll.set(companyId, item);
+        allCompanies.push(item);
+      }
+
+      if (manageableNames.has((r.roleName || '').toLowerCase())) {
+        // تجنّب التكرار أيضاً
+        if (!mngCompanies.some(c => c.id === companyId)) mngCompanies.push(item);
       }
     }
-    this.companies.set([...uniq.values()]);
 
-    // 3) جلب اسم وصورة المستخدم من الـ ProfileApi (نفس user-home)
+    this.companies.set(allCompanies);
+    this.manageableCompanies.set(mngCompanies);
+
+    // 2) تحديد الشركة الفعّالة:
+    //    - المفضّلة من التخزين (auth.getPrimaryCompanyId)
+    //    - وإلا أول شركة قابلة للإدارة
+    //    - وإلا أول شركة عامة
+    const preferredId = this.auth.getPrimaryCompanyId?.() ?? null;
+    const chosenId =
+      (preferredId && (mngCompanies.concat(allCompanies)).some(c => c.id === preferredId) && preferredId) ||
+      (mngCompanies[0]?.id ?? allCompanies[0]?.id ?? 0);
+
+    if (chosenId) {
+      this.companyId.set(chosenId);
+      // خزّنها كأولوية للاستخدام التالي
+      this.auth.setPrimaryCompanyId(chosenId);
+      this.loadCompanyHeader(chosenId);
+    }
+
+    // 3) وضع العرض
+    this.accountMode.set('company');
+
+    // 4) اسم وصورة المستخدم
     this.profileApi.getMyProfile().subscribe({
       next: p => {
         this.userName.set(p.fullName || null);
         this.userAvatar.set(this.toResolvedUrl(p.profilePhoto, '/icons/user.svg'));
       },
-      error: () => {
-        this.userAvatar.set('/icons/user.svg');
-      }
+      error: () => this.userAvatar.set('/icons/user.svg'),
     });
-  }
-
-  private resolveCompanyId(): number {
-    const roles = this.auth.getRoles() || [];
-    const role  = roles.find(r => r.roleScope?.toLowerCase() === 'company' && !!r.companyId);
-    const cid   = role?.companyId ?? (this.auth.getPrimaryCompanyId?.() as any) ?? 0;
-    return Number(cid) || 0;
   }
 
   private loadCompanyHeader(id: number) {
@@ -108,7 +132,7 @@ export class CompanyHomeComponent implements OnInit {
     if (m === 'personal') {
       this.router.navigate(['/user/home']);
     } else {
-      const cid = this.companyId() || this.resolveCompanyId();
+      const cid = this.companyId() || this.auth.getPrimaryCompanyId?.() || 0;
       if (cid) this.router.navigate(['/company', cid, 'dashboard']);
     }
   }
@@ -123,10 +147,10 @@ export class CompanyHomeComponent implements OnInit {
 
   onSettings() {
     if (this.accountMode() === 'company') {
-      const cid = this.companyId() || this.resolveCompanyId();
+      const cid = this.companyId() || this.auth.getPrimaryCompanyId?.() || 0;
       if (cid) this.router.navigate(['/company', cid, 'dashboard', 'settings']);
     } else {
-      this.router.navigate(['/user/home']); // بدّلي لمسار إعدادات المستخدم إن أردتِ
+      this.router.navigate(['/user/home']); // غيّر لمسار إعدادات المستخدم إن أردت
     }
   }
 
@@ -137,21 +161,18 @@ export class CompanyHomeComponent implements OnInit {
 
   // ===== أزرار الهيرو =====
   goToCompanyDashboard() {
-    const cid = this.companyId() || this.resolveCompanyId();
+    const cid = this.companyId() || this.auth.getPrimaryCompanyId?.() || 0;
     this.router.navigate(cid ? ['/company', cid, 'dashboard'] : ['/company/home']);
   }
 
   goToJobs() {
-    const cid =
-      this.companyId?.() ||
-      (this as any).resolveCompanyId?.() ||
-      (this.auth.getPrimaryCompanyId?.() ?? 0);
+    const cid = this.companyId() || this.auth.getPrimaryCompanyId?.() || 0;
     if (!cid) return;
     this.router.navigate(['/company', cid, 'jobs']);
   }
 
   goToApplications() {
-    const cid = this.companyId() || this.resolveCompanyId();
+    const cid = this.companyId() || this.auth.getPrimaryCompanyId?.() || 0;
     if (cid) this.router.navigate(['/company', cid, 'dashboard', 'orders']);
   }
 

@@ -117,12 +117,12 @@ isAuthenticated(): boolean {
   }
 
   setPrimaryCompanyId(id: number) {
-  localStorage.setItem('company_id', String(id));
-}
-getPrimaryCompanyId(): number | null {
-  const n = Number(localStorage.getItem('company_id') ?? 0);
-  return n > 0 ? n : null;
-}
+    localStorage.setItem('company_id', String(id));
+  }
+  getPrimaryCompanyId(): number | null {
+    const n = Number(localStorage.getItem('company_id') ?? 0);
+    return n > 0 ? n : null;
+  }
 
   resetPassword(token: string, newPassword: string) {
   const url = `${this.authBase}/reset-password`;
@@ -192,6 +192,8 @@ deleteAccount(reason?: string | null) {
   );
 }
 
+
+
 getMyCompanyIds(): number[] {
   const roles = this.getRoles() ?? [];
   return roles
@@ -199,5 +201,67 @@ getMyCompanyIds(): number[] {
     .map(r => Number(r.companyId));
 }
 
+ getManageableCompanyIds(): number[] {
+    const roles = this.getRoles() || [];
+    return roles
+      .filter(r =>
+        (r.roleScope || '').toLowerCase() === 'company' &&
+        /(owner|admin|recruiter|manager)/i.test(r.roleName || '') &&
+        !!r.companyId
+      )
+      .map(r => Number(r.companyId));
+  }
+
+  hasManageableCompany(): boolean {
+    return this.getManageableCompanyIds().length > 0;
+  }
+
+  /** وضع الواجهة: personal / company (يُستخدم للهيدر والسويتشر) */
+  setActingMode(mode: 'personal' | 'company') {
+    localStorage.setItem('ctx_mode', mode);
+  }
+  getActingMode(): 'personal' | 'company' {
+    return localStorage.getItem('ctx_mode') === 'company' ? 'company' : 'personal';
+  }
+
+/** يحاول استخراج CompanyIds من الأدوار المخزّنة */
+getCompanyMemberIdsFromRoles(): number[] {
+  const roles = this.getRoles() ?? [];
+  return roles
+    .filter(r => (r.roleScope || '').toLowerCase() === 'company' && r.companyId != null)
+    .map(r => Number(r.companyId))
+    .filter(n => Number.isFinite(n));
+}
+
+/** يحاول استخراج CompanyIds من الـ JWT Claim: company_member_ids (CSV) */
+getCompanyMemberIdsFromJwt(): number[] {
+  const token = this.getToken();
+  if (!token) return [];
+  try {
+    const payload = JSON.parse(atob(token.split('.')[1] || ''));
+    const csv: string = (payload?.company_member_ids ?? payload?.companyIds ?? '').toString();
+    if (!csv) return [];
+    return csv
+      .split(',')
+      .map(s => Number((s || '').trim()))
+      .filter(n => Number.isFinite(n) && n > 0);
+  } catch {
+    return [];
+  }
+}
+
+/** المصدر الموحّد: يرجّع IDs من الأدوار، وإن كانت فارغة يحاول من الـ JWT */
+getCompanyMemberIds(): number[] {
+  const fromRoles = this.getCompanyMemberIdsFromRoles();
+  if (fromRoles.length > 0) return fromRoles;
+  return this.getCompanyMemberIdsFromJwt();
+}
+
+/** مساعد سريع */
+isMemberOfCompany(companyId: number | null | undefined): boolean {
+  if (!companyId) return false;
+  const ids = this.getCompanyMemberIds();
+  return ids.includes(Number(companyId));
+}
 
 }

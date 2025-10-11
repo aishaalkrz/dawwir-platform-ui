@@ -13,19 +13,14 @@ $white-color: #fff;
 $black-color: #000;
 $red-color: #e53935;
 
-// ================== GLOBAL ==================
-:root {
-  font-family: 'Cairo', system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial;
-  direction: rtl;
-  text-align: right;
-}
+
 
 
 
 // ================== HEADER ==================
 
 .main-header {
-  width: 100%;
+  width: 90%;
   background: linear-gradient(to right, #e6f2ff, #e6f0fa);;
   border-bottom: 1px solid #e5e7eb;
   position: sticky;
@@ -34,9 +29,8 @@ $red-color: #e53935;
 }
 
 .header-grid {
-  max-width: 1200px;
+  max-width: 900px;
   margin: 0 auto;
-  padding: 1rem 2rem;
   display: flex;
   align-items: center;
   justify-content: space-between;

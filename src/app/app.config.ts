@@ -16,8 +16,7 @@ export const appConfig: ApplicationConfig = {
     provideHttpClient(withInterceptors([authInterceptor])),
     provideAnimations(),
     provideToastr({
-      positionClass: 'toast-top-center', 
-      
+      positionClass: 'toast-top-center',  
       closeButton: true,
       progressBar: true,
       timeOut: 5000,

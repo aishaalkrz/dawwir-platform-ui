@@ -1,8 +1,10 @@
 @use '../../../../../variables.scss' as *;
 
 /* ==========================================================================
-   SCSS مُعاد كتابته — نسخة مبسّطة وثابتة بدون تكرارات أو تعارضات
-   يعتمد على sticky header + صفوف بارتفاع ثابت + تمرير أفقي عند الضيق
+   SCSS نظيف ومبسّط — جدول + دراور + مودال (ثيم أبيض صباحي ثابت)
+   - لا يحتوي على تكرارات
+   - بدون وضع داكن تلقائي
+   - يحترم الارتفاع والتمرير
    ========================================================================== */
 
 /* ===== أساسيات / متغيرات محلية ===== */
@@ -18,10 +20,11 @@ $text-secondary: #64748b;
 $text-muted: #94a3b8;
 
 $border-light: rgba(2, 6, 23, .08);
-$border-mid:   rgba(2, 6, 23, .12);
+$border-mid: rgba(2, 6, 23, .12);
 
-$bg-page:  #f8fafc;
-$bg-card:  #ffffff;
+$bg-page: #f8fafc;
+/* أبيض صباحي */
+$bg-card: #ffffff;
 
 /* جدول */
 $tbl-row-h: 56px;
@@ -31,18 +34,18 @@ $tbl-font: 14px;
 
 /* ألوان الحالات */
 $status-submitted: #3b82f6;
-$status-under:     #f59e0b;
+$status-under: #f59e0b;
 $status-interview: #06b6d4;
-$status-rejected:  #ef4444;
-$status-hired:     #10b981;
+$status-rejected: #ef4444;
+$status-hired: #10b981;
 
 /* ==========================================================================
-   الحاوية العامة + الرأس
+   الصفحة + الرأس
    ========================================================================== */
 .orders {
-  padding: 0;
   background: transparent;
   min-height: 80vh;
+  padding: 0;
 }
 
 .orders__head {
@@ -76,12 +79,14 @@ $status-hired:     #10b981;
     color: $text-primary;
     transition: box-shadow .15s ease, border-color .15s ease;
 
-    &::placeholder { color: $text-muted; }
+    &::placeholder {
+      color: $text-muted;
+    }
 
     &:focus {
       outline: none;
-      border-color: rgba($primary-blue,.6);
-      box-shadow: 0 0 0 3px rgba($primary-blue,.15);
+      border-color: rgba($primary-blue, .6);
+      box-shadow: 0 0 0 3px rgba($primary-blue, .15);
     }
   }
 
@@ -117,9 +122,18 @@ $status-hired:     #10b981;
     cursor: pointer;
     transition: background .15s ease, box-shadow .15s ease, transform .06s ease;
 
-    &:hover { background: #f3f4f6; }
-    &:active { transform: translateY(1px); }
-    &:focus-visible { outline: 2px solid $primary-blue; outline-offset: 2px; }
+    &:hover {
+      background: #f3f4f6;
+    }
+
+    &:active {
+      transform: translateY(1px);
+    }
+
+    &:focus-visible {
+      outline: 2px solid $primary-blue;
+      outline-offset: 2px;
+    }
   }
 }
 
@@ -131,9 +145,17 @@ $status-hired:     #10b981;
   grid-template-columns: repeat(6, minmax(0, 1fr));
   gap: 12px;
 
-  @media (max-width: 900px) { grid-template-columns: repeat(3, 1fr); }
-  @media (max-width: 560px) { grid-template-columns: repeat(2, 1fr); }
-  @media (max-width: 380px) { grid-template-columns: 1fr; }
+  @media (max-width: 900px) {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  @media (max-width: 560px) {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  @media (max-width: 380px) {
+    grid-template-columns: 1fr;
+  }
 
   .s-card {
     display: grid;
@@ -145,9 +167,76 @@ $status-hired:     #10b981;
     border-radius: 14px;
     box-shadow: $shadow-sm;
     text-align: center;
+    position: relative;
+    overflow: hidden;
 
-    b   { font-size: 22px; font-weight: 900; color: $primary-dark; }
-    span{ font-size: 12px; color: $text-secondary; }
+    // حد علوي ملون
+    &::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 4px;
+      background: $text-muted;
+    }
+
+    b {
+      font-size: 22px;
+      font-weight: 900;
+      color: $primary-dark;
+    }
+
+    span {
+      font-size: 12px;
+      color: $text-secondary;
+    }
+
+    // ألوان حسب الحالة
+    &:nth-child(2) { // تم الإرسال
+      &::before {
+        background: $status-submitted;
+      }
+      b {
+        color: darken($status-submitted, 12%);
+      }
+    }
+
+    &:nth-child(3) { // قيد المراجعة
+      &::before {
+        background: $status-under;
+      }
+      b {
+        color: darken($status-under, 12%);
+      }
+    }
+
+    &:nth-child(4) { // مقابلة
+      &::before {
+        background: $status-interview;
+      }
+      b {
+        color: darken($status-interview, 12%);
+      }
+    }
+
+    &:nth-child(5) { // مرفوض
+      &::before {
+        background: $status-rejected;
+      }
+      b {
+        color: darken($status-rejected, 12%);
+      }
+    }
+
+    &:nth-child(6) { // تم التوظيف
+      &::before {
+        background: $status-hired;
+      }
+      b {
+        color: darken($status-hired, 12%);
+      }
+    }
   }
 }
 
@@ -161,17 +250,24 @@ $status-hired:     #10b981;
   font-weight: 600;
   margin: 8px 0;
 
-  &--loading { background: #f1f5f9; color: #475569; }
-  &--error   { background: #fef2f2; color: #b91c1c; border: 1px solid #fecaca; }
+  &--loading {
+    background: #f1f5f9;
+    color: #475569;
+  }
+
+  &--error {
+    background: #fef2f2;
+    color: #b91c1c;
+    border: 1px solid #fecaca;
+  }
 }
 
 /* ==========================================================================
-   الجدول — نسخة مبسطة ومحترِمة للارتفاع
+   الجدول — بسيط ويحترم الارتفاع
    ========================================================================== */
-
-/* تحكّم بالارتفاع: عدّل --top-offset لتساوي ارتفاع ما فوق الجدول */
 .tbl-wrap {
   --top-offset: 280px;
+  /* عدّلها بحسب ارتفاع ما فوق الجدول */
   --tbl-max-h: max(360px, calc(100vh - var(--top-offset)));
 
   background: $bg-card;
@@ -181,11 +277,18 @@ $status-hired:     #10b981;
   overflow: auto;
   max-height: var(--tbl-max-h);
 
-  /* تمرير ناعم */
   scrollbar-width: thin;
-  scrollbar-color: rgba(2,6,23,.18) transparent;
-  &::-webkit-scrollbar { height: 10px; width: 10px; }
-  &::-webkit-scrollbar-thumb { background: rgba(2,6,23,.18); border-radius: 999px; }
+  scrollbar-color: rgba(2, 6, 23, .18) transparent;
+
+  &::-webkit-scrollbar {
+    height: 10px;
+    width: 10px;
+  }
+
+  &::-webkit-scrollbar-thumb {
+    background: rgba(2, 6, 23, .18);
+    border-radius: 999px;
+  }
 }
 
 .tbl {
@@ -210,9 +313,17 @@ $status-hired:     #10b981;
     white-space: nowrap;
   }
 
-  tbody tr { transition: background .12s ease; }
-  tbody tr:nth-child(even) { background: rgba(2, 6, 23, .02); }
-  tbody tr:hover { background: rgba($primary-blue, .06); }
+  tbody tr {
+    transition: background .12s ease;
+  }
+
+  tbody tr:nth-child(even) {
+    background: rgba(2, 6, 23, .02);
+  }
+
+  tbody tr:hover {
+    background: rgba($primary-blue, .06);
+  }
 
   tbody td {
     height: $tbl-row-h;
@@ -225,27 +336,54 @@ $status-hired:     #10b981;
     text-overflow: ellipsis;
   }
 
-  tbody tr:last-child td { border-bottom: 0; }
+  tbody tr:last-child td {
+    border-bottom: 0;
+  }
 }
 
 /* عرض الأعمدة */
-$col1: 160px;  /* المتقدّم */
-$col2: 160px;  /* الوظيفة */
-$col3: 160px;  /* التاريخ */
-$col4: 140px;  /* السيرة */
-$col5: 240px;  /* الحالة */
-$col6: 120px;  /* تفاصيل */
+$col1: 160px;
+$col2: 160px;
+$col3: 160px;
+$col4: 140px;
+$col5: 240px;
+$col6: 120px;
 
 .tbl {
-  thead th:nth-child(1), tbody td:nth-child(1) { min-width: $col1; }
-  thead th:nth-child(2), tbody td:nth-child(2) { min-width: $col2; }
-  thead th:nth-child(3), tbody td:nth-child(3) { min-width: $col3; }
-  thead th:nth-child(4), tbody td:nth-child(4) { min-width: $col4; }
-  thead th:nth-child(5), tbody td:nth-child(5) { min-width: $col5; }
-  thead th:nth-child(6), tbody td:nth-child(6) { min-width: $col6; text-align: center; }
+
+  thead th:nth-child(1),
+  tbody td:nth-child(1) {
+    min-width: $col1;
+  }
+
+  thead th:nth-child(2),
+  tbody td:nth-child(2) {
+    min-width: $col2;
+  }
+
+  thead th:nth-child(3),
+  tbody td:nth-child(3) {
+    min-width: $col3;
+  }
+
+  thead th:nth-child(4),
+  tbody td:nth-child(4) {
+    min-width: $col4;
+  }
+
+  thead th:nth-child(5),
+  tbody td:nth-child(5) {
+    min-width: $col5;
+  }
+
+  thead th:nth-child(6),
+  tbody td:nth-child(6) {
+    min-width: $col6;
+    text-align: center;
+  }
 }
 
-/* محتوى خلية الاسم */
+/* خلية الاسم */
 .cell {
   display: grid;
   gap: 2px;
@@ -258,7 +396,10 @@ $col6: 120px;  /* تفاصيل */
     text-overflow: ellipsis;
   }
 
-  .sub { font-size: 12px; color: $text-muted; }
+  .sub {
+    font-size: 12px;
+    color: $text-muted;
+  }
 }
 
 /* روابط */
@@ -266,7 +407,10 @@ $col6: 120px;  /* تفاصيل */
   color: $primary-blue;
   font-weight: 700;
   text-decoration: none;
-  &:hover { text-decoration: underline; }
+
+  &:hover {
+    text-decoration: underline;
+  }
 }
 
 /* خانة الحالة */
@@ -288,15 +432,21 @@ $col6: 120px;  /* تفاصيل */
     background: #fff;
     appearance: none;
     background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' fill='none' viewBox='0 0 24 24' stroke='%2364748b'%3E%3Cpath stroke-linecap='round' stroke-linejoin='round' stroke-width='2' d='M19 9l-7 7-7-7'%3E%3C/path%3E%3C/svg%3E");
-    background-repeat: no-repeat; background-size: 16px;
-    background-position: left 10px center; padding-left: 34px;
+    background-repeat: no-repeat;
+    background-size: 16px;
+    background-position: left 10px center;
+    padding-left: 34px;
 
-    [dir="rtl"] & { background-position: right 10px center; padding-right: 34px; padding-left: 10px; }
+    [dir="rtl"] & {
+      background-position: right 10px center;
+      padding-right: 34px;
+      padding-left: 10px;
+    }
 
     &:focus {
       outline: none;
-      border-color: rgba($primary-blue,.5);
-      box-shadow: 0 0 0 3px rgba($primary-blue,.15);
+      border-color: rgba($primary-blue, .5);
+      box-shadow: 0 0 0 3px rgba($primary-blue, .15);
     }
   }
 
@@ -309,27 +459,48 @@ $col6: 120px;  /* تفاصيل */
     background: #f8fafc;
     color: $text-primary;
 
-    &.Submitted   { background: rgba($status-submitted, .12);  color: darken($status-submitted, 12%); }
-    &.UnderReview { background: rgba($status-under, .12);      color: darken($status-under, 12%); }
-    &.Interview   { background: rgba($status-interview, .12);  color: darken($status-interview, 12%); }
-    &.Rejected    { background: rgba($status-rejected, .12);   color: darken($status-rejected, 12%); }
-    &.Hired       { background: rgba($status-hired, .12);      color: darken($status-hired, 12%); }
+    &.Submitted {
+      background: rgba($status-submitted, .12);
+      color: darken($status-submitted, 12%);
+    }
+
+    &.UnderReview {
+      background: rgba($status-under, .12);
+      color: darken($status-under, 12%);
+    }
+
+    &.Interview {
+      background: rgba($status-interview, .12);
+      color: darken($status-interview, 12%);
+    }
+
+    &.Rejected {
+      background: rgba($status-rejected, .12);
+      color: darken($status-rejected, 12%);
+    }
+
+    &.Hired {
+      background: rgba($status-hired, .12);
+      color: darken($status-hired, 12%);
+    }
   }
 }
 
-/* زر التفاصيل (نفس كلاس HTML) */
-.empTable__colActions .btn {
+/* أزرار */
+.btn {
   height: 34px;
   padding: 0 12px;
   border-radius: 8px;
   border: 1px solid $border-light;
   background: #fff;
-  color: $primary-blue;
+  color: $text-primary;
   font-size: 13px;
   font-weight: 800;
   cursor: pointer;
 
-  &:hover { background: rgba($primary-blue,.08); border-color: rgba($primary-blue,.35); }
+  &:hover {
+    background: #f3f4f6;
+  }
 }
 
 .btn--link {
@@ -341,8 +512,12 @@ $col6: 120px;  /* تفاصيل */
   height: auto;
 }
 
+.empTable__colActions .btn {
+  color: $primary-blue;
+}
+
 /* ==========================================================================
-   الدُّرَاور + الخلفية
+   الدُّرَاور + الخلفية
    ========================================================================== */
 $drawer-width: min(520px, 94vw);
 $drawer-z: 1000;
@@ -382,59 +557,101 @@ $backdrop-z: 999;
   inset-inline-start: calc(-1 * $drawer-width);
   transition: inset-inline-start .28s ease;
 
-  &.drawer--open { inset-inline-start: 0; }
+  &.drawer--open {
+    inset-inline-start: 0;
+  }
 
   [dir="ltr"] & {
     inset-inline-end: calc(-1 * $drawer-width);
     inset-inline-start: auto;
 
-    &.drawer--open { inset-inline-end: 0; }
+    &.drawer--open {
+      inset-inline-end: 0;
+    }
   }
 
-  .drawer__grip { display: none; height: 24px; }
+  .drawer__grip {
+    display: none;
+    height: 24px;
+  }
 
   .drawer__header {
-    position: sticky; top: 0; z-index: 2;
+    position: sticky;
+    top: 0;
+    z-index: 2;
     background: #fff;
-    display: flex; align-items: center; justify-content: space-between;
-    gap: 12px; padding: 16px 18px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 16px 18px;
     border-bottom: 1px solid $border-light;
 
-    .drawer__titlewrap { display: grid; gap: 2px; min-width: 0; }
+    .drawer__titlewrap {
+      display: grid;
+      gap: 2px;
+      min-width: 0;
+    }
 
     .drawer__title {
-      margin: 0; font-size: 18px; font-weight: 900; color: $primary-dark;
-      overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+      margin: 0;
+      font-size: 18px;
+      font-weight: 900;
+      color: $primary-dark;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
     }
 
     .drawer__subtitle {
-      margin: 0; font-size: 13px; color: $text-secondary;
-      overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+      margin: 0;
+      font-size: 13px;
+      color: $text-secondary;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
     }
 
     .btn-plain {
-      width: 40px; height: 40px;
-      border: 1px solid $border-light; border-radius: 10px;
-      background: #fff; color: $text-secondary; cursor: pointer;
-      &:hover { background: #f3f4f6; }
-      &:focus-visible { outline: 2px solid $primary-blue; outline-offset: 2px; }
+      width: 40px;
+      height: 40px;
+      border: 1px solid $border-light;
+      border-radius: 10px;
+      background: #fff;
+      color: $text-secondary;
+      cursor: pointer;
+
+      &:hover {
+        background: #f3f4f6;
+      }
+
+      &:focus-visible {
+        outline: 2px solid $primary-blue;
+        outline-offset: 2px;
+      }
     }
   }
 
-  .drawer__body { padding: 16px; }
+  .drawer__body {
+    padding: 16px;
+  }
 }
 
-/* أقسام داخل الدراور */
 .drawer__section {
   padding: 16px;
-  border-bottom: 1px solid rgba(2,6,23,.06);
+  border-bottom: 1px solid rgba(2, 6, 23, .06);
 
-  &:last-child { border-bottom: 0; }
+  &:last-child {
+    border-bottom: 0;
+  }
 
   .section__title {
     margin: 0 0 12px 0;
-    font-size: 13px; font-weight: 800; color: $text-secondary;
-    text-transform: uppercase; letter-spacing: .06em;
+    font-size: 13px;
+    font-weight: 800;
+    color: $text-secondary;
+    text-transform: uppercase;
+    letter-spacing: .06em;
   }
 }
 
@@ -444,9 +661,11 @@ $backdrop-z: 999;
   grid-template-columns: 1fr 1fr;
   gap: 12px;
 
-  @media (max-width: 768px) { grid-template-columns: 1fr; }
+  @media (max-width: 768px) {
+    grid-template-columns: 1fr;
+  }
 
-  > div {
+  >div {
     padding: 12px;
     background: #fff;
     border: 1px solid $border-light;
@@ -454,27 +673,314 @@ $backdrop-z: 999;
   }
 
   .label {
-    font-size: 11px; font-weight: 800; color: $text-secondary;
-    text-transform: uppercase; letter-spacing: .06em; margin-bottom: 6px;
+    font-size: 11px;
+    font-weight: 800;
+    color: $text-secondary;
+    text-transform: uppercase;
+    letter-spacing: .06em;
+    margin-bottom: 6px;
   }
 
-  .value { font-weight: 700; color: $text-primary; font-size: 14px; }
+  .value {
+    font-weight: 700;
+    color: $text-primary;
+    font-size: 14px;
+  }
 }
 
 /* ==========================================================================
-   تجاوبية بسيطة
+   المودال (أبيض صباحي دائم)
+   ========================================================================== */
+$modal-z: 9999;
+$modal-backdrop-z: 9998;
+
+.modal {
+  position: fixed;
+  inset: 0;
+  z-index: $modal-z;
+  display: grid;
+  place-items: center;
+  padding: 16px;
+  animation: modalFadeIn .18s ease-out;
+
+  &__backdrop {
+    position: absolute;
+    inset: 0;
+    background: rgba(2, 6, 23, .45);
+    backdrop-filter: blur(3px);
+    -webkit-backdrop-filter: blur(3px);
+    z-index: $modal-backdrop-z;
+  }
+
+  &__panel {
+    position: relative;
+    width: min(520px, calc(100% - 24px));
+    max-height: 86vh;
+    background: #fff;
+    /* أبيض ثابت */
+    color: $text-primary;
+    border: 1px solid rgba(2, 6, 23, .08);
+    border-radius: 14px;
+    box-shadow: 0 24px 60px rgba(2, 6, 23, .20), 0 12px 24px rgba(2, 6, 23, .12);
+    overflow: hidden;
+    display: grid;
+    grid-template-rows: auto 1fr auto;
+    animation: modalSlideIn .2s ease-out;
+    z-index: calc($modal-z + 1);
+  }
+
+  &__header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 14px 16px;
+    border-bottom: 1px solid rgba(2, 6, 23, .06);
+    background: #fff;
+
+    h3 {
+      margin: 0;
+      font-size: 16px;
+      font-weight: 900;
+      color: $primary-dark;
+      letter-spacing: -.01em;
+    }
+
+    .btn-plain {
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      border: 1px solid rgba(2, 6, 23, .08);
+      background: #fff;
+      color: #64748b;
+      cursor: pointer;
+
+      &:hover {
+        background: #f3f4f6;
+      }
+
+      &:focus-visible {
+        outline: 2px solid $primary-blue;
+        outline-offset: 2px;
+      }
+    }
+  }
+
+  &__body {
+    padding: 14px 16px;
+    overflow: auto;
+    scrollbar-width: thin;
+    scrollbar-color: rgba(2, 6, 23, .18) transparent;
+
+    &::-webkit-scrollbar {
+      width: 10px;
+    }
+
+    &::-webkit-scrollbar-thumb {
+      background: rgba(2, 6, 23, .18);
+      border-radius: 999px;
+    }
+  }
+
+  &__footer {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 8px;
+    padding: 12px 16px;
+    border-top: 1px solid rgba(2, 6, 23, .06);
+    background: #fff;
+  }
+}
+
+/* عناصر النموذج داخل المودال */
+.formRow {
+  display: grid;
+  gap: 8px;
+  margin: 10px 0;
+
+  .f-input,
+  input[type="text"],
+  input[type="number"],
+  input[type="datetime-local"],
+  textarea,
+  select {
+    height: 42px;
+    border-radius: 10px;
+    border: 1px solid rgba(2, 6, 23, .12);
+    background: #fff;
+    color: $text-primary;
+    padding: 0 12px;
+    font-size: 14px;
+    transition: box-shadow .15s ease, border-color .15s ease;
+
+    &::placeholder {
+      color: $text-muted;
+    }
+
+    &:focus {
+      outline: none;
+      border-color: rgba($primary-blue, .55);
+      box-shadow: 0 0 0 3px rgba($primary-blue, .15);
+    }
+  }
+
+  textarea.f-input,
+  textarea {
+    min-height: 92px;
+    padding: 10px 12px;
+    resize: vertical;
+    line-height: 1.5;
+  }
+
+  input[type="datetime-local"] {
+    direction: ltr;
+
+    &:dir(rtl) {
+      direction: ltr;
+    }
+  }
+}
+
+.formLabel {
+  font-size: 13px;
+  font-weight: 800;
+  color: #111827;
+}
+
+/* أزرار داخل المودال */
+.btn {
+  /* نفس زر الجدول لكن أطول قليلاً في المودال */
+  height: 36px;
+  padding: 0 14px;
+  border-radius: 10px;
+  border: 1px solid rgba(2, 6, 23, .10);
+  color: $text-primary;
+  font-size: 14px;
+  font-weight: 800;
+  cursor: pointer;
+  transition: background .15s ease, box-shadow .15s ease, transform .06s ease;
+
+  &:hover {
+    background: $gray-color;
+  }
+
+  &:active {
+    transform: translateY(1px);
+  }
+
+  &:focus-visible {
+    outline: 2px solid $primary-blue;
+    outline-offset: 2px;
+  }
+}
+
+.btn-primary {
+  background: $primary-blue;
+  color: #fff;
+  border-color: $primary-blue;
+
+  &:hover {
+     background: $primary-color;
+  }
+}
+
+/* تنبيه بسيط */
+.alert {
+  padding: 10px 12px;
+  border-radius: 10px;
+  font-size: 13px;
+  margin-top: 12px;
+
+  &--info {
+    background: #eff6ff;
+    color: $primary-blue;
+    border: 1px solid #bfdbfe;
+  }
+}
+
+/* تجاوب المودال */
+@media (max-width: 560px) {
+  .modal {
+    padding: 12px;
+  }
+
+  .modal__panel {
+    width: 100%;
+    max-height: 88vh;
+    border-radius: 12px;
+  }
+
+  .modal__header,
+  .modal__footer {
+    padding: 12px;
+  }
+
+  .modal__body {
+    padding: 12px;
+  }
+}
+
+/* حركات */
+@keyframes modalFadeIn {
+  from {
+    opacity: 0;
+  }
+
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes modalSlideIn {
+  from {
+    transform: translateY(10px) scale(.98);
+    opacity: 0;
+  }
+
+  to {
+    transform: translateY(0) scale(1);
+    opacity: 1;
+  }
+}
+
+
+/* ==========================================================================
+   تجاوبية إضافية بسيطة
    ========================================================================== */
 @media (max-width: 720px) {
-  .filters .f-input { min-width: 100%; flex: 1 1 100%; }
-  .tbl thead th { font-size: 12px; }
-  .tbl tbody td { font-size: 13px; }
+  .filters .f-input {
+    min-width: 100%;
+    flex: 1 1 100%;
+  }
+
+  .tbl thead th {
+    font-size: 12px;
+  }
+
+  .tbl tbody td {
+    font-size: 13px;
+  }
 }
 
 @media (max-width: 480px) {
-  .drawer { width: 100vw; border-radius: 0; }
+  .drawer {
+    width: 100vw;
+    border-radius: 0;
+  }
 }
 
 /* ==========================================================================
-   مساعدات صغيرة
+   مساعدات
    ========================================================================== */
-.muted { color: $text-muted; opacity: .9; }
+.muted {
+  color: $text-muted;
+  opacity: .9;
+}
+
+.empty {
+  text-align: center;
+  color: $text-muted;
+  padding: 24px;
+  font-weight: 600;
+}

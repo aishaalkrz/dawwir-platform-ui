@@ -7,7 +7,7 @@ import { NotificationService } from 'libs/shared/ui/notification/notification.se
 import { AuthService } from 'libs/data-access/auth/auth.service';
 import { JobApiService } from 'src/app/services/job-api.service';
 import { OrdersService } from 'src/app/services/orders.service';
-import { JobDetailDto} from 'src/app/models/jobs.model';
+import { JobDetailDto } from 'src/app/models/jobs.model';
 import { EDU_LABELS, LEVEL_LABELS, STATUS_LABELS, TYPE_LABELS } from 'src/app/models/shared.model';
 import { UploadService } from 'src/app/services/upload.service';
 
@@ -25,12 +25,12 @@ export class UserJobDetailComponent {
   private orders = inject(OrdersService);
   private notify = inject(NotificationService);
   private auth = inject(AuthService);
-   private upload = inject(UploadService);
+  private upload = inject(UploadService);
 
   statusLbl = STATUS_LABELS;
-  typeLbl   = TYPE_LABELS;
-  levelLbl  = LEVEL_LABELS;
-  eduLbl    = EDU_LABELS;
+  typeLbl = TYPE_LABELS;
+  levelLbl = LEVEL_LABELS;
+  eduLbl = EDU_LABELS;
 
   jobId = Number(this.route.snapshot.paramMap.get('jobId') ?? 0);
 
@@ -38,17 +38,15 @@ export class UserJobDetailComponent {
   error = signal<string | null>(null);
   job = signal<JobDetailDto | null>(null);
 
-  // تقديم
   isApplyOpen = signal(false);
   applyBusy = signal(false);
   applyError = signal<string | null>(null);
   applySuccess = signal(false);
-  appliedAlready = signal(false); // ✅ منع التقديم المكرر
+  appliedAlready = signal(false);
 
   coverLetter = '';
   cvFile = signal<File | null>(null);
 
-  // ====== Dates & helpers ======
   private normalizeDateString(d: string | null | undefined): Date | null {
     if (!d) return null;
     if (/\dT\d/.test(d)) return new Date(d);
@@ -96,7 +94,6 @@ export class UserJobDetailComponent {
       : `متبقّي: ${hours} ساعة`;
   });
 
-  // ====== Init ======
   ngOnInit() {
     this.load();
   }
@@ -118,8 +115,6 @@ export class UserJobDetailComponent {
 
         this.job.set(fixed);
         this.loading.set(false);
-
-        // بعد تحميل الوظيفة، تحقق إن كان المستخدم قدّم عليها مسبقًا
         this.checkAppliedState();
       },
       error: (err) => {
@@ -129,97 +124,121 @@ export class UserJobDetailComponent {
     });
   }
 
-/** يفحص من الخادم إن كان المستخدم قدّم على هذه الوظيفة */
-private checkAppliedState() {
-  const uid = this.auth.getUserId?.() ?? null;
-  if (!uid) { this.appliedAlready.set(false); return; } // غير مسجل دخول
+  private checkAppliedState() {
+    const uid = this.auth.getUserId?.() ?? null;
+    if (!uid) {
+      this.appliedAlready.set(false);
+      return;
+    }
 
-  this.orders.getMyOrders().subscribe({
-    next: (res: any) => {
-      // قد تأتي كـ Array مباشرة أو { data: [...] }
-      const arr: any[] = Array.isArray(res) ? res : (res?.data ?? []);
-      const found = arr.some(o => o?.jobId === this.jobId);
-      this.appliedAlready.set(found);
-    },
-    error: () => this.appliedAlready.set(false),
-  });
-}
-
-
- openApply() {
-  const uid = this.auth.getUserId?.() ?? null;
-  if (!uid) {
-    this.router.navigate(['/auth/login'], { queryParams: { returnUrl: this.router.url } });
-    return;
+    this.orders.getMyOrders().subscribe({
+      next: (res: any) => {
+        const arr: any[] = Array.isArray(res) ? res : (res?.data ?? []);
+        const found = arr.some((o) => o?.jobId === this.jobId);
+        this.appliedAlready.set(found);
+      },
+      error: () => this.appliedAlready.set(false),
+    });
   }
-  if (this.appliedAlready()) {
-    this.notify.info('لقد قدّمت لهذه الوظيفة سابقًا');
-    return;
+
+  openApply() {
+    const uid = this.auth.getUserId?.() ?? null;
+    if (!uid) {
+      this.router.navigate(['/auth/login'], { queryParams: { returnUrl: this.router.url } });
+      return;
+    }
+    if (this.appliedAlready()) {
+      this.notify.info('لقد قدّمت لهذه الوظيفة سابقًا');
+      return;
+    }
+
+    const jobCompanyId =
+      (this.job() as any)?.companyId ??
+      (this.job() as any)?.CompanyId ??
+      null;
+
+    if (this.auth.isMemberOfCompany(Number(jobCompanyId))) {
+      const cname =
+        (this.job() as any)?.companyName ??
+        (this.job() as any)?.CompanyName ??
+        (this.job() as any)?.company_name ??
+        null;
+
+      this.notify.warning(
+        `لا يمكنك التقديم على وظيفة في شركة أنت موظّف فيها${cname ? ` (${cname})` : ''}.`
+      );
+      return;
+    }
+
+    this.applyError.set(null);
+    this.applySuccess.set(false);
+    this.isApplyOpen.set(true);
   }
-  // (اختياري) إن كان عندك j.isOwnerOfCompany:
-  // if (this.job()?.isOwnerOfCompany) { this.notify.warning('لا يمكنك التقديم على وظائف شركتك'); return; }
-
-  this.applyError.set(null);
-  this.applySuccess.set(false);
-  this.isApplyOpen.set(true);
-}
-
 
   closeApply() {
     if (this.applyBusy()) return;
     this.isApplyOpen.set(false);
   }
 
-  // ====== اختيار ملف السيرة الذاتية ======
   onCvChange(e: Event) {
     this.applyError.set(null);
     const input = e.target as HTMLInputElement;
     const file = (input.files && input.files[0]) || null;
-    if (!file) { this.cvFile.set(null); return; }
+    if (!file) {
+      this.cvFile.set(null);
+      return;
+    }
 
     const okExt = ['pdf', 'doc', 'docx', 'rtf'];
     const ext = file.name.toLowerCase().split('.').pop() || '';
     const maxBytes = 5 * 1024 * 1024;
-    if (file.size > maxBytes) { this.applyError.set('حجم الملف أكبر من 5MB'); this.cvFile.set(null); return; }
-    if (!okExt.includes(ext)) { this.applyError.set('نوع الملف غير مسموح'); this.cvFile.set(null); return; }
+    if (file.size > maxBytes) {
+      this.applyError.set('حجم الملف أكبر من 5MB');
+      this.cvFile.set(null);
+      return;
+    }
+    if (!okExt.includes(ext)) {
+      this.applyError.set('نوع الملف غير مسموح');
+      this.cvFile.set(null);
+      return;
+    }
 
     this.cvFile.set(file);
   }
 
-  // ====== تنسيق الراتب ======
   formatSalary(min?: number | null, max?: number | null) {
     if (min == null && max == null) return null;
     const fmt = (n: number) => {
-      try { return n.toLocaleString('en-US'); } catch { return String(n); }
+      try {
+        return n.toLocaleString('en-US');
+      } catch {
+        return String(n);
+      }
     };
     if (min != null && max != null) return `${fmt(min)}–${fmt(max)} USD`;
     return `${fmt((min ?? max) as number)} USD`;
   }
 
-  // ====== إرسال الطلب ======
   private validateForm(): string | null {
     if (!this.cvFile()) return 'السيرة الذاتية مطلوبة';
     return null;
   }
+
   submitApplication() {
-
-    // حواجز العميل قبل محاولة الإرسال
-if (this.isExpired()) {
-  this.notify.warning('انتهت مدة التقديم');
-  return;
-}
-const status = (this.job()?.jobStatus || '').toLowerCase();
-if (status && status !== 'open') {
-  this.notify.warning('هذه الوظيفة غير متاحة للتقديم');
-  return;
-}
-if (this.appliedAlready()) {
-  this.notify.info('لقد قدّمت لهذه الوظيفة سابقًا');
-  return;
-}
-
-// منع النقر المكرر احتياطًا
-if (this.applyBusy()) return;
+    if (this.isExpired()) {
+      this.notify.warning('انتهت مدة التقديم');
+      return;
+    }
+    const status = (this.job()?.jobStatus || '').toLowerCase();
+    if (status && status !== 'open') {
+      this.notify.warning('هذه الوظيفة غير متاحة للتقديم');
+      return;
+    }
+    if (this.appliedAlready()) {
+      this.notify.info('لقد قدّمت لهذه الوظيفة سابقًا');
+      return;
+    }
+    if (this.applyBusy()) return;
 
     this.applyError.set(null);
     this.applySuccess.set(false);
@@ -233,50 +252,45 @@ if (this.applyBusy()) return;
 
     this.applyBusy.set(true);
 
-    // ① رفع الملف أولًا
     this.upload.uploadResume(file).subscribe({
       next: (res) => {
         const resumePath = res.path;
-        // ② بعد الرفع، أرسل الطلب
         this.orders.submitOrder(this.jobId, resumePath, this.coverLetter || null).subscribe({
           next: () => {
             this.applyBusy.set(false);
             this.applySuccess.set(true);
             this.appliedAlready.set(true);
-            this.notify.success('تم إرسال طلبك بنجاح ' ,'',{positionClass :'toast-top-center'});
+            this.notify.success('تم إرسال طلبك بنجاح ', '', { positionClass: 'toast-top-center' });
             this.cvFile.set(null);
             this.coverLetter = '';
             setTimeout(() => this.closeApply(), 800);
           },
           error: (e: HttpErrorResponse) => {
             this.applyBusy.set(false);
-            const msg = e.error?.message || 'حدث خطأ أثناء إرسال الطلب';
+            const msg = this.mapOrderError(e);
             this.applyError.set(msg);
             this.notify.error(msg);
-          }
+          },
         });
       },
-   error: (e: HttpErrorResponse) => {
-  this.applyBusy.set(false);
-  const msg = this.mapOrderError(e);
-  this.applyError.set(msg);
-  this.notify.error(msg);
-}
-
+      error: (e: HttpErrorResponse) => {
+        this.applyBusy.set(false);
+        const msg = this.mapOrderError(e);
+        this.applyError.set(msg);
+        this.notify.error(msg);
+      },
     });
   }
 
-mapOrderError(e: HttpErrorResponse) {
-  const key = (e?.error?.code || e?.error?.message || '').toString().toUpperCase();
-  if (e.status === 409 || key.includes('ALREADY_APPLIED')) return 'لقد قدّمت لهذه الوظيفة سابقًا';
-  if (e.status === 403 || key.includes('CANNOT_APPLY_TO_OWN_COMPANY')) return 'لا يمكنك التقديم على وظائف شركتك';
-  if (e.status === 404 || key.includes('JOB_NOT_FOUND')) return 'الوظيفة غير موجودة';
-  if (e.status === 422 || key.includes('DEADLINE_PASSED')) return 'انتهت مدة التقديم';
-  return 'حدث خطأ أثناء إرسال الطلب';
-}
+  mapOrderError(e: HttpErrorResponse) {
+    const key = (e?.error?.code || e?.error?.message || '').toString().toUpperCase();
+    if (e.status === 409 || key.includes('ALREADY_APPLIED')) return 'لقد قدّمت لهذه الوظيفة سابقًا';
+    if (e.status === 403 || key.includes('CANNOT_APPLY_TO_OWN_COMPANY')) return 'لا يمكنك التقديم على وظيفة في شركة أنت موظّف فيها.';
+    if (e.status === 404 || key.includes('JOB_NOT_FOUND')) return 'الوظيفة غير موجودة';
+    if (e.status === 422 || key.includes('DEADLINE_PASSED')) return 'انتهت مدة التقديم';
+    return 'حدث خطأ أثناء إرسال الطلب';
+  }
 
-
-  // مسار بديل لو أردت الانتقال لصفحة التقديم
   apply() {
     this.router.navigate(['/user', 'jobs', this.jobId, 'apply']);
   }

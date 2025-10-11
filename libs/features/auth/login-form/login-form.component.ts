@@ -31,10 +31,8 @@ export class LoginFormComponent {
     });
   }
 
-  /** إظهار/إخفاء كلمة المرور */
   togglePasswordVisibility() { this.showPassword = !this.showPassword; }
 
-  /** إرسال نموذج الدخول */
   submit() {
     this.loginForm.markAllAsTouched();
     if (this.loginForm.invalid) return;
@@ -42,10 +40,10 @@ export class LoginFormComponent {
     const payload: LoginRequest = this.loginForm.value;
 
     this.auth.login(payload, this.rememberMe).subscribe({
-      next: async (res) => {
-        const roles = res.data?.roles ?? [];
-        if (!(await this.tryReturnUrlIfAllowed(roles))) {
-          await this.redirectByRoles(roles);
+      next: async () => {
+        // بعد حفظ التوكن والأدوار بالـ AuthService
+        if (!(await this.tryReturnUrlIfAllowed())) {
+          await this.afterLoginNavigate();
         }
       },
       error: () => {
@@ -55,24 +53,28 @@ export class LoginFormComponent {
     });
   }
 
-  /** توجيه بحسب الدور */
-  private async redirectByRoles(roles: { roleName: string; roleScope?: string }[]) {
-    const names  = roles.map(r => (r.roleName  || '').toLowerCase());
-    const scopes = roles.map(r => (r.roleScope || '').toLowerCase());
+  /** منطق التوجيه الافتراضي بعد الدخول */
+  private async afterLoginNavigate() {
+    // 1) لو عنده شركات قابلة للإدارة (Owner/Admin/Recruiter/Manager) → Company Home
+    const manageableIds = this.auth.getManageableCompanyIds?.() ?? [];
+    if (manageableIds.length > 0) {
+      this.auth.setActingMode?.('company');
+      // اختَر أول شركة كـ primary
+      this.auth.setPrimaryCompanyId(manageableIds[0]);
 
-    let target = '/';
-
-    if (names.includes('admin')) {
-      target = '/admin';
-    } else if (
-      names.some(n => ['owner','hr','recruiter','employee','company'].includes(n)) ||
-      scopes.includes('company')
-    ) {
-      target = '/company/home';
-    } else if (names.includes('user')) {
-      target = '/user/home';
+      const target = '/company/home';
+      try {
+        const ok = await this.router.navigateByUrl(target, { replaceUrl: true });
+        if (!ok) window.location.href = target;
+      } catch {
+        window.location.href = target;
+      }
+      return;
     }
 
+    // 2) لا يملك شركات قابلة للإدارة → User Home
+    this.auth.setActingMode?.('personal');
+    const target = '/user/home';
     try {
       const ok = await this.router.navigateByUrl(target, { replaceUrl: true });
       if (!ok) window.location.href = target;
@@ -81,40 +83,35 @@ export class LoginFormComponent {
     }
   }
 
-  /** استخدام returnUrl فقط إذا كان داخليًا ومسموحًا للأدوار */
-  private async tryReturnUrlIfAllowed(roles: { roleName: string; roleScope?: string }[]): Promise<boolean> {
+  /** استخدم returnUrl فقط إذا كان داخليًا ومسموحًا حسب الأدوار (بدون Employee) */
+  private async tryReturnUrlIfAllowed(): Promise<boolean> {
     const url = this.route.snapshot.queryParamMap.get('returnUrl') ?? '';
     if (!url) return false;
 
     const isSafe = url.startsWith('/') && !url.startsWith('//') && !/^https?:\/\//i.test(url);
     if (!isSafe) return false;
 
-    if (!this.isAllowedForRoles(url, roles)) return false;
+    if (!this.isAllowedForRoles(url)) return false;
 
     const ok = await this.router.navigateByUrl(url, { replaceUrl: true });
     if (!ok) window.location.href = url;
     return true;
   }
 
-  /** تصريح الوصول حسب المسار */
-  private isAllowedForRoles(url: string, roles: { roleName: string; roleScope?: string }[]): boolean {
-    const names  = roles.map(r => (r.roleName  || '').toLowerCase());
-    const scopes = roles.map(r => (r.roleScope || '').toLowerCase());
-
+  /** تصريح الوصول وفق الدور
+   *  - /company ==> يتطلب شركة قابلة للإدارة (NOT employee)
+   *  - /user    ==> دائمًا مسموح
+   */
+  private isAllowedForRoles(url: string): boolean {
     if (url.startsWith('/company')) {
-      return (
-        scopes.includes('company') ||
-        names.includes('company') ||
-        names.some(n => ['owner','hr','recruiter','admin'].includes(n))
-      );
+      const manageableIds = this.auth.getManageableCompanyIds?.() ?? [];
+      return manageableIds.length > 0;
     }
-    if (url.startsWith('/user')) {
-      return names.includes('user');
-    }
+    // بقية الروابط (ومنها /user) مسموحة
     return true;
   }
 
-  /** روابط سريعة */
+  // روابط سريعة
   goToHome() { this.router.navigate(['']); }
   goToForgetPasswordPage() { this.router.navigate(['/forget-password']); }
   goToRegister() { this.router.navigate(['/register']); }

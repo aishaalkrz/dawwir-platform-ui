@@ -32,19 +32,43 @@ export class UserControlPanelComponent {
 
   jobDetail = signal<JobDetailDto | null>(null);
 
-  // إجماليات حسب الحالة
-  totalSubmitted = signal<number>(0);
-  totalUnderReview = signal<number>(0);
-  totalRejected = signal<number>(0);
-  totalHired = signal<number>(0);
+  // ✅ تخزين جميع الطلبات الأصلية
+  allOrders = signal<OrderSummaryDto[]>([]);
+
+  // ✅ إجماليات محسوبة تلقائياً من جميع الطلبات
+  totalSubmitted = computed(() => {
+    const orders = this.allOrders();
+    return orders.filter(x => this.normalizeStatus(x.orderStatus) === 'submitted').length;
+  });
+
+  totalUnderReview = computed(() => {
+    const orders = this.allOrders();
+    const norm = this.normalizeStatus;
+    return orders.filter(x => 
+      ['underreview', 'pending', 'inreview'].includes(norm(x.orderStatus))
+    ).length;
+  });
+
+  totalRejected = computed(() => {
+    const orders = this.allOrders();
+    return orders.filter(x => this.normalizeStatus(x.orderStatus) === 'rejected').length;
+  });
+
+  totalHired = computed(() => {
+    const orders = this.allOrders();
+    return orders.filter(x => this.normalizeStatus(x.orderStatus) === 'hired').length;
+  });
+
+  // ✅ إجمالي كل الطلبات
+  totalOrders = computed(() => this.allOrders().length);
 
   // Table
   loading = signal<boolean>(false);
   errorMsg = signal<string | null>(null);
   pageIndex = signal<number>(1);
   pageSize = signal<number>(10);
-  search = signal<string>('');                    // (للبحث لاحقًا)
-  status = signal<string | undefined>(undefined); // (لفلترة الحالة لاحقًا)
+  search = signal<string>('');
+  status = signal<string | undefined>(undefined);
 
   paged = signal<{ items: OrderSummaryDto[]; totalCount: number } | null>(null);
   items = computed(() => this.paged()?.items ?? []);
@@ -74,12 +98,21 @@ export class UserControlPanelComponent {
     this.loadOrders();
   }
 
+  // ✅ دالة مساعدة لتوحيد صيغة الحالات
+  private normalizeStatus(status: string): string {
+    return (status || '').toLowerCase().replace(/\s|_/g, '');
+  }
+
   private loadOrders() {
     this.loading.set(true);
     this.errorMsg.set(null);
 
     this.ordersSvc.getMyOrders().subscribe({
       next: (arr) => {
+        // ✅ حفظ جميع الطلبات
+        this.allOrders.set(arr);
+
+        // ✅ تقسيم الصفحات
         const page = this.pageIndex();
         const size = this.pageSize();
         this.paged.set({
@@ -87,26 +120,15 @@ export class UserControlPanelComponent {
           totalCount: arr.length,
         });
 
-        const norm = (s: string) => (s || '').toLowerCase().replace(/\s|_/g, '');
-
-        // ✅ إجماليات دقيقة حسب الحالة
-        this.totalSubmitted.set(
-          arr.filter(x => norm(x.orderStatus) === 'submitted').length
-        );
-
-        this.totalUnderReview.set(
-          arr.filter(x => ['underreview', 'pending', 'inreview'].includes(norm(x.orderStatus))).length
-        );
-
-        this.totalRejected.set(
-          arr.filter(x => norm(x.orderStatus) === 'rejected').length
-        );
-
-        this.totalHired.set(
-          arr.filter(x => norm(x.orderStatus) === 'hired').length
-        );
-
         this.loading.set(false);
+
+        // ✅ طباعة للتأكد من البيانات (يمكن حذفها لاحقاً)
+        console.log('📊 إجماليات الطلبات:');
+        console.log('إجمالي الطلبات:', this.totalOrders());
+        console.log('تم الإرسال:', this.totalSubmitted());
+        console.log('قيد المراجعة:', this.totalUnderReview());
+        console.log('مرفوض:', this.totalRejected());
+        console.log('تم التوظيف:', this.totalHired());
       },
       error: () => {
         this.loading.set(false);
@@ -139,15 +161,15 @@ export class UserControlPanelComponent {
     this.ordersSvc.deleteMyOrder(o.orderId).subscribe({
       next: () => {
         this.notify.success('تم إلغاء الطلب وحذفه.');
-        this.loadOrders(); // يعيد تحميل القائمة
+        this.loadOrders(); // ✅ سيعيد حساب الإجماليات تلقائياً
       },
       error: () => this.notify.error('تعذر إلغاء الطلب'),
     });
   }
 
-  // ✅ عرض الحالة بالعربية مع فصل Submitted عن UnderReview
+  // ✅ عرض الحالة بالعربية
   arStatus(s: string) {
-    const k = (s || '').toLowerCase().replace(/\s|_/g, '');
+    const k = this.normalizeStatus(s);
     if (k === 'submitted') return 'تم الإرسال';
     if (['underreview', 'pending', 'inreview'].includes(k)) return 'قيد المراجعة';
     if (k === 'interview') return 'مقابلة';
@@ -161,8 +183,16 @@ export class UserControlPanelComponent {
   goToPage(n: number) {
     if (n < 1) return;
     this.pageIndex.set(n);
-    this.loadOrders();
+    
+    const arr = this.allOrders();
+    const page = n;
+    const size = this.pageSize();
+    this.paged.set({
+      items: arr.slice((page - 1) * size, page * size),
+      totalCount: arr.length,
+    });
   }
+  
   prevPage() { this.goToPage(this.pageIndex() - 1); }
   nextPage() { this.goToPage(this.pageIndex() + 1); }
 

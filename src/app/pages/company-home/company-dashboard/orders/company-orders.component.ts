@@ -1,65 +1,85 @@
+// src/app/pages/company-orders/company-orders.component.ts
 import { CommonModule } from '@angular/common';
-import { Component, computed, inject, signal } from '@angular/core';
+import { Component, computed, inject, signal, OnDestroy } from '@angular/core';
 import { FormsModule, ReactiveFormsModule } from '@angular/forms';
 import { ActivatedRoute, RouterLink } from '@angular/router';
 import { NotificationService } from 'libs/shared/ui/notification';
-import { Observable } from 'rxjs';
-import { OrderSummaryDto } from 'src/app/models/order.model';
+import { switchMap, catchError, of, tap, mapTo, Subject, takeUntil, filter } from 'rxjs';
+import { OrderDetailDto, OrderSummaryDto } from 'src/app/models/order.model';
 import { OrdersService } from 'src/app/services/orders.service';
+import { CompanyService } from 'src/app/services/company.service';
+import { NotificationsHubService } from 'src/app/services/notifications.hub.service';
 import { fileUrl } from 'src/environments/environment';
+import { toObservable } from '@angular/core/rxjs-interop';
 
-// ابحث عميقًا عن بارام في السلسلة للأعلى
+// التقاط companyId من أي مستوى في السلسلة
 function getParamDeep(route: ActivatedRoute, key: string): string | null {
   let r: ActivatedRoute | null = route;
-  while (r) {
-    const v = r.snapshot.paramMap.get(key);
-    if (v) return v;
-    r = r.parent!;
-  }
+  while (r) { const v = r.snapshot.paramMap.get(key); if (v) return v; r = r.parent!; }
   return null;
 }
 
 type OrderStatus = 'Submitted' | 'UnderReview' | 'Interview' | 'Rejected' | 'Hired';
 const STATUS_LABELS: Record<OrderStatus, string> = {
-  Submitted:   'تم الإرسال',
-  UnderReview: 'قيد المراجعة',
-  Interview:   'مقابلة',
-  Rejected:    'مرفوض',
-  Hired:       'تم التوظيف',
+  Submitted: 'تم الإرسال', UnderReview: 'قيد المراجعة',
+  Interview: 'مقابلة', Rejected: 'مرفوض', Hired: 'تم التوظيف',
 };
+
+// نوع حمولة حدث SignalR "NewOrderSubmitted"
+interface NewOrderSubmittedPayload {
+  companyId: number;
+  orderId: number;
+  applicantUserId: number;
+  applicantName: string;
+  jobId: number;
+  jobTitle: string;
+  notifIds?: number[];
+}
+
 @Component({
   selector: 'app-company-orders.component',
-  imports: [CommonModule, FormsModule, RouterLink , ReactiveFormsModule],
+  imports: [CommonModule, FormsModule, RouterLink, ReactiveFormsModule],
   templateUrl: './company-orders.component.html',
   styleUrl: './company-orders.component.scss',
 })
-export class CompanyOrdersComponent {
-
-detailOpen   = signal(false);
-detailLoad   = signal(false);
-detailError  = signal<string | null>(null);
-selectedId   = signal<number | null>(null);
-selected     = signal<OrderSummaryDto | null>(null); // من الصف
-detail       = signal<import('src/app/models/order.model').OrderDetailDto | null>(null);
-
-
-    private route = inject(ActivatedRoute);
+export class CompanyOrdersComponent implements OnDestroy {
+  private route = inject(ActivatedRoute);
   private ordersApi = inject(OrdersService);
+  private companyApi = inject(CompanyService);
   private notify = inject(NotificationService);
+  private hub = inject(NotificationsHubService);
+  private destroy$ = new Subject<void>();
 
   companyId = signal<number>(0);
-  loading   = signal<boolean>(false);
-  errorMsg  = signal<string | null>(null);
 
-  // بيانات خام من الـ API
+  // سنحتفظ بمعرّف Role افتراضي (Employee) ليُسند للمُوظَّف الجديد
+  employeeRoleId = signal<number | null>(null);
+
+  // قائمة الطلبات + فلترة
   orders = signal<OrderSummaryDto[]>([]);
+  q = signal<string>('');
+  st = signal<OrderStatus | 'ALL'>('ALL');
+  loading = signal<boolean>(false);
+  errorMsg = signal<string | null>(null);
 
-  // فلاتر بسيطة
-  q = signal<string>('');                            // بحث بالاسم/المسمّى
-  st = signal<OrderStatus | 'ALL'>('ALL');           // حالة
+  // Drawer التفاصيل
+  detailOpen = signal<boolean>(false);
+  detailLoad = signal<boolean>(false);
+  detailError = signal<string | null>(null);
+  selected = signal<OrderSummaryDto | null>(null);
+  detail = signal<OrderDetailDto | null>(null);
 
-  // لائحة الحالات للـ UI
-  statusOptions: Array<{ value: OrderStatus | 'ALL'; label: string }> = [
+  // حوار المقابلة
+  interviewModalOpen = signal<boolean>(false);
+  interviewAt = signal<string>(''); // ISO string
+  interviewNote = signal<string>('');
+
+  // حوار التوظيف
+  hireModalOpen = signal<boolean>(false);
+  hireJobId = signal<number | null>(null);
+  hireNote = signal<string>('');
+
+  statusOptions = [
     { value: 'ALL',         label: 'الكل' },
     { value: 'Submitted',   label: STATUS_LABELS.Submitted },
     { value: 'UnderReview', label: STATUS_LABELS.UnderReview },
@@ -68,155 +88,241 @@ detail       = signal<import('src/app/models/order.model').OrderDetailDto | null
     { value: 'Hired',       label: STATUS_LABELS.Hired },
   ];
 
-  // ناتج التصفية/البحث
   view = computed(() => {
     const term = this.q().trim().toLowerCase();
     const s = this.st();
     return this.orders().filter(o => {
-      const okStatus = s === 'ALL' ? true : (o.orderStatus === s);
-      if (!okStatus) return false;
+      const ok = s === 'ALL' ? true : (o.orderStatus === s);
+      if (!ok) return false;
       if (!term) return true;
       const hay = `${o.applicantFullName} ${o.jobTitle}`.toLowerCase();
       return hay.includes(term);
     });
   });
 
-  // كروت العدادات
-  totalCount    = computed(() => this.orders().length);
-  submittedCnt  = computed(() => this.orders().filter(x => x.orderStatus === 'Submitted').length);
-  reviewCnt     = computed(() => this.orders().filter(x => x.orderStatus === 'UnderReview').length);
-  interviewCnt  = computed(() => this.orders().filter(x => x.orderStatus === 'Interview').length);
-  rejectedCnt   = computed(() => this.orders().filter(x => x.orderStatus === 'Rejected').length);
-  hiredCnt      = computed(() => this.orders().filter(x => x.orderStatus === 'Hired').length);
-  
-ngOnInit(): void {
-  // جرّب مفاتيح شائعة: id / companyId / cid
-  const keys = ['id', 'companyId', 'cid'];
-  let cid = 0;
-  for (const k of keys) {
-    const v = getParamDeep(this.route, k);
-    if (v && !Number.isNaN(Number(v))) { cid = Number(v); break; }
+  totalCount   = computed(() => this.orders().length);
+  submittedCnt = computed(() => this.orders().filter(x => x.orderStatus === 'Submitted').length);
+  reviewCnt    = computed(() => this.orders().filter(x => x.orderStatus === 'UnderReview').length);
+  interviewCnt = computed(() => this.orders().filter(x => x.orderStatus === 'Interview').length);
+  rejectedCnt  = computed(() => this.orders().filter(x => x.orderStatus === 'Rejected').length);
+  hiredCnt     = computed(() => this.orders().filter(x => x.orderStatus === 'Hired').length);
+
+  async ngOnInit(): Promise<void> {
+    const keys = ['id','companyId','cid'];
+    let cid = 0;
+    for (const k of keys) { const v = getParamDeep(this.route, k); if (v && !Number.isNaN(Number(v))) { cid = Number(v); break; } }
+    if (!cid) { this.errorMsg.set('تعذر تحديد الشركة من المسار.'); return; }
+    this.companyId.set(cid);
+    this.loadOrders(cid);
+
+    // حمّل أدوار الشركة لتحديد Role افتراضي (Employee)
+    this.companyApi.getCompanyRoles(cid).subscribe({
+      next: roles => {
+        const byName = roles.find(r => /employee|staff|member/i.test((r as any).name));
+        const byScope = roles.find(r => /member|employee/i.test((r as any).scope ?? ''));
+        const picked = (byName ?? byScope ?? roles[0]);
+        this.employeeRoleId.set((picked as any)?.id ?? null);
+      }
+    });
+
+    // ★ SignalR: الاتصال + الاشتراك على حدث "NewOrderSubmitted"
+    await this.hub.connect();
+
+    // نحول السجنال إلى Observable ونفلتر null
+    toObservable(this.hub.lastCompanyPing)
+      .pipe(
+        filter((p): p is NewOrderSubmittedPayload => !!p),
+        takeUntil(this.destroy$)
+      )
+      .subscribe((p) => {
+        if (p.companyId !== this.companyId()) return; // تجاهل شركات أخرى
+        this.notify.info(`وصل طلب جديد لوظيفة "${p.jobTitle}" من ${p.applicantName}.`);
+        // تحديث القائمة: خيار آمن أن نعيد التحميل
+        this.loadOrders(this.companyId());
+        // أو إدراج Placeholder سريع إن رغبت
+        // const placeholder: OrderSummaryDto = {
+        //   orderId: p.orderId,
+        //   jobId: p.jobId,
+        //   jobTitle: p.jobTitle,
+        //   userId: p.applicantUserId as any,
+        //   applicantFullName: p.applicantName,
+        //   submittedAt: new Date().toISOString(),
+        //   orderStatus: 'Submitted',
+        //   resumePath: null as any
+        // };
+        // this.orders.set([placeholder, ...this.orders()]);
+      });
   }
 
-  if (!cid) {
-    this.errorMsg.set('تعذر تحديد الشركة من المسار (id/companyId/cid مفقود).');
-    console.warn('[CompanyOrders] route tree missing company id:', this.route);
-    return;
+  ngOnDestroy(): void {
+    this.destroy$.next();
+    this.destroy$.complete();
+    // بإمكانك إيقاف الاتصال هنا إن لم تكن تحتاجه على مستوى التطبيق كله:
+    // this.hub.disconnect();
   }
 
-  this.companyId.set(cid);
-  this.loadOrders(cid);
-}
   loadOrders(cid: number) {
-    this.loading.set(true);
-    this.errorMsg.set(null);
+    this.loading.set(true); this.errorMsg.set(null);
     this.ordersApi.getCompanySummaries(cid).subscribe({
       next: list => { this.orders.set(list ?? []); this.loading.set(false); },
       error: () => { this.loading.set(false); this.errorMsg.set('تعذر تحميل الطلبات'); }
     });
   }
 
-  toArStatus(s: string): string {
-    return STATUS_LABELS[s as OrderStatus] ?? s;
+  sortByDateDesc() {
+    this.orders.set([...this.orders()].sort((a,b) =>
+      new Date(b.submittedAt).getTime() - new Date(a.submittedAt).getTime()
+    ));
   }
 
+  toArStatus(s: string) { return STATUS_LABELS[s as OrderStatus] ?? s; }
+
+  resumeHref(o: Pick<OrderSummaryDto, 'resumePath'>): string | null {
+    const raw = (o.resumePath ?? '').trim();
+    if (!raw) return null;
+    return fileUrl(raw.replace(/\\/g,'/'));
+  }
+
+  /* ===== Drawer ===== */
+  openDetail(o: OrderSummaryDto) {
+    this.selected.set(o);
+    this.detailOpen.set(true);
+    this.detailLoad.set(true);
+    this.detailError.set(null);
+    this.detail.set(null);
+    this.ordersApi.getOrderDetail(o.orderId).subscribe({
+      next: d => { this.detail.set(d); this.detailLoad.set(false); },
+      error: () => { this.detailError.set('تعذر تحميل التفاصيل'); this.detailLoad.set(false); }
+    });
+  }
+  closeDetail() { this.detailOpen.set(false); }
+
+  /* ===== تغيير الحالة ===== */
   onUpdateStatus(o: OrderSummaryDto, next: OrderStatus) {
-    if (o.orderStatus === next) return;
-
     const old = o.orderStatus as OrderStatus;
-    o.orderStatus = next;
+    if (old === next) return;
 
-    let req$: Observable<void> | null = null;
+    if (next === 'Submitted') { this.notify.warning('لا يمكن الرجوع إلى "تم الإرسال".'); return; }
+    if (next === 'UnderReview') { this.applyUnderReview(o, old); return; }
 
-    switch (next) {
-      case 'UnderReview': {
-        req$ = this.ordersApi.setUnderReview(this.companyId(), o.orderId);
-        break;
-      }
-
-      case 'Interview': {
-        const when = prompt('أدخل موعد المقابلة بصيغة ISO مثل 2025-10-09T14:00')?.trim();
-        if (!when) { o.orderStatus = old; return; }
-        req$ = this.ordersApi.scheduleInterview(this.companyId(), o.orderId, when);
-        break;
-      }
-
-      case 'Rejected': {
-        const note = prompt('سبب الرفض (اختياري):') ?? undefined;
-        req$ = this.ordersApi.markRejected(this.companyId(), o.orderId, note);
-        break;
-      }
-
-      case 'Hired': {
-        const rawJobId = prompt('ID الوظيفة المعيَّن عليها (اتركه فارغًا لاستخدام وظيفة الطلب الحالي):')?.trim();
-        const hiredForJobId = rawJobId ? Number(rawJobId) : (o as any).jobId;
-        const note = prompt('ملاحظة (اختياري):') ?? undefined;
-
-        if (!hiredForJobId || Number.isNaN(hiredForJobId)) {
-          this.notify.error('رقم الوظيفة غير صالح.');
-          o.orderStatus = old;
-          return;
-        }
-        req$ = this.ordersApi.markHired(this.companyId(), o.orderId, hiredForJobId, note);
-        break;
-      }
-
-      case 'Submitted': {
-        this.notify.warning('لا يمكن الرجوع إلى "تم الإرسال".');
-        o.orderStatus = old;
-        return;
-      }
+    if (next === 'Interview') {
+      this.interviewAt.set('');
+      this.interviewNote.set('');
+      this.interviewModalOpen.set(true);
+      this.selected.set(o as any);
+      return;
     }
 
-    req$?.subscribe({
-      next: () => this.notify.success('تم تحديث الحالة.'),
+    if (next === 'Rejected') {
+      const note = prompt('سبب الرفض (اختياري):') ?? undefined;
+      this.applyReject(o, old, note);
+      return;
+    }
+
+    if (next === 'Hired') {
+      this.hireJobId.set((o as any).jobId ?? null);
+      this.hireNote.set('');
+      this.hireModalOpen.set(true);
+      this.selected.set(o as any);
+      return;
+    }
+  }
+
+  private applyUnderReview(o: OrderSummaryDto, old: OrderStatus) {
+    const cid = this.companyId();
+    o.orderStatus = 'UnderReview';
+    this.ordersApi.setUnderReview(cid, o.orderId).subscribe({
+      next: () => this.notify.success('تم تحويل الحالة إلى "قيد المراجعة".'),
       error: (err) => {
         o.orderStatus = old;
-        const msg = err?.error?.message ?? 'تعذر تحديث الحالة';
-        this.notify.error(msg);
+        this.notify.error(err?.error?.message ?? 'تعذر تحديث الحالة');
       }
     });
   }
 
-// فتح السيرة الذاتية باستخدام fileUrl من البيئة
-resumeHref(o: OrderSummaryDto): string | null {
-  const raw = (o.resumePath ?? '').trim();
-  if (!raw) return null;
-
-  // حوّل backslashes إلى slashes لو جاية من ويندوز
-  const normalized = raw.replace(/\\/g, '/');
-
-  // fileUrl ستتعامل مع الروابط المطلقة والمحلية وتضيف origin الصحيح
-  return fileUrl(normalized);
-}
-openDetail(o: OrderSummaryDto) {
-  this.selectedId.set(o.orderId);
-  this.selected.set(o);
-  this.detailOpen.set(true);
-  this.detailLoad.set(true);
-  this.detailError.set(null);
-  this.detail.set(null);
-
-  this.ordersApi.getOrderDetail(o.orderId).subscribe({
-    next: d => { this.detail.set(d); this.detailLoad.set(false); },
-    error: err => {
-      this.detailLoad.set(false);
-      const msg = err?.error?.message ?? 'تعذر تحميل تفاصيل الطلب';
-      this.detailError.set(msg);
-    }
-  });
-}
-
-closeDetail() {
-  this.detailOpen.set(false);
-  this.selectedId.set(null);
-  this.selected.set(null);
-  this.detail.set(null);
-  this.detailError.set(null);
-}
-
-  // ترتيب بسيط حسب التاريخ نزولاً
-  sortByDateDesc() {
-    this.orders.set([...this.orders()].sort((a,b) => (new Date(b.submittedAt).getTime() - new Date(a.submittedAt).getTime())));
+  private applyReject(o: OrderSummaryDto, old: OrderStatus, note?: string) {
+    const cid = this.companyId();
+    o.orderStatus = 'Rejected';
+    this.ordersApi.markRejected(cid, o.orderId, note).subscribe({
+      next: () => this.notify.success('تم رفض الطلب.'),
+      error: (err) => {
+        o.orderStatus = old;
+        this.notify.error(err?.error?.message ?? 'تعذر تحديث الحالة');
+      }
+    });
   }
+
+  /* تأكيد مودال المقابلة */
+  confirmInterview() {
+    const o = this.selected();
+    if (!o) return;
+    const when = this.interviewAt().trim();
+    if (!when) { this.notify.error('يجب إدخال موعد المقابلة (ISO).'); return; }
+
+    const cid = this.companyId();
+    const old = o.orderStatus as OrderStatus;
+    o.orderStatus = 'Interview';
+    this.ordersApi.scheduleInterview(cid, o.orderId, when, this.interviewNote() || undefined).subscribe({
+      next: () => {
+        this.notify.success('تم جدولة المقابلة.');
+        this.interviewModalOpen.set(false);
+      },
+      error: (err) => {
+        o.orderStatus = old;
+        this.notify.error(err?.error?.message ?? 'تعذر جدولة المقابلة');
+      }
+    });
+  }
+  cancelInterviewModal() { this.interviewModalOpen.set(false); }
+
+  /* تأكيد مودال التوظيف — يشمل إضافة العضو إلى فريق الشركة */
+  confirmHire() {
+    const o = this.selected();
+    if (!o) return;
+
+    const jobId = Number(this.hireJobId());
+    if (!jobId || Number.isNaN(jobId)) { this.notify.error('رقم الوظيفة غير صالح.'); return; }
+
+    const cid = this.companyId();
+    const roleId = this.employeeRoleId();
+
+    if (!roleId) {
+      this.notify.warning('لم يتم العثور على دور (Role) افتراضي للموظف. سيتم التوظيف دون إضافته للفريق.');
+    }
+
+    const old = o.orderStatus as OrderStatus;
+    o.orderStatus = 'Hired';
+
+    this.ordersApi
+      .markHired(cid, o.orderId, jobId, this.hireNote() || undefined)
+      .pipe(
+        switchMap(() => {
+          if (!roleId) return of({ added: false as const });
+          return this.companyApi.addCompanyMember(cid, { userId: (o as any).userId, roleId })
+            .pipe(
+              mapTo({ added: true as const }),
+              catchError(err => {
+                const code = err?.status ?? err?.statusCode;
+                if (code === 409) {
+                  this.notify.info('المستخدم موجود مسبقًا ضمن فريق الشركة.');
+                  return of({ added: false as const });
+                }
+                throw err;
+              })
+            );
+        }),
+        tap(() => {
+          this.notify.success('تم التوظيف' + (roleId ? ' وإضافته إلى فريق الشركة.' : '.'));
+          this.hireModalOpen.set(false);
+          this.loadOrders(cid);
+        }),
+        catchError((err) => {
+          o.orderStatus = old;
+          this.notify.error(err?.error?.message ?? 'تعذر إتمام التوظيف/الإضافة للفريق');
+          return of(void 0);
+        })
+      )
+      .subscribe();
+  }
+  cancelHireModal() { this.hireModalOpen.set(false); }
 }

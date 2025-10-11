@@ -12,3 +12,8 @@ export function fileUrl(path?: string | null): string {
   const origin = new URL(environment.apiBase).origin;
   return `${origin}${path.startsWith('/') ? '' : '/'}${path}`;
 }
+
+
+export const signalR = {
+  hubUrl: 'https://localhost:7160/hubs/notifications',
+};

@@ -32,6 +32,7 @@
   [avatarUrl]="userAvatar()"
   [userName]="userName()"
   [companies]="companies()"
+  [manageableCompanies]="manageableCompanies()"  
   [activeId]="companyId() || 0"
   [activeCompanyLogo]="companyLogo()"
   (modeChange)="onModeChange($event)"
@@ -39,6 +40,7 @@
   (settings)="onSettings()"
   (logout)="onLogout()">
 </app-account-switcher>
+
 
 </ng-template>
 

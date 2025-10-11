@@ -1,0 +1,101 @@
+<!-- eslint-disable @angular-eslint/template/interactive-supports-focus -->
+<!-- eslint-disable @angular-eslint/template/click-events-have-key-events -->
+<div class="notif" dir="rtl">
+  <!-- زر الجرس -->
+  <button
+    class="notif__trigger"
+    type="button"
+    (click)="toggleDropdown()"
+    [attr.aria-expanded]="isOpen()"
+    aria-label="الإشعارات">
+    <img src="/icons/bell.svg" alt="إشعارات" class="notif__icon" />
+    <span class="notif__badge" *ngIf="unreadCount() > 0">
+      {{ unreadCount() > 99 ? '99+' : unreadCount() }}
+    </span>
+  </button>
+
+  <!-- القائمة -->
+  <div class="notif__dropdown" *ngIf="isOpen()">
+    <header class="notif__header">
+      <div class="notif__header-top">
+        <h3 class="notif__title">
+          الإشعارات
+          <span class="notif__count" *ngIf="unreadCount() > 0">({{ unreadCount() }})</span>
+        </h3>
+
+        <div class="notif__actions">
+          <button class="notif__action-btn" type="button" (click)="loadNotifications()" title="تحديث">
+            <img src="/icons/refrech.svg" alt="تحديث" />
+          </button>
+          <button class="notif__action-btn" type="button" (click)="markAllAsRead()"
+                  *ngIf="unreadCount() > 0" title="تأشير الكل">
+            <img src="/icons/mark-all.svg" alt="تأشير الكل" />
+          </button>
+        </div>
+      </div>
+
+      <div class="notif__filters">
+        <div class="notif__search">
+          <span class="notif__search-icon">
+            <img class="search__icon" src="/icons/search.svg" alt="بحث" />
+          </span>
+          <input
+            type="search"
+            class="notif__search-input"
+            placeholder="بحث داخل الإشعارات..."
+            [ngModel]="searchQuery()"
+            (ngModelChange)="searchQuery.set($event)" />
+        </div>
+
+        <select
+          class="notif__filter-select"
+          [ngModel]="filterType()"
+          (ngModelChange)="filterType.set($event)">
+          <option *ngFor="let opt of filterOptions" [value]="opt.value">{{ opt.label }}</option>
+        </select>
+      </div>
+    </header>
+
+    <div class="notif__list">
+      <ng-container *ngIf="filteredNotifications().length > 0; else emptyState">
+        <article
+          class="notif__item"
+          *ngFor="let notif of filteredNotifications()"
+          [class.notif__item--unread]="!notif.isRead"
+          [class]="getNotificationClass(notif.notificationType)"
+          (click)="onNotificationClick(notif)">
+
+          <div class="notif__item-icon">
+            <img class="notif__svg" [src]="getNotificationIcon(notif.notificationType)" alt="" width="22" height="22" />
+          </div>
+
+          <div class="notif__item-content">
+            <h4 class="notif__item-title">{{ getNotificationTitle(notif) }}</h4>
+            <p class="notif__item-message">{{ notif.message }}</p>
+            <div class="notif__item-meta">
+              <time class="notif__item-time">{{ notif.sentAt | date:'yyyy/MM/dd, HH:mm' }}</time>
+              <span class="notif__item-actor" *ngIf="notif.actorName">· {{ notif.actorName }}</span>
+            </div>
+          </div>
+
+          <span class="notif__item-dot" *ngIf="!notif.isRead"></span>
+        </article>
+      </ng-container>
+
+      <ng-template #emptyState>
+        <div class="notif__empty">
+          <span class="notif__empty-icon">📭</span>
+          <p class="notif__empty-text">
+            {{ (searchQuery() || filterType() !== 'all') ? 'لا توجد نتائج مطابقة' : 'لا توجد إشعارات حالياً' }}
+          </p>
+        </div>
+      </ng-template>
+    </div>
+
+    <div class="notif__footer" *ngIf="hubState() === 'reconnecting'">
+      <span class="notif__status notif__status--reconnecting">
+        <img src="/icons/refrech.svg" alt="" /> إعادة الاتصال...
+      </span>
+    </div>
+  </div>
+</div>

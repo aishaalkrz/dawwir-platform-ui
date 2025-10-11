@@ -95,6 +95,60 @@
   </div>
 </section>
 
+<!-- مودال المقابلة -->
+<div class="modal" *ngIf="interviewModalOpen()">
+  <div class="modal__backdrop" (click)="cancelInterviewModal()"></div>
+  <div class="modal__panel" role="dialog" aria-label="جدولة مقابلة">
+    <div class="modal__header">
+      <h3>جدولة مقابلة</h3>
+      <button class="btn-plain" (click)="cancelInterviewModal()">✕</button>
+    </div>
+    <div class="modal__body">
+      <div class="formRow">
+        <label class="formLabel">موعد المقابلة (ISO)</label>
+        <input type="datetime-local" class="f-input" [(ngModel)]="interviewAt" />
+      </div>
+      <div class="formRow">
+        <label class="formLabel">ملاحظة (اختياري)</label>
+        <textarea class="f-input" rows="3" [(ngModel)]="interviewNote"></textarea>
+      </div>
+    </div>
+    <div class="modal__footer">
+      <button class="btn" (click)="cancelInterviewModal()">إلغاء</button>
+      <button class="btn btn-primary" (click)="confirmInterview()">تأكيد</button>
+    </div>
+  </div>
+</div>
+
+<!-- مودال التوظيف -->
+<div class="modal" *ngIf="hireModalOpen()">
+  <div class="modal__backdrop" (click)="cancelHireModal()"></div>
+  <div class="modal__panel" role="dialog" aria-label="تأكيد التوظيف">
+    <div class="modal__header">
+      <h3>تأكيد التوظيف</h3>
+      <button class="btn-plain" (click)="cancelHireModal()">✕</button>
+    </div>
+    <div class="modal__body">
+      <div class="formRow">
+        <label class="formLabel">ID الوظيفة</label>
+        <input type="number" class="f-input" [(ngModel)]="hireJobId" />
+      </div>
+      <div class="formRow">
+        <label class="formLabel">ملاحظة (اختياري)</label>
+        <textarea class="f-input" rows="3" [(ngModel)]="hireNote"></textarea>
+      </div>
+      <div class="alert alert--info">
+        عند التوظيف، يقوم الخادم بتحديث صلاحيات اليوزر وضمّه لشركتكم.
+      </div>
+    </div>
+    <div class="modal__footer">
+      <button class="btn" (click)="cancelHireModal()">إلغاء</button>
+      <button class="btn btn-primary" (click)="confirmHire()">توظيف</button>
+    </div>
+  </div>
+</div>
+
+
 <!-- ===== Backdrop (خلفية الدُّرَاور) ===== -->
 <div class="drawer-backdrop"
      [class.drawer-backdrop--visible]="detailOpen()"

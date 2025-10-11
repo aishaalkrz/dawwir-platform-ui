@@ -4,10 +4,11 @@ import { Component, computed, inject, signal } from '@angular/core';
 import { Router, RouterLinkActive, RouterModule } from '@angular/router';
 import { AuthService } from 'libs/data-access/auth/auth.service';
 import { ProfileApiService } from 'src/app/services/profile-api.service';
+import { NotificationsComponent } from "../../notifications/notifications.component";
 
 @Component({
   selector: 'app-user-dashboard',
-  imports: [RouterModule,RouterLinkActive],
+  imports: [RouterModule, RouterLinkActive, NotificationsComponent],
   templateUrl: './user-dashboard.component.html',
   styleUrl: './user-dashboard.component.scss',
 })
