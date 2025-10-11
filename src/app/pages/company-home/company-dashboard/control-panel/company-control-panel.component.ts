@@ -43,6 +43,7 @@ export class CompanyControlPanelComponent {
 
   // ===== Cards =====
   employeesCount = signal<number>(0);
+  ordersCount = signal<number>(0); 
 
   employmentStatusToAr = employmentStatusToAr;
 
@@ -147,14 +148,19 @@ export class CompanyControlPanelComponent {
     this.loadTeam();
   }
 
-  // ===== loads =====
-  loadCards() {
-    this.companyService.getCompanyTeamCount(this.companyId()).subscribe({
-      next: count => this.employeesCount.set(count),
-      error: () => this.employeesCount.set(0),
-    });
-  }
+ loadCards() {
+  // جلب عدد الموظفين
+  this.companyService.getCompanyTeamCount(this.companyId()).subscribe({
+    next: count => this.employeesCount.set(count),
+    error: () => this.employeesCount.set(0),
+  });
 
+  // جلب عدد الطلبات
+  this.companyService.getCompanyApplicationsCount(this.companyId()).subscribe({
+    next: count => this.ordersCount.set(count),
+    error: () => this.ordersCount.set(0),
+  });
+}
   avatarSrc(m: CompanyTeamMemberDto): string {
   const p = (m.profilePhoto ?? '').trim();
   return p ? this.fileUrl(p) : '/icons/user.svg';

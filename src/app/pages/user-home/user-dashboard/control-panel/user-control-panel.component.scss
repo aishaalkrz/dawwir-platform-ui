@@ -21,6 +21,20 @@ $status-interview: #06b6d4; // تركوازي
 $status-rejected: #ef4444; // أحمر
 $status-hired: #10b981; // أخضر
 
+
+.sumCard__icon svg {
+  color: white;
+  stroke: white;
+}
+
+/* أو بشكل أكثر تحديداً لكل لون */
+.sumCard__icon--sky svg,
+.sumCard__icon--gold svg,
+.sumCard__icon--mint svg,
+.sumCard__icon--pink svg {
+  color: white;
+  stroke: white;
+}
 /* ------------------------------- Badges (chips) ----------------------------- */
 .empChip {
   display: inline-flex;

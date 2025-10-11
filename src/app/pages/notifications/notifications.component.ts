@@ -49,8 +49,8 @@ export class NotificationsComponent implements OnInit, OnDestroy {
   filterType = signal<FilterKind>('all');
 
   private readonly iconMap: Record<string, string> = {
-    JobApplied:            '/icons/inbox-plus.svg',
-    OrderSubmitted:        '/icons/inbox.svg',
+    JobApplied:            '/icons/request.svg',
+    OrderSubmitted:        '/icons/bell.svg',
     OrderStatusChanged:    '/icons/sync.svg',
     InterviewScheduled:    '/icons/schedule.svg',
     Hired:                 '/icons/employee-approved.svg',

@@ -106,4 +106,10 @@ uploadCompanyLogo(companyId: number, file: File) {
     .pipe(map(res => (res.data ?? res.Data) as CompanyDetailDto));
 }
 
+getCompanyApplicationsCount(companyId: number): Observable<number> {
+  return this.http
+    .get<ApiResponse<number>>(`${this.base}/companie/${companyId}/applications/count`)
+    .pipe(map(res => (res.data ?? res.Data ?? 0) as number));
+}
+
 }
