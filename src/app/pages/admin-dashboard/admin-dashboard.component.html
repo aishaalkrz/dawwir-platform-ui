@@ -1,224 +1,149 @@
-<div class="dashShell">
+<!-- src/app/pages/admin/admin-shell.component.html -->
 
-  <!-- ===== Sidebar ===== -->
-  <aside class="dashSide" [attr.data-state]="sidebarState">
-    <!-- Toggle Button -->
-    <button class="dashSide__pinBtn" type="button" (click)="toggleSidebar()">
-      <img src="/icons/arrow-right.svg" alt="toggle" />
+<!-- Header ثابت -->
+<header class="dashHeader" role="banner">
+  <div class="dashHeader__right">
+    <button class="dashHeader__accountBtn" type="button">
+      حساب المسؤول
+    </button>
+  </div>
+
+  <div class="dashHeader__left">
+    <button class="dashHeader__logoutBtn" type="button" (click)="logout()" aria-label="تسجيل الخروج">
+      <img src="/icons/logout.svg" alt="" />
+      <span>تسجيل الخروج</span>
+    </button>
+  </div>
+</header>
+
+<!-- Shell: Sidebar + Main -->
+<div class="dashShell" role="region" aria-label="لوحة تحكم الأدمن">
+  <!-- Sidebar -->
+  <aside class="dashSide" [attr.data-state]="state()">
+    <!-- زر التبديل -->
+    <button
+      class="dashSide__pinBtn"
+      type="button"
+      [attr.aria-label]="toggleAriaLabel()"
+      (click)="toggleSide()">
+      <img src="/icons/arrow-right.svg" alt="" />
     </button>
 
-    <!-- Expanded Card -->
-    <section class="dashSide__card">
+    <!-- Expanded -->
+    <section class="dashSide__card" [attr.hidden]="state() === 'compact' ? true : null">
       <header class="dashSide__profile">
         <div class="dashSide__profileInfo">
-          <strong class="dashSide__name">مسؤول النظام</strong>
-          <span class="dashSide__email">admin@platform.com</span>
+          <strong class="dashSide__name">{{ adminName }}</strong>
+          <span class="dashSide__email">{{ adminEmail }}</span>
         </div>
-        <a href="#" class="dashSide__avatarLink">
-          <img src="/images/Avatar.png" alt="Logo" class="dashSide__avatar" />
+        <a class="dashSide__avatarLink">
+          <img [src]="avatarUrl" alt="Avatar" class="dashSide__avatar" />
         </a>
       </header>
 
       <img src="/icons/Divider.svg" alt="" class="dashSide__divider" />
 
-      <nav class="dashSide__menu">
-        <a href="#" class="dashSide__menuItem">
-          <img src="/icons/control-g.svg" alt="" class="dashSide__ico" /> لوحة التحكم
+      <!-- الروابط (Expanded menu) -->
+      <nav class="dashSide__menu" aria-label="روابط الأدمن">
+        <a
+          [routerLink]="['/admin','control-panel']"
+          routerLinkActive="dashSide__menuItem--active"
+          [routerLinkActiveOptions]="{ exact: true }"
+          class="dashSide__menuItem"
+          #rlaCp="routerLinkActive"
+          [attr.aria-current]="rlaCp.isActive ? 'page' : null">
+          <img src="/icons/control-g.svg" class="dashSide__ico" alt="" />
+          لوحة التحكم
         </a>
-        <a href="#" class="dashSide__menuItem">
-          <img src="/icons/employee.svg" alt="" class="dashSide__ico" /> إدارة المستخدمين
+
+        <a
+          [routerLink]="['/admin','users']"
+          routerLinkActive="dashSide__menuItem--active"
+          [routerLinkActiveOptions]="{ exact: true }"
+          class="dashSide__menuItem"
+          #rlaUsers="routerLinkActive"
+          [attr.aria-current]="rlaUsers.isActive ? 'page' : null">
+          <img src="/icons/employee.svg" class="dashSide__ico" alt="" />
+          المستخدمون
         </a>
-        <a href="#" class="dashSide__menuItem">
-          <img src="/icons/setting.svg" alt="" class="dashSide__ico" /> إعدادات النظام
+
+        <a
+          [routerLink]="['/admin','companies']"
+          routerLinkActive="dashSide__menuItem--active"
+          [routerLinkActiveOptions]="{ exact: true }"
+          class="dashSide__menuItem"
+          #rlaCo="routerLinkActive"
+          [attr.aria-current]="rlaCo.isActive ? 'page' : null">
+          <img src="/icons/task.svg" class="dashSide__ico" alt="" />
+          الشركات
+        </a>
+
+     
+        <!-- إعدادات النظام مسار مستقل -->
+        <a
+          [routerLink]="['/admin','settings']"
+          routerLinkActive="dashSide__menuItem--active"
+          [routerLinkActiveOptions]="{ exact: true }"
+          class="dashSide__menuItem"
+          #rlaSettings="routerLinkActive"
+          [attr.aria-current]="rlaSettings.isActive ? 'page' : null">
+          <img src="/icons/setting.svg" class="dashSide__ico" alt="" />
+          إعدادات النظام
         </a>
       </nav>
     </section>
 
     <!-- Compact Rail -->
-    <div class="dashSide__rail">
-      <a href="#" class="dashSide__avatarLink">
-        <img src="https://i.pravatar.cc/100" alt="Logo" class="dashSide__avatar" />
+    <div class="dashSide__rail" [attr.hidden]="state() === 'expanded' ? true : null">
+      <a class="dashSide__avatarLink">
+        <img [src]="avatarUrl" alt="Avatar" class="dashSide__avatar" />
       </a>
-      <nav class="dashSide__railMenu">
-        <a href="#" class="dashSide__railItem"><img src="/icons/control-g.svg" alt="" /></a>
-        <a href="#" class="dashSide__railItem"><img src="/icons/employee.svg" alt="" /></a>
-        <a href="#" class="dashSide__railItem"><img src="/icons/task.svg" alt="" /></a>
-        <a href="#" class="dashSide__railItem"><img src="/icons/invoice.svg" alt="" /></a>
-        <a href="#" class="dashSide__railItem"><img src="/icons/setting.svg" alt="" /></a>
+      <nav class="dashSide__railMenu" aria-label="روابط مختصرة">
+        <a
+          [routerLink]="['/admin','control-panel']"
+          routerLinkActive="dashSide__railItem--active"
+          [routerLinkActiveOptions]="{ exact: true }"
+          class="dashSide__railItem"
+          #rlrCp="routerLinkActive"
+          [attr.aria-current]="rlrCp.isActive ? 'page' : null">
+          <img src="/icons/control-g.svg" alt="" />
+        </a>
+
+        <a
+          [routerLink]="['/admin','users']"
+          routerLinkActive="dashSide__railItem--active"
+          [routerLinkActiveOptions]="{ exact: true }"
+          class="dashSide__railItem"
+          #rlrUsers="routerLinkActive"
+          [attr.aria-current]="rlrUsers.isActive ? 'page' : null">
+          <img src="/icons/employee.svg" alt="" />
+        </a>
+
+        <a
+          [routerLink]="['/admin','companies']"
+          routerLinkActive="dashSide__railItem--active"
+          [routerLinkActiveOptions]="{ exact: true }"
+          class="dashSide__railItem"
+          #rlrCompanies="routerLinkActive"
+          [attr.aria-current]="rlrCompanies.isActive ? 'page' : null">
+          <img src="/icons/task.svg" alt="" />
+        </a>
+        <!-- إعدادات النظام مسار مستقل -->
+        <a
+          [routerLink]="['/admin','settings']"
+          routerLinkActive="dashSide__railItem--active"
+          [routerLinkActiveOptions]="{ exact: true }"
+          class="dashSide__railItem"
+          #rlrSettings="routerLinkActive"
+          [attr.aria-current]="rlrSettings.isActive ? 'page' : null">
+          <img src="/icons/setting.svg" alt="" />
+        </a>
       </nav>
     </div>
   </aside>
 
-  <!-- ===== Main Content ===== -->
+  <!-- Main -->
   <main class="dashMain">
-
-    <!-- ===== Header ===== -->
-    <header class="dashHeader">
-      <div class="dashHeader__right">
-        <button class="dashHeader__accountBtn">
-          <img src="/icons/arrow-right.svg" alt="" class="dashHeader__arrow" />
-          حساب المسؤول
-        </button>
-      </div>
-      <div class="dashHeader__left">
-        <span class="dashHeader__langLabel">العربية</span>
-        <button class="dashHeader__langBtn">
-          <img src="/icons/lang.svg" alt="اللغة" />
-        </button>
-        <button class="dashHeader__iconBtn">
-          <img src="/icons/bill.svg" alt="الإشعارات" />
-        </button>
-      </div>
-    </header>
-
-    <!-- ===== Stats Cards ===== -->
-    <div class="stats-cards">
-      <div *ngFor="let stat of stats" class="card">
-        <div class="card-icon" [ngClass]="stat.bg">
-          <span [ngClass]="stat.color">{{ stat.icon }}</span>
-        </div>
-        <div class="card-text">
-          <span class="card-title">{{ stat.title }}</span>
-          <span class="card-count"> {{ stat.count }}+</span>
-        </div>
-      </div>
-    </div>
-
-    <!-- Requests Table -->
-<div class="requests-table">
-  <h2>إدارة المستخدمين</h2>
-
-  <input type="text" placeholder="ابحث عن مستخدم" [(ngModel)]="searchTerm" class="search-input" />
-
-  <div class="table-wrapper">
-    <table>
-      <thead>
-        <tr>
-          <th><input type="checkbox" (change)="toggleAll($event)" /></th>
-          <th>الحساب</th>
-          <th>الاسم</th>
-          <th>الوظيفة</th>
-          <th>الشركة</th>
-          <th>الحالة</th>
-          <th>إجراءات</th>
-        </tr>
-      </thead>
-      <tbody>
-        <tr *ngFor="let req of filteredRequests">
-          <td><input type="checkbox" [(ngModel)]="req.selected" /></td>
-          <td class="account">
-            <img [src]="req.avatar || 'https://i.pravatar.cc/150?img=3'" alt="avatar">
-            <span>{{ req.email }}</span>
-          </td>
-          <td>{{ req.name }}</td>
-          <td>{{ req.job }}</td>
-          <td>{{ req.company }}</td>
-          <td>
-            <button
-              [ngClass]="{
-                'status-green': req.status === 'نشط',
-                'status-red': req.status === 'محظور',
-                'status-blue': req.status === 'موقوف'
-              }"
-              (click)="suspendUser(req)">
-              {{ req.status }}
-            </button>
-          </td>
-          <td>
-            <button (click)="viewDetails(req)" class="details-btn">عرض التفاصيل</button>
-            <button (click)="suspendUser(req)" class="suspend-btn">حظر / توقيف</button>
-          </td>
-        </tr>
-      </tbody>
-    </table>
-  </div>
-</div>
-
-<!-- Modal مستقل باستخدام dialog -->
-<dialog #userDialog class="user-dialog">
-  <form method="dialog" class="user-dialog-content">
-    <!-- Header -->
-    <header class="user-dialog-header">
-      <h2>تفاصيل الحساب</h2>
-      <button type="button" class="user-dialog-close" (click)="closeDialog()">×</button>
-    </header>
-
-    <!-- Body -->
-    <section class="user-dialog-body">
-      <!-- صورة المستخدم -->
-      <div class="user-dialog-avatar">
-        <img [src]="selectedUser?.avatar || '/images/Avatar.png'" alt="avatar">
-      </div>
-
-      <!-- معلومات المستخدم -->
-      <div class="user-dialog-info">
-        <div class="info-row">
-          <span class="label">الاسم:</span>
-          <span class="value">{{ selectedUser?.name }}</span>
-        </div>
-        <div class="info-row">
-          <span class="label">البريد الإلكتروني:</span>
-          <span class="value">{{ selectedUser?.email }}</span>
-        </div>
-        <div class="info-row">
-          <span class="label">الوظيفة:</span>
-          <span class="value">{{ selectedUser?.job }}</span>
-        </div>
-        <div class="info-row">
-          <span class="label">الشركة:</span>
-          <span class="value">{{ selectedUser?.company }}</span>
-        </div>
-        <div class="info-row">
-          <span class="label">الحالة:</span>
-          <span class="status" [ngClass]="{
-                'status-green': selectedUser?.status === 'نشط',
-                'status-red': selectedUser?.status === 'محظور',
-                'status-blue': selectedUser?.status === 'موقوف'
-              }">
-              {{ selectedUser?.status }}
-          </span>
-        </div>
-      </div>
-    </section>
-
-    <!-- Footer -->
-    <footer class="user-dialog-footer">
-      <button type="button" (click)="closeDialog()" class="close-btn">إغلاق</button>
-    </footer>
-  </form>
-</dialog>
-
-
-<!-- Dialog خاص بالحظر / التوقيف -->
-<dialog #suspendDialog class="suspend-dialog">
-  <form method="dialog" class="suspend-dialog-content">
-    <header class="suspend-dialog-header">
-      <h2>تأكيد الحظر / التوقيف</h2>
-      <button type="button" class="suspend-dialog-close" (click)="closeSuspendDialog()">×</button>
-    </header>
-
-    <section class="suspend-dialog-body">
-      <p>هل أنت متأكد من رغبتك في حظر أو توقيف المستخدم <strong>{{ selectedUser?.name }}</strong>؟</p>
-    </section>
-
-    <footer class="suspend-dialog-footer">
-     <button type="button" class="suspend-btn" (click)="suspendUserConfirm()">حظر</button>
-      <button type="button" class="pause-btn" (click)="pauseUserConfirm()">توقيف</button>
-      <button type="button" class="cancel-btn" (click)="closeSuspendDialog()">إلغاء</button>
-    </footer>
-  </form>
-</dialog>
-
-
-
-
-
-
-
-       
-
+    <router-outlet></router-outlet>
   </main>
 </div>
-
-
- 
