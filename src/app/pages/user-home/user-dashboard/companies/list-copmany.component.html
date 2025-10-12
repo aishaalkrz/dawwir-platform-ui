@@ -1,1 +1,74 @@
-<p>list-copmany.component works!</p>
+<div class="companies-page" dir="rtl">
+  <!-- مربع البحث -->
+  <div class="search-wrap">
+    <div class="search">
+      <input
+        #q
+        type="text"
+        placeholder="بحث عن شركة"
+        aria-label="ابحث عن شركة"
+      />
+      <img class="search__icon" src="/icons/search.svg" alt="بحث" />
+    </div>
+  </div>
+
+  <!-- العنوان -->
+  <h2 class="page-title">الشركات</h2>
+
+  @let _fallback = [
+    { name: 'شركة البحتري', subtitle: 'حلب- إعزاز', rating: 5, logo: '' },
+    { name: 'شركة المحترف', subtitle: 'حلب- إعزاز', rating: 5, logo: "/images/moht.jpeg" },
+    { name: 'شركة المكتبي', subtitle: 'حلب- إعزاز', rating: 5, logo: '' },
+    { name: 'شركة البحتري', subtitle: 'حلب- إعزاز', rating: 5, logo: '' },
+    { name: 'شركة البحتري', subtitle: 'حلب- إعزاز', rating: 5, logo: '' },
+    { name: 'شركة البحتري', subtitle: 'حلب- إعزاز', rating: 5, logo: '' },
+    { name: 'شركة البحتري', subtitle: 'حلب- إعزاز', rating: 5, logo: '' },
+    { name: 'شركة البحتري', subtitle: 'حلب- إعزاز', rating: 5, logo: '' },
+    
+  ];
+  <!-- هنا التعديل -->
+  @let list = $any(this).companies ?? _fallback;
+
+  <!-- شبكة الكروت -->
+  <section class="cards" aria-label="قائمة الشركات">
+    @for (c of list; track $index) {
+      @if (
+        !q.value ||
+        (c.name?.toLowerCase().includes(q.value.toLowerCase())) ||
+        ((c.subtitle ?? '').toLowerCase().includes(q.value.toLowerCase()))
+      ) {
+        <article class="company-card">
+          <div class="company-card__avatar">
+            <img
+              [src]="c.logo || 'assets/images/avatar-placeholder.svg'"
+              [alt]="c.name || 'شعار الشركة'"
+            />
+          </div>
+
+          <div class="company-card__body">
+            <h3 class="company-card__name">{{ c.name }}</h3>
+            <p class="company-card__subtitle">{{ c.subtitle }}</p>
+
+            <div
+              class="company-card__rating"
+              [attr.aria-label]="'تقييم ' + (c.rating ?? 0) + ' من 5'"
+            >
+              @for (i of [1,2,3,4,5]; track i) {
+                <img
+                  src="/icons/star2.svg"
+                  class="star"
+                  [class.is-off]="i > (c.rating ?? 0)"
+                  alt="نجمة تقييم"
+                />
+              }
+            </div>
+
+            <button class="company-card__btn" type="button">
+              تفاصيل الشركة
+            </button>
+          </div>
+        </article>
+      }
+    }
+  </section>
+</div>
