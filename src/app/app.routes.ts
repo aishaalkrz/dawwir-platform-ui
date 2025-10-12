@@ -56,8 +56,16 @@ export const appRoutes: Route[] = [
         path: 'companies',
         title: 'Companies',
         loadComponent: () =>
-          import('./pages/user-home/user-dashboard/companies/list-copmany.component').then(m => m.ListCopmanyComponent),
+          import('./pages/user-home/user-dashboard/companies/list-copmany.component').then(m => m.ListCompanyComponent),
       },
+      {
+        path: 'companies/:companyId',
+        title: 'Company Details',
+        loadComponent: () =>
+          import('./pages/user-home/user-dashboard/companies/company-detail/user-company-detail.component')
+            .then(m => m.UserCompanyDetailComponent),
+      },
+
       {
         path: 'jobs/:jobId',
         title: 'Job Details',

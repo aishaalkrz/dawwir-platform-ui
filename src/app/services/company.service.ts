@@ -4,7 +4,7 @@ import { DOCUMENT, Inject, Injectable, inject } from '@angular/core';
 import { HttpClient, HttpParams } from '@angular/common/http';
 import { Observable, map } from 'rxjs';
 import { environment } from '../../environments/environment'
-import { CompanyTeamMemberDto ,AddCompanyUserDto ,CompanyDetailDto, UpdateCompanyDto} from '../models/company.models';
+import { CompanyTeamMemberDto ,AddCompanyUserDto ,CompanyDetailDto, UpdateCompanyDto, CompanyReviewDto, CreateReviewDto, UpdateReviewDto, CompanyRatingStatsDto, CompanyJobDto, CompanyDetailsDto, CompanyListResponse, CompanySearchParams} from '../models/company.models';
 import { Router } from '@angular/router';
 import { AuthService } from '../../../libs/data-access/auth/auth.service';
 import { UserProfileDto } from '../models/user.model';
@@ -67,6 +67,12 @@ addCompanyMember(companyId: number, payload: AddCompanyUserDto): Observable<void
     .pipe(map(res => res.data));
 }
 
+ getCompanyApplicationsCount(companyId: number): Observable<number> {
+    return this.http
+      .get<ApiResponse<number>>(`${this.base}/companie/${companyId}/applications/count`)
+      .pipe(map(res => (res.data ?? res.Data ?? 0) as number));
+  }
+
 goToCompanyDashboard() {
   const cid = this.auth.getPrimaryCompanyId();
   this.router.navigate(cid ? ['/company', cid, 'dashboard'] : ['/company','home']);
@@ -106,10 +112,131 @@ uploadCompanyLogo(companyId: number, file: File) {
     .pipe(map(res => (res.data ?? res.Data) as CompanyDetailDto));
 }
 
-getCompanyApplicationsCount(companyId: number): Observable<number> {
-  return this.http
-    .get<ApiResponse<number>>(`${this.base}/companie/${companyId}/applications/count`)
-    .pipe(map(res => (res.data ?? res.Data ?? 0) as number));
-}
+getAllCompanies(params: CompanySearchParams): Observable<CompanyListResponse> {
+    // استخدام camelCase لأن C# Model Binding يتوقع ذلك
+    let httpParams = new HttpParams()
+      .set('pageNumber', params.pageNumber.toString())
+      .set('pageSize', params.pageSize.toString());
 
+    // إضافة المعاملات الاختيارية فقط إذا كانت موجودة
+    if (params.searchTerm && params.searchTerm.trim()) {
+      httpParams = httpParams.set('searchTerm', params.searchTerm.trim());
+    }
+    if (params.industry && params.industry.trim()) {
+      httpParams = httpParams.set('industry', params.industry.trim());
+    }
+    if (params.addressCity && params.addressCity.trim()) {
+      httpParams = httpParams.set('city', params.addressCity.trim());
+    }
+    if (params.sizeRange && params.sizeRange.trim()) {
+      httpParams = httpParams.set('sizeRange', params.sizeRange.trim());
+    }
+    if (params.sortBy && params.sortBy.trim()) {
+      httpParams = httpParams.set('sortBy', params.sortBy.trim());
+    }
+    if (params.isDescending !== undefined && params.isDescending !== null) {
+      httpParams = httpParams.set('isDescending', params.isDescending.toString());
+    }
+
+    return this.http.get<CompanyListResponse>(`${this.base}/companie`, { params: httpParams });
+  }
+  /**
+   * الحصول على تفاصيل الشركة الكاملة مع التقييمات والوظائف
+   * GET /api/companie/{companyId}/details
+   */
+  getCompanyFullDetails(companyId: number): Observable<CompanyDetailsDto> {
+    return this.http
+      .get<ApiResponse<CompanyDetailsDto>>(`${this.base}/companie/${companyId}/details`)
+      .pipe(map(res => res.data!));
+  }
+
+  /**
+   * الحصول على وظائف الشركة النشطة
+   * GET /api/companie/{companyId}/jobs
+   */
+  getCompanyActiveJobs(companyId: number): Observable<CompanyJobDto[]> {
+    return this.http
+      .get<ApiResponse<CompanyJobDto[]>>(`${this.base}/companie/${companyId}/jobs`)
+      .pipe(map(res => res.data ?? []));
+  }
+
+  /**
+   * الحصول على إحصائيات التقييمات
+   * GET /api/companie/{companyId}/ratings/stats
+   */
+  getCompanyRatingStats(companyId: number): Observable<CompanyRatingStatsDto> {
+    return this.http
+      .get<ApiResponse<CompanyRatingStatsDto>>(`${this.base}/companie/${companyId}/ratings/stats`)
+      .pipe(map(res => res.data!));
+  }
+
+  /**
+   * الحصول على مراجعات الشركة
+   * GET /api/companie/{companyId}/reviews
+   */
+  getCompanyReviews(companyId: number, pageNumber = 1, pageSize = 10): Observable<CompanyReviewDto[]> {
+    const params = new HttpParams()
+      .set('pageNumber', pageNumber.toString())
+      .set('pageSize', pageSize.toString());
+
+    return this.http
+      .get<ApiResponse<CompanyReviewDto[]>>(`${this.base}/companie/${companyId}/reviews`, { params })
+      .pipe(map(res => res.data ?? []));
+  }
+
+  /**
+   * إضافة تقييم جديد
+   * POST /api/companie/{companyId}/reviews
+   */
+  addReview(companyId: number, reviewDto: CreateReviewDto): Observable<ApiResponse<CompanyReviewDto>> {
+    return this.http.post<ApiResponse<CompanyReviewDto>>(
+      `${this.base}/companie/${companyId}/reviews`,
+      reviewDto
+    );
+  }
+
+  /**
+   * تحديث تقييم موجود
+   * PUT /api/companie/reviews/{reviewId}
+   */
+  updateReview(reviewId: number, reviewDto: UpdateReviewDto): Observable<ApiResponse<CompanyReviewDto>> {
+    return this.http.put<ApiResponse<CompanyReviewDto>>(
+      `${this.base}/companie/reviews/${reviewId}`,
+      reviewDto
+    );
+  }
+
+  /**
+   * حذف تقييم
+   * DELETE /api/companie/reviews/{reviewId}
+   */
+  deleteReview(reviewId: number): Observable<ApiResponse<boolean>> {
+    return this.http.delete<ApiResponse<boolean>>(
+      `${this.base}/companie/reviews/${reviewId}`
+    );
+  }
+
+  /**
+   * الحصول على تقييم المستخدم الحالي للشركة
+   * GET /api/companie/{companyId}/reviews/my-review
+   */
+  getMyReview(companyId: number): Observable<CompanyReviewDto | null> {
+    return this.http
+      .get<ApiResponse<CompanyReviewDto>>(`${this.base}/companie/${companyId}/reviews/my-review`)
+      .pipe(
+        map(res => res.data ?? null),
+        // في حالة 404 نرجع null
+        // catchError(() => of(null))
+      );
+  }
+
+  /**
+   * الحصول على متوسط التقييم
+   * GET /api/companie/{companyId}/ratings/average
+   */
+  getCompanyAverageRating(companyId: number): Observable<number> {
+    return this.http
+      .get<ApiResponse<number>>(`${this.base}/companie/${companyId}/ratings/average`)
+      .pipe(map(res => res.data ?? 0));
+  }
 }
