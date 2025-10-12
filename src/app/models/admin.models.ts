@@ -28,6 +28,12 @@ export interface PagedResult<T> {
 // Dashboard
 // =======================================
 
+export interface RolesBreakdownDto {
+  systemAdmins: number;
+  systemUsers: number;
+  companyOwners: number;
+  companyEmployees: number;
+}
 export interface AdminDashboardSummaryDto {
   totalUsers: number;
   activeUsers: number;
@@ -43,6 +49,7 @@ export interface AdminDashboardSummaryDto {
   hiredCount: number;
   rejectedCount: number;
   newOrdersLast7Days: number;
+  rolesBreakdown?: RolesBreakdownDto;
 }
 
 // =======================================
@@ -328,4 +335,13 @@ export interface AdminReviewListRequest {
 
 export interface AdminReviewListResponse {
   data: PagedResult<AdminReviewListItemDto>;
+}
+
+
+// admin.service.ts
+export interface TimeSeriesPoint { date: string; count: number }
+export interface AdminTimeSeriesResponse {
+  users: TimeSeriesPoint[];
+  jobs: TimeSeriesPoint[];
+  orders: TimeSeriesPoint[];
 }

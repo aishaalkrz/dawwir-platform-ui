@@ -86,47 +86,29 @@ export class AdminMicroChartsComponent implements AfterViewInit, OnDestroy {
   }
 
   /** ==== التحميل السريع: 3 مكالمات فقط (Users/Jobs/Orders) ثم Bucketing محلي ==== */
-  private loadAllFast() {
-    const { fromIso, toIso, daysArr } = this.last30DaysUtc();
+private loadAllFast() {
+  // استدعاء واحد بدل 3 مكالمات وتفريغ/تجميع محلي
+  this.subs.add(
+    this.api.getDashboardTimeSeries(30).subscribe({
+      next: (res) => {
+        const toDate = (s: string) => {
+          const d = new Date(s);
+          // طبّع لمنتصف الليل UTC ليصير البَكَت صحيح
+          return new Date(Date.UTC(d.getUTCFullYear(), d.getUTCMonth(), d.getUTCDate()));
+        };
 
-    const usersReq: AdminUserListRequest = {
-      filter: { createdAt: { from: fromIso, to: toIso } as DateRange },
-      pagination: { pageNumber: 1, pageSize: 2000 }, // نجلب كل آخر 30 يوم
-      sort: { sortBy: 'CreatedAt', sortDir: 'desc' }
-    };
+        this.usersSeries.set((res.users || []).map(p => ({ date: toDate(p.date), value: p.count })));
+        this.jobsSeries.set( (res.jobs  || []).map(p => ({ date: toDate(p.date),  value: p.count })));
+        this.ordersSeries.set((res.orders|| []).map(p => ({ date: toDate(p.date), value: p.count })));
 
-    const jobsReq: AdminJobListRequest = {
-      filter: { postedAt: { from: fromIso, to: toIso } as DateRange },
-      pagination: { pageNumber: 1, pageSize: 2000 },
-      sort: { sortBy: 'PostedAt', sortDir: 'desc' }
-    } as any;
-
-    const ordersReq: AdminOrderListRequest = {
-      filter: { submittedAt: { from: fromIso, to: toIso } as DateRange },
-      pagination: { pageNumber: 1, pageSize: 2000 },
-      sort: { sortBy: 'SubmittedAt', sortDir: 'desc' }
-    } as any;
-
-    const req$ = forkJoin({
-      users:  this.api.getUsersList(usersReq).pipe(catchError(() => of({ items: [], totalCount: 0, pageNumber:1,pageSize:2000 } as PagedResult<AdminUserListItemDto>))),
-      jobs:   this.api.getJobsList(jobsReq).pipe(catchError(() => of({ items: [], totalCount: 0, pageNumber:1,pageSize:2000 } as PagedResult<AdminJobListItemDto>))),
-      orders: this.api.getOrdersList(ordersReq).pipe(catchError(() => of({ items: [], totalCount: 0, pageNumber:1,pageSize:2000 } as PagedResult<AdminOrderListItemDto>))),
-    });
-
-    this.subs.add(req$.subscribe({
-      next: ({ users, jobs, orders }) => {
-        this.usersSeries.set(this.bucketByDay(daysArr, (users.items || []).map(u => this.toUtcDate(u.createdAt))));
-        this.jobsSeries.set( this.bucketByDay(daysArr, (jobs.items  || []).map(j => this.toUtcDate(j.postedAt))));
-        this.ordersSeries.set(this.bucketByDay(daysArr, (orders.items|| []).map(o => this.toUtcDate(o.submittedAt as any))));
-
-        // رسم مرّة واحدة
         this.drawSparkline(this.usersHost.nativeElement,  this.usersSeries());
         this.drawSparkline(this.jobsHost.nativeElement,   this.jobsSeries());
         this.drawSparkline(this.ordersHost.nativeElement, this.ordersSeries());
       },
-      error: (e) => this.errMsg.set(e?.message ?? 'خطأ غير معروف')
-    }));
-  }
+      error: (e) => this.errMsg.set(e?.message ?? 'تعذر تحميل السلاسل')
+    })
+  );
+}
 
   /** تقسيم حسب اليوم: نجهّز مصفوفة الأيام ونعدّ التواريخ الواردة لكل يوم */
   private bucketByDay(days: Date[], dates: Date[]): DayPoint[] {

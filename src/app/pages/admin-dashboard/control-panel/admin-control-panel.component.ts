@@ -11,13 +11,15 @@ import {
   AdminUserListRequest,
 } from 'src/app/models/admin.models';
 import { AdminMicroChartsComponent } from './admin-micro-charts.component';
+import { UsersRolePieComponent } from './users-role-pie.component';
 
 type SortDir = 'asc' | 'desc';
+
 
 @Component({
   selector: 'app-admin-control-panel',
   standalone: true,
-  imports: [CommonModule, FormsModule, RouterLink ,AdminMicroChartsComponent],
+  imports: [CommonModule, FormsModule, RouterLink ,AdminMicroChartsComponent ,UsersRolePieComponent],
   templateUrl: './admin-control-panel.component.html',
   styleUrls: ['./admin-control-panel.component.scss'],
 })
@@ -28,6 +30,11 @@ export class AdminControlPanelComponent {
   summary = signal<AdminDashboardSummaryDto | null>(null);
   loadingCards = signal<boolean>(true);
   loadCardsError = signal<string | null>(null);
+
+  roleBreakdown = computed(() => this.summary()?.rolesBreakdown ?? null);
+
+
+
 
   totalUsers = computed(() => this.summary()?.totalUsers ?? 0);
   totalCompanies = computed(() => this.summary()?.totalCompanies ?? 0);
@@ -61,15 +68,22 @@ export class AdminControlPanelComponent {
     this.loadCards();
     this.loadUsers();
   }
+  
 
   // ===== API calls =====
   loadCards() {
     this.loadingCards.set(true);
     this.loadCardsError.set(null);
-    this.api.getDashboardSummary().subscribe({
-      next: (dto) => { this.summary.set(dto); this.loadingCards.set(false); },
-      error: () => { this.loadingCards.set(false); this.loadCardsError.set('تعذر تحميل الإحصاءات.'); }
-    });
+   this.api.getDashboardSummary().subscribe({
+  next: (dto) => {
+    console.log('summary from API ->', dto); // ≤≤ تحقّق هنا
+    this.summary.set({ ...dto });            // مهم: أنشئ مرجعًا جديدًا
+    this.loadingCards.set(false);
+  },
+  error: () => { this.loadingCards.set(false); this.loadCardsError.set('تعذر تحميل الإحصاءات.'); }
+});
+
+    
   }
 
   loadUsers() {

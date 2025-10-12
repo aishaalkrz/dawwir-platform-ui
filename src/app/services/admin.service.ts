@@ -46,6 +46,7 @@ import {
   // Reviews
   AdminReviewListItemDto,
   AdminReviewListRequest,
+  AdminTimeSeriesResponse,
 } from 'src/app/models/admin.models';
 
 @Injectable({ providedIn: 'root' })
@@ -203,6 +204,12 @@ export class AdminService {
   getReviewsList(req: AdminReviewListRequest): Observable<PagedResult<AdminReviewListItemDto>> {
     return this.http.post<PagedResult<AdminReviewListItemDto>>(`${this.base}/reviews/list`, req);
   }
+
+  
+getDashboardTimeSeries(days = 30): Observable<AdminTimeSeriesResponse> {
+  return this.http.get<AdminTimeSeriesResponse>(`${this.base}/dashboard/timeseries`, { params: { days } as any });
+}
+
 }
 
 /* ====== مساعدات اختيارية افتراضية (يمكنك استخدامها أو حذفها) ====== */
