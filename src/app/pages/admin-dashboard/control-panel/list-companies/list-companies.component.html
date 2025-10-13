@@ -1,0 +1,246 @@
+<!-- eslint-disable @angular-eslint/template/label-has-associated-control -->
+<!-- eslint-disable @angular-eslint/template/click-events-have-key-events -->
+<!-- eslint-disable @angular-eslint/template/interactive-supports-focus -->
+<section class="adminCompanies" dir="rtl">
+  <div class="adminCompanies__container">
+    
+    <!-- Header Card -->
+    <div class="headerCard">
+      <div class="headerCard__content">
+        <div class="headerCard__text">
+          <h1 class="headerCard__title">إدارة الشركات</h1>
+          <p class="headerCard__subtitle">عرض وإدارة جميع الشركات المسجلة في النظام</p>
+        </div>
+        <div class="headerCard__badge">
+          <span class="headerCard__count">{{ totalCount() }}</span>
+          <span>شركة</span>
+        </div>
+      </div>
+
+      <!-- Filters -->
+      <form class="filters" (submit)="submitSearch($event)">
+        <div class="filters__search">
+          <svg class="filters__icon" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/>
+          </svg>
+          <input 
+            class="filters__input" 
+            type="text" 
+            placeholder="بحث بالاسم أو المجال..." 
+            [(ngModel)]="q" 
+            name="q"
+          />
+        </div>
+        
+        <select class="filters__select" [(ngModel)]="companyStatus" name="status">
+          <option [ngValue]="null">جميع الحالات</option>
+          <option value="Approved">نشطة</option>
+          <option value="Suspended">معلقة</option>
+          <option value="Pending">قيد المراجعة</option>
+        </select>
+
+        <button class="btn btn--primary" type="submit">
+          <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <polygon points="22 3 2 3 10 12.46 10 19 14 21 14 12.46 22 3"/>
+          </svg>
+          بحث
+        </button>
+
+        <button class="btn btn--ghost" type="button" (click)="clearSearch()">مسح</button>
+      </form>
+    </div>
+
+    <!-- Table Card -->
+    <div class="tableCard">
+      <div *ngIf="loading()" class="state state--loading">
+        <div class="spinner"></div>
+        <p>جارٍ التحميل...</p>
+      </div>
+      
+      <div *ngIf="errorMsg()" class="state state--error">
+        <svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/>
+        </svg>
+        <p>{{ errorMsg() }}</p>
+      </div>
+
+      <div class="tableWrap" *ngIf="!loading() && !errorMsg()">
+        <table class="companiesTable">
+          <thead>
+            <tr>
+              <th (click)="changeSort('CompanyName')">اسم الشركة</th>
+              <th (click)="changeSort('Industry')">المجال</th>
+              <th (click)="changeSort('Country')" class="text-center">الموقع</th>
+              <th (click)="changeSort('JobsCount')" class="text-center">الوظائف</th>
+              <th (click)="changeSort('AverageRating')" class="text-center">التقييم</th>
+              <th (click)="changeSort('CompanyStatus')" class="text-center">الحالة</th>
+              <th class="text-center">الإجراءات</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr *ngFor="let c of items(); trackBy: trackByCompanyId" class="companiesTable__row">
+              <td>
+                <div class="companyCell">
+                  <div class="companyCell__logo">
+                    <img *ngIf="c.logoUrl"
+     [src]="fileUrl(c.logoUrl)"
+     [alt]="c.companyName"
+     (error)="onImgError($event)" />
+                    <span *ngIf="!c.logoUrl">{{ c.companyName.charAt(0) }}</span>
+                  </div>
+                  <div class="companyCell__info">
+                    <span class="companyCell__name">{{ c.companyName }}</span>
+                    <span class="companyCell__size" *ngIf="c.reviewsCount > 0">{{ c.reviewsCount }} مراجعة</span>
+                  </div>
+                </div>
+              </td>
+              <td>
+                <span class="industry">{{ c.industry || '—' }}</span>
+              </td>
+              <td class="text-center">
+                <span class="location">{{ getLocation(c) }}</span>
+              </td>
+              <td class="text-center">
+                <span class="count">{{ c.jobsCount || 0 }}</span>
+              </td>
+              <td class="text-center">
+                <div class="rating">
+                  <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" stroke="none">
+                    <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/>
+                  </svg>
+                  <span>{{ c.averageRating > 0 ? (c.averageRating | number:'1.1-1') : '—' }}</span>
+                </div>
+              </td>
+              <td class="text-center">
+                <span class="badge" [ngClass]="statusClass(c.companyStatus)">
+                  <svg *ngIf="c.companyStatus === 'Approved'" xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/>
+                  </svg>
+                  <svg *ngIf="c.companyStatus === 'Suspended'" xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <circle cx="12" cy="12" r="10"/><line x1="15" y1="9" x2="9" y2="15"/><line x1="9" y1="9" x2="15" y2="15"/>
+                  </svg>
+                  <svg *ngIf="c.companyStatus === 'Pending'" xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/>
+                  </svg>
+                  {{ statusLabel(c.companyStatus) }}
+                </span>
+              </td>
+              <td>
+                <div class="actions">
+                  <button class="actionBtn actionBtn--info" (click)="viewDetails(c)">
+                    
+                    تفاصيل
+                  </button>
+                  <button class="actionBtn actionBtn--warning" *ngIf="c.companyStatus === 'Approved'" (click)="suspendCompany(c)">
+                    تعليق
+                  </button>
+                  <button class="actionBtn actionBtn--success" *ngIf="c.companyStatus === 'Suspended'" (click)="activateCompany(c)">
+                    تفعيل
+                  </button>
+                </div>
+              </td>
+            </tr>
+            <tr *ngIf="!items().length">
+              <td colspan="7" class="empty">
+                <svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                  <circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/>
+                </svg>
+                <p>لا توجد شركات</p>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <!-- Pagination -->
+      <footer class="pagination" *ngIf="pages().length > 1">
+        <div class="pagination__info">
+          عرض <strong>{{ displayRange().start }}-{{ displayRange().end }}</strong> من <strong>{{ totalCount() }}</strong> شركة
+        </div>
+        <div class="pagination__controls">
+          <button class="pagination__btn" (click)="prevPage()" [disabled]="pageIndex() === 1">
+            <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <polyline points="15 18 9 12 15 6"/>
+            </svg>
+          </button>
+          <button 
+            class="pagination__btn" 
+            *ngFor="let p of pages()" 
+            [class.pagination__btn--active]="p === pageIndex()" 
+            (click)="goToPage(p)"
+          >
+            {{ p }}
+          </button>
+          <button class="pagination__btn" (click)="nextPage()" [disabled]="pageIndex() === pages().length">
+            <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <polyline points="9 18 15 12 9 6"/>
+            </svg>
+          </button>
+        </div>
+      </footer>
+    </div>
+
+  </div>
+</section>
+
+<!-- Confirmation Modal -->
+<div class="modal" *ngIf="confirmModal().show" (click)="closeConfirmModal()">
+  <div class="modal__panel" (click)="$event.stopPropagation()">
+    <div class="modal__icon" [ngClass]="{
+      'modal__icon--warning': confirmModal().type === 'suspend',
+      'modal__icon--success': confirmModal().type === 'activate'
+    }">
+      <svg *ngIf="confirmModal().type === 'suspend'" xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/>
+      </svg>
+      <svg *ngIf="confirmModal().type === 'activate'" xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/>
+      </svg>
+    </div>
+
+    <div class="modal__content">
+      <h3 class="modal__title">{{ confirmModal().title }}</h3>
+      <p class="modal__message">{{ confirmModal().message }}</p>
+      <div class="modal__companyInfo" *ngIf="confirmModal().company">
+        <div class="modal__companyLogo">
+          <img *ngIf="confirmModal().company?.logoUrl"
+     [src]="fileUrl(confirmModal().company?.logoUrl)"
+     [alt]="confirmModal().company?.companyName"
+     (error)="onImgError($event)">
+
+          <span *ngIf="!confirmModal().company?.logoUrl">{{ confirmModal().company?.companyName?.charAt(0) }}</span>
+        </div>
+        <div class="modal__companyDetails">
+          <div class="modal__companyName">{{ confirmModal().company?.companyName }}</div>
+          <div class="modal__companyIndustry">{{ confirmModal().company?.industry || 'غير محدد' }}</div>
+        </div>
+      </div>
+
+      <div class="modal__input" *ngIf="confirmModal().type === 'suspend'">
+        <label class="modal__label">سبب التعليق (اختياري)</label>
+        <textarea 
+          class="modal__textarea" 
+          [(ngModel)]="reasonText"
+          placeholder="أدخل سبب تعليق الشركة..."
+          rows="3"
+        ></textarea>
+      </div>
+    </div>
+
+    <div class="modal__actions">
+      <button class="modal__btn modal__btn--cancel" (click)="closeConfirmModal()">
+        إلغاء
+      </button>
+      <button 
+        class="modal__btn modal__btn--confirm" 
+        [ngClass]="{
+          'modal__btn--warning': confirmModal().type === 'suspend',
+          'modal__btn--success': confirmModal().type === 'activate'
+        }"
+        (click)="confirmAction()"
+      >
+        {{ confirmModal().confirmText }}
+      </button>
+    </div>
+  </div>
+</div>

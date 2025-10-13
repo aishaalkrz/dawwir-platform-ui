@@ -62,13 +62,13 @@ export const appRoutes: Route[] = [
             import('./pages/admin-dashboard/control-panel/list-users/list-users.component')
               .then(m => m.ListUsersComponent),
         },
-        // {
-        //   path: 'companies',
-        //   title: 'الشركات',
-        //   loadComponent: () =>
-        //     import('./pages/admin/companies/admin-companies.component')
-        //       .then(m => m.AdminCompaniesComponent),
-        // },
+        {
+          path: 'companies',
+          title: 'الشركات',
+          loadComponent: () =>
+            import('./pages/admin-dashboard/control-panel/list-companies/list-companies.component')
+              .then(m => m.ListCompaniesComponent),
+        },
         // {
         //   path: 'jobs',
         //   title: 'الوظائف',
