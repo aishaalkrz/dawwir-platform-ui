@@ -66,7 +66,7 @@
           *ngFor="let notif of filteredNotifications()"
           [class.notif__item--unread]="!notif.isRead"
           [class]="getNotificationClass(notif.notificationType)"
-          (click)="onNotificationClick(notif)">
+       >
 
           <div class="notif__item-icon">
             <img class="notif__svg" [src]="getNotificationIcon(notif.notificationType)" alt="" width="22" height="22" />

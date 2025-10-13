@@ -1,0 +1,85 @@
+<!-- ===== Summary / Stats ===== -->
+<section class="sumSection" dir="rtl" aria-label="احصائيات سريعة">
+  <div class="sumGrid">
+    <!-- المستخدمون -->
+    <article class="sumCard">
+      <div class="sumCard__icon sumCard__icon--sky">
+        <img src="/icons/employees.svg" alt="" />
+      </div>
+      <div class="sumCard__body">
+        <div class="sumCard__title">المستخدمون</div>
+        <div class="sumCard__value">
+          <ng-container *ngIf="!loadingCards(); else skUsers">
+            +{{ totalUsers() | number }}
+          </ng-container>
+        </div>
+        <div class="sumCard__meta">إجمالي</div>
+      </div>
+    </article>
+
+    <!-- الشركات -->
+    <article class="sumCard">
+      <div class="sumCard__icon sumCard__icon--gold">
+        <img src="/icons/building.svg" alt="" />
+      </div>
+      <div class="sumCard__body">
+        <div class="sumCard__title">الشركات</div>
+        <div class="sumCard__value">
+          <ng-container *ngIf="!loadingCards(); else skCompanies">
+            +{{ totalCompanies() | number }}
+          </ng-container>
+        </div>
+        <div class="sumCard__meta">شركة</div>
+      </div>
+    </article>
+
+    <!-- الوظائف -->
+    <article class="sumCard">
+      <div class="sumCard__icon sumCard__icon--mint">
+        <img src="/icons/jobs.svg" alt="" />
+      </div>
+      <div class="sumCard__body">
+        <div class="sumCard__title">الوظائف</div>
+        <div class="sumCard__value">
+          <ng-container *ngIf="!loadingCards(); else skJobs">
+            +{{ totalJobs() | number }}
+          </ng-container>
+        </div>
+        <div class="sumCard__meta">وظيفة</div>
+      </div>
+    </article>
+
+    <!-- الطلبات -->
+    <article class="sumCard">
+      <div class="sumCard__icon sumCard__icon--pink">
+        <img src="/icons/task.svg" alt="" />
+      </div>
+      <div class="sumCard__body">
+        <div class="sumCard__title">الطلبات</div>
+        <div class="sumCard__value">
+          <ng-container *ngIf="!loadingCards(); else skOrders">
+            +{{ totalOrders() | number }}
+          </ng-container>
+        </div>
+        <div class="sumCard__meta">طلب</div>
+      </div>
+    </article>
+  </div>
+
+  <!-- رسالة خطأ عند فشل الملخص -->
+  <div class="alert alert--error" *ngIf="loadCardsError()">{{ loadCardsError() }}</div>
+
+  <!-- Skeletons للقيم -->
+  <ng-template #skUsers><span class="sk sk--val"></span></ng-template>
+  <ng-template #skCompanies><span class="sk sk--val"></span></ng-template>
+  <ng-template #skJobs><span class="sk sk--val"></span></ng-template>
+  <ng-template #skOrders><span class="sk sk--val"></span></ng-template>
+</section>
+
+
+
+
+<app-admin-micro-charts></app-admin-micro-charts>
+<br />
+<br />
+<app-top-companies-widget [data]="topCompanies()"></app-top-companies-widget>

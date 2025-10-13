@@ -1,3 +1,4 @@
+/* eslint-disable @typescript-eslint/no-unused-vars */
 import { Route } from '@angular/router';
 import { HomePageComponent } from './pages/home/home-page.component';
 import { LoginFormComponent } from '../../libs/features/auth/login-form/login-form.component';
@@ -7,12 +8,14 @@ import { CompanyRegisterFormComponent } from 'libs/features/auth/register/compan
 import { UserRegisterFormComponent } from 'libs/features/auth/register/user-register/user-register-form.component';
 import { ForgotPasswordComponent } from 'libs/features/auth/forget-password/forgot-password.component';
 import { ResetPasswordComponent } from 'libs/features/auth/reset-password/reset-password.component';
-import { StatisticsComponent } from './pages/home/statistics-platform/statistics-platform.component';
+import { AboutPlatformComponent } from './pages/home/about-platform/about-platform.component';
 import { SearchJobComponent } from './pages/home/search-job/search-job.component';
 import { LatestJobsComponent } from './pages/home/latest-jobs/latest-jobs.component';
 import { ContactUsComponent } from './pages/home/contact-us/contact-us.component';
 
-import { authGuard } from '../../libs/data-access/auth/auth.guard';
+import { authGuard   } from '../../libs/data-access/auth/auth.guard';
+import {  AdminGuard  } from '../../libs/data-access/auth/admin.guard';
+
 // import { roleGuard } from '../../libs/data-access/auth/role.guard'; // لم نعد نحتاجه هنا
 import { CompanyDashboardComponent } from './pages/company-home/company-dashboard/company-dashdoard.component';
 import { CompanyAddMemberComponent } from './pages/company-home/company-dashboard/add-member/company-add-member.component';
@@ -30,13 +33,67 @@ export const appRoutes: Route[] = [
   { path: 'company-register', component: CompanyRegisterFormComponent },
   { path: 'forget-password', component: ForgotPasswordComponent },
   { path: 'reset-password', component: ResetPasswordComponent },
-  { path: 'statistics-platform', component: StatisticsComponent },
+  { path: 'about-platform', component: AboutPlatformComponent },
   { path: 'search-job', component: SearchJobComponent },
   { path: 'latest-jobs', component: LatestJobsComponent },
   { path: 'contact-us', component: ContactUsComponent },
 
-  // مثال: حراسة الأدمن لاحقًا
-  // { path: 'admin', component: AdminDashboardComponent, canActivate: [roleGuard(['system:Admin'])] },
+  {
+  path: 'admin',
+  title: 'Admin Dashboard',
+  canActivate: [AdminGuard],
+  loadComponent: () =>
+        import('./pages/admin-dashboard/admin-dashboard.component')
+          .then(m => m.AdminDashboardComponent),
+      
+      children: [
+        { path: '', pathMatch: 'full', redirectTo: 'control-panel' }, 
+        {
+          path: 'control-panel',
+          title: 'لوحة التحكم',
+          loadComponent: () =>
+            import('./pages/admin-dashboard/control-panel/admin-control-panel.component')
+              .then(m => m.AdminControlPanelComponent),
+        },
+        {
+          path: 'users',
+          title: 'إدارة المستخدمين',
+          loadComponent: () =>
+            import('./pages/admin-dashboard/control-panel/list-users/list-users.component')
+              .then(m => m.ListUsersComponent),
+        },
+        {
+          path: 'companies',
+          title: 'الشركات',
+          loadComponent: () =>
+            import('./pages/admin-dashboard/control-panel/list-companies/list-companies.component')
+              .then(m => m.ListCompaniesComponent),
+        },
+        // {
+        //   path: 'jobs',
+        //   title: 'الوظائف',
+        //   loadComponent: () =>
+        //     import('./pages/admin/jobs/admin-jobs.component')
+        //       .then(m => m.AdminJobsComponent),
+        // },
+        // {
+        //   path: 'orders',
+        //   title: 'الطلبات',
+        //   loadComponent: () =>
+        //     import('./pages/admin/orders/admin-orders.component')
+        //       .then(m => m.AdminOrdersComponent),
+        // },
+        // {
+        //   path: 'reviews',
+        //   title: 'التقييمات',
+        //   loadComponent: () =>
+        //     import('./pages/admin/reviews/admin-reviews.component')
+        //       .then(m => m.AdminReviewsComponent),
+        // },
+        // // settings… إلخ
+      ],
+    },
+
 
   // ================= المستخدم =================
   {

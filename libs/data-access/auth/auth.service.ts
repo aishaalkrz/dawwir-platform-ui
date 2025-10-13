@@ -264,4 +264,34 @@ isMemberOfCompany(companyId: number | null | undefined): boolean {
   return ids.includes(Number(companyId));
 }
 
+/** ترجع true إذا المستخدم يملك دور system:Admin */
+isSystemAdmin(): boolean {
+  // من الـ roles المخزنة
+  const roles = this.getRoles() ?? [];
+  const byList = roles.some(r =>
+    (r.roleScope || '').toLowerCase() === 'system' &&
+    (r.roleName  || '').toLowerCase() === 'admin'
+  );
+
+  // من الـ JWT (claim: role = system:Admin)
+  const token = this.getToken();
+  let byToken = false;
+  if (token) {
+    try {
+      const payload = JSON.parse(atob(token.split('.')[1] || ''));
+      const roleClaim = (payload?.['http://schemas.microsoft.com/ws/2008/06/identity/claims/role'] ?? payload?.role ?? '').toString().toLowerCase();
+      byToken = roleClaim === 'system:admin';
+    } catch { /* ignore */ }
+  }
+
+  return byList || byToken;
+}
+
+/** أداة عامة */
+hasRole(roleNameLower: string): boolean {
+  const roles = this.getRoles() ?? [];
+  return roles.some(r => (r.roleName || '').toLowerCase() === roleNameLower);
+}
+
+
 }

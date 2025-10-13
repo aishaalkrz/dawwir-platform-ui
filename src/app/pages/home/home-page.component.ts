@@ -3,16 +3,14 @@ import { Component, DOCUMENT, Inject } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { HomeHeroComponent } from './home-hero/home-hero.component';
 import { HeaderComponent } from '../../../../libs/shared/ui/header/header.component';
-import { Router } from '@angular/router';
+import { Router, RouterLink } from '@angular/router';
 import { SearchJobComponent } from './search-job/search-job.component';
 import { LatestJobsComponent } from './latest-jobs/latest-jobs.component';
-import { StatisticsComponent } from './statistics-platform/statistics-platform.component';
-import { ContactUsComponent } from './contact-us/contact-us.component';
 import { JobSearchDto } from 'src/app/models/jobs.model';
 
 @Component({
   selector: 'app-home-page',
-  imports: [CommonModule , HomeHeroComponent , HeaderComponent , SearchJobComponent,LatestJobsComponent , StatisticsComponent,ContactUsComponent],
+  imports: [CommonModule, HomeHeroComponent, HeaderComponent, SearchJobComponent, LatestJobsComponent, RouterLink],
   templateUrl: './home-page.component.html',
   styleUrl: './home-page.component.scss',
 })

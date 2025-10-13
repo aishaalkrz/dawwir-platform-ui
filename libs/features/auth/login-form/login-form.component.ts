@@ -54,34 +54,45 @@ export class LoginFormComponent {
   }
 
   /** منطق التوجيه الافتراضي بعد الدخول */
-  private async afterLoginNavigate() {
-    // 1) لو عنده شركات قابلة للإدارة (Owner/Admin/Recruiter/Manager) → Company Home
-    const manageableIds = this.auth.getManageableCompanyIds?.() ?? [];
-    if (manageableIds.length > 0) {
-      this.auth.setActingMode?.('company');
-      // اختَر أول شركة كـ primary
-      this.auth.setPrimaryCompanyId(manageableIds[0]);
-
-      const target = '/company/home';
-      try {
-        const ok = await this.router.navigateByUrl(target, { replaceUrl: true });
-        if (!ok) window.location.href = target;
-      } catch {
-        window.location.href = target;
-      }
-      return;
-    }
-
-    // 2) لا يملك شركات قابلة للإدارة → User Home
-    this.auth.setActingMode?.('personal');
-    const target = '/user/home';
+private async afterLoginNavigate() {
+  // ✅ لو أدمن النظام → للوحة الأدمن
+  if (this.auth.isSystemAdmin?.()) {
+    const target = '/admin';
     try {
       const ok = await this.router.navigateByUrl(target, { replaceUrl: true });
       if (!ok) window.location.href = target;
     } catch {
       window.location.href = target;
     }
+    return;
   }
+
+  // 🔹 وإلا لو عنده شركات قابلة للإدارة → شركة
+  const manageableIds = this.auth.getManageableCompanyIds?.() ?? [];
+  if (manageableIds.length > 0) {
+    this.auth.setActingMode?.('company');
+    this.auth.setPrimaryCompanyId(manageableIds[0]);
+
+    const target = '/company/home';
+    try {
+      const ok = await this.router.navigateByUrl(target, { replaceUrl: true });
+      if (!ok) window.location.href = target;
+    } catch {
+      window.location.href = target;
+    }
+    return;
+  }
+
+  // 🔸 خلاف ذلك → مستخدم عادي
+  this.auth.setActingMode?.('personal');
+  const target = '/user/home';
+  try {
+    const ok = await this.router.navigateByUrl(target, { replaceUrl: true });
+    if (!ok) window.location.href = target;
+  } catch {
+    window.location.href = target;
+  }
+}
 
   /** استخدم returnUrl فقط إذا كان داخليًا ومسموحًا حسب الأدوار (بدون Employee) */
   private async tryReturnUrlIfAllowed(): Promise<boolean> {

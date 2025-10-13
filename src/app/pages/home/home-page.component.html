@@ -16,8 +16,8 @@
   <ul class="menu-header">
     <li (click)="scrollTo('search-job-sec')">تبحث عن عمل ؟</li>
     <li (click)="scrollTo('latest-jobs-sec')">الوظائف المميزة</li>
-    <li (click)="scrollTo('about-platform-sec')">عن منصة دوّر</li>
-    <li (click)="scrollTo('contact-us-sec')">تواصل معنا</li>
+    <li routerLink="about-platform">عن منصة دوّر</li>
+    <li routerLink="contact-us">تواصل معنا</li>
   </ul>
 </ng-template>
 
@@ -43,10 +43,131 @@
 </section>
 
 
-<section id="about-platform-sec">
-  <app-statistics-platform></app-statistics-platform> 
-</section>
+<div class="dashboard-container">
 
-<section id="contact-us-sec">
-  <app-contact-us></app-contact-us>
-</section>
+  <!-- قسم الإحصائيات -->
+  <div class="stats-section">
+    <!--الصورة التي هي خلفية السيكشن-->
+    <img src="/images/bg-statistics.png" alt="">
+    <h2 class="section-title">إحصائيات</h2>
+    <div class="stats-cards">
+      <div class="card">
+        <div class="icon">
+          <img src="/icons/Frame2.svg" alt="عدد الموظفين">
+        </div>
+        <div class="number">+4678</div>
+        <div class="label">عدد الموظفين</div>
+      </div>
+
+      <div class="card">
+        <div class="icon">
+          <img src="/icons/Frame1.svg" alt="عدد الوظائف">
+        </div>
+        <div class="number">+188</div>
+        <div class="label">عدد الوظائف</div>
+      </div>
+
+      <div class="card">
+        <div class="icon">
+          <img src="/icons/Frame3.svg" alt="عدد الشركات">
+        </div>
+        <div class="number">+148</div>
+        <div class="label">عدد الشركات</div>
+      </div>
+    </div>
+    <!--الدائرة الصغيرة على الزاوية اليمنى السفلية في طرف الكارد-->
+    <img src="/svgs/Pattern (1).svg" alt="">
+  </div>
+
+  <!-- قسم الوظائف -->
+<div class="job-section">
+  <!-- شبكة الخطوط خلف العنوان -->
+  <img class="grid-pattern" src="/svgs/Pattern (2).svg" alt="Vector-Pattern">
+
+
+  <!-- النص -->
+  <div class="job-text">
+    <h2> وظيفتك أقرب مما تتخيل !</h2>
+    <!-- الخط تحت النص -->
+    <img src="/svgs/underline.svg" alt="line">
+
+
+    <div class="steps">
+        <div class="step">
+        <img src="/icons/Group1.svg" alt="number-1">
+        <p>اختر المجال</p>
+      </div>
+      <div class="step">
+        <img src="/icons/Group 46 (1).svg" alt="number-2">
+        <p>تصفح الوظائف</p>
+      </div>
+       <div class="step">
+        <img src="/icons/Group3.svg" alt="number-3">
+        <p> تقدم الآن !</p>
+      </div>
+    </div>
+          <!-- الميكرفون على اليسار -->
+  <div class="megaphone">
+    <img src="/icons/megaphone.svg" alt="Megaphone">
+  </div>
+  </div>
+</div>
+
+
+<section class="contact-us" aria-labelledby="cu-title">
+    <div class="contact-us__grid">
+      <!-- عن دُوّر -->
+      <div class="contact-us__col contact-us__about">
+        <h3 id="cu-title" class="contact-us__heading">عن دُوّر</h3>
+        <p class="contact-us__text">
+          منصة تربط أصحاب العمل بالباحثين عن فرص العمل لتسهيل عملية
+          التوظيف في مختلف المجالات
+        </p>
+      </div>
+  
+      <!-- خدمات دُوّر -->
+      <nav class="contact-us__col">
+        <h3 class="contact-us__heading">خدمات دُوّر</h3>
+        <ul class="contact-us__links">
+          <li>- أفضل المحترفين</li>
+          <li>- انشر وظيفة</li>
+          <li>- وظّف محترفين</li>
+        </ul>
+      </nav>
+  
+      <!-- روابط سريعة -->
+      <nav class="contact-us__col">
+        <h3 class="contact-us__heading">روابط سريعة</h3>
+        <ul class="contact-us__links">
+          <li>- الوظائف</li>
+          <li>- عن المنصة</li>
+          <li>- تسجيل الدخول</li>
+        </ul>
+      </nav>
+  
+      <!-- الاشتراك بالقائمة البريدية -->
+      <div class="contact-us__col contact-us__newsletter">
+        <h3 class="contact-us__heading">الاشتراك بالقائمة البريدية</h3>
+  
+        <!-- فورم شكلي فقط (بدون ربط TS) -->
+        <form class="newsletter__form" action="#" method="post">
+          <input
+            type="email"
+            class="newsletter__input"
+            placeholder="ادخل البريد الالكتروني"
+            required
+          />
+          <button type="button" class="newsletter__btn">انضم الآن</button>
+        </form>
+      </div>
+    </div>
+  
+    <!-- الأيقونات أسفل اليسار -->
+    <div class="contact-us__social">
+      <a href="#" aria-label="X"><img src="/icons/x.svg" alt="X" /></a>
+      <a href="#" aria-label="Facebook"><img src="/icons/facebook.svg" alt="Facebook" /></a>
+      <a href="#" aria-label="Instagram"><img src="/icons/instagram.svg" alt="Instagram" /></a>
+      <a href="#" aria-label="Website"><img src="/icons/world.svg" alt="Website" /></a>
+    </div>
+  </section>
+  
