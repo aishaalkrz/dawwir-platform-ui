@@ -8,7 +8,7 @@ import { CompanyRegisterFormComponent } from 'libs/features/auth/register/compan
 import { UserRegisterFormComponent } from 'libs/features/auth/register/user-register/user-register-form.component';
 import { ForgotPasswordComponent } from 'libs/features/auth/forget-password/forgot-password.component';
 import { ResetPasswordComponent } from 'libs/features/auth/reset-password/reset-password.component';
-import { StatisticsComponent } from './pages/home/statistics-platform/statistics-platform.component';
+import { AboutPlatformComponent } from './pages/home/about-platform/about-platform.component';
 import { SearchJobComponent } from './pages/home/search-job/search-job.component';
 import { LatestJobsComponent } from './pages/home/latest-jobs/latest-jobs.component';
 import { ContactUsComponent } from './pages/home/contact-us/contact-us.component';
@@ -33,7 +33,7 @@ export const appRoutes: Route[] = [
   { path: 'company-register', component: CompanyRegisterFormComponent },
   { path: 'forget-password', component: ForgotPasswordComponent },
   { path: 'reset-password', component: ResetPasswordComponent },
-  { path: 'statistics-platform', component: StatisticsComponent },
+  { path: 'about-platform', component: AboutPlatformComponent },
   { path: 'search-job', component: SearchJobComponent },
   { path: 'latest-jobs', component: LatestJobsComponent },
   { path: 'contact-us', component: ContactUsComponent },
