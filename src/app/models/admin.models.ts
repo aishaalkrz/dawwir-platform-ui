@@ -51,7 +51,13 @@ export interface AdminDashboardSummaryDto {
   newOrdersLast7Days: number;
   rolesBreakdown?: RolesBreakdownDto;
 }
-
+export interface AdminTopCompanyDto {
+  companyId: number;
+  companyName: string;
+  owners: string[];
+  employeesCount: number;
+  openJobsCount: number;
+}
 // =======================================
 // Users
 // =======================================
@@ -63,6 +69,7 @@ export interface AdminUserListItemDto {
   isActive: boolean;
   createdAt: string;       // DateTime -> ISO
   nationalStatus: string;
+  avatarUrl : string | null;
 }
 
 export interface AdminUserDetailDto {

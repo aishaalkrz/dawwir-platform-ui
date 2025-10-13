@@ -47,6 +47,7 @@ import {
   AdminReviewListItemDto,
   AdminReviewListRequest,
   AdminTimeSeriesResponse,
+  AdminTopCompanyDto,
 } from 'src/app/models/admin.models';
 
 @Injectable({ providedIn: 'root' })
@@ -209,7 +210,9 @@ export class AdminService {
 getDashboardTimeSeries(days = 30): Observable<AdminTimeSeriesResponse> {
   return this.http.get<AdminTimeSeriesResponse>(`${this.base}/dashboard/timeseries`, { params: { days } as any });
 }
-
+getTopCompanies(top = 5) {
+  return this.http.get<AdminTopCompanyDto[]>(`${this.base}/dashboard/top-companies`, { params: { top } as any });
+}
 }
 
 /* ====== مساعدات اختيارية افتراضية (يمكنك استخدامها أو حذفها) ====== */

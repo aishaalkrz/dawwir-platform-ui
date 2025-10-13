@@ -55,13 +55,13 @@ export const appRoutes: Route[] = [
             import('./pages/admin-dashboard/control-panel/admin-control-panel.component')
               .then(m => m.AdminControlPanelComponent),
         },
-        // {
-        //   path: 'users',
-        //   title: 'إدارة المستخدمين',
-        //   loadComponent: () =>
-        //     import('./pages/admin/users/admin-users.component')
-        //       .then(m => m.AdminUsersComponent),
-        // },
+        {
+          path: 'users',
+          title: 'إدارة المستخدمين',
+          loadComponent: () =>
+            import('./pages/admin-dashboard/control-panel/list-users/list-users.component')
+              .then(m => m.ListUsersComponent),
+        },
         // {
         //   path: 'companies',
         //   title: 'الشركات',
