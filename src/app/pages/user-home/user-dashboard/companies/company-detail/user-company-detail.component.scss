@@ -1,0 +1,301 @@
+@use '../../../../../../variables' as *;
+$gray: #6B7280;
+
+/* ===== الغلاف العام للقسم العلوي (Hero) ===== */
+.company-hero.v5 {
+  background: #f7f9fc;
+  border: 1px solid #e6ebf2;
+  border-radius: 16px;
+  padding: 22px 20px;
+  margin-bottom: 24px;
+  position: relative;
+}
+
+/* عمودان: الكارد يسار / الهوية يمين */
+.hero-grid-areas {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  grid-template-areas: "card identity";
+  gap: 20px;
+  align-items: flex-start;
+}
+
+/* =========================================
+   الكارد (العمود الأيسر)
+========================================= */
+.hero-left-card {
+  grid-area: card;
+  background: #fff;
+  border: 1px solid #e6ebf2;
+  border-radius: 14px;
+  padding: 16px 18px;
+  box-shadow: 0 6px 22px rgba(16, 24, 40, 0.05);
+  direction: rtl;
+  text-align: right;
+}
+
+.hero-left-card .mini-title {
+  margin: 0 0 4px;
+  font-size: 17px;
+  font-weight: 800;
+  color: $black-color;
+}
+.hero-left-card .mini-sub {
+  margin: 0 0 8px;
+  font-size: 13px;
+  color: $gray;
+  line-height: 1.6;
+}
+
+/* النجوم إلى اليسار بصريًا */
+.hero-left-card .mini-rating {
+  display: flex;
+  width: 100%;
+  justify-content: flex-start;
+  direction: ltr;
+  margin-bottom: 10px;
+  gap: 6px;
+}
+.hero-left-card .mini-rating img { width: 18px; height: 18px; }
+
+/* شبكة العناصر */
+.mini-lists {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px 16px;
+}
+
+/* عنصر مفرد: أيقونة يمين (22px) + نص (1fr) */
+.mini-item {
+  display: grid;
+  grid-template-columns: 22px 1fr;
+  column-gap: 8px;
+  align-items: center;
+  padding: 10px 12px;
+  border: 1px solid #eef2f7;
+  border-radius: 10px;
+  background: #fafcff;
+  min-height: 56px;
+}
+.mini-item img {
+  width: 20px; height: 20px; object-fit: contain;
+  grid-column: 1;
+  justify-self: start;
+}
+
+/* النص: label + value بجانب بعض */
+.item-text {
+  grid-column: 2;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+}
+.item-text .label {
+  display: inline;
+  font-size: 12px;
+  color: $black-color;
+  white-space: nowrap;
+}
+.item-text .label:empty { display: none; }
+.item-text .value {
+  display: inline;
+  font-size: 13px;
+  color: $black-color;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.item-text .value.link { text-decoration: none; }
+.item-text .value.link:hover { text-decoration: underline; }
+
+/* =========================================
+   الهوية (العمود الأيمن)
+========================================= */
+.hero-right-identity {
+  grid-area: identity;
+  position: relative;
+  min-height: 260px;
+
+  --avatar-size: 132px;
+  --avatar-border: 6px;
+  --gap: 24px;
+  padding-inline-end: calc(var(--avatar-size) + (var(--avatar-border) * 2) + var(--gap));
+}
+
+/* الأيقونة أعلى اليمين */
+.hero-right-identity .corner-icon {
+  position: absolute;
+  top: -10px;
+  right: 0px;
+  width: 35px; height: 35px;
+  border: 0; border-radius: 50%;
+  background: #fff;
+  display: inline-flex; align-items: center; justify-content: center;
+  box-shadow: 0 2px 10px rgba(16,24,40,.06);
+  z-index: 5;
+}
+.hero-right-identity .corner-icon img { width: 35px; height: 35px; }
+
+/* صف المحتوى: الصورة يمين والنص يسارها */
+.identity-row-rtl {
+  display: flex;
+  flex-direction: row-reverse;
+  align-items: center;
+  gap: 24px;
+  padding-top: 44px;
+}
+
+/* حاوية الشكل + الدائرة */
+.avatar-stack {
+  position: absolute;
+  right: 0;
+  bottom: -147px;
+  width: 320px;
+  height: 220px;
+}
+.avatar-stack .shape {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  width: 320px;
+  height: auto;
+  z-index: 1;
+  pointer-events: none;
+  user-select: none;
+  filter: drop-shadow(0 6px 18px rgba(16,24,40,.08));
+}
+.avatar-stack .avatar {
+  position: absolute;
+  right: 24px;
+  top: -170px;
+  width: 150px;
+  height: 150px;
+  border-radius: 50%;
+  box-shadow: 0 6px 20px rgba(16,24,40,.12);
+  z-index: 2;
+  object-fit: cover;
+}
+
+/* نص الهوية */
+.identity-text .company-name {
+  margin: 7px 35px 6px;
+  font-size: 20px;
+  font-weight: 800;
+  color: $secondry-color;
+  text-align: right;
+}
+.identity-text .company-desc {
+  margin-right: 35px;
+  font-size: 14px;
+  line-height: 1.7;
+  color: $gray;
+  text-align: right;
+}
+
+/* ===== قسم الوظائف ===== */
+.jobs-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(320px,1fr));
+  gap: 20px;
+}
+.job-card {
+  background: #fff;
+  border: 1px solid #e6ebf2;
+  border-radius: 14px;
+  padding: 16px;
+  box-shadow: 0 3px 12px rgba(16,24,40,.05);
+  transition: transform .2s ease, box-shadow .2s ease, border-color .2s ease;
+  direction: rtl;
+  text-align: right;
+}
+.job-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 6px 18px rgba(16,24,40,.08);
+  border-color: #dfe6ef;
+}
+.job-card h3 {
+  margin: 0 0 8px;
+  font-size: 18px;
+  font-weight: 800;
+  color: #0f2a54;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.job-card p {
+  margin: 0;
+  font-size: 13px;
+  color: #5b6b83;
+  line-height: 1.7;
+}
+.job-card .job-meta {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0,1fr));
+  gap: 10px;
+  margin: 12px 0;
+}
+.job-card .job-meta .meta-item {
+  display: flex; align-items: center; gap: 8px;
+  background: #f7f9fc;
+  border: 1px solid #eef2f7;
+  border-radius: 10px;
+  padding: 8px 10px;
+  min-height: 36px;
+  font-weight: 700; color: #0f2a54; font-size: 12.5px;
+}
+.job-card .job-tags {
+  display: flex; gap: 8px; flex-wrap: wrap; margin: 10px 0 14px;
+}
+.job-card .job-tags .tag {
+  padding: 6px 10px; border-radius: 10px;
+  background: #f7f9fc; border: 1px solid #e5e7eb;
+  font-size: 12.5px; font-weight: 700; color: #374151;
+}
+.job-card .view-details-btn {
+  width: 100%;
+  border: none; border-radius: 12px;
+  padding: 12px 16px;
+  background: linear-gradient(135deg,#6aa7ff 0%, #06a3e1 100%);
+  color: #fff; font-weight: 800; cursor: pointer;
+  box-shadow: 0 2px 8px rgba(6,163,225,.18);
+  transition: transform .2s ease, box-shadow .2s ease;
+}
+.job-card .view-details-btn:hover { transform: translateY(-2px); box-shadow: 0 6px 16px rgba(6,163,225,.25); }
+
+/* استجابة */
+@media (max-width: 600px) {
+  .jobs-grid { grid-template-columns: 1fr; }
+}
+
+/* استجابة عامة للهيرو */
+@media (max-width: 992px) {
+  .hero-grid-areas {
+    grid-template-columns: 1fr;
+    grid-template-areas:
+      "identity"
+      "card";
+  }
+  .hero-right-identity {
+    padding-inline-end: 0;
+    min-height: unset;
+  }
+  .identity-row-rtl {
+    flex-direction: column-reverse;
+    align-items: flex-start;
+    gap: 16px;
+    padding-top: 12px;
+  }
+  .avatar-stack {
+    position: static;
+    width: 280px;
+    height: 200px;
+    margin-top: 6px;
+  }
+  .avatar-stack .shape { width: 230px; }
+  .avatar-stack .avatar {
+    right: 18px; top: -18px;
+    width: 120px; height: 120px;
+    border-width: 6px;
+  }
+}

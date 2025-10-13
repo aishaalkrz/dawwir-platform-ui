@@ -1,1 +1,159 @@
-<p>user-company-detail.component works!</p>
+<section class="company-hero v5">
+  <div class="hero-grid-areas">
+    <!-- يسار: كارد التقييم -->
+    <aside class="hero-left-card">
+      <h3 class="mini-title">تقييم هذه الشركة</h3>
+      <p class="mini-sub">
+        {{ ($any(this).company)?.summary || 'شركة رائدة في مجال تكنولوجيا المعلومات وخدمات التحول الرقمي.' }}
+      </p>
+
+      <div class="mini-rating" aria-label="تقييم">
+        <img src="/icons/star3.svg" alt="">
+        <img src="/icons/star3.svg" alt="">
+        <img src="/icons/star3.svg" alt="">
+        <img src="/icons/star3.svg" alt="">
+        <img src="/icons/star3.svg" alt="">
+      </div>
+
+      <div class="mini-lists">
+        <ul class="mini-list">
+          <li class="mini-item">
+            <img src="/icons/loc.svg" alt="">
+            <div class="item-text">
+              <span class="label"></span>
+              <span class="value">{{ ($any(this).company)?.location || 'حلب - أعزاز' }}</span>
+            </div>
+          </li>
+
+          <li class="mini-item">
+            <img src="/icons/phone.svg" alt="">
+            <div class="item-text">
+              <span class="label"></span>
+              <a class="value link" [href]="'tel:' + ( ($any(this).company)?.phone || '+963 999 000 000')">
+                {{ ($any(this).company)?.phone || '+963 999 000 000' }}
+              </a>
+            </div>
+          </li>
+
+          <li class="mini-item">
+            <img src="/icons/sms.svg" alt="">
+            <div class="item-text">
+              <span class="label"></span>
+              <a class="value link" [href]="'mailto:' + ( ($any(this).company)?.email || 'info@example.com')">
+                {{ ($any(this).company)?.email || 'info@example.com' }}
+              </a>
+            </div>
+          </li>
+        </ul>
+
+        <ul class="mini-list">
+          <li class="mini-item">
+            <img src="/icons/eco.svg" alt="">
+            <div class="item-text">
+              <span class="label">قطاع الشركة</span>
+              <span class="value">{{ ($any(this).company)?.sector || 'تكنولوجيا المعلومات' }}</span>
+            </div>
+          </li>
+
+          <li class="mini-item">
+            <img src="/icons/2user.svg" alt="">
+            <div class="item-text">
+              <span class="label">حجم الشركة</span>
+              <span class="value">{{ ($any(this).company)?.size || '11-50 موظف' }}</span>
+            </div>
+          </li>
+
+          <li class="mini-item">
+            <img src="/icons/date.svg" alt="">
+            <div class="item-text">
+              <span class="label">سنة التأسيس</span>
+              <span class="value">{{ ($any(this).company)?.founded || '2018' }}</span>
+            </div>
+          </li>
+        </ul>
+      </div>
+    </aside>
+
+    <!-- يمين: الهوية (أيقونة أعلى/يمين + ستاك + نص يساره) -->
+    <div class="hero-right-identity vfix">
+      <button class="corner-icon" type="button" aria-label="أيقونة">
+        <img src="/icons/back.svg" alt="">
+      </button>
+
+      <div class="identity-row-rtl">
+        <div class="avatar-stack">
+          <img class="shape" src="/icons/Rectangle 80.svg" alt="" aria-hidden="true" />
+          <img class="avatar" src="/icons/Frame225.svg" alt="صورة الشركة" />
+        </div>
+
+        <div class="identity-text">
+          <h1 class="company-name">{{ ($any(this).company)?.name || 'شركة النموذج' }}</h1>
+          <p class="company-desc">
+            {{ ($any(this).company)?.about || '.نص تعريفي قصير عن الشركة يوضح مجال العمل والخدمات الأساسية' }}
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ====================== قسم الوظائف ====================== -->
+<section class="jobs-section">
+  <h2>الوظائف المتاحة</h2>
+
+  @if ( ($any(this).jobs || []).length ) {
+    <div class="jobs-grid">
+      @for (j of ($any(this).jobs || []); track j?.id) {
+        <article class="job-card">
+          <!-- رأس بسيط: حالة + راتب إن وجد -->
+          <div class="job-header" style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px">
+            <span class="status-badge" [attr.data-status]="j?.jobStatus || 'open'">
+              {{ j?.jobStatus || 'متاحة' }}
+            </span>
+
+            @if (j?.salaryMin || j?.salaryMax) {
+              <span class="salary" style="background:#eef6ff;border-radius:8px;padding:.35rem .6rem;font-weight:700;color:#06a3e1;font-size:.85rem">
+                <img src="/icons/Group.svg" alt="" style="width:16px;height:16px;vertical-align:-3px;margin-inline-start:6px">
+                {{ j?.salaryMin || '' }}<ng-container *ngIf="j?.salaryMin && j?.salaryMax"> - </ng-container>{{ j?.salaryMax || '' }} USD
+              </span>
+            }
+          </div>
+
+          <!-- العنوان -->
+          <div class="job-title-wrapper">
+            <h3 class="job-title">{{ j?.title || 'UI/UX Designer' }}</h3>
+          </div>
+
+          <!-- الموقع + الشركة -->
+          <div class="job-meta">
+            <div class="meta-item location">
+              <img src="/icons/Asia.svg" alt="" style="width:16px;height:16px">
+              <span>{{ j?.locationCity || 'حلب' }}</span>
+            </div>
+            <div class="meta-item company">
+              <img src="/icons/Group.svg" alt="" style="width:16px;height:16px">
+              <span>{{ j?.companyName || ($any(this).company)?.name || 'شركة النموذج' }}</span>
+            </div>
+          </div>
+
+          <!-- الوسوم -->
+          <div class="job-tags">
+            <span class="tag">{{ j?.jobType || 'دوام كامل' }}</span>
+            <span class="tag">{{ j?.isRemote ? 'عن بُعد' : 'مكتبي' }}</span>
+            <span class="tag">{{ j?.experienceLevel || 'متوسط' }}</span>
+          </div>
+
+          <!-- التاريخ (نصي) -->
+          <p class="job-deadline" [class.open]="(j?.jobStatus||'open')==='open'" [class.closed]="(j?.jobStatus||'open')!=='open'">
+            <img src="/icons/date.svg" alt="" style="width:14px;height:14px;vertical-align:-3px;margin-inline-end:6px">
+            {{ j?.postedAt || 'تاريخ غير محدد' }}
+          </p>
+
+          <button class="view-details-btn" type="button">مشاهدة التفاصيل</button>
+        </article>
+      }
+    </div>
+  } @else {
+    <div class="jobs-empty">لا توجد وظائف متاحة حالياً.</div>
+  }
+</section>
