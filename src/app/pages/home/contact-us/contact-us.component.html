@@ -1,0 +1,98 @@
+<section class="contact-section">
+  <div class="container">
+     <div class="header">
+    <h2 class="title">تواصل <span class="highlight">معنا</span></h2>
+    <img src="/icons/Line.svg" alt="line" class="divider" />
+    <p class="desc">
+      لا تتردد في التواصل معنا لأي استفسار أو طلب مساعدة ففريقنا هنا دوماً ليقدم لك الدعم والإجابة <br/>على جميع تساؤلاتك بكل اهتمام واحتراف
+    </p>
+  </div>
+
+    <form class="contact-form" (ngSubmit)="onSubmit()" #contactForm="ngForm">
+      <input type="text" name="name" placeholder="الاسم" [(ngModel)]="formData.name" required />
+      <input type="email" name="email" placeholder="البريد الإلكتروني" [(ngModel)]="formData.email" required />
+      <input type="text" name="subject" placeholder="الموضوع" [(ngModel)]="formData.subject" required />
+      <textarea name="message" placeholder="رسالتك" [(ngModel)]="formData.message" required></textarea>
+      <button type="submit">إرسال<img src="/icons/submit.svg" alt="submit-form"></button>
+    </form>
+
+    <div class="contact-info">
+      
+
+      <div class="info-box">
+        <h3>لديك أي استفسار؟<span>تواصل </span>  معنا</h3>
+        <p>سنتواصل معك في أقرب وقت ممكن عبر البريد الإلكتروني.</p>
+        <div class="social">
+          <a href="#"><i class="fab fa-world"><img src="icons/world.svg" alt=""></i></a>
+          <a href="#"><i class="fab fa-instagram"></i><img src="/icons/instagram.svg" alt=""></a>
+          <a href="#"><i class="fab fa-facebook"></i><img src="/icons/facebook.svg" alt=""></a>
+          <a href="#"><i class="fab fa-x"></i><img src="/icons/x.svg" alt=""></a>
+        </div>
+      </div>
+      <div class="info">
+      <div class="info-box">
+    <img src="/icons/email.svg" alt="email-phone">
+    <div class="info-email">
+      <h3>تواصل عبر</h3>
+      <p><span>الهاتف:</span> +963 999 999 999</p>
+      <p><span>البريد الالكتروني:</span> @example.com</p>
+    </div>
+  </div>
+
+        <div class="info-box">
+    <img src="/icons/hours.svg" alt="">
+    <div class="info-hours">
+      <h3>ساعات العمل</h3>
+      <p>Mon-Sat : 7:00 am - 8:00 pm</p>
+      <p>Sunday : 8:00 am - 6:00 pm</p>
+    </div>
+  </div>
+</div>
+  </div>
+
+  <footer class="footer">
+    <div class="footer-container">
+      <div class="footer-box">
+        <h4>عن دوّر</h4>
+        <p>
+            منصة تربط أصحاب العمل بالباحثين عن فرص العمل لتسهيل عملية التوظيف في مختلف المجالات
+        </p>
+        <div class="social-footer">
+          <a href="#"><i class="fab fa-world"><img src="icons/world.svg" alt=""></i></a>
+          <a href="#"><i class="fab fa-instagram"></i><img src="/icons/instagram.svg" alt=""></a>
+          <a href="#"><i class="fab fa-facebook"></i><img src="/icons/facebook.svg" alt=""></a>
+          <a href="#"><i class="fab fa-x"></i><img src="/icons/x.svg" alt=""></a>
+        </div>
+      </div>
+
+      <div class="footer-box">
+        <h4>خدمات دوّر</h4>
+        <ul>
+          <li><a href="#">- أفضل المحترفين</a></li>
+          <li><a href="#"> - انشر وظيفة</a></li>
+          <li><a href="#">- وظف محتلرفين </a></li>
+        </ul>
+      </div>
+
+      <div class="footer-box">
+        <h4>روابط سريعة</h4>
+        <ul>
+          <li><a href="#">- الوظائف</a></li>
+          <li><a href="#"> - عن المنصة </a></li>
+          <li><a href="#">- تسجيل الدخول</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-box">
+        <h4>اشترك بالقائمة البريدية</h4>
+        <div class="input-group">
+        <input type="email" placeholder="أدخل بريدك الإلكتروني" />
+        <button>اشترك</button>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© جميع الحقوق محفوظة 2025</p>
+    </div>
+  </footer>
+

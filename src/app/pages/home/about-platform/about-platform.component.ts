@@ -1,9 +1,11 @@
 import { Component } from '@angular/core';
+import { CommonModule } from '@angular/common';
 
 @Component({
   selector: 'app-about-platform',
-  imports: [],
+  standalone: true,
+  imports: [CommonModule],
   templateUrl: './about-platform.component.html',
-  styleUrl: './about-platform.component.scss',
+  styleUrls: ['./about-platform.component.scss']
 })
 export class AboutPlatformComponent {}
