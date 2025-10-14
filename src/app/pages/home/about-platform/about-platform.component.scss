@@ -1,0 +1,361 @@
+.about-section {
+  direction: rtl;
+  background-color: rgba(255, 255, 255, 1);
+  color: #2b2b2b;
+  text-align: center;
+
+.header {
+  position: relative;
+  padding: 80px 20px 40px;
+  text-align: center;
+  background: url("/images/Vector 134.png") center/cover no-repeat;
+  color: #333;
+  clip-path: ellipse(100% 85% at 50% 10%); /* ← يصنع منحنى سفلي ناعم */
+}
+
+
+
+/* طبقة شفافية فوق الخلفية لجعل النص واضح */
+.header::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+}
+
+/* تنسيق النصوص */
+.header .title,
+.header .divider,
+.header .desc {
+  position: relative; /* حتى تظهر فوق الطبقة الشفافة */
+  z-index: 1;
+}
+
+.header .title {
+  font-size: 28px;
+  font-weight: 700;
+  color: #333;
+  margin-bottom: 15px;
+}
+
+.header .highlight {
+  color: #2b57a1;
+}
+
+.header .divider {
+  display: inline-block;
+  margin-bottom: 20px;
+}
+
+.header .desc {
+  font-size: 15px;
+  color: #555;
+  line-height: 1.8;
+  max-width: 750px;
+  margin: 0 auto;
+}
+
+ .quote-section {
+  position: relative;
+  text-align: center;
+  margin: 40px auto;
+  width: fit-content;
+  padding: 40px 20px;
+  font-family: "Cairo", sans-serif;
+}
+
+/* الصورة كخلفية خلف النص */
+.quote-section .background-image {
+  position: absolute;
+  top: 50%;
+  left: 30%;
+  transform: translate(-50%, -50%);
+  z-index: 0;
+}
+
+.quote-section .background-image img {
+  width: 160px;
+  height: auto;
+  margin-right: 120px;
+}
+
+/* نص الاقتباس فوق الصورة */
+.quote-section .quote {
+  position: relative;
+  font-size: 30px;
+  font-weight:bolder;
+  color: #2b2b2b;
+  border-radius: 25px;
+  padding: 20px 30px;
+  display: inline-block;
+  line-height: 1.8;
+  z-index: 1;
+}
+
+ .features {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 25px;
+  padding: 20px 40px;
+}
+
+.feature-box {
+  position: relative; /* مهمة للتحكم في تموضع الأيقونة */
+  background: #fff;
+  border-radius: 15px;
+  padding: 45px 20px 25px; /* ترك مساحة في الأعلى للأيقونة */
+  width: 280px;
+  box-shadow: 0 3px 8px rgba(0, 0, 0, 0.05);
+  transition: all 0.3s ease;
+  text-align: center;
+}
+
+.feature-box:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 6px 12px rgba(0, 0, 0, 0.1);
+}
+
+/* الأيقونة */
+.feature-box img {
+  position: absolute;
+  top: -25px; /* تطفو خارج الكارد */
+  left: 50%;
+  transform: translateX(-50%);
+  width: 50px;
+  padding: 8px;
+}
+
+/* العناوين والنصوص */
+.feature-box h3 {
+  color: #2b2b2b;
+  font-size: 16px;
+  font-weight: bold;
+  margin: 10px 0 6px;
+}
+
+.feature-box p {
+  color: #666;
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+ .vision {
+  position: relative;
+  margin-top: 60px;
+  padding: 0 20px;
+  text-align: center;
+  font-family: "Cairo", sans-serif;
+}
+
+/* العنوان والرقم */
+.title-container {
+  position: relative;
+  display: inline-block;
+  margin-bottom: 40px;
+}
+
+.title-container .num {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 120px;
+  z-index: 0;
+}
+
+.title-container h3 {
+  position: relative;
+  font-size: 28px;
+  font-weight: 700;
+  color: #2b57a1;
+  z-index: 1;
+}
+
+.vision-card {
+  position: relative;
+  background: #fff;
+  border-radius: 20px;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.09);
+  padding: 40px 30px;
+  margin: 50px auto;
+  max-width: 900px;
+  direction: rtl;
+  overflow: hidden;
+}
+
+/* الرقم خلف العنوان */
+.vision-card .num {
+  position: absolute;
+  top: 45px;
+  right: 20%;
+  transform: translateX(50%);
+  width: 130px;
+  z-index: 0;
+}
+
+/* توزيع العناصر بالتساوي */
+.vision-content {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  text-align: center;
+  gap: 20px;
+  z-index: 1;
+  position: relative;
+}
+
+/* كل جزء يأخذ مساحة متساوية */
+.vision-content > div {
+  flex: 1; /* يجعل الثلاثة أجزاء متساوية */
+}
+
+/* العنوان */
+.vision-content .title h3 {
+  font-size: 26px;
+  font-weight: 700;
+  color: #2b2b2b;
+  margin: 0;
+}
+
+/* الأيقونة */
+.vision-content .icon .vector {
+  width: 90px;
+  height: auto;
+  display: block;
+  margin: 0 auto;
+}
+
+/* النص */
+.vision-content .text p {
+  font-size: 15px;
+  color: #555;
+  line-height: 1.8;
+  margin: 0;
+  max-width: 100%;
+}
+
+
+  /* =============== الفوتر =============== */
+  .footer {
+    background: rgba(27, 87, 170, 1);
+    color: #fff;
+    padding: 50px 0 25px;
+    margin-top: 80px;
+
+    .footer-container {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-around;
+      gap: 30px;
+      text-align: right;
+      max-width: 1100px;
+      margin-right: 20px;
+
+      .footer-box {
+        width: 230px;
+
+        h4 {
+          font-size: 18px;
+          margin-bottom: 15px;
+          color: #fff;
+        }
+
+        p {
+          font-size: 14px;
+          line-height: 1.8;
+          color: #e6e6e6;
+          margin-bottom: 10px;
+        }
+
+        ul {
+          list-style: none;
+          padding: 0;
+
+          li {
+            margin-bottom: 8px;
+
+            a {
+              color: #fff;
+              text-decoration: none;
+              font-size: 14px;
+              transition: 0.3s;
+
+              &:hover {
+                text-decoration: underline;
+              }
+            }
+          }
+        }
+
+        .input-group {
+  display: flex;                /* توزيع أفقي */
+  align-items: center;          /* محاذاة رأسية متوسطة */
+  gap: 10px;                    /* مسافة بين الزر والإنبوت */
+  width: 100%;                  /* عرض الحاوية */
+}
+
+        input {
+          flex: 1;
+          width: 100%;
+          padding: 10px;
+          border: none;
+          border-radius: 6px;
+          margin-bottom: 10px;
+          font-size: 14px;
+          background-color: rgba(217, 217, 217, 0.21);
+        }
+        /* تغيير لون النص داخل الـ placeholder */
+input::placeholder {
+  color: rgba(230, 230, 230, 1); /* يمكنك تغيير القيمة حسب رغبتك */
+}
+
+        button {
+          background: rgba(6, 163, 225, 1);
+          color: rgba(230, 230, 230, 1);
+          border: none;
+          padding: 10px;
+          border-radius: 6px;
+          cursor: pointer;
+          font-size: 14px;
+          transition: background 0.3s;
+          margin-bottom: 5px;
+
+          &:hover {
+            background: #21468f;
+          }
+        }
+
+        .social-footer {
+          margin-top: 10px;
+
+          a {
+            width: 50px;
+            font-size: 10px;
+            margin-left: 8px;
+            transition: color 0.3s;
+
+            &:hover {
+              color: #8ab4ff;
+            }
+          }
+          img{
+            width: 15px;
+          }
+        }
+      }
+    }
+
+    .footer-bottom {
+      text-align: center;
+      border-top: 1px solid rgba(255, 255, 255, 0.15);
+      margin-top: 25px;
+      padding-top: 15px;
+
+      p {
+        font-size: 13px;
+        color: #c9d2e0;
+      }
+    }
+}
+}
