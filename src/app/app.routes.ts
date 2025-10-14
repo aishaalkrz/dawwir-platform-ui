@@ -69,6 +69,14 @@ export const appRoutes: Route[] = [
             import('./pages/admin-dashboard/control-panel/list-companies/list-companies.component')
               .then(m => m.ListCompaniesComponent),
         },
+
+         {
+          path: 'companies/:companyId',
+          title: 'تفاصيل الشركة',
+          loadComponent: () =>
+            import('./pages/admin-dashboard/control-panel/list-companies/company-detail/admin-company-detail-page.component')
+              .then(m => m.AdminCompanyDetailPageComponent),
+        },
         // {
         //   path: 'jobs',
         //   title: 'الوظائف',

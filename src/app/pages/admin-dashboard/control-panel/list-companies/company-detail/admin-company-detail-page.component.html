@@ -1,1 +1,126 @@
-<p>admin-company-detail-page.component works!</p>
+<section class="companyView" dir="rtl">
+<header class="cv__head">
+  
+  <button class="btn btn--ghost" (click)="back()">
+    <img src="/icons/arrow-right.svg" alt="">
+  </button>
+  <h1>تفاصيل الشركة</h1>
+</header>
+
+  <div *ngIf="loading()" class="state state--loading">
+    <div class="spinner"></div>
+    <p>جارٍ التحميل...</p>
+  </div>
+
+  <div *ngIf="errorMsg()" class="state state--error">
+    <p>{{ errorMsg() }}</p>
+    <button class="btn btn--ghost" (click)="load()">إعادة المحاولة</button>
+  </div>
+
+  <ng-container *ngIf="!loading() && !errorMsg() && data() as d">
+    <article class="cv__card">
+      <div class="cv__header">
+        <div class="cv__logo">
+          <img
+            *ngIf="d.logoUrl"
+            [src]="fileUrl(d.logoUrl)"
+            [alt]="d.companyName"
+            (error)="onLogoError($event)"
+          />
+          <span *ngIf="!d.logoUrl">{{ d.companyName?.charAt(0) }}</span>
+        </div>
+
+        <div class="cv__titleBlock">
+          <h2 class="cv__name">{{ d.companyName }}</h2>
+          <div class="cv__meta">
+            <span class="chip">{{ d.industry || 'غير محدد' }}</span>
+            <span class="chip">{{ d.sizeRange }}</span>
+            <span class="chip" *ngIf="d.foundedYear">تأسست {{ d.foundedYear }}</span>
+          </div>
+
+         <div class="cv__meta2">
+  <!-- الموقع الإلكتروني -->
+  <a *ngIf="d.website" 
+     [href]="d.website.startsWith('http') ? d.website : 'https://' + d.website" 
+     target="_blank" 
+     rel="noopener noreferrer"
+     class="muted" 
+     dir="ltr">
+    {{ d.website }}
+  </a>
+
+  <!-- البريد الإلكتروني -->
+  <a *ngIf="d.email" 
+     [href]="'mailto:' + d.email" 
+     class="muted" 
+     dir="ltr">
+    {{ d.email }}
+  </a>
+
+  <!-- رقم الهاتف بصيغة سورية -->
+  <a *ngIf="d.phone" 
+     [href]="'tel:' + d.phone" 
+     class="muted phone" 
+     dir="ltr">
+    {{ formatPhoneSyria(d.phone) }}
+  </a>
+</div>
+        </div>
+
+      </div>
+
+      <div class="cv__grid">
+        <section class="cv__section">
+          <h3>الوصف</h3>
+          <p class="muted" *ngIf="!d.description">لا يوجد وصف.</p>
+          <p *ngIf="d.description">{{ d.description }}</p>
+        </section>
+
+        <section class="cv__section">
+          <h3>الموقع</h3>
+          <p class="muted">{{ locationText(d) }}</p>
+        </section>
+
+        <section class="cv__section">
+          <h3>التقييمات</h3>
+          <p>
+            المعدل:
+            <strong>{{ d.averageRating | number: '1.1-2' }}</strong>
+            ({{ d.reviewsCount }} مراجعة)
+          </p>
+        </section>
+      </div>
+    </article>
+
+    <article class="cv__card">
+      <h3>الأعضاء</h3>
+      <div class="tableWrap" *ngIf="d.members?.length; else noMembers">
+        <table class="miniTable">
+          <thead>
+            <tr>
+              <th>الاسم</th>
+              <th>البريد</th>
+              <th>الدور</th>
+            </tr>
+          </thead>
+          <tbody>
+  <tr *ngFor="let m of d.members">
+    <td>{{ m.fullName }}</td>
+    <td dir="ltr">
+      <a [href]="'mailto:' + m.email">{{ m.email }}</a>
+    </td>
+    <td>
+      <span class="role-badge" [ngClass]="getRoleBadgeClass(m.roleName)">
+        {{ translateRole(m.roleName) }}
+      </span>
+    </td>
+  </tr>
+</tbody>
+        </table>
+      </div>
+      <ng-template #noMembers>
+        <p class="muted">لا يوجد أعضاء مسجلون.</p>
+      </ng-template>
+    </article>
+  </ng-container>
+</section>
