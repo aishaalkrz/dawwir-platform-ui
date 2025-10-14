@@ -167,7 +167,8 @@
         @for (r of reviews(); track r.reviewId) {
           <li class="review-item">
             <div class="head">
-              <div class="author">{{ r.userFullName }}</div>
+              <div class="author">{{ authorLabel(r) }}</div>
+
               <div class="stars">
                 @for (i of [1,2,3,4,5]; track i) {
                   <span class="star" [class.filled]="i <= r.rating">★</span>

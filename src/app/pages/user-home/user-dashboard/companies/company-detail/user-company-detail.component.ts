@@ -1,6 +1,6 @@
 /* eslint-disable @angular-eslint/prefer-inject */
 import { CommonModule } from '@angular/common';
-import { Component, inject, signal } from '@angular/core';
+import { Component, inject, signal, computed } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { ActivatedRoute, RouterLink } from '@angular/router';
 import { Location as NgLocation } from '@angular/common';
@@ -16,6 +16,10 @@ import {
 import { CompanyService } from 'src/app/services/company.service';
 import { fileUrl } from 'src/environments/environment';
 
+// 👇 خدمات للتوثيق والتنبيهات (موجودة عندكم مسبقاً)
+import { AuthService } from 'libs/data-access/auth/auth.service';
+import { NotificationService } from 'libs/shared/ui/notification/notification.service';
+
 @Component({
   selector: 'app-user-company-detail',
   standalone: true,
@@ -27,6 +31,10 @@ export class UserCompanyDetailComponent {
   private route = inject(ActivatedRoute);
   private companyService = inject(CompanyService);
   private location = inject(NgLocation);
+
+  // 🔐 لمعرفة المستخدم الحالي وعرض "أنت" + تأكيد الحذف والتوست
+  private auth = inject(AuthService);
+  private notify = inject(NotificationService);
 
   // ==== Route param (id / companyId) ====
   companyId!: number;
@@ -66,6 +74,9 @@ export class UserCompanyDetailComponent {
   savingReview = signal<boolean>(false);
   saveError = signal<string | null>(null);
 
+  // 🔐 المستخدم الحالي
+  currentUserId = computed<number | null>(() => this.auth.getUserId?.() ?? null);
+
   // ==== Lifecycle ====
   ngOnInit() {
     const idStr = this.getParamDeep();
@@ -90,7 +101,7 @@ export class UserCompanyDetailComponent {
   }
 
   joinAddress(city?: string | null, state?: string | null): string {
-    const parts = [city, state].filter((v): v is string => !!v && v.trim().length > 0);
+    const parts = [city, state].filter((val): val is string => !!val && val.trim().length > 0);
     return parts.join(' • ');
   }
 
@@ -100,6 +111,10 @@ export class UserCompanyDetailComponent {
     const parts = [d.addressCity, d.addressState, d.addressCountry].filter(Boolean);
     return parts.join(' • ');
   }
+
+  // عرض اسم الكاتب: لو هو المستخدم الحالي => "أنت"
+  authorLabel = (r: CompanyReviewDto) =>
+    r.userId === this.currentUserId() ? 'أنت' : (r.userFullName || '—');
 
   // ==== Navigation ====
   goBack() { this.location.back(); }
@@ -144,7 +159,7 @@ export class UserCompanyDetailComponent {
           this.myComment.set(r.reviewText ?? '');
         }
       },
-      error: () => { /* empty */ },
+      error: () => { /* ignore 404 */ },
     });
 
     this.loadMoreReviews(true);
@@ -238,10 +253,12 @@ export class UserCompanyDetailComponent {
           this.reloadStatsAndTop();
           this.savingReview.set(false);
           this.closeRatingModal();
+          this.notify.success?.('تم إضافة تقييمك بنجاح.');
         },
         error: (err) => {
           this.savingReview.set(false);
-          this.saveError.set(err?._friendly || 'فشل حفظ التقييم');
+          this.saveError.set(err?.error?.message || 'فشل حفظ التقييم');
+          this.notify.error?.('تعذر حفظ التقييم.');
         },
       });
     } else {
@@ -254,18 +271,25 @@ export class UserCompanyDetailComponent {
           this.reloadStatsAndTop();
           this.savingReview.set(false);
           this.closeRatingModal();
+          this.notify.success?.('تم تحديث تقييمك.');
         },
         error: (err) => {
           this.savingReview.set(false);
           this.saveError.set(err?.error?.message || 'فشل تحديث التقييم');
+          this.notify.error?.('تعذر تحديث التقييم.');
         },
       });
     }
   }
 
-  deleteReview() {
+  async deleteReview() {
     const mine = this.myReview();
     if (!mine) return;
+
+    // ✅ تأكيد قبل الحذف
+    const ok = await this.notify.confirm?.('هل تريد حذف تقييمك؟', 'تأكيد الحذف');
+    if (!ok) return;
+
     this.companyService.deleteReview(mine.reviewId).subscribe({
       next: () => {
         this.myReview.set(null);
@@ -273,7 +297,11 @@ export class UserCompanyDetailComponent {
         this.myComment.set('');
         this.reviews.update((prev) => prev.filter((r) => r.reviewId !== mine.reviewId));
         this.reloadStatsAndTop();
+        this.notify.success?.('تم حذف تقييمك.');
       },
+      error: () => {
+        this.notify.error?.('تعذر حذف التقييم.');
+      }
     });
   }
 
