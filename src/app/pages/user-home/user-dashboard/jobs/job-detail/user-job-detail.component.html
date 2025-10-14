@@ -5,9 +5,14 @@
 
     <!-- رأس الكارد -->
     <div class="headRow">
-      <a class="btn-back" [routerLink]="['/user/jobs']" aria-label="رجوع إلى قائمة الوظائف">
-        <img src="/icons/arrow-right.svg" alt="" width="18" height="18" />
-      </a>
+  <a
+  href=""
+  class="btn-back"
+  (click)="$event.preventDefault(); goBack()"
+  aria-label="رجوع"
+>
+  <img src="/icons/arrow-right.svg" alt="" width="18" height="18" />
+</a>
 
       <div class="titleBox">
         <h1 class="title">{{ job()?.title || '—' }}</h1>

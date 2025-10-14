@@ -140,15 +140,6 @@ getAllCompanies(params: CompanySearchParams): Observable<CompanyListResponse> {
 
     return this.http.get<CompanyListResponse>(`${this.base}/companie`, { params: httpParams });
   }
-  /**
-   * الحصول على تفاصيل الشركة الكاملة مع التقييمات والوظائف
-   * GET /api/companie/{companyId}/details
-   */
-  getCompanyFullDetails(companyId: number): Observable<CompanyDetailsDto> {
-    return this.http
-      .get<ApiResponse<CompanyDetailsDto>>(`${this.base}/companie/${companyId}/details`)
-      .pipe(map(res => res.data!));
-  }
 
   /**
    * الحصول على وظائف الشركة النشطة
@@ -260,4 +251,13 @@ addReview(companyId: number, reviewDto: CreateReviewDto) {
       .get<ApiResponse<number>>(`${this.base}/companie/${companyId}/ratings/average`)
       .pipe(map(res => res.data ?? 0));
   }
+
+
+  getCompanyFullDetails(companyId: number) {
+  return this.http
+    .get<ApiResponse<CompanyDetailDto>>(`${this.base}/companie/${companyId}/details`)
+    .pipe(
+      map(res => res.data!),
+    );
+}
 }

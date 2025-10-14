@@ -1,4 +1,4 @@
-import { CommonModule } from '@angular/common';
+import { CommonModule , Location as NgLocation  } from '@angular/common';
 import { HttpErrorResponse } from '@angular/common/http';
 import { Component, computed, inject, signal } from '@angular/core';
 import { FormsModule } from '@angular/forms';
@@ -26,6 +26,7 @@ export class UserJobDetailComponent {
   private notify = inject(NotificationService);
   private auth = inject(AuthService);
   private upload = inject(UploadService);
+    private location = inject(NgLocation);
 
   statusLbl = STATUS_LABELS;
   typeLbl = TYPE_LABELS;
@@ -294,4 +295,10 @@ export class UserJobDetailComponent {
   apply() {
     this.router.navigate(['/user', 'jobs', this.jobId, 'apply']);
   }
+
+  goBack() {
+  if (history.length > 1) {
+    this.location.back();
+  }
+}
 }

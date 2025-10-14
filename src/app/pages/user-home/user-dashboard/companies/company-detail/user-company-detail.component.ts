@@ -2,7 +2,7 @@
 import { CommonModule } from '@angular/common';
 import { Component, inject, signal, computed } from '@angular/core';
 import { FormsModule } from '@angular/forms';
-import { ActivatedRoute, RouterLink } from '@angular/router';
+import { ActivatedRoute, Router, RouterLink } from '@angular/router';
 import { Location as NgLocation } from '@angular/common';
 
 import {
@@ -16,9 +16,16 @@ import {
 import { CompanyService } from 'src/app/services/company.service';
 import { fileUrl } from 'src/environments/environment';
 
-// 👇 خدمات للتوثيق والتنبيهات (موجودة عندكم مسبقاً)
+// 👇 خدمات التوثيق والتنبيهات (موجودة عندكم مسبقاً)
 import { AuthService } from 'libs/data-access/auth/auth.service';
 import { NotificationService } from 'libs/shared/ui/notification/notification.service';
+import { LEVEL_LABELS, STATUS_LABELS, TYPE_LABELS } from 'src/app/models/shared.model';
+
+type CompanyDetailsView = CompanyDetailDto & {
+  ratingStats?: CompanyRatingStatsDto;
+  activeJobs?: CompanyJobDto[];
+  reviews?: CompanyReviewDto[];
+};
 
 @Component({
   selector: 'app-user-company-detail',
@@ -29,10 +36,10 @@ import { NotificationService } from 'libs/shared/ui/notification/notification.se
 })
 export class UserCompanyDetailComponent {
   private route = inject(ActivatedRoute);
+  private router = inject(Router);
   private companyService = inject(CompanyService);
   private location = inject(NgLocation);
 
-  // 🔐 لمعرفة المستخدم الحالي وعرض "أنت" + تأكيد الحذف والتوست
   private auth = inject(AuthService);
   private notify = inject(NotificationService);
 
@@ -54,8 +61,11 @@ export class UserCompanyDetailComponent {
   loading = signal<boolean>(true);
   error = signal<string | null>(null);
 
-  detail = signal<CompanyDetailDto | null>(null);
+  detail = signal<CompanyDetailsView | null>(null);
   jobs = signal<CompanyJobDto[]>([]);
+  jobsLoading = signal<boolean>(false);
+  jobsError = signal<string | null>(null);
+
   stats = signal<{ average: number; total: number; dist: Record<number, number> } | null>(null);
 
   // Reviews list
@@ -76,6 +86,29 @@ export class UserCompanyDetailComponent {
 
   // 🔐 المستخدم الحالي
   currentUserId = computed<number | null>(() => this.auth.getUserId?.() ?? null);
+
+  // ===== Arabic labels mapping =====
+  private normMap(src: Record<string, string>) {
+    const m: Record<string, string> = {};
+    Object.entries(src).forEach(([k, v]) => (m[k.toLowerCase()] = v));
+    return m;
+  }
+  private readonly typeMap  = this.normMap(TYPE_LABELS);
+  private readonly levelMap = this.normMap(LEVEL_LABELS);
+  private readonly statMap  = this.normMap(STATUS_LABELS);
+
+  toArType(v?: string | null) {
+    const k = (v ?? '').toLowerCase();
+    return this.typeMap[k] ?? v ?? '—';
+  }
+  toArLevel(v?: string | null) {
+    const k = (v ?? '').toLowerCase();
+    return this.levelMap[k] ?? v ?? '—';
+  }
+  toArStatus(v?: string | null) {
+    const k = (v ?? '').toLowerCase();
+    return this.statMap[k] ?? v ?? '—';
+  }
 
   // ==== Lifecycle ====
   ngOnInit() {
@@ -100,6 +133,12 @@ export class UserCompanyDetailComponent {
     return (v ?? 0).toFixed(1);
   }
 
+  formatSalary(min?: number | null, max?: number | null) {
+    if (min == null && max == null) return 'غير محدد';
+    if (min != null && max != null) return `${min.toLocaleString()} - ${max.toLocaleString()}`;
+    return (min ?? max ?? 0).toLocaleString();
+  }
+
   joinAddress(city?: string | null, state?: string | null): string {
     const parts = [city, state].filter((val): val is string => !!val && val.trim().length > 0);
     return parts.join(' • ');
@@ -118,6 +157,25 @@ export class UserCompanyDetailComponent {
 
   // ==== Navigation ====
   goBack() { this.location.back(); }
+  openJob(jobId: number) {
+    this.router.navigate(['/user/jobs', jobId]);
+  }
+
+  // ==== Counts helpers (مضمونة حتى لو الـAPI رجعت 0/undefined) ====
+  getJobsCount(): number {
+    const d = this.detail();
+    const fromDto = (d as any)?.jobsCount;
+    // لو الـAPI ما أرسلت jobsCount أو أرسلته 0، نستمده من activeJobs (أو state.jobs)
+    const activeJobsLen = (d as any)?.activeJobs?.length ?? this.jobs().length;
+    return typeof fromDto === 'number' && fromDto > 0 ? fromDto : activeJobsLen;
+  }
+
+  getTeamCount(): number {
+    const d = this.detail();
+    const fromDto = (d as any)?.teamCount;
+    // ما في مصدر عام بديل للفريق، لذا نعرض ما يأتي من الـAPI أو 0
+    return typeof fromDto === 'number' ? fromDto : 0;
+  }
 
   // ==== Load all ====
   reload() {
@@ -133,37 +191,61 @@ export class UserCompanyDetailComponent {
     this.loading.set(true);
     this.error.set(null);
 
-    const d$ = this.companyService.getCompanyDetails(this.companyId);
-    const j$ = this.companyService.getCompanyActiveJobs(this.companyId);
-    const s$ = this.companyService.getCompanyRatingStats(this.companyId);
-    const mine$ = this.companyService.getMyReview(this.companyId);
+    // ⚠️ استخدم /details
+    this.companyService.getCompanyFullDetails(this.companyId).subscribe({
+      next: (dto) => {
+        const d = (dto ?? null) as unknown as CompanyDetailsView | null;
 
-    d$.subscribe({
-      next: (d) => this.detail.set(d ?? null),
-      error: () => this.error.set('تعذر تحميل تفاصيل الشركة'),
+        // وظائف الشركة من نفس الاستجابة
+        const jobs = d?.activeJobs ?? [];
+        this.jobs.set(jobs);
+
+        // إحصائيات التقييم من نفس الاستجابة إن وصلت
+        const st = d?.ratingStats ?? null;
+        if (st) this.stats.set(this.normalizeStats(st));
+        else this.stats.set(null);
+
+        // مراجعات
+        const rev = d?.reviews ?? [];
+        if (Array.isArray(rev) && rev.length) {
+          this.reviews.set(rev);
+          this.hasMoreReviews.set(false);
+        } else {
+          this.reviews.set([]);
+          this.hasMoreReviews.set(true);
+        }
+
+        // ✅ ثبّت detail مع jobsCount المشتق لو ناقص/صفر
+        this.detail.set({
+          ...(d as any),
+          activeJobs: jobs,
+          ratingStats: st ?? undefined,
+          reviews: rev,
+          jobsCount: (typeof (d as any)?.jobsCount === 'number' && (d as any).jobsCount > 0)
+            ? (d as any).jobsCount
+            : jobs.length,
+          // teamCount يُترك كما أتى من الـAPI (أو 0 إن لم يوجد)
+          teamCount: (typeof (d as any)?.teamCount === 'number') ? (d as any).teamCount : 0,
+        } as CompanyDetailsView);
+
+        this.loading.set(false);
+      },
+      error: () => {
+        this.error.set('تعذر تحميل تفاصيل الشركة');
+        this.loading.set(false);
+      }
     });
 
-    j$.subscribe({
-      next: (items) => this.jobs.set(items ?? []),
-    });
-
-    s$.subscribe({
-      next: (st) => this.stats.set(this.normalizeStats(st)),
-    });
-
-    mine$.subscribe({
+    // تقييمي (يتطلب Auth)
+    this.companyService.getMyReview(this.companyId).subscribe({
       next: (r) => {
         this.myReview.set(r);
         if (r) {
           this.myRating.set(r.rating);
           this.myComment.set(r.reviewText ?? '');
         }
-      },
-      error: () => { /* ignore 404 */ },
+      }
     });
-
-    this.loadMoreReviews(true);
-    setTimeout(() => this.loading.set(false), 250);
   }
 
   private normalizeStats(st: CompanyRatingStatsDto | null | undefined) {
@@ -183,7 +265,7 @@ export class UserCompanyDetailComponent {
       2: s.twoStarsCount,
       1: s.oneStarCount,
     };
-    return { average: s.averageRating ?? 0, total: s.totalReviews ?? 0, dist };
+    return { average: Number(s.averageRating ?? 0), total: s.totalReviews ?? 0, dist };
   }
 
   loadMoreReviews(reset = false) {
@@ -257,7 +339,7 @@ export class UserCompanyDetailComponent {
         },
         error: (err) => {
           this.savingReview.set(false);
-          this.saveError.set(err?.error?.message || 'فشل حفظ التقييم');
+          this.saveError.set(err?._friendly || err?.error?.message || 'فشل حفظ التقييم');
           this.notify.error?.('تعذر حفظ التقييم.');
         },
       });
@@ -286,7 +368,6 @@ export class UserCompanyDetailComponent {
     const mine = this.myReview();
     if (!mine) return;
 
-    // ✅ تأكيد قبل الحذف
     const ok = await this.notify.confirm?.('هل تريد حذف تقييمك؟', 'تأكيد الحذف');
     if (!ok) return;
 
@@ -310,4 +391,6 @@ export class UserCompanyDetailComponent {
       this.stats.set(this.normalizeStats(st));
     });
   }
+
+  trackByJobId = (_: number, j: CompanyJobDto) => j.jobId;
 }

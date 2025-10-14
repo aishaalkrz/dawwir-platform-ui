@@ -17,6 +17,45 @@ export interface Role {
 
 
 
+// models/company.models.ts
+
+export interface CompanyRatingStatsDto {
+  averageRating: number;     // avg على الخادم
+  totalReviews: number;
+  fiveStarsCount: number;
+  fourStarsCount: number;
+  threeStarsCount: number;
+  twoStarsCount: number;
+  oneStarCount: number;
+}
+
+export interface CompanyReviewDto {
+  reviewId: number;
+  rating: number;
+  reviewText?: string | null;
+  createdAt: string;         // ISO
+  userId: number;
+  userFullName: string;
+  userProfilePhoto?: string | null;
+}
+
+export interface CompanyJobDto {
+  jobId: number;
+  title: string;
+  jobType?: string | null;        // FullTime / PartTime ...
+  experienceLevel?: string | null;
+  isRemote: boolean;
+  addressCity?: string | null;
+  addressState?: string | null;
+  jobStatus?: string | null;      // Open / Closed / ...
+  postedAt?: string | null;       // ISO
+  jobDeadline?: string | null;    // ISO
+  salaryMin?: number | null;
+  salaryMax?: number | null;
+  // أضف أي حقول أخرى موجودة عندك في الـ API
+}
+
+/** ✅ مُحدَّثة لتتطابق مع الـ backend */
 export interface CompanyDetailDto {
   companyId: number;
   companyName: string;
@@ -31,13 +70,19 @@ export interface CompanyDetailDto {
   website?: string | null;
   logoUrl?: string | null;
 
-  sizeRange: string;         
+  sizeRange: string;
   foundedYear?: number | null;
   description?: string | null;
 
+  // أرقام عامة
   jobsCount: number;
   teamCount: number;
   avgRating?: number | null;
+
+  /** 💡 الحقول الجديدة مثل الباك اند */
+  ratingStats?: CompanyRatingStatsDto;   // = RatingStats في C#
+  reviews?: CompanyReviewDto[];          // = Reviews
+  activeJobs?: CompanyJobDto[];          // = ActiveJobs
 }
 
 export interface UpdateCompanyDto {
@@ -130,30 +175,6 @@ export interface CompanyRatingStatsDto {
   oneStarPercentage: number;
 }
 
-export interface CompanyReviewDto {
-  reviewId: number;
-  rating: number;
-  reviewText: string;
-  createdAt: string;
-  userId: number;
-  userFullName: string;
-  userProfilePhoto?: string;
-}
-
-export interface CompanyJobDto {
-  jobId: number;
-  title: string;
-  jobType: string;
-  experienceLevel: string;
-  isRemote: boolean;
-  salaryMin?: number;
-  salaryMax?: number;
-  addressCity: string;
-  addressState: string;
-  postedAt: string;
-  jobDeadline?: string;
-  applicantsCount: number;
-}
 
 export interface CreateReviewDto {
   companyId: number;
