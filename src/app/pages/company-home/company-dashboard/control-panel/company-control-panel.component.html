@@ -7,18 +7,25 @@
 
 
   <div class="sumGrid">
-    <article class="sumCard">
+  <article class="sumCard">
   <div class="sumCard__icon sumCard__icon--pink">
     <img src="/icons/rating.svg" alt="" />
   </div>
+
   <div class="sumCard__body">
     <div class="sumCard__title">المراجعات</div>
 
-    <!-- العدد من الباك-إند -->
+    <!-- ✅ العدد من السيرفس -->
     <div class="sumCard__value">+{{ reviewsCount() | number }}</div>
 
+    <div class="sumCard__meta" aria-label="متوسط التقييم">
+      <span class="sumCard__avgLabel">
+        متوسط: {{ averageRating() | number:'1.1-1' }}
+      </span>
+    </div>
   </div>
 </article>
+
 
 
     <article class="sumCard">

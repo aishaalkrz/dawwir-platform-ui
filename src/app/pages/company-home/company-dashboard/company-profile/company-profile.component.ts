@@ -6,7 +6,12 @@ import { CommonModule } from '@angular/common';
 import { FormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
 import { ActivatedRoute, Router } from '@angular/router';
 import { CompanyService } from 'src/app/services/company.service';
-import { CompanyDetailDto, UpdateCompanyDto } from 'src/app/models/company.models';
+import {
+  CompanyDetailDto,
+  UpdateCompanyDto,
+  CompanyRatingStatsDto,
+  CompanyReviewDto,
+} from 'src/app/models/company.models';
 import { fileUrl } from 'src/environments/environment';
 import { finalize } from 'rxjs/operators';
 import { NotificationService } from 'libs/shared/ui/notification/notification.service';
@@ -33,11 +38,21 @@ export class CompanyProfileComponent {
     ?? 0
   );
 
+  // ===== Signals (state) =====
   readonly previewUrl = signal<string | null>(null);
   readonly loading    = signal(false);
   readonly error      = signal<string | null>(null);
   readonly company    = signal<CompanyDetailDto | null>(null);
   readonly editMode   = signal(false);
+
+  // ⭐ التقييمات
+  readonly ratingStats = signal<CompanyRatingStatsDto | null>(null);
+  readonly reviews       = signal<CompanyReviewDto[]>([]);
+  readonly reviewsLoading = signal(false);
+  readonly reviewsError   = signal<string | null>(null);
+  private reviewsPage = 1;
+  private readonly reviewsPageSize = 10;
+  readonly hasMoreReviews = signal(true);
 
   sizeOptions = ['1-10','11-50','51-200','201-500','501-1000','1000+','10000+'];
 
@@ -65,6 +80,7 @@ export class CompanyProfileComponent {
 
   ngOnInit(){ this.load(); }
 
+  // ===== UI actions =====
   toggleEdit(){ this.editMode.set(true); }
 
   cancelEdit(){
@@ -75,6 +91,7 @@ export class CompanyProfileComponent {
     this.notify.info('تم إلغاء التعديل.');
   }
 
+  // ===== Load company + ratings + reviews =====
   load(){
     this.loading.set(true);
     this.error.set(null);
@@ -91,15 +108,59 @@ export class CompanyProfileComponent {
           }
           this.company.set(dto);
           this.patchForm(dto);
+
+          // ⭐ حمّل الإحصائيات والمراجعات بعد بيانات الشركة
+          this.loadRatingStats();
+          this.resetAndLoadReviews();
         },
         error: err => {
           const msg = err?.error?.message || 'تعذّر تحميل بيانات الشركة';
           this.error.set(msg);
-          this.notify.error(msg); // ✅ توستر خطأ تحميل
+          this.notify.error(msg);
         }
       });
   }
 
+  private loadRatingStats(){
+    this.api.getCompanyRatingStats(this.companyId).subscribe({
+      next: (st) => this.ratingStats.set(st ?? null),
+      error: () => this.ratingStats.set(null)
+    });
+  }
+
+  private resetAndLoadReviews(){
+    this.reviews.set([]);
+    this.reviewsPage = 1;
+    this.hasMoreReviews.set(true);
+    this.loadMoreReviews(true);
+  }
+
+  loadMoreReviews(reset = false){
+    if (this.reviewsLoading()) return;
+
+    const page = reset ? 1 : this.reviewsPage + 1;
+    this.reviewsLoading.set(true);
+    this.reviewsError.set(null);
+
+    this.api.getCompanyReviews(this.companyId, page, this.reviewsPageSize)
+      .pipe(finalize(() => this.reviewsLoading.set(false)))
+      .subscribe({
+        next: (list) => {
+          const items = list ?? [];
+          if (reset) this.reviews.set(items);
+          else this.reviews.update(prev => [...prev, ...items]);
+
+          this.reviewsPage = page;
+          if (items.length < this.reviewsPageSize) this.hasMoreReviews.set(false);
+        },
+        error: err => {
+          this.reviewsError.set(err?.error?.message || 'تعذّر تحميل المراجعات');
+          this.hasMoreReviews.set(false);
+        }
+      });
+  }
+
+  // ===== Form helpers =====
   private patchForm(c: CompanyDetailDto){
     this.form.patchValue({
       companyName: c.companyName,
@@ -163,6 +224,9 @@ export class CompanyProfileComponent {
           this.patchForm(updated);
           this.editMode.set(false);
           this.notify.success('تم حفظ التعديلات بنجاح.');
+
+          // بعد الحفظ، حدّث الإحصائيات لو تغيّر الوصف/الحجم… (اختياري)
+          this.loadRatingStats();
         },
         error: err => {
           const msg = err?.error?.message || 'تعذّر حفظ التعديلات';
@@ -239,7 +303,7 @@ export class CompanyProfileComponent {
 
   onSizePick(s: string, dd?: HTMLDetailsElement) {
     this.form.get('sizeRange')?.setValue(s);
-    if (dd) dd.open = false; // يغلق الـ details بعد الاختيار
+    if (dd) dd.open = false;
   }
 
   back() {
