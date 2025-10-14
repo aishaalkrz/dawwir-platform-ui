@@ -84,6 +84,10 @@ export class UserCompanyDetailComponent {
   savingReview = signal<boolean>(false);
   saveError = signal<string | null>(null);
 
+  // ✅ Toggle States للكاردات القابلة للطي
+  jobsExpanded = signal<boolean>(false);
+  reviewsExpanded = signal<boolean>(false);
+
   // 🔐 المستخدم الحالي
   currentUserId = computed<number | null>(() => this.auth.getUserId?.() ?? null);
 
@@ -159,6 +163,15 @@ export class UserCompanyDetailComponent {
   goBack() { this.location.back(); }
   openJob(jobId: number) {
     this.router.navigate(['/user/jobs', jobId]);
+  }
+
+  // ✅ Toggle Functions
+  toggleJobs() {
+    this.jobsExpanded.update(v => !v);
+  }
+
+  toggleReviews() {
+    this.reviewsExpanded.update(v => !v);
   }
 
   // ==== Counts helpers (مضمونة حتى لو الـAPI رجعت 0/undefined) ====
@@ -378,6 +391,7 @@ export class UserCompanyDetailComponent {
         this.myComment.set('');
         this.reviews.update((prev) => prev.filter((r) => r.reviewId !== mine.reviewId));
         this.reloadStatsAndTop();
+        this.closeRatingModal();
         this.notify.success?.('تم حذف تقييمك.');
       },
       error: () => {
