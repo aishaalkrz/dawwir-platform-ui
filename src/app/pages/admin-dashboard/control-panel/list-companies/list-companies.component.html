@@ -73,7 +73,6 @@
               <th (click)="changeSort('Country')" class="text-center">الموقع</th>
               <th (click)="changeSort('JobsCount')" class="text-center">الوظائف</th>
               <th (click)="changeSort('AverageRating')" class="text-center">التقييم</th>
-              <th (click)="changeSort('CompanyStatus')" class="text-center">الحالة</th>
               <th class="text-center">الإجراءات</th>
             </tr>
           </thead>
@@ -111,32 +110,14 @@
                   <span>{{ c.averageRating > 0 ? (c.averageRating | number:'1.1-1') : '—' }}</span>
                 </div>
               </td>
-              <td class="text-center">
-                <span class="badge" [ngClass]="statusClass(c.companyStatus)">
-                  <svg *ngIf="c.companyStatus === 'Approved'" xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                    <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/>
-                  </svg>
-                  <svg *ngIf="c.companyStatus === 'Suspended'" xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                    <circle cx="12" cy="12" r="10"/><line x1="15" y1="9" x2="9" y2="15"/><line x1="9" y1="9" x2="15" y2="15"/>
-                  </svg>
-                  <svg *ngIf="c.companyStatus === 'Pending'" xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                    <circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/>
-                  </svg>
-                  {{ statusLabel(c.companyStatus) }}
-                </span>
-              </td>
+
               <td>
                 <div class="actions">
                   <button class="actionBtn actionBtn--info" (click)="viewDetails(c)">
                     
                     تفاصيل
                   </button>
-                  <button class="actionBtn actionBtn--warning" *ngIf="c.companyStatus === 'Approved'" (click)="suspendCompany(c)">
-                    تعليق
-                  </button>
-                  <button class="actionBtn actionBtn--success" *ngIf="c.companyStatus === 'Suspended'" (click)="activateCompany(c)">
-                    تفعيل
-                  </button>
+
                 </div>
               </td>
             </tr>
