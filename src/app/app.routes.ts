@@ -77,13 +77,13 @@ export const appRoutes: Route[] = [
             import('./pages/admin-dashboard/control-panel/list-companies/company-detail/admin-company-detail-page.component')
               .then(m => m.AdminCompanyDetailPageComponent),
         },
-        // {
-        //   path: 'jobs',
-        //   title: 'الوظائف',
-        //   loadComponent: () =>
-        //     import('./pages/admin/jobs/admin-jobs.component')
-        //       .then(m => m.AdminJobsComponent),
-        // },
+        {
+          path: 'settings',
+          title: 'الإعدادات',
+          loadComponent: () =>
+            import('./pages/admin-dashboard/control-panel/settings/admin-settings.component')
+              .then(m => m.AdminSettingsComponent),
+        },
         // {
         //   path: 'orders',
         //   title: 'الطلبات',

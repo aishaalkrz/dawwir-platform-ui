@@ -8,15 +8,18 @@
 
   <div class="sumGrid">
     <article class="sumCard">
-      <div class="sumCard__icon sumCard__icon--pink">
-        <img src="/icons/rating.svg" alt="" />
-      </div>
-      <div class="sumCard__body">
-        <div class="sumCard__title">المراجعات</div>
-        <div class="sumCard__value">+100</div>
-        <div class="sumCard__meta">مراجعة</div>
-      </div>
-    </article>
+  <div class="sumCard__icon sumCard__icon--pink">
+    <img src="/icons/rating.svg" alt="" />
+  </div>
+  <div class="sumCard__body">
+    <div class="sumCard__title">المراجعات</div>
+
+    <!-- العدد من الباك-إند -->
+    <div class="sumCard__value">+{{ reviewsCount() | number }}</div>
+
+  </div>
+</article>
+
 
     <article class="sumCard">
       <div class="sumCard__icon sumCard__icon--gold">

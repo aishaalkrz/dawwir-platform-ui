@@ -1,1 +1,235 @@
-<p>user-company-detail.component works!</p>
+<!-- eslint-disable @angular-eslint/template/interactive-supports-focus -->
+<!-- eslint-disable @angular-eslint/template/click-events-have-key-events -->
+<div class="company-detail" dir="rtl">
+  <!-- Toolbar -->
+  <header class="board-toolbar">
+    <div class="__left-section">
+      <button class="icon-btn back" type="button" (click)="goBack()" aria-label="رجوع">
+        <img src="/icons/arrow-right.svg" alt="رجوع" />
+      </button>
+      <h1 class="__board-name">تفاصيل الشركة</h1>
+    </div>
+  </header>
+
+  @if (loading()) {
+    <div class="loading">
+      <div class="spinner"></div>
+      <p>جاري التحميل...</p>
+    </div>
+  } @else if (error()) {
+    <div class="error">
+      <p>{{ error() }}</p>
+      <button class="retry-btn" (click)="reload()">إعادة المحاولة</button>
+    </div>
+  } @else {
+    <!-- ======= Hero ======= -->
+    <section class="hero">
+      <div class="logo">
+        <img [src]="companyLogo" [alt]="detail()?.companyName || 'الشركة'">
+      </div>
+
+      <div class="meta">
+        <h2 class="name">{{ detail()?.companyName }}</h2>
+
+        <div class="tags-row">
+          <span class="chip industry" *ngIf="detail()?.industry">
+            <img src="/icons/industry.svg" width="14" height="14" alt="">
+            {{ detail()?.industry }}
+          </span>
+
+          <span class="chip location" *ngIf="locationText()">
+            <img src="/icons/location.svg" width="14" height="14" alt="">
+            {{ locationText() }}
+          </span>
+        </div>
+
+        <div class="rating">
+          <div class="stars">
+            @for (i of [1,2,3,4,5]; track i) {
+              <span class="star" [class.filled]="i <= (stats()?.average || 0)">★</span>
+            }
+          </div>
+
+          <div class="rating-text">
+            <strong>{{ formatRating(stats()?.average ?? detail()?.avgRating ?? 0) }}</strong>
+            <span class="muted">({{ stats()?.total || 0 }} تقييم)</span>
+          </div>
+
+          <div class="counts">
+            <span class="count-chip">
+              <img src="/icons/jobs-black.svg" width="14" height="14" alt="">
+              وظائف: {{ detail()?.jobsCount || 0 }}
+            </span>
+            <span class="count-chip">
+              <img src="/icons/users.svg" width="14" height="14" alt="">
+              الفريق: {{ detail()?.teamCount || 0 }}
+            </span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======= Info Grid ======= -->
+    <section class="info-grid">
+      <div class="info-card">
+        <h3>بيانات التواصل</h3>
+        <ul class="kv">
+          <li *ngIf="detail()?.email">
+            <span class="k">البريد</span>
+            <span class="v"><a [href]="'mailto:' + detail()?.email">{{ detail()?.email }}</a></span>
+          </li>
+          <li *ngIf="detail()?.phone">
+            <span class="k">الهاتف</span>
+            <span class="v"><a [href]="'tel:' + detail()?.phone">{{ detail()?.phone }}</a></span>
+          </li>
+          <li *ngIf="detail()?.website">
+            <span class="k">الموقع</span>
+            <span class="v"><a [href]="detail()?.website" target="_blank" rel="noopener">زيارة الموقع</a></span>
+          </li>
+        </ul>
+      </div>
+
+      <div class="info-card">
+        <h3>معلومات عامة</h3>
+        <ul class="kv">
+          <li *ngIf="detail()?.sizeRange">
+            <span class="k">حجم الشركة</span>
+            <span class="v">{{ detail()?.sizeRange }}</span>
+          </li>
+          <li *ngIf="detail()?.foundedYear">
+            <span class="k">سنة التأسيس</span>
+            <span class="v">{{ detail()?.foundedYear }}</span>
+          </li>
+          <li>
+            <span class="k">التقييم المتوسط</span>
+            <span class="v">{{ formatRating(stats()?.average ?? detail()?.avgRating ?? 0) }}</span>
+          </li>
+        </ul>
+      </div>
+
+      <div class="info-card" *ngIf="detail()?.description">
+        <h3>نبذة عن الشركة</h3>
+        <p class="desc">{{ detail()?.description }}</p>
+      </div>
+    </section>
+
+    <!-- ======= وظائف نشطة ======= -->
+    <section class="jobs" *ngIf="jobs().length">
+      <div class="section-header">
+        <h3>وظائف نشطة ({{ jobs().length }})</h3>
+        <a [routerLink]="['/user/companies', companyId]" class="link-muted">عرض الكل ←</a>
+      </div>
+      <ul class="jobs-list">
+        @for (job of jobs(); track job.jobId) {
+          <li class="job-item">
+            <div class="title">{{ job.title }}</div>
+            <div class="meta">
+              <span class="pill" *ngIf="job.jobType">{{ job.jobType }}</span>
+              <span class="pill" *ngIf="job.experienceLevel">{{ job.experienceLevel }}</span>
+              <span class="pill" *ngIf="job.isRemote">عن بُعد</span>
+              <span class="pill" *ngIf="job.addressCity || job.addressState">
+                {{ joinAddress(job.addressCity, job.addressState) }}
+              </span>
+            </div>
+          </li>
+        }
+      </ul>
+    </section>
+
+    <!-- ======= تقييمي ======= -->
+    <section class="my-review">
+      <h3>تقييمك للشركة</h3>
+
+      @if (myReview() && !ratingModalOpen()) {
+        <div class="my-review-card">
+          <div class="stars">
+            @for (i of [1,2,3,4,5]; track i) {
+              <span class="star" [class.filled]="i <= (myReview()?.rating || 0)">★</span>
+            }
+          </div>
+          <p class="comment" *ngIf="myReview()?.reviewText">{{ myReview()?.reviewText }}</p>
+          <div class="actions">
+            <button class="btn primary" (click)="startEdit()">تعديل التقييم</button>
+            <button class="btn danger" (click)="deleteReview()">حذف التقييم</button>
+          </div>
+        </div>
+      } @else if (!myReview() && !ratingModalOpen()) {
+        <button class="btn primary" (click)="startEdit()">
+          <span>⭐</span> قيّم الشركة الآن
+        </button>
+      }
+    </section>
+
+    <!-- ======= آراء المستخدمين ======= -->
+    <section class="reviews">
+      <h3>آراء المستخدمين ({{ reviews().length }})</h3>
+      <ul class="review-list" *ngIf="reviews().length; else noReviews">
+        @for (r of reviews(); track r.reviewId) {
+          <li class="review-item">
+            <div class="head">
+              <div class="author">{{ r.userFullName }}</div>
+              <div class="stars">
+                @for (i of [1,2,3,4,5]; track i) {
+                  <span class="star" [class.filled]="i <= r.rating">★</span>
+                }
+              </div>
+            </div>
+            <p class="comment" *ngIf="r.reviewText">{{ r.reviewText }}</p>
+            <div class="date">{{ r.createdAt | date:'medium' }}</div>
+          </li>
+        }
+      </ul>
+      <ng-template #noReviews>
+        <p class="muted">لا توجد مراجعات بعد. كن أول من يقيّم هذه الشركة!</p>
+      </ng-template>
+
+      <div class="load-more" *ngIf="hasMoreReviews()">
+        <button class="btn" (click)="loadMoreReviews()">تحميل المزيد من التقييمات</button>
+      </div>
+    </section>
+
+    <!-- ======= Rating Modal ======= -->
+    @if (ratingModalOpen()) {
+      <div class="modal-backdrop" (click)="cancelEdit()"></div>
+
+      <div class="modal" role="dialog" aria-modal="true" aria-labelledby="rateTitle" (click)="$event.stopPropagation()">
+        <div class="modal-card">
+          <div class="modal-header">
+            <h3 id="rateTitle">قيّم تجربتك مع الشركة</h3>
+            <button class="icon-close" type="button" (click)="cancelEdit()" aria-label="إغلاق">✕</button>
+          </div>
+
+          <div class="modal-body">
+            <div class="stars-input" aria-label="اختر عدد النجوم (1-5)">
+              @for (i of [1,2,3,4,5]; track i) {
+                <button
+                  type="button"
+                  (click)="setStar(i)"
+                  [class.filled]="i <= myRating()"
+                  class="star-btn"
+                  [attr.aria-label]="i + ' نجوم'">★</button>
+              }
+            </div>
+
+            <textarea 
+              rows="4" 
+              [(ngModel)]="myComment" 
+              placeholder="شاركنا رأيك وتجربتك مع هذه الشركة ..."
+              maxlength="500"></textarea>
+
+            @if (saveError()) {
+              <p class="error-text">{{ saveError() }}</p>
+            }
+          </div>
+
+          <div class="modal-actions">
+            <button class="btn primary" type="button" (click)="saveReview()" [disabled]="savingReview() || myRating() === 0">
+              {{ savingReview() ? 'جارٍ الحفظ...' : 'حفظ التقييم' }}
+            </button>
+            <button class="btn" type="button" (click)="cancelEdit()">إلغاء</button>
+          </div>
+        </div>
+      </div>
+    }
+  }
+</div>

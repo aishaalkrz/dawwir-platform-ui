@@ -10,6 +10,7 @@ import { CompanyService } from '../../../../services/company.service';
 import { AuthService } from 'libs/data-access/auth/auth.service';
 import {
   CompanyDetailDto,
+  CompanyRatingStatsDto,
   CompanyTeamMemberDto,
 } from '../../../../models/company.models';
 import { NotificationService } from 'libs/shared/ui/notification/notification.service';
@@ -67,6 +68,13 @@ export class CompanyControlPanelComponent {
     const count = Math.max(1, Math.ceil((total || 0) / (size || 1)));
     return Array.from({ length: count }, (_, i) => i + 1);
   });
+
+  ratingStats = signal<CompanyRatingStatsDto | null>(null);
+reviewsCount = computed(() => this.ratingStats()?.totalReviews ?? 0);
+averageRating = computed(() => this.ratingStats()?.averageRating ?? 0);
+
+// (اختياري) دالة لتلوين النجوم على أساس المتوسط
+roundedAvg = computed(() => Math.round(this.averageRating() || 0));
 
   // ترجمة أسماء الأدوار
   private readonly roleNameArMap: Record<string, string> = {
@@ -159,6 +167,24 @@ export class CompanyControlPanelComponent {
   this.companyService.getCompanyApplicationsCount(this.companyId()).subscribe({
     next: count => this.ordersCount.set(count),
     error: () => this.ordersCount.set(0),
+  });
+
+    this.companyService.getCompanyRatingStats(this.companyId()).subscribe({
+    next: stats => this.ratingStats.set(stats ?? null),
+    error: () => this.ratingStats.set({ // fallback آمن
+      averageRating: 0,
+      totalReviews: 0,
+      fiveStarsCount: 0,
+      fourStarsCount: 0,
+      threeStarsCount: 0,
+      twoStarsCount: 0,
+      oneStarCount: 0,
+      fiveStarsPercentage: 0,
+      fourStarsPercentage: 0,
+      threeStarsPercentage: 0,
+      twoStarsPercentage: 0,
+      oneStarPercentage: 0,
+    }),
   });
 }
   avatarSrc(m: CompanyTeamMemberDto): string {

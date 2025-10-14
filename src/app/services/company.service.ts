@@ -2,7 +2,7 @@
 /* eslint-disable @angular-eslint/prefer-inject */
 import { DOCUMENT, Inject, Injectable, inject } from '@angular/core';
 import { HttpClient, HttpParams } from '@angular/common/http';
-import { Observable, map } from 'rxjs';
+import { Observable, catchError, map, throwError } from 'rxjs';
 import { environment } from '../../environments/environment'
 import { CompanyTeamMemberDto ,AddCompanyUserDto ,CompanyDetailDto, UpdateCompanyDto, CompanyReviewDto, CreateReviewDto, UpdateReviewDto, CompanyRatingStatsDto, CompanyJobDto, CompanyDetailsDto, CompanyListResponse, CompanySearchParams} from '../models/company.models';
 import { Router } from '@angular/router';
@@ -188,12 +188,33 @@ getAllCompanies(params: CompanySearchParams): Observable<CompanyListResponse> {
    * إضافة تقييم جديد
    * POST /api/companie/{companyId}/reviews
    */
-  addReview(companyId: number, reviewDto: CreateReviewDto): Observable<ApiResponse<CompanyReviewDto>> {
-    return this.http.post<ApiResponse<CompanyReviewDto>>(
-      `${this.base}/companie/${companyId}/reviews`,
-      reviewDto
-    );
-  }
+addReview(companyId: number, reviewDto: CreateReviewDto) {
+  const url = `${this.base}/companie/${companyId}/reviews`;
+
+  // المحاولة 1: بدون companyId داخل الجسم
+  const body1: any = { rating: reviewDto.rating };
+  if (reviewDto.reviewText) body1.reviewText = reviewDto.reviewText;
+
+  return this.http.post<ApiResponse<CompanyReviewDto>>(url, body1).pipe(
+    catchError(err => {
+      // لو 400، جرّب تضمين companyId داخل الجسم
+      if (err?.status === 400) {
+        const body2: any = { companyId, rating: reviewDto.rating };
+        if (reviewDto.reviewText) body2.reviewText = reviewDto.reviewText;
+
+        return this.http.post<ApiResponse<CompanyReviewDto>>(url, body2).pipe(
+          catchError(e2 => {
+            // رجّع خطأ واضح للمكوّن
+            const msg = e2?.error?.message || 'تعذّر حفظ التقييم. تأكد من تسجيل الدخول أو صحة البيانات.';
+            return throwError(() => ({ ...e2, _friendly: msg }));
+          })
+        );
+      }
+      const msg = err?.error?.message || 'تعذّر حفظ التقييم. تأكد من تسجيل الدخول أو صحة البيانات.';
+      return throwError(() => ({ ...err, _friendly: msg }));
+    })
+  );
+}
 
   /**
    * تحديث تقييم موجود
