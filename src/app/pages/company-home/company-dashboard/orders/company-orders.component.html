@@ -1,3 +1,6 @@
+<!-- eslint-disable @angular-eslint/template/label-has-associated-control -->
+<!-- eslint-disable @angular-eslint/template/interactive-supports-focus -->
+<!-- eslint-disable @angular-eslint/template/click-events-have-key-events -->
 <section class="orders" dir="rtl" aria-label="طلبات التوظيف">
   <!-- أعلى: فلاتر + عدادات -->
   <header class="orders__head">
@@ -68,20 +71,31 @@
                rel="noopener noreferrer">السيرة الذاتية</a>
             <span *ngIf="!resumeHref(o)" class="muted">—</span>
           </td>
-          <td class="status-cell">
-            <select
-              class="st-select"
-              [ngModel]="o.orderStatus"
-              (ngModelChange)="onUpdateStatus(o, $event)"
-            >
-              <option value="Submitted">تم الإرسال</option>
-              <option value="UnderReview">قيد المراجعة</option>
-              <option value="Interview">مقابلة</option>
-              <option value="Rejected">مرفوض</option>
-              <option value="Hired">تم التوظيف</option>
-            </select>
-            <span class="chip" [class]="o.orderStatus">{{ toArStatus(o.orderStatus) }}</span>
-          </td>
+        <td class="status-cell">
+  <!-- قبل التوظيف: اعرض الـselect -->
+  <ng-container *ngIf="o.orderStatus !== 'Hired'; else hiredBadge">
+    <select
+      class="st-select"
+      [ngModel]="o.orderStatus"
+      (ngModelChange)="onUpdateStatus(o, $event)"
+    >
+      <option value="Submitted"  [disabled]="o.orderStatus !== 'Submitted'">تم الإرسال</option>
+      <option value="UnderReview">قيد المراجعة</option>
+      <option value="Interview">مقابلة</option>
+      <option value="Rejected">مرفوض</option>
+      <option value="Hired">تم التوظيف</option>
+    </select>
+    <span class="chip" [class]="o.orderStatus">{{ toArStatus(o.orderStatus) }}</span>
+  </ng-container>
+
+  <!-- بعد التوظيف: أخفِ الـselect واعرض الشارة فقط -->
+  <ng-template #hiredBadge>
+    <span class="chip Hired" title="لا يمكن تعديل الحالة بعد التوظيف">
+      {{ toArStatus(o.orderStatus) }}
+    </span>
+  </ng-template>
+</td>
+
           <td class="empTable__colActions">
             <button type="button" class="btn btn--link" (click)="openDetail(o)">تفاصيل</button>
           </td>
@@ -148,8 +162,163 @@
   </div>
 </div>
 
+<!-- مودال الملف الشخصي -->
+<div class="modal modal--large" *ngIf="profileModalOpen()">
+  <div class="modal__backdrop" (click)="closeProfileModal()"></div>
+  <div class="modal__panel" role="dialog" aria-label="الملف الشخصي للمتقدم">
+    <div class="modal__header">
+      <h3>الملف الشخصي</h3>
+      <button class="btn-plain" (click)="closeProfileModal()">✕</button>
+    </div>
+    <div class="modal__body">
+      <!-- حالة التحميل -->
+      <div *ngIf="profileLoading()" class="state state--loading">جارٍ التحميل…</div>
+      
+      <!-- حالة الخطأ -->
+      <div *ngIf="!profileLoading() && profileError()" class="state state--error">
+        {{ profileError() }}
+      </div>
 
-<!-- ===== Backdrop (خلفية الدُّرَاور) ===== -->
+      <!-- محتوى الملف الشخصي -->
+      <ng-container *ngIf="!profileLoading() && !profileError() && applicantProfile() as profile">
+        <!-- الصورة والمعلومات الأساسية -->
+        <div class="profile-header">
+          <div class="profile-avatar">
+            <img 
+              *ngIf="profile.profilePhoto" 
+              [src]="fileUrl(profile.profilePhoto)" 
+              [alt]="profile.fullName"
+            />
+            <div *ngIf="!profile.profilePhoto" class="avatar-placeholder">
+              {{ profile.fullName?.charAt(0) ?? '؟' }}
+            </div>
+          </div>
+          <div class="profile-info">
+            <h4>{{ profile.fullName }}</h4>
+            <p class="profile-email" *ngIf="profile.email">✉ {{ profile.email }}</p>
+            <p class="profile-status" *ngIf="profile.employmentStatus">
+              {{ getEmploymentStatusArabic(profile.employmentStatus) }}
+            </p>
+          </div>
+        </div>
+
+        <!-- معلومات أساسية -->
+        <div class="profile-section">
+          <h5 class="section-title">معلومات أساسية</h5>
+          <div class="info-list">
+            <div class="info-item" *ngIf="profile.gender">
+              <span class="info-label">الجنس:</span>
+              <span class="info-value">{{ profile.gender }}</span>
+            </div>
+            <div class="info-item" *ngIf="profile.dateOfBirth">
+              <span class="info-label">تاريخ الميلاد:</span>
+              <span class="info-value">{{ profile.dateOfBirth | date:'yyyy/MM/dd' }}</span>
+            </div>
+            <div class="info-item" *ngIf="profile.addressCity || profile.addressState || profile.addressCountry">
+              <span class="info-label">الموقع:</span>
+              <span class="info-value">
+                {{ getLocationString(profile) }}
+              </span>
+            </div>
+          </div>
+        </div>
+
+        <!-- النبذة الشخصية -->
+        <div class="profile-section" *ngIf="profile.bio">
+          <h5 class="section-title">نبذة شخصية</h5>
+          <p class="section-content">{{ profile.bio }}</p>
+        </div>
+
+        <!-- التعليم -->
+        <div class="profile-section" *ngIf="profile.educationLevel || profile.educationField">
+          <h5 class="section-title">التعليم</h5>
+          <div class="info-list">
+            <div class="info-item" *ngIf="profile.educationLevel">
+              <span class="info-label">المستوى التعليمي:</span>
+              <span class="info-value">{{ getEducationLevelArabic(profile.educationLevel) }}</span>
+            </div>
+            <div class="info-item" *ngIf="profile.educationField">
+              <span class="info-label">التخصص:</span>
+              <span class="info-value">{{ profile.educationField }}</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- المهارات -->
+        <div class="profile-section" *ngIf="profile.skills && profile.skills.length > 0">
+          <h5 class="section-title">المهارات</h5>
+          <div class="skills-list">
+            <span class="skill-chip" *ngFor="let skill of profile.skills">
+              {{ skill.skillName }}
+              <span class="skill-level" *ngIf="skill.proficiency">
+                ({{ skill.proficiency }})
+              </span>
+            </span>
+          </div>
+        </div>
+
+        <!-- اللغات -->
+        <div class="profile-section" *ngIf="profile.languages && profile.languages.length > 0">
+          <h5 class="section-title">اللغات</h5>
+          <div class="languages-list">
+            <span class="language-chip" *ngFor="let lang of profile.languages">{{ lang }}</span>
+          </div>
+        </div>
+
+        <!-- الراتب المتوقع -->
+        <div class="profile-section" *ngIf="profile.salaryMin">
+          <h5 class="section-title">الراتب المتوقع</h5>
+          <p class="section-content">{{ profile.salaryMin | number:'1.0-0' }} دولار أمريكي</p>
+        </div>
+
+        <!-- السيرة الذاتية -->
+        <div class="profile-section" *ngIf="profile.resumePath">
+          <h5 class="section-title">السيرة الذاتية</h5>
+          <div class="resume-info">
+            <a 
+              [href]="fileUrl(profile.resumePath)" 
+              target="_blank" 
+              rel="noopener noreferrer"
+              class="link">
+               تحميل السيرة الذاتية
+            </a>
+            <span class="resume-date" *ngIf="profile.resumeUploadedAt">
+              تم الرفع: {{ profile.resumeUploadedAt | date:'yyyy/MM/dd' }}
+            </span>
+          </div>
+        </div>
+
+        <!-- الروابط الاجتماعية -->
+        <div class="profile-section" *ngIf="profile.linkedInUrl || profile.gitHubUrl">
+          <h5 class="section-title">الروابط</h5>
+          <div class="social-links">
+            <a 
+              *ngIf="profile.linkedInUrl" 
+              [href]="profile.linkedInUrl" 
+              target="_blank" 
+              rel="noopener noreferrer"
+              class="social-link social-link--linkedin">
+              LinkedIn
+            </a>
+            <a 
+              *ngIf="profile.gitHubUrl" 
+              [href]="profile.gitHubUrl" 
+              target="_blank" 
+              rel="noopener noreferrer"
+              class="social-link social-link--github">
+              GitHub
+            </a>
+          </div>
+        </div>
+      </ng-container>
+    </div>
+    <div class="modal__footer">
+      <button class="btn" (click)="closeProfileModal()">إغلاق</button>
+    </div>
+  </div>
+</div>
+
+<!-- ===== Backdrop (خلفية الدُّرَاور) ===== -->
 <div class="drawer-backdrop"
      [class.drawer-backdrop--visible]="detailOpen()"
      (click)="closeDetail()"></div>
@@ -188,9 +357,17 @@
         <section class="drawer__section">
           <h3 class="section__title">ملخص</h3>
           <div class="info-grid">
-            <div>
+            <div class="info-grid--full">
               <div class="label">المتقدم</div>
-              <div class="value">{{ d.applicantFullName }} (ID: {{ d.userId }})</div>
+              <div class="value value--with-action">
+                <span>{{ d.applicantFullName }} (ID: {{ d.userId }})</span>
+                <button 
+                  type="button" 
+                  class="btn btn--sm btn--primary" 
+                  (click)="viewApplicantProfile(d.userId)">
+                  عرض الملف الشخصي
+                </button>
+              </div>
             </div>
             <div>
               <div class="label">الوظيفة</div>

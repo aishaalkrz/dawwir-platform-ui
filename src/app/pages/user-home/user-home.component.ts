@@ -1,7 +1,17 @@
 /* eslint-disable @angular-eslint/prefer-inject */
 /* eslint-disable @typescript-eslint/no-explicit-any */
+
 import { CommonModule, DOCUMENT } from '@angular/common';
-import { Component, AfterViewInit, Input, OnInit, Inject, signal, computed } from '@angular/core';
+import {
+  Component,
+  AfterViewInit,
+  Input,
+  OnInit,
+  Inject,
+  computed,
+  inject,
+  signal,
+} from '@angular/core';
 import { Router, RouterModule } from '@angular/router';
 
 import { HeaderComponent } from 'libs/shared/ui/header/header.component';
@@ -14,6 +24,7 @@ import { ProfileApiService } from 'src/app/services/profile-api.service';
 import { CompanyDetailDto } from 'src/app/models/company.models';
 import { JobSearchDto } from 'src/app/models/jobs.model';
 import { fileUrl } from 'src/environments/environment';
+import { ProfileGateService } from 'src/app/services/profile-gate.service';
 
 type CompanyRef = { id: number; name: string; logoUrl?: string | null };
 
@@ -33,9 +44,11 @@ export class UserHomeComponent implements OnInit, AfterViewInit {
     @Inject(DOCUMENT) private document: Document
   ) {}
 
-  @Input() criteria?: JobSearchDto;
-
+  private gate = inject(ProfileGateService);
   private headerOffset = 80;
+  private _gateStarted = false; // يمنع تكرار إظهار المودال
+
+  @Input() criteria?: JobSearchDto;
 
   accountMode = signal<'personal' | 'company'>('personal');
 
@@ -55,7 +68,10 @@ export class UserHomeComponent implements OnInit, AfterViewInit {
     return raw ? fileUrl(raw) : '/icons/building.svg';
   });
 
+  // ================== Lifecycle ==================
+
   ngOnInit(): void {
+    // لا نستدعي الـGate هنا لتجنّب بقاء المودال على "تحميل"
     this.bootstrapHeaderData();
     this.userId.set(this.resolveUserId());
 
@@ -69,11 +85,21 @@ export class UserHomeComponent implements OnInit, AfterViewInit {
     });
   }
 
-  ngAfterViewInit() {
+  ngAfterViewInit(): void {
+    // شغّل بطاقة إكمال الملف بعد استقرار الـDOM
+    if (!this._gateStarted) {
+      this._gateStarted = true;
+      // تأجيل إطار واحد لضمان اكتمال الرسم
+      setTimeout(() => this.gate.showFloatingUntilComplete(), 0);
+    }
+
+    // تفعيل قائمة الجوال
     const menuToggle = this.document.querySelector<HTMLElement>('.mobile-menu-toggle');
     const navLinks = this.document.querySelector<HTMLElement>('.nav-links');
     menuToggle?.addEventListener('click', () => navLinks?.classList.toggle('active'));
   }
+
+  // ================== Data bootstrapping ==================
 
   private bootstrapHeaderData() {
     const roles = this.auth.getRoles() || [];
@@ -101,11 +127,12 @@ export class UserHomeComponent implements OnInit, AfterViewInit {
     this.companies.set([...all.values()]);
     this.manageableCompanies.set([...managed.values()]);
 
-    // لو لديك شركة مُختارة مسبقًا، فقط حمّل بياناتها (بدون أي navigate)
+    // شركة مُختارة مسبقًا؟
     const remembered = this.auth.getPrimaryCompanyId?.();
     if (remembered) {
-      this.companyId.set(Number(remembered));
-      this.loadCompanyHeader(Number(remembered));
+      const id = Number(remembered);
+      this.companyId.set(id);
+      this.loadCompanyHeader(id);
     }
   }
 
@@ -121,22 +148,22 @@ export class UserHomeComponent implements OnInit, AfterViewInit {
     return this.auth.getUserId() ?? 0;
   }
 
-  // ===== مناداة من AccountSwitcher =====
+  // ================== Account Switcher handlers ==================
+
   onModeChange(m: 'personal' | 'company') {
-    // لو اختار "الشركة" ولا يملك أي شركة قابلة للإدارة → ابقه شخصي
+    // لو لا يملك أي شركة قابلة للإدارة → ابقه شخصي
     if (m === 'company' && this.manageableCompanies().length === 0) {
       this.accountMode.set('personal');
       return;
     }
     this.accountMode.set(m);
-    // لا نعمل تنقّل هنا؛ التنقل فقط عند اختيار شركة صراحة (onSwitchCompany)
   }
 
   onSwitchCompany(id: number) {
     if (!id) return;
 
-    // حارس: الشركة يجب أن تكون ضمن manageableCompanies
-    if (!this.manageableCompanies().some(c => c.id === id)) return;
+    // الشركة يجب أن تكون ضمن manageableCompanies
+    if (!this.manageableCompanies().some((c) => c.id === id)) return;
 
     this.auth.setPrimaryCompanyId(id);
     this.companyId.set(id);
@@ -153,7 +180,7 @@ export class UserHomeComponent implements OnInit, AfterViewInit {
     }
 
     const cid = this.companyId();
-    if (!cid || !this.manageableCompanies().some(c => c.id === cid)) {
+    if (!cid || !this.manageableCompanies().some((c) => c.id === cid)) {
       this.accountMode.set('personal');
       this.router.navigate(['/user/home']);
       return;
@@ -165,7 +192,7 @@ export class UserHomeComponent implements OnInit, AfterViewInit {
   onSettings() {
     if (this.accountMode() === 'company') {
       const cid = this.companyId() || Number(this.auth.getPrimaryCompanyId?.() || 0);
-      if (cid && this.manageableCompanies().some(c => c.id === cid)) {
+      if (cid && this.manageableCompanies().some((c) => c.id === cid)) {
         this.router.navigate(['/company', cid, 'dashboard', 'settings']);
         return;
       }
@@ -181,7 +208,8 @@ export class UserHomeComponent implements OnInit, AfterViewInit {
     this.router.navigate(['/login']);
   }
 
-  // ===== Helpers UI =====
+  // ================== UI Helpers ==================
+
   scrollTo(id: string) {
     const el = this.document.getElementById(id);
     if (!el) return;

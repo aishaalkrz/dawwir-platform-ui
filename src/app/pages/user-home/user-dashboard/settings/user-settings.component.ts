@@ -58,7 +58,6 @@ export class UserSettingsComponent {
 
   submitDeactivate() {
     if (this.dangerBusy) return;
-    if (!confirm('سيتم تعطيل حسابك وإخراجك من الجلسة.')) return;
 
     this.dangerBusy = true;
     this.auth.deactivateAccount(this.deactivateReason || 'تعطيل مؤقت').subscribe({
@@ -77,7 +76,6 @@ export class UserSettingsComponent {
   submitDelete() {
     if (this.dangerBusy) return;
     if (this.deleteConfirmText.trim() !== 'أوافق' || !this.deleteAcknowledge) return;
-    if (!confirm('هل أنت متأكد من الحذف النهائي؟ لا يمكن التراجع.')) return;
 
     this.dangerBusy = true;
     this.auth.deleteAccount('طلب المستخدم حذف الحساب').subscribe({

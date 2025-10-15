@@ -28,6 +28,13 @@ export interface UserProfileDto {
   languages: string[];
 }
 
+export type ProfileCompletenessDto = {
+  userId: number;
+  canApply: boolean;
+  percent: number;  
+  missing: string[];   
+};
+
 export interface UpdateUserProfileDto {
   gender?: string | null;
   dateOfBirth?: string | null;

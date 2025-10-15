@@ -155,43 +155,6 @@ registerCompany(payload: RegisterCompanyRequest): Observable<string> {
 }
 
 
-// 🔻 تعطيل الحساب (POST /api/auth/deactivate-account)
-deactivateAccount(reason?: string | null) {
-  const url = `${this.authBase}/deactivate-account`;
-  const body: DeactivateAccountRequest = { reason: (reason ?? '').trim() || null };
-  return this.http.post<{ success?: boolean; message?: string }>(url, body).pipe(
-    tap(() => {
-      // عادةً من المنطقي تسجيل الخروج بعد التعطيل
-      this.logout();
-    })
-  );
-}
-
-// 🔻 إعادة تفعيل الحساب (POST /api/auth/reactivate-account)
-reactivateAccount() {
-  const url = `${this.authBase}/reactivate-account`;
-  return this.http.post<{ success?: boolean; message?: string }>(url, {}).pipe(
-    tap(() => {
-      // لا نملك توكن هنا (المفترض أنه غير مسموح بالوصول أثناء التعطيل)
-// إذا كان لديك end-point منفصل يسمح بإعادة التفعيل بدون توكن، عدّل التدفق حسب تصميمك.
-    })
-  );
-}
-
-// 🔻 حذف الحساب (DELETE /api/auth/delete-account) مع Body
-deleteAccount(reason?: string | null) {
-  const url = `${this.authBase}/delete-account`;
-  const body: DeleteAccountRequest = { reason: (reason ?? '').trim() || null };
-
-  // ملاحظة مهمة: Angular يسمح بإرسال body مع DELETE عبر خيار { body }
-  return this.http.delete<{ success?: boolean; message?: string }>(url, { body }).pipe(
-    tap(() => {
-      // بعد الحذف ننظّف الجلسة محلياً
-      this.logout();
-    })
-  );
-}
-
 
 
 getMyCompanyIds(): number[] {
@@ -293,5 +256,33 @@ hasRole(roleNameLower: string): boolean {
   return roles.some(r => (r.roleName || '').toLowerCase() === roleNameLower);
 }
 
+// 🔻 تعطيل الحساب (POST /api/auth/deactivate)
+deactivateAccount(reason?: string | null) {
+  const url = `${this.authBase}/deactivate`; // ✅ مطابق للباك
+  const body = { reason: (reason ?? '').trim() || null };
+  return this.http.post<{ success?: boolean; message?: string }>(url, body).pipe(
+    tap(() => {
+      // منطقيًا بعد التعطيل نخرج المستخدم
+      this.logout();
+    })
+  );
+}
+
+// 🔻 إعادة تفعيل الحساب (POST /api/auth/reactivate)
+reactivateAccount() {
+  const url = `${this.authBase}/reactivate`; // ✅ مطابق للباك
+  return this.http.post<{ success?: boolean; message?: string }>(url, {});
+}
+
+// 🔻 حذف الحساب (DELETE /api/auth/delete-account)
+deleteAccount(reason?: string | null) {
+  const url = `${this.authBase}/delete-account`; // ✅ مطابق للباك
+  const body = { reason: (reason ?? '').trim() || null };
+  return this.http.delete<{ success?: boolean; message?: string }>(url, { body }).pipe(
+    tap(() => {
+      this.logout();
+    })
+  );
+}
 
 }

@@ -29,13 +29,27 @@
   class="applyBtn"
   type="button"
   (click)="openApply()"
-  [disabled]="isExpired() || ((job()?.jobStatus || '').toLowerCase() !== 'open') || appliedAlready()"
-  [attr.aria-disabled]="isExpired() || ((job()?.jobStatus || '').toLowerCase() !== 'open') || appliedAlready()"
-  [ngClass]="{ 'is-applied': appliedAlready() }"
+  [disabled]="
+    isExpired() ||
+    ((job()?.jobStatus || '').toLowerCase() !== 'open') ||
+    appliedAlready() ||
+    !store.isCompleteStrict() 
+  "
+  [attr.aria-disabled]="
+    isExpired() ||
+    ((job()?.jobStatus || '').toLowerCase() !== 'open') ||
+    appliedAlready() ||
+    !store.isCompleteStrict()
+  "
+  [ngClass]="{
+    'is-applied': appliedAlready(),
+    'is-incomplete': !store.isCompleteStrict() && !appliedAlready()
+  }"
   [attr.title]="
     isExpired() ? 'انتهت مدة التقديم' :
     ((job()?.jobStatus || '').toLowerCase() !== 'open') ? 'هذه الوظيفة غير متاحة للتقديم' :
-    appliedAlready() ? 'لقد قدّمت لهذه الوظيفة سابقًا' : 'قدّم الآن'
+    appliedAlready() ? 'لقد قدّمت لهذه الوظيفة سابقًا' :
+    !store.isCompleteStrict() ? 'أكمل ملفك أولاً' : 'قدّم الآن'
   ">
   {{ appliedAlready() ? 'تم التقديم ' : 'قدّم الآن' }}
 </button>

@@ -984,3 +984,407 @@ $modal-backdrop-z: 9998;
   padding: 24px;
   font-weight: 600;
 }
+
+
+// إضافة هذه التنسيقات إلى نهاية ملف company-orders.component.scss الموجود
+/* ==========================================================================
+   🎨 تصميم احترافي للملف الشخصي - ثيم أزرق نظيف
+   ========================================================================== */
+
+/* ===== المتغيرات ===== */
+$primary-blue: #2563eb;
+$blue-50: #eff6ff;
+$blue-100: #dbeafe;
+$blue-200: #bfdbfe;
+$blue-600: #2563eb;
+$blue-700: #1d4ed8;
+$blue-800: #1e40af;
+
+/* ===== مودال كبير ===== */
+.modal--large .modal__panel {
+  max-width: 850px;
+  max-height: 90vh;
+}
+
+.modal--large .modal__body {
+  padding: 2rem;
+  
+  &::-webkit-scrollbar {
+    width: 6px;
+  }
+
+  &::-webkit-scrollbar-track {
+    background: $blue-50;
+  }
+
+  &::-webkit-scrollbar-thumb {
+    background: $blue-200;
+    border-radius: 3px;
+    
+    &:hover {
+      background: $primary-blue;
+    }
+  }
+}
+
+/* ===== رأس الملف الشخصي ===== */
+.profile-header {
+  display: flex;
+  align-items: center;
+  gap: 2rem;
+  padding: 2rem;
+  background: linear-gradient(135deg, $blue-600 0%, $blue-800 100%);
+  border-radius: 12px;
+  margin-bottom: 2rem;
+  box-shadow: 0 4px 20px rgba(37, 99, 235, 0.25);
+}
+
+.profile-avatar {
+  flex-shrink: 0;
+  width: 120px;
+  height: 120px;
+  border-radius: 50%;
+  overflow: hidden;
+  background: white;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.2);
+  border: 4px solid rgba(255, 255, 255, 0.3);
+
+  img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+}
+
+.avatar-placeholder {
+  font-size: 3rem;
+  font-weight: 700;
+  color: $primary-blue;
+  text-transform: uppercase;
+}
+
+.profile-info {
+  flex: 1;
+  min-width: 0;
+  color: white;
+
+  h4 {
+    font-size: 1.75rem;
+    font-weight: 700;
+    color: white;
+    margin: 0 0 0.5rem 0;
+  }
+
+  p {
+    margin: 0.25rem 0;
+    color: rgba(255, 255, 255, 0.95);
+    font-size: 0.95rem;
+  }
+
+  .profile-email {
+    color: rgba(255, 255, 255, 0.95);
+    font-weight: 600;
+  }
+
+  .profile-status {
+    display: inline-block;
+    padding: 0.375rem 1rem;
+    background: rgba(255, 255, 255, 0.2);
+    color: white;
+    border-radius: 20px;
+    font-size: 0.875rem;
+    font-weight: 600;
+    margin-top: 0.5rem;
+    border: 1px solid rgba(255, 255, 255, 0.3);
+  }
+}
+
+/* ===== أقسام الملف الشخصي ===== */
+.profile-section {
+  margin-bottom: 1.5rem;
+  padding: 1.5rem;
+  background: white;
+  border-radius: 8px;
+  border: 1px solid #e5e7eb;
+  
+  &:last-child {
+    margin-bottom: 0;
+  }
+}
+
+.section-title {
+  font-size: 1.125rem;
+  font-weight: 700;
+  color: #1f2937;
+  margin: 0 0 1rem 0;
+  padding-bottom: 0.5rem;
+  border-bottom: 2px solid $primary-blue;
+}
+
+.section-content {
+  color: #4b5563;
+  line-height: 1.6;
+  white-space: pre-wrap;
+}
+
+/* ===== معلومات أساسية ===== */
+.info-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 0.75rem;
+}
+
+.info-item {
+  display: flex;
+  align-items: baseline;
+  gap: 0.5rem;
+  padding: 0.75rem;
+  background: $blue-50;
+  border: 1px solid $blue-100;
+  border-radius: 6px;
+  transition: background 0.2s;
+
+  &:hover {
+    background: $blue-100;
+  }
+}
+
+.info-label {
+  font-weight: 600;
+  color: #6b7280;
+  font-size: 0.875rem;
+  min-width: 110px;
+  flex-shrink: 0;
+}
+
+.info-value {
+  color: #1f2937;
+  font-weight: 500;
+  flex: 1;
+}
+
+/* ===== المهارات ===== */
+.skills-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.skill-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.375rem;
+  padding: 0.5rem 1rem;
+  background: $primary-blue;
+  color: white;
+  border-radius: 20px;
+  font-size: 0.875rem;
+  font-weight: 600;
+  transition: transform 0.2s, box-shadow 0.2s;
+  box-shadow: 0 2px 4px rgba(37, 99, 235, 0.2);
+
+  &:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 8px rgba(37, 99, 235, 0.3);
+  }
+
+  .skill-level {
+    opacity: 0.9;
+    font-size: 0.75rem;
+    background: rgba(255, 255, 255, 0.25);
+    padding: 0.125rem 0.5rem;
+    border-radius: 10px;
+  }
+}
+
+/* ===== اللغات ===== */
+.languages-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.language-chip {
+  display: inline-block;
+  padding: 0.5rem 1rem;
+  background: $blue-50;
+  color: $blue-800;
+  border: 1px solid $blue-200;
+  border-radius: 20px;
+  font-size: 0.875rem;
+  font-weight: 600;
+  transition: all 0.2s;
+
+  &:hover {
+    background: $blue-100;
+    border-color: $primary-blue;
+    transform: translateY(-2px);
+  }
+}
+
+/* ===== السيرة الذاتية ===== */
+.resume-info {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  padding: 1rem;
+  background: $blue-50;
+  border: 1px solid $blue-200;
+  border-radius: 8px;
+
+  .link {
+    color: $primary-blue;
+    font-weight: 600;
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    transition: color 0.2s;
+
+    &:hover {
+      color: $blue-800;
+      text-decoration: underline;
+    }
+
+  }
+
+  .resume-date {
+    font-size: 0.875rem;
+    color: #6b7280;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+
+  }
+}
+
+/* ===== الروابط الاجتماعية ===== */
+.social-links {
+  display: flex;
+  gap: 1.5rem;
+  flex-wrap: wrap;
+}
+
+.social-link {
+  color: $primary-blue;
+  font-weight: 600;
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  transition: all 0.2s;
+  padding: 0.25rem 0;
+  border-bottom: 2px solid transparent;
+
+  &:hover {
+    color: $blue-800;
+    border-bottom-color: $primary-blue;
+  }
+
+
+}
+
+/* ===== تحسينات Drawer ===== */
+.info-grid--full {
+  grid-column: 1 / -1;
+}
+
+.value--with-action {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+
+.btn--sm {
+  height: 32px;
+  padding: 0 1rem;
+  font-size: 0.875rem;
+  font-weight: 600;
+  border-radius: 6px;
+  transition: all 0.2s;
+}
+
+.btn--primary {
+  background: $primary-blue;
+  color: white;
+  border: none;
+  box-shadow: 0 2px 4px rgba(37, 99, 235, 0.2);
+
+  &:hover {
+    background: $blue-700;
+    transform: translateY(-1px);
+    box-shadow: 0 4px 8px rgba(37, 99, 235, 0.3);
+  }
+}
+
+/* ===== Responsive ===== */
+@media (max-width: 768px) {
+  .modal--large .modal__body {
+    padding: 1.25rem;
+  }
+
+  .profile-header {
+    flex-direction: column;
+    text-align: center;
+    padding: 1.5rem;
+    gap: 1.25rem;
+  }
+
+  .profile-avatar {
+    width: 100px;
+    height: 100px;
+  }
+
+  .avatar-placeholder {
+    font-size: 2.25rem;
+  }
+
+  .profile-info h4 {
+    font-size: 1.5rem;
+  }
+
+  .info-list {
+    grid-template-columns: 1fr;
+  }
+
+  .social-links {
+    flex-direction: column;
+    gap: 0.75rem;
+  }
+
+  .value--with-action {
+    flex-direction: column;
+    align-items: stretch;
+
+    .btn--sm {
+      width: 100%;
+    }
+  }
+}
+
+@media (max-width: 480px) {
+  .modal--large .modal__panel {
+    max-width: 100%;
+    margin: 0.5rem;
+  }
+
+  .profile-section {
+    padding: 1rem;
+  }
+
+  .skills-list,
+  .languages-list {
+    gap: 0.375rem;
+  }
+
+  .skill-chip,
+  .language-chip {
+    font-size: 0.8rem;
+    padding: 0.375rem 0.75rem;
+  }
+}

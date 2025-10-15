@@ -2,10 +2,10 @@
 // src/app/services/profile-api.service.ts
 import { inject, Injectable } from '@angular/core';
 import { HttpClient, HttpErrorResponse } from '@angular/common/http';
-import { map, catchError, throwError, Observable } from 'rxjs';
+import { map, catchError, throwError, Observable, tap } from 'rxjs';
 import { environment, fileUrl } from 'src/environments/environment';
 import { ApiResponse } from '../models/shared.model';
-import { AddUserSkillDto, UserSkillDto } from '../models/user.model';
+import { AddUserSkillDto, ProfileCompletenessDto, UserSkillDto } from '../models/user.model';
 import { AuthService } from 'libs/data-access/auth/auth.service';
 
 // مرنة: تقبل ApiResponse<T> أو T مباشرة
@@ -83,6 +83,16 @@ export class ProfileApiService {
     }
     return clone;
   }
+getCompleteness(): Observable<ProfileCompletenessDto> {
+  console.log('[API] getCompleteness() → starting request...');
+  return this.http.get<ProfileCompletenessDto>(`${this.base}/completeness`).pipe(
+    tap({
+      next: (res) => console.log('[API] ✅ response:', res),
+      error: (err) => console.error('[API] ❌ error:', err),
+      complete: () => console.log('[API] ✅ completed')
+    })
+  );
+}
 
   // ========== Get by explicit id ==========
   getProfile(userId: number): Observable<UserProfileDto> {
