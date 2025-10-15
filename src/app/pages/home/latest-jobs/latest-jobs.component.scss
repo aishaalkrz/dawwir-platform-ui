@@ -1,241 +1,353 @@
+@use '../../../../variables.scss' as *;
+
+/* =============== الأساسيات =============== */
+:host { display: block; }
+
 .jobs-section {
-  background-color: #eaf3fa;
-  padding: 20px;
   direction: rtl;
-  text-align: center;
-  font-family: "Tajawal", sans-serif;
-  padding-bottom: 60px;
+  min-height: 100vh;
+  padding: 2rem 1.25rem 3rem;
+  background: linear-gradient(135deg, #F0F9FF 0%, #FFFFFF 100%);
 }
 
-.section-title{
-  color: #0034A7;
-  margin-bottom: 2rem;
-}
-
-.job-title {
-  display: inline-block;
-  width: auto;
-  font-size: 24px;
-  font-weight: bold;
-  background: linear-gradient(
-  #06A3E1 25%, 
-  #1B57AB 86%
-);
-  background:  #EFF7FF; 
-  border:1px solid #E0EFFF;
-  padding: 5px 10px;
-  border-radius: 5px;
-  font-size: 13px;
-}
-
-.jobs-grid {
+/* =============== الهيدر + العداد =============== */
+.list-head {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-  gap:4rem;
-}
+  grid-template-columns: max-content 1fr max-content; /* [رجوع] [عنوان] [عداد] */
+  align-items: center;
+  gap: .75rem;
+  margin-bottom: 1.5rem;
+  padding-bottom: 1rem;
+  border-bottom: 2px solid #E5E7EB;
 
-@media(max-width :768px){
-  .jobs-grid{
-    grid-template-columns: 1fr; //كارد واحد لكل صف في الشاشات الصغيرة
-     justify-items: center; /* يجعل الكارد يتوسط الشاشة */
+  .btn-back {
+    appearance: none;
+    border: 1px solid #e5e7eb;
+    background: $white-color;
+    border-radius: 10px;
+    padding: 8px;
+    line-height: 0;
+    cursor: pointer;
+    transition: all .2s ease;
+    color: #111827;
 
-      transition: transform 0.3s ease,box-shadow 0.3s ease;
+    &:hover {
+      border-color: #d1d5db;
+      box-shadow: 0 2px 8px rgba(0,0,0,.06);
+      transform: translateX(-2px);
+    }
+    &:active { transform: translateX(-3px) scale(.98); }
+  }
+
+  .section-title {
+    grid-column: 2;
+    justify-self: center;
+    margin: 0;
+    font-size: 1.75rem;
+    font-weight: 800;
+    color: $primary-color;
+    position: relative;
+
+  }
+
+  .jobs-count {
+    grid-column: 3;
+    justify-self: end;
+    display: inline-flex;
+    align-items: center;
+    gap: .5rem;
+    padding: .45rem .9rem;
+    background: linear-gradient(135deg, $secondry-color 0%, $secondry-light-color 100%);
+    color: $white-color;
+    border-radius: 999px;
+    font-size: .9rem;
+    font-weight: 700;
+    box-shadow: 0 1px 2px rgba(0,0,0,.06);
+
+    .count-number { font-size: 1.1rem; }
   }
 }
 
+@media (max-width: 640px) {
+  .list-head {
+    grid-template-columns: 1fr 1fr;
+
+    .section-title {
+      grid-column: 1 / -1;
+      justify-self: center;
+    }
+    .btn-back {
+      grid-column: 1; grid-row: 2; justify-self: start; margin-top: .5rem;
+    }
+    .jobs-count {
+      grid-column: 2; grid-row: 2; justify-self: end; margin-top: .5rem;
+    }
+  }
+}
+
+/* =============== حالات الحالة =============== */
+.state-message {
+  display: grid;
+  place-items: center;
+  gap: .75rem;
+  border-radius: 16px;
+  padding: 2rem 1.25rem;
+  margin: 1rem 0;
+  text-align: center;
+  font-weight: 600;
+
+  &.loading {
+    background: linear-gradient(135deg, #EFF6FF 0%, #DBEAFE 100%);
+    color: $primary-color;
+
+    .spinner {
+      width: 40px; height: 40px;
+      border: 4px solid rgba(11,99,214,.2);
+      border-top-color: $primary-color;
+      border-radius: 50%;
+      animation: spin .8s linear infinite;
+    }
+  }
+
+  &.error {
+    background: linear-gradient(135deg, #FEE2E2 0%, #FECACA 100%);
+    color: $error-color;
+  }
+
+  &.empty {
+    background: linear-gradient(135deg, #F9FAFB 0%, #F3F4F6 100%);
+    color: $gray-color;
+
+    .empty-icon {
+      font-size: 2rem;
+      filter: drop-shadow(0 4px 10px rgba(0,0,0,.08));
+    }
+  }
+}
+
+@keyframes spin { to { transform: rotate(360deg); } }
+
+/* =============== شبكة الكروت =============== */
+.jobs-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+  gap: 1rem;
+}
+
+/* =============== كارت الوظيفة =============== */
 .job-card {
-  position: relative;
-  background: #FFFFFF;
-  width: 300px;
-  min-height: 380px;
-  border-radius: 6px;
-  border: 1px solid #e1e2e5;
-  padding: 15px;
-  box-shadow: 0 2px 4px #0615607d;
   display: flex;
   flex-direction: column;
-  overflow: hidden; /* لتجنب خروج الخلفية خارج الحواف */
+  background: $white-color;
+  border-radius: 20px;
+  padding: 1rem;
+  border: 1px solid rgba(0,0,0,.06);
+  box-shadow: 0 8px 20px rgba(0,0,0,.06);
+  transition: transform .2s ease, box-shadow .25s ease;
 
-  /*اضافة انتقال سلس*/
-  transition: transform 0.3s ease,box-shadow 0.3s ease;
+  &:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 12px 28px rgba(0,0,0,.10);
+  }
+
+  .job-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: .75rem;
+    margin-bottom: .75rem;
+
+    .salary {
+      display: inline-flex;
+      align-items: center;
+      gap: .4rem;
+      background: rgba(6,163,225,.08);
+      color: $primary-color;
+      padding: .4rem .7rem;
+      border-radius: 8px;
+      font-weight: 800;
+      font-size: .85rem;
+
+      svg { stroke-width: 2.2; }
+    }
+
+    .status-badge {
+      padding: .45rem .85rem;
+      border-radius: 999px;
+      font-size: .75rem;
+      font-weight: 800;
+      border: 1px solid;
+
+      &[data-status='open'] {
+        background: rgba(16,185,129,.12);
+        color: #047857;
+        border-color: rgba(16,185,129,.25);
+      }
+      &[data-status='paused'] {
+        background: rgba(245,158,11,.12);
+        color: #92400E;
+        border-color: rgba(245,158,11,.25);
+      }
+      &[data-status='closed'] {
+        background: #F3F4F6;
+        color: #6B7280;
+        border-color: #E5E7EB;
+      }
+      &[data-status='filled'] {
+        background: rgba(59,130,246,.12);
+        color: #1E40AF;
+        border-color: rgba(59,130,246,.25);
+      }
+      &[data-status='cancelled'] {
+        background: rgba(239,68,68,.12);
+        color: #991B1B;
+        border-color: rgba(239,68,68,.25);
+      }
+    }
+  }
+
+  .job-title-wrapper {
+    text-align: center;
+    margin-bottom: .75rem;
+
+    .job-title {
+      margin: 0;
+      font-size: 1.35rem;
+      line-height: 1.5;
+      font-weight: 800;
+      color: $dark-blue-color;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+  }
+
+  .job-meta {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0,1fr));
+    gap: .5rem;
+    margin-bottom: .75rem;
+
+    .meta-item {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: .5rem;
+      background: $secoundry-white-color;
+      border: 1px solid rgba(0,0,0,.06);
+      border-radius: 12px;
+      min-height: 36px;
+      padding: .35rem .6rem;
+      font-size: .8rem;
+      font-weight: 800;
+      color: $black-color;
+
+      img { width: 16px; height: 16px; display: block; }
+      span {
+        max-width: 100%;
+        overflow: hidden;
+        white-space: nowrap;
+        text-overflow: ellipsis;
+      }
+    }
+  }
+
+  .job-tags {
+    display: flex;
+    align-items: center;
+    gap: .5rem;
+    margin-bottom: 1rem;
+    flex-wrap: wrap;
+
+    .tag {
+      flex: 1 1 30%;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: .55rem .8rem;
+      border-radius: 10px;
+      background: $secoundry-white-color;
+      border: 1px solid #E5E7EB;
+      font-size: .8rem;
+      font-weight: 700;
+      color: $black-color;
+
+      &.tag-remote.remote {
+        background: rgba(16,185,129,.1);
+        color: #047857;
+        border-color: rgba(16,185,129,.25);
+      }
+      &.tag-remote.onsite {
+        background: rgba(99,102,241,.1);
+        color: #3730A3;
+        border-color: rgba(99,102,241,.25);
+      }
+    }
+  }
+
+  .job-deadline {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: .4rem;
+    margin: 0 0 1rem;
+    font-size: .82rem;
+    font-weight: 800;
+
+    svg { stroke-width: 2.2; }
+
+    &.open { color: $green-color; }
+    &.closed { color: $error-color; }
+  }
+
+  .view-details-btn {
+    border: 0;
+    border-radius: 12px;
+    padding: .85rem 1.1rem;
+    font-size: .95rem;
+    font-weight: 800;
+    background: linear-gradient(135deg, $secondry-color 0%, $secondry-light-color 100%);
+    color: $white-color;
+    cursor: pointer;
+    box-shadow: 0 1px 2px rgba(0,0,0,.06);
+    transition: transform .2s ease, box-shadow .25s ease;
+
+    &:hover { transform: translateY(-2px); box-shadow: 0 8px 18px rgba(0,0,0,.10); }
+    &:active { transform: translateY(0); }
+  }
 }
 
-.job-card:hover{
-  transform: translateY(-8px);/*رفع الكارد للاعلى*/
-  box-shadow: 0 8px 16px rgba(6,21,96,0.3); /*تكبير الظل*/
-}
-
-.job-header {
-  display: flex;
-  justify-content: space-between;
-  margin-bottom: 10px;
-  margin-top: 5px;
-  font-size: 6px;
-}
-
-.salary {
-  color: #079fdf;
-  font-weight: 500;
-  font-size: 16px;
-}
-
-.status {
-  padding: 3px 8px;
-  border-radius: 5px;
-  color: #fff;
-  font-size: 12px;
-}
-
-.status.available {
-  background-color: #28a745; /* أخضر */
-}
-
-.status.unavailable {
-  background-color: #a91100; /* أحمر */
-}
-
-.title-wrapper{
-  position: relative; /* يجعل الـ absolute داخلها بالنسبة للعنوان */
-  display: inline-block; /* ليتناسب حجم العنصر مع العنوان فقط */
-  margin-top: 2rem;
-}
-
-.latest-icon-right {
-  position: absolute;
-  top: -20px;      /* فوق العنوان بقليل */
-  right: 20px;    /* على زاوية العنوان اليمنى */
-  width: 30px;     /* حجم صغير */
-  height: auto;
-  transform: rotate(-10deg); /* مائل */
-  z-index: 10;
-}
-
-.job-title {
-  font-size: 18px;
-  color: #007bff;
-  margin-top: 0.5rem;
-  margin-bottom: 10px;
-}
-
-.job-detailsLocation{
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 2rem;
-  flex-wrap: wrap;
-  margin-top: 20px;
-  margin-bottom: 10px;
-}
-
-.jop-location,.job-companyName{
-  display: flex;
-  align-items: center;
-  gap: 5px;
-}
-
-.job-location {
-  display: flex;
-  align-items: center;
-  gap: 5px;
-  margin-bottom: 5px;
-  background: #f5f5f5;
-  padding: 5px 10px;
-  border-radius: 5px;
-  font-size: 13px;
-}
-
-.flag {
-  width: 20px;
-  height: auto;
-}
-
-.job-companyName{
-  display: flex;
-  align-items: center;
-  gap: 5px;
-  margin-bottom: 5px;
-  background: #f5f5f5;
-  padding: 5px 10px;
-  border-radius: 5px;
-  font-size: 13px;
-}
-
-.company{
-  width: 20px;
-  height: auto;
-}
-
-.job-info {
-  display: flex;
-  justify-content: space-evenly;
-  margin-bottom: 10px;
-  margin-top: 20px;
-}
-
-.job-info span {
-  background: #f5f5f5;
-  padding: 5px 10px;
-  border-radius: 5px;
-  font-size: 13px;
-}
-
-.deadline {
-  color: #a91100;
-  font-size: 13px;
-  margin-bottom: 10px;
-  margin-top: 20px;
-}
-
-.details-btn {
-  background-color: #0034A7;
-  color: #fff;
-  border: none;
-  padding: 8px 12px;
-  border-radius: 5px;
-  font-size: 14px;
-  cursor: pointer;
-  transition: background 0.3s ease;
-  margin-top: 20px;
-}
-
-.details-btn:hover {
-  background-color: #0056b3;
-}
-
+/* =============== زر المزيد للموبايل =============== */
+/* زر المزيد دائمًا */
 .more-button {
-  margin-top: 20px;
-}
+  display: block;
+  margin-top: 1rem;
+  text-align: center;
 
-.more-button button {
-  background-color: #007bff;
-  color: #fff;
-  padding: 10px 20px;
-  border: none;
-  border-radius: 6px;
-  cursor: pointer;
-  font-size: 14px;
+  button {
+    border: 0;
+    border-radius: 12px;
+    padding: .75rem 1.25rem;
+    font-weight: 800;
+    color: $white-color;
+    background: linear-gradient(135deg, $secondry-color 0%, $secondry-light-color 100%);
+    box-shadow: 0 8px 20px rgba(0,0,0,.08);
+    cursor: pointer;
+    transition: transform .2s ease, box-shadow .25s ease;
+    &:hover { transform: translateY(-2px); box-shadow: 0 12px 28px rgba(0,0,0,.12); }
+  }
 }
+/* احذف أي media query كانت تخفي .more-button على الشاشات الكبيرة */
 
-.more-button button:hover {
-  background-color: #0056b3;
+
+/* =============== تجاوبية =============== */
+@media (max-width: 992px) {
+  .job-tags .tag { flex: 1 1 45%; }
 }
-
-.latest-bg-grid {
-  position: absolute;
-  top: 0;
-  left: 0;
-  width: 100%;
-  height: 100%;
-  object-fit:fill; /* تغطي الكارد بالكامل */
-  z-index: 0;       /* خلف كل المحتوى */
-}
-
-/* باقي العناصر مثل .job-header, .title-wrapper, .job-info يجب أن يكون z-index أعلى */
-.job-header,
-.title-wrapper,
-.job-detailsLocation,
-.job-info,
-.details-btn {
-  position: relative;
-  z-index: 1; /* للتأكد أنها تظهر فوق الخلفية */
+@media (max-width: 640px) {
+  .jobs-section { padding: 1.5rem 1rem 2.5rem; }
+  .jobs-grid { grid-template-columns: 1fr; }
+  .job-card { padding: 1rem; }
+  .more-button { display: block; }
 }
