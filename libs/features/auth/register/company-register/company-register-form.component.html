@@ -222,33 +222,7 @@
 </div>
 
           </div>
-
-          <div class="form-row">
-            <div class="form-group">
-              <label for="city">المدينة</label>
-              <div class="input-wrapper">
-                <input id="city" type="text" formControlName="city" />
-              </div>
-            </div>
-
-         <div class="form-group is-select">
-  <label for="state">المحافظة</label>
-  <div class="select-wrapper">
-    <select id="state" formControlName="state" [disabled]="!governorateOptions.length">
-      <option value="" disabled selected>
-        {{ isSyria ? 'اختر المحافظة' : 'اختر البلد أولًا' }}
-      </option>
-      <option *ngFor="let s of governorateOptions" [value]="s">{{ s }}</option>
-    </select>
-  </div>
-  <div class="field-error" *ngIf="stateCtrl.touched && stateCtrl.hasError('required')">
-    يرجى اختيار المحافظة.
-  </div>
-</div>
-
-          </div>
-
-          <div class="form-row">
+  <div class="form-row">
           <div class="form-group is-select">
   <label for="country">البلد</label>
   <div class="select-wrapper">
@@ -288,6 +262,32 @@
             </div>
           </div>
 
+          <div class="form-row">
+            <div class="form-group">
+              <label for="city">المدينة</label>
+              <div class="input-wrapper">
+                <input id="city" type="text" formControlName="city" />
+              </div>
+            </div>
+
+<div class="form-group is-select">
+  <label for="state">المحافظة</label>
+  <div class="select-wrapper">
+    <select id="state" formControlName="state" [disabled]="!governorateOptions.length">
+      <option value="" disabled selected>
+        {{ isSyria ? 'اختر المحافظة' : 'اختر البلد أولًا' }}
+      </option>
+      <option *ngFor="let s of governorateOptions" [value]="s">{{ s }}</option>
+    </select>
+  </div>
+  <div class="field-error" *ngIf="stateCtrl.touched && stateCtrl.hasError('required')">
+    يرجى اختيار المحافظة.
+  </div>
+</div>
+
+          </div>
+
+        
           <div class="form-row">
             <div class="form-group phone-group">
               <label for="phoneNumber">الهاتف</label>
