@@ -208,12 +208,19 @@
               </div>
             </div>
 
-            <div class="form-group">
-              <label for="industry">المجال</label>
-              <div class="input-wrapper">
-                <input id="industry" type="text" formControlName="industry" />
-              </div>
-            </div>
+          <div class="form-group is-select">
+  <label for="industry">المجال</label>
+  <div class="select-wrapper">
+    <select id="industry" formControlName="industry">
+      <option value="" disabled selected>اختر المجال</option>
+      <option *ngFor="let ind of INDUSTRIES" [value]="ind">{{ ind }}</option>
+    </select>
+  </div>
+  <div class="field-error" *ngIf="industryCtrl.touched && industryCtrl.hasError('required')">
+    يرجى اختيار المجال.
+  </div>
+</div>
+
           </div>
 
           <div class="form-row">
@@ -224,21 +231,37 @@
               </div>
             </div>
 
-            <div class="form-group">
-              <label for="state">المحافظة</label>
-              <div class="input-wrapper">
-                <input id="state" type="text" formControlName="state" />
-              </div>
-            </div>
+         <div class="form-group is-select">
+  <label for="state">المحافظة</label>
+  <div class="select-wrapper">
+    <select id="state" formControlName="state" [disabled]="!governorateOptions.length">
+      <option value="" disabled selected>
+        {{ isSyria ? 'اختر المحافظة' : 'اختر البلد أولًا' }}
+      </option>
+      <option *ngFor="let s of governorateOptions" [value]="s">{{ s }}</option>
+    </select>
+  </div>
+  <div class="field-error" *ngIf="stateCtrl.touched && stateCtrl.hasError('required')">
+    يرجى اختيار المحافظة.
+  </div>
+</div>
+
           </div>
 
           <div class="form-row">
-            <div class="form-group">
-              <label for="country">البلد</label>
-              <div class="input-wrapper">
-                <input id="country" type="text" formControlName="country" />
-              </div>
-            </div>
+          <div class="form-group is-select">
+  <label for="country">البلد</label>
+  <div class="select-wrapper">
+    <select id="country" formControlName="country">
+      <option value="" disabled selected>اختر البلد</option>
+      <option *ngFor="let c of COUNTRIES" [value]="c">{{ c }}</option>
+    </select>
+  </div>
+  <div class="field-error" *ngIf="countryCtrl.touched && countryCtrl.hasError('required')">
+    يرجى اختيار البلد.
+  </div>
+</div>
+
 
             <div class="form-group is-select">
               <label for="sizeRange">حجم الشركة (عدد الموظفين)</label>

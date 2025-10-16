@@ -28,7 +28,16 @@ export class CompanyRegisterFormComponent {
   #loading = signal(false);
   loading = computed(() => this.#loading());
 
-  // خطوة الساحر (wizard)
+  constructor(){
+     this.countryCtrl.valueChanges.subscribe(() => {
+    this.stateCtrl.setValue('');
+    this.cityCtrl.setValue('');
+  });
+  this.stateCtrl.valueChanges.subscribe(() => {
+    this.cityCtrl.setValue('');
+  });
+  }
+
   step = 1;
 
   form: FormGroup = this.fb.group(
@@ -63,6 +72,30 @@ export class CompanyRegisterFormComponent {
     },
     { validators: [passwordsMatchValidator('password', 'confirmPassword')] }
   );
+readonly COUNTRIES: string[] = ['سوريا', 'تركيا', 'السعودية', 'الإمارات'];
+
+// محافظات سوريا
+readonly SYRIA_GOVERNORATES: string[] = [
+  'دمشق','ريف دمشق','حلب','حمص','حماة','اللاذقية','طرطوس',
+  'إدلب','دير الزور','الحسكة','الرقة','درعا','السويداء','القنيطرة'
+];
+
+readonly INDUSTRIES: string[] = [
+  'ذكاء اصطناعي','تصميم','تحليل بيانات','شبكات',
+  'مطاعم','تجارة إلكترونية','تعليم','صحة'
+];
+
+
+
+get isSyria(): boolean {
+  return (this.countryCtrl.value ?? '') === 'سوريا';
+}
+
+// خيارات المحافظة حسب البلد
+get governorateOptions(): string[] {
+  if (this.isSyria) return this.SYRIA_GOVERNORATES;
+  return []; // لاحقًا ممكن تضيف محافظات لدول أخرى
+}
 
   // Getters
   get fullNameCtrl()     { return this.form.get('fullName') as FormControl; }
