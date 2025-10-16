@@ -13,15 +13,14 @@
         placeholder="ابحث بالاسم أو المسمّى…"
       />
 
-      <select
-        class="f-select"
-        [ngModel]="st()"
-        (ngModelChange)="st.set($event)"
-      >
-        <option *ngFor="let s of statusOptions" [ngValue]="s.value">
-          {{ s.label }}
-        </option>
-      </select>
+  <app-custom-select
+  class="f-select"
+  [options]="statusLabels"
+  [placeholder]="'فلترة بالحالة'"
+  [ngModel]="toStatusLabel(st())"
+  (ngModelChange)="st.set(labelToStatus($event))">
+</app-custom-select>
+
 
       <button class="btn btn--secondary" type="button" (click)="sortByDateDesc()">الأحدث أولاً</button>
     </div>
@@ -381,8 +380,15 @@
               <div class="label">الحالة الحالية</div>
               <div class="value">{{ toArStatus(d.orderStatus) }}</div>
             </div>
+            <div *ngIf="d.coverLetter">
+  <div class="label">الرسالة المرافقة</div>
+  <div class="value">
+    <p class="coverletter">{{ d.coverLetter }}</p>
+  </div>
+</div>
             <div>
               <div class="label">السيرة الذاتية</div>
+              
               <div class="value">
                 <a *ngIf="resumeHref(d) as href" class="link" [attr.href]="href" target="_blank" rel="noopener noreferrer">
                   فتح السيرة

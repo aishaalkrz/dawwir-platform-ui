@@ -234,7 +234,7 @@ export class UserJobDetailComponent {
     return `${fmt((min ?? max) as number)} USD`;
   }
 
-  private validateForm(): string | null {
+  validateForm(): string | null {
     if (!this.cvFile()) return 'السيرة الذاتية مطلوبة';
     return null;
   }

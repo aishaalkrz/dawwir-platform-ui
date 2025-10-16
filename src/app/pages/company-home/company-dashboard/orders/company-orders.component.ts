@@ -15,6 +15,7 @@ import { UserProfileDto } from 'src/app/models/user.model';
 import { HttpClient } from '@angular/common/http';
 import { environment } from 'src/environments/environment';
 import { employmentStatusToAr, EDU_LABELS } from 'src/app/models/shared.model';
+import { CustomSelectComponent } from 'libs/shared/ui/drop-down/app-custom-select.component';
 
 // التقاط companyId من أي مستوى في السلسلة
 function getParamDeep(route: ActivatedRoute, key: string): string | null {
@@ -42,7 +43,7 @@ interface NewOrderSubmittedPayload {
 
 @Component({
   selector: 'app-company-orders.component',
-  imports: [CommonModule, FormsModule, RouterLink, ReactiveFormsModule],
+  imports: [CommonModule, FormsModule, RouterLink, ReactiveFormsModule ,CustomSelectComponent],
   templateUrl: './company-orders.component.html',
   styleUrl: './company-orders.component.scss',
 })
@@ -100,6 +101,19 @@ export class CompanyOrdersComponent implements OnDestroy {
     { value: 'Hired',       label: STATUS_LABELS.Hired },
   ];
 
+  statusLabels = this.statusOptions.map(s => s.label);
+
+// تحويل من القيمة (EN) إلى العنوان (AR)
+toStatusLabel(v: OrderStatus | 'ALL'): string {
+  const f = this.statusOptions.find(x => x.value === v);
+  return f?.label ?? 'الكل';
+}
+
+// تحويل من العنوان (AR) إلى القيمة (EN)
+labelToStatus(lbl: string): OrderStatus | 'ALL' {
+  const f = this.statusOptions.find(x => x.label === lbl);
+  return (f?.value ?? 'ALL') as OrderStatus | 'ALL';
+}
   view = computed(() => {
     const term = this.q().trim().toLowerCase();
     const s = this.st();

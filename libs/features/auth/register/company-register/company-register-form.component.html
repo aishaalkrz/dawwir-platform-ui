@@ -5,12 +5,7 @@
 
   <div class="login-card">
     <div class="card-header">
-      <button
-        type="button"
-        (click)="goBack()"
-        class="back-btn"
-        aria-label="رجوع"
-      >
+      <button type="button" (click)="goBack()" class="back-btn" aria-label="رجوع">
         <img src="/icons/back.svg" alt="رجوع" />
       </button>
 
@@ -19,18 +14,12 @@
     </div>
 
     <div class="content">
-      <!-- شريط التقدم البسيط -->
       <ol class="stepper">
         <li [class.active]="step === 1" [class.done]="step > 1">الحساب</li>
         <li [class.active]="step === 2" [class.done]="step > 2">الشركة</li>
       </ol>
 
-      <form
-        class="form-area"
-        [formGroup]="form"
-        (ngSubmit)="onSubmit()"
-        novalidate
-      >
+      <form class="form-area" [formGroup]="form" (ngSubmit)="onSubmit()" novalidate>
         <!-- ============ الخطوة 1 ============ -->
         <section *ngIf="step === 1" class="step">
           <div class="form-row full-width">
@@ -39,20 +28,10 @@
               <div class="input-wrapper">
                 <input id="fullName" type="text" formControlName="fullName" />
               </div>
-              <div
-                class="field-error"
-                *ngIf="
-                  fullNameCtrl.touched && fullNameCtrl.hasError('required')
-                "
-              >
+              <div class="field-error" *ngIf="fullNameCtrl.touched && fullNameCtrl.hasError('required')">
                 يرجى إدخال الاسم الكامل.
               </div>
-              <div
-                class="field-error"
-                *ngIf="
-                  fullNameCtrl.touched && fullNameCtrl.hasError('minlength')
-                "
-              >
+              <div class="field-error" *ngIf="fullNameCtrl.touched && fullNameCtrl.hasError('minlength')">
                 الاسم يجب ألا يقل عن 10 أحرف.
               </div>
             </div>
@@ -65,50 +44,26 @@
                 <input id="email" type="email" formControlName="email" />
                 <img src="/icons/sms.svg" class="input-icon" alt="Email" />
               </div>
-              <div
-                class="field-error"
-                *ngIf="emailCtrl.touched && emailCtrl.hasError('required')"
-              >
+              <div class="field-error" *ngIf="emailCtrl.touched && emailCtrl.hasError('required')">
                 يرجى إدخال البريد الإلكتروني.
               </div>
-              <div
-                class="field-error"
-                *ngIf="emailCtrl.touched && emailCtrl.hasError('email')"
-              >
+              <div class="field-error" *ngIf="emailCtrl.touched && emailCtrl.hasError('email')">
                 صيغة البريد الإلكتروني غير صحيحة.
               </div>
-              <div
-                class="field-error"
-                *ngIf="emailCtrl.touched && emailCtrl.hasError('taken')"
-              >
-                البريد الإلكتروني مستخدم مسبقًا.
+              <div class="field-error" *ngIf="emailCtrl.touched && emailCtrl.hasError('domain')">
+                مسموح فقط بريد Gmail.
               </div>
             </div>
 
             <div class="form-group">
               <label for="nationalId">الرقم الوطني</label>
               <div class="input-wrapper">
-                <input
-                  id="nationalId"
-                  type="text"
-                  inputmode="numeric"
-                  formControlName="nationalId"
-                />
+                <input id="nationalId" type="text" inputmode="numeric" formControlName="nationalId" />
               </div>
-              <div
-                class="field-error"
-                *ngIf="
-                  nationalIdCtrl.touched && nationalIdCtrl.hasError('required')
-                "
-              >
+              <div class="field-error" *ngIf="nationalIdCtrl.touched && nationalIdCtrl.hasError('required')">
                 يرجى إدخال الرقم الوطني.
               </div>
-              <div
-                class="field-error"
-                *ngIf="
-                  nationalIdCtrl.touched && nationalIdCtrl.hasError('pattern')
-                "
-              >
+              <div class="field-error" *ngIf="nationalIdCtrl.touched && nationalIdCtrl.hasError('pattern')">
                 يجب إدخال 10 أرقام على الأقل.
               </div>
             </div>
@@ -118,32 +73,18 @@
             <div class="form-group">
               <label for="password">كلمة المرور</label>
               <div class="input-wrapper">
-                <input
-                  id="password"
-                  [type]="showPassword ? 'text' : 'password'"
-                  formControlName="password"
-                />
+                <input id="password" [type]="showPassword ? 'text' : 'password'" formControlName="password" />
                 <img
-                  [src]="
-                    showPassword ? '/icons/eye.svg' : '/icons/eye-slash.svg'
-                  "
+                  [src]="showPassword ? '/icons/eye.svg' : '/icons/eye-slash.svg'"
                   class="input-icon password-toggle"
                   alt="إظهار/إخفاء"
                   (click)="togglePasswordVisibility()"
                 />
               </div>
-              <div
-                class="field-error"
-                *ngIf="
-                  passwordCtrl.touched && passwordCtrl.hasError('required')
-                "
-              >
+              <div class="field-error" *ngIf="passwordCtrl.touched && passwordCtrl.hasError('required')">
                 يرجى إدخال كلمة المرور.
               </div>
-              <div
-                class="field-error"
-                *ngIf="passwordCtrl.touched && passwordCtrl.hasError('pattern')"
-              >
+              <div class="field-error" *ngIf="passwordCtrl.touched && passwordCtrl.hasError('pattern')">
                 كلمة المرور ضعيفة (حروف كبيرة وصغيرة + رقم + رمز، 8+).
               </div>
             </div>
@@ -151,46 +92,25 @@
             <div class="form-group">
               <label for="confirmPassword">تأكيد كلمة المرور</label>
               <div class="input-wrapper">
-                <input
-                  id="confirmPassword"
-                  [type]="showConfirmPassword ? 'text' : 'password'"
-                  formControlName="confirmPassword"
-                />
+                <input id="confirmPassword" [type]="showConfirmPassword ? 'text' : 'password'" formControlName="confirmPassword" />
                 <img
-                  [src]="
-                    showConfirmPassword
-                      ? '/icons/eye.svg'
-                      : '/icons/eye-slash.svg'
-                  "
+                  [src]="showConfirmPassword ? '/icons/eye.svg' : '/icons/eye-slash.svg'"
                   class="input-icon password-toggle"
                   alt="إظهار/إخفاء"
                   (click)="toggleConfirmPasswordVisibility()"
                 />
               </div>
-              <div
-                class="field-error"
-                *ngIf="confirmCtrl.touched && confirmCtrl.hasError('required')"
-              >
+              <div class="field-error" *ngIf="confirmCtrl.touched && confirmCtrl.hasError('required')">
                 يرجى إدخال تأكيد كلمة المرور.
               </div>
-              <div
-                class="field-error"
-                *ngIf="form.touched && form.hasError('passwordMismatch')"
-              >
+              <div class="field-error" *ngIf="form.touched && form.hasError('passwordMismatch')">
                 كلمتا المرور غير متطابقتين.
               </div>
             </div>
           </div>
 
           <div class="wizard-controls">
-            <button
-              type="button"
-              class="btn primary"
-              [disabled]="!step1Valid"
-              (click)="next()"
-            >
-              التالي
-            </button>
+            <button type="button" class="btn primary" [disabled]="!step1Valid" (click)="next()">التالي</button>
           </div>
         </section>
 
@@ -200,63 +120,50 @@
             <div class="form-group">
               <label for="companyName">اسم الشركة</label>
               <div class="input-wrapper">
-                <input
-                  id="companyName"
-                  type="text"
-                  formControlName="companyName"
-                />
+                <input id="companyName" type="text" formControlName="companyName" />
               </div>
             </div>
 
-          <div class="form-group is-select">
-  <label for="industry">المجال</label>
-  <div class="select-wrapper">
-    <select id="industry" formControlName="industry">
-      <option value="" disabled selected>اختر المجال</option>
-      <option *ngFor="let ind of INDUSTRIES" [value]="ind">{{ ind }}</option>
-    </select>
-  </div>
-  <div class="field-error" *ngIf="industryCtrl.touched && industryCtrl.hasError('required')">
-    يرجى اختيار المجال.
-  </div>
-</div>
-
+            <div class="form-group is-select">
+              <label for="industry">المجال</label>
+              <div class="select-wrapper">
+                <app-custom-select
+                  formControlName="industry"
+                  [options]="INDUSTRIES"
+                  placeholder="اختر المجال">
+                </app-custom-select>
+              </div>
+              <div class="field-error" *ngIf="industryCtrl.touched && industryCtrl.hasError('required')">
+                يرجى اختيار المجال.
+              </div>
+            </div>
           </div>
-  <div class="form-row">
-          <div class="form-group is-select">
-  <label for="country">البلد</label>
-  <div class="select-wrapper">
-    <select id="country" formControlName="country">
-      <option value="" disabled selected>اختر البلد</option>
-      <option *ngFor="let c of COUNTRIES" [value]="c">{{ c }}</option>
-    </select>
-  </div>
-  <div class="field-error" *ngIf="countryCtrl.touched && countryCtrl.hasError('required')">
-    يرجى اختيار البلد.
-  </div>
-</div>
 
+          <div class="form-row">
+            <div class="form-group is-select">
+              <label for="country">البلد</label>
+              <div class="select-wrapper">
+                <app-custom-select
+                  formControlName="country"
+                  [options]="COUNTRIES"
+                  placeholder="اختر البلد">
+                </app-custom-select>
+              </div>
+              <div class="field-error" *ngIf="countryCtrl.touched && countryCtrl.hasError('required')">
+                يرجى اختيار البلد.
+              </div>
+            </div>
 
             <div class="form-group is-select">
               <label for="sizeRange">حجم الشركة (عدد الموظفين)</label>
               <div class="select-wrapper">
-                <select id="sizeRange" formControlName="sizeRange">
-                  <option value="" disabled selected>اختر الحجم</option>
-                  <option value="1-10">1-10</option>
-                  <option value="11-50">11-50</option>
-                  <option value="51-200">51-200</option>
-                  <option value="201-500">201-500</option>
-                  <option value="501-1000">501-1000</option>
-                  <option value="1000+">1000+</option>
-                  <option value="10000+">10000+</option>
-                </select>
+                <app-custom-select
+                  formControlName="sizeRange"
+                  [options]="SIZE_RANGES"
+                  placeholder="اختر الحجم">
+                </app-custom-select>
               </div>
-              <div
-                class="field-error"
-                *ngIf="
-                  sizeRangeCtrl.touched && sizeRangeCtrl.hasError('required')
-                "
-              >
+              <div class="field-error" *ngIf="sizeRangeCtrl.touched && sizeRangeCtrl.hasError('required')">
                 يرجى اختيار حجم الشركة.
               </div>
             </div>
@@ -270,71 +177,50 @@
               </div>
             </div>
 
-<div class="form-group is-select">
-  <label for="state">المحافظة</label>
-  <div class="select-wrapper">
-    <select id="state" formControlName="state" [disabled]="!governorateOptions.length">
-      <option value="" disabled selected>
-        {{ isSyria ? 'اختر المحافظة' : 'اختر البلد أولًا' }}
-      </option>
-      <option *ngFor="let s of governorateOptions" [value]="s">{{ s }}</option>
-    </select>
-  </div>
-  <div class="field-error" *ngIf="stateCtrl.touched && stateCtrl.hasError('required')">
-    يرجى اختيار المحافظة.
-  </div>
-</div>
-
+            <div class="form-group is-select">
+              <label for="state">المحافظة</label>
+              <div class="select-wrapper">
+                <app-custom-select
+                  formControlName="state"
+                  [options]="governorateOptions"
+                  [disabled]="!isSyria"
+                  placeholder="{{ isSyria ? 'اختر المحافظة' : 'اختر البلد أولًا' }}">
+                </app-custom-select>
+              </div>
+              <div class="field-error" *ngIf="stateCtrl.touched && stateCtrl.hasError('required')">
+                يرجى اختيار المحافظة.
+              </div>
+            </div>
           </div>
 
-        
           <div class="form-row">
             <div class="form-group phone-group">
               <label for="phoneNumber">الهاتف</label>
 
               <div class="phone-input">
-                <!-- رقم الهاتف (واسع) -->
                 <input
                   id="phoneNumber"
                   type="tel"
                   inputmode="numeric"
                   formControlName="phoneNumber"
                   placeholder="مثال: 9xxxxxxxx"
-                  (input)="onPhoneInput($event)"
-                />
+                  (input)="onPhoneInput($event)" />
 
-                <!-- رمز الدولة كبِلّة فيها العلم والكود -->
                 <div class="dial">
-
-                   <img class="flag" src="/icons/Asia.svg" alt="SY" />
-                    <span class="code">963 +</span>
-                 
-                
-
+                  <img class="flag" src="/icons/Asia.svg" alt="SY" />
+                  <span class="code">963 +</span>
                 </div>
               </div>
 
               <div class="hint">
-                لسوريا: اكتب 8–9 أرقام بدون الصفر الأول (مثال موبايل:
+                لسوريا: اكتب 8–9 أرقام بدون الصفر الأول (مثال:
                 <code>9xxxxxxxx</code>).
               </div>
 
-              <div
-                class="field-error"
-                *ngIf="
-                  phoneNumberCtrl?.touched &&
-                  phoneNumberCtrl?.hasError('required')
-                "
-              >
+              <div class="field-error" *ngIf="phoneNumberCtrl?.touched && phoneNumberCtrl?.hasError('required')">
                 يرجى إدخال رقم الهاتف.
               </div>
-              <div
-                class="field-error"
-                *ngIf="
-                  phoneNumberCtrl?.touched &&
-                  phoneNumberCtrl?.hasError('pattern')
-                "
-              >
+              <div class="field-error" *ngIf="phoneNumberCtrl?.touched && phoneNumberCtrl?.hasError('pattern')">
                 صيغة رقم الهاتف غير صحيحة.
               </div>
             </div>
@@ -348,14 +234,8 @@
           </div>
 
           <div class="wizard-controls">
-            <button type="button" class="btn secondary" (click)="prev()">
-              رجوع
-            </button>
-            <button
-              class="btn primary"
-              type="submit"
-              [disabled]="loading() || form.invalid"
-            >
+            <button type="button" class="btn secondary" (click)="prev()">رجوع</button>
+            <button class="btn primary" type="submit" [disabled]="loading() || form.invalid">
               {{ loading() ? 'جارٍ إنشاء الحساب…' : 'إنشاء حساب' }}
             </button>
           </div>

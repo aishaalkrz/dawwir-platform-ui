@@ -3,13 +3,6 @@ import { CommonModule } from '@angular/common';
 import { Component, ElementRef, OnDestroy, AfterViewInit, ViewChild, inject, signal } from '@angular/core';
 import * as d3 from 'd3';
 import { AdminService } from 'src/app/services/admin.service';
-import {
-  AdminUserListRequest, AdminJobListRequest, AdminOrderListRequest,
-  DateRange, PagedResult,
-  AdminUserListItemDto, AdminJobListItemDto, AdminOrderListItemDto
-} from 'src/app/models/admin.models';
-import { Subscription, forkJoin, of } from 'rxjs';
-import { catchError } from 'rxjs/operators';
 
 type DayPoint = { date: Date; value: number };
 
@@ -22,7 +15,10 @@ type DayPoint = { date: Date; value: number };
     <article class="micro__card">
       <header class="micro__head">
         <img src="/icons/employee.svg" alt="" />
-        <div><div class="micro__title">مستخدمون جدد</div><div class="micro__meta">آخر 30 يوم</div></div>
+        <div>
+          <div class="micro__title">مستخدمون جدد</div>
+          <div class="micro__meta">آخر 30 يوم</div>
+        </div>
         <strong class="micro__sum">{{ sum(usersSeries()) | number }}</strong>
       </header>
       <div #usersChart class="micro__chart"></div>
@@ -31,7 +27,10 @@ type DayPoint = { date: Date; value: number };
     <article class="micro__card">
       <header class="micro__head">
         <img src="/icons/jobs.svg" alt="" />
-        <div><div class="micro__title">وظائف منشورة</div><div class="micro__meta">آخر 30 يوم</div></div>
+        <div>
+          <div class="micro__title">وظائف منشورة</div>
+          <div class="micro__meta">آخر 30 يوم</div>
+        </div>
         <strong class="micro__sum">{{ sum(jobsSeries()) | number }}</strong>
       </header>
       <div #jobsChart class="micro__chart"></div>
@@ -40,7 +39,10 @@ type DayPoint = { date: Date; value: number };
     <article class="micro__card">
       <header class="micro__head">
         <img src="/icons/invoice.svg" alt="" />
-        <div><div class="micro__title">طلبات واردة</div><div class="micro__meta">آخر 30 يوم</div></div>
+        <div>
+          <div class="micro__title">طلبات واردة</div>
+          <div class="micro__meta">آخر 30 يوم</div>
+        </div>
         <strong class="micro__sum">{{ sum(ordersSeries()) | number }}</strong>
       </header>
       <div #ordersChart class="micro__chart"></div>
@@ -55,7 +57,6 @@ type DayPoint = { date: Date; value: number };
 })
 export class AdminMicroChartsComponent implements AfterViewInit, OnDestroy {
   private api = inject(AdminService);
-  private subs = new Subscription();
   private ro?: ResizeObserver;
 
   @ViewChild('usersChart', { static: true }) usersHost!: ElementRef<HTMLDivElement>;
@@ -81,112 +82,210 @@ export class AdminMicroChartsComponent implements AfterViewInit, OnDestroy {
   }
 
   ngOnDestroy(): void {
-    this.subs.unsubscribe();
     this.ro?.disconnect();
   }
 
-  /** ==== التحميل السريع: 3 مكالمات فقط (Users/Jobs/Orders) ثم Bucketing محلي ==== */
-private loadAllFast() {
-  // استدعاء واحد بدل 3 مكالمات وتفريغ/تجميع محلي
-  this.subs.add(
+  /** ==== تحميل سريع من Endpoint موحّد ==== */
+  private loadAllFast() {
     this.api.getDashboardTimeSeries(30).subscribe({
       next: (res) => {
         const toDate = (s: string) => {
           const d = new Date(s);
-          // طبّع لمنتصف الليل UTC ليصير البَكَت صحيح
           return new Date(Date.UTC(d.getUTCFullYear(), d.getUTCMonth(), d.getUTCDate()));
         };
-
-        this.usersSeries.set((res.users || []).map(p => ({ date: toDate(p.date), value: p.count })));
-        this.jobsSeries.set( (res.jobs  || []).map(p => ({ date: toDate(p.date),  value: p.count })));
-        this.ordersSeries.set((res.orders|| []).map(p => ({ date: toDate(p.date), value: p.count })));
+        this.usersSeries.set((res.users  || []).map((p: any) => ({ date: toDate(p.date), value: p.count })));
+        this.jobsSeries.set( (res.jobs   || []).map((p: any) => ({ date: toDate(p.date),  value: p.count })));
+        this.ordersSeries.set((res.orders|| []).map((p: any) => ({ date: toDate(p.date), value: p.count })));
 
         this.drawSparkline(this.usersHost.nativeElement,  this.usersSeries());
         this.drawSparkline(this.jobsHost.nativeElement,   this.jobsSeries());
         this.drawSparkline(this.ordersHost.nativeElement, this.ordersSeries());
       },
       error: (e) => this.errMsg.set(e?.message ?? 'تعذر تحميل السلاسل')
-    })
-  );
-}
-
-  /** تقسيم حسب اليوم: نجهّز مصفوفة الأيام ونعدّ التواريخ الواردة لكل يوم */
-  private bucketByDay(days: Date[], dates: Date[]): DayPoint[] {
-    const toKey = (d: Date) => `${d.getUTCFullYear()}-${d.getUTCMonth()+1}-${d.getUTCDate()}`;
-    const counts = new Map<string, number>();
-    for (const dt of dates) {
-      const k = toKey(new Date(Date.UTC(dt.getUTCFullYear(), dt.getUTCMonth(), dt.getUTCDate())));
-      counts.set(k, (counts.get(k) || 0) + 1);
-    }
-    return days.map(d => {
-      const k = toKey(d);
-      return { date: d, value: counts.get(k) || 0 };
     });
-  }
-
-  /** آخر 30 يوم UTC: from=00:00 لليوم-29، to=00:00 لليوم+1 (exclusive) */
-  private last30DaysUtc() {
-    const today = new Date();
-    const endEx = new Date(Date.UTC(today.getUTCFullYear(), today.getUTCMonth(), today.getUTCDate() + 1, 0, 0, 0));
-    const start = new Date(Date.UTC(today.getUTCFullYear(), today.getUTCMonth(), today.getUTCDate() - 29, 0, 0, 0));
-
-    const days: Date[] = [];
-    for (let i = 0; i < 30; i++) {
-      const d = new Date(Date.UTC(start.getUTCFullYear(), start.getUTCMonth(), start.getUTCDate() + i));
-      days.push(d);
-    }
-    return { fromIso: start.toISOString(), toIso: endEx.toISOString(), daysArr: days };
-  }
-
-  private toUtcDate(iso: string | Date | undefined | null): Date {
-    if (!iso) return new Date(NaN);
-    const d = typeof iso === 'string' ? new Date(iso) : iso;
-    // نعيده كـ UTC يوميًا
-    return new Date(Date.UTC(d.getUTCFullYear(), d.getUTCMonth(), d.getUTCDate()));
   }
 
   sum(series: DayPoint[]) { return series.reduce((s, p) => s + (p?.value ?? 0), 0); }
 
-  // ===== D3 رسم بسيط وسريع =====
-  private drawSparkline(host: HTMLDivElement, data: DayPoint[]) {
-    if (!host) return;
-    host.innerHTML = '';
+  /** ===== D3 Sparkline مُعزّز ===== */
+private drawSparkline(host: HTMLDivElement, data: DayPoint[]) {
+  if (!host) return;
+  host.innerHTML = '';
 
-    const W = Math.max(160, host.clientWidth || 240);
-    const H = 60;
-    const M = { t: 4, r: 4, b: 18, l: 4 };
+  const W = Math.max(220, host.clientWidth || 260);
+  const H = 84;                           // أطول قليلاً لراحة العين
+  const M = { t: 8, r: 24, b: 28, l: 28 }; // مسافة يسار أكبر لعلامات Y
 
-    const svg = d3.select(host).append('svg').attr('width', W).attr('height', H).attr('role', 'img');
-    const innerW = W - M.l - M.r;
-    const innerH = H - M.t - M.b;
-    const g = svg.append('g').attr('transform', `translate(${M.l},${M.t})`);
+  const svg = d3.select(host)
+    .append('svg')
+    .attr('width', W)
+    .attr('height', H)
+    .attr('role', 'img');
 
-    // محور سفلي رفيع كـ baseline
-    g.append('line')
-      .attr('x1', 0).attr('x2', innerW)
-      .attr('y1', innerH).attr('y2', innerH)
-      .attr('stroke', 'rgba(0,0,0,0.08)');
+  const innerW = W - M.l - M.r;
+  const innerH = H - M.t - M.b;
+  const g = svg.append('g').attr('transform', `translate(${M.l},${M.t})`);
 
-    if (!data || data.length === 0) return;
+  if (!data || data.length === 0) return;
 
-    const x = d3.scaleLinear().domain([0, Math.max(1, data.length - 1)]).range([0, innerW]);
-    const maxY = d3.max(data, d => d.value) ?? 1;
-    const y = d3.scaleLinear().domain([0, maxY || 1]).range([innerH, 0]).nice();
+  // scales
+  const x = d3.scaleLinear()
+    .domain([0, Math.max(1, data.length - 1)])
+    .range([0, innerW]);
 
-    const line = d3.line<DayPoint>().x((_, i) => x(i)).y(d => y(d.value)).curve(d3.curveMonotoneX);
-    const area = d3.area<DayPoint>().x((_, i) => x(i)).y0(innerH).y1(d => y(d.value)).curve(d3.curveMonotoneX);
+  const maxY = Math.max(1, d3.max(data, d => d.value) ?? 1);
+  const y = d3.scaleLinear()
+    .domain([0, maxY])
+    .nice()
+    .range([innerH, 0]);
 
-    g.append('path').datum(data).attr('d', area).attr('fill', 'rgba(99,102,241,0.12)');
-    g.append('path').datum(data).attr('d', line).attr('fill', 'none').attr('stroke', '#6366f1').attr('stroke-width', 2);
+  // ===== Y Grid (تحسين الوضوح)
+  const yAxisTicks = y.ticks(3); // 3 خطوط كفاية
+  g.append('g')
+    .attr('class', 'ygrid')
+    .selectAll('line')
+    .data(yAxisTicks)
+    .enter()
+    .append('line')
+    .attr('x1', 0).attr('x2', innerW)
+    .attr('y1', d => y(d)).attr('y2', d => y(d))
+    .attr('stroke', 'rgba(0,0,0,0.08)');
 
-    const last = data[data.length - 1];
-    g.append('circle').attr('cx', x(data.length - 1)).attr('cy', y(last.value)).attr('r', 3)
-      .attr('fill', '#6366f1').attr('stroke', '#fff').attr('stroke-width', 1.5);
+  // baseline صفر (بدون كلمة "صفر")
+  g.append('line')
+    .attr('x1', 0).attr('x2', innerW)
+    .attr('y1', y(0)).attr('y2', y(0))
+    .attr('stroke', 'rgba(0,0,0,0.12)');
 
-    const fmt = d3.timeFormat('%m/%d');
-    g.append('text').attr('x', 0).attr('y', H - M.b + 10).attr('fill', '#6b7280').attr('font-size', 10).text(fmt(data[0].date));
-    g.append('text').attr('x', innerW).attr('y', H - M.b + 10).attr('text-anchor', 'end').attr('fill', '#6b7280').attr('font-size', 10).text(fmt(data[data.length - 1].date));
+  // ===== Area + Line
+  const line = d3.line<DayPoint>()
+    .x((_, i) => x(i))
+    .y(d => y(d.value))
+    .curve(d3.curveMonotoneX);
 
-    svg.append('title').text(() => data.map(d => `${d3.timeFormat('%Y-%m-%d')(d.date)}: ${d.value}`).join('\n'));
-  }
+  const area = d3.area<DayPoint>()
+    .x((_, i) => x(i))
+    .y0(innerH)
+    .y1(d => y(d.value))
+    .curve(d3.curveMonotoneX);
+
+  g.append('path')
+    .datum(data)
+    .attr('d', area)
+    .attr('fill', 'rgba(99,102,241,0.10)'); // نفس البنفسجي لكن أفتح
+
+  g.append('path')
+    .datum(data)
+    .attr('d', line)
+    .attr('fill', 'none')
+    .attr('stroke', '#6366f1')
+    .attr('stroke-width', 2.25)
+    .attr('stroke-linejoin', 'round');
+
+  // ===== متوسط متحرك بسيط 7 أيام (خط متقطع للميل العام)
+  const sma = (arr: DayPoint[], win = 7) => {
+    const out: DayPoint[] = [];
+    for (let i = 0; i < arr.length; i++) {
+      const s = Math.max(0, i - win + 1);
+      const slice = arr.slice(s, i + 1);
+      const avg = d3.mean(slice, d => d.value) ?? 0;
+      out.push({ date: arr[i].date, value: avg });
+    }
+    return out;
+  };
+  g.append('path')
+    .datum(sma(data, 7))
+    .attr('d', line)
+    .attr('fill', 'none')
+    .attr('stroke', '#6366f1')
+    .attr('stroke-width', 1.5)
+    .attr('stroke-dasharray', '4,4')
+    .attr('opacity', 0.7);
+
+
+
+  const last = data[data.length - 1];
+  g.append('circle')
+    .attr('cx', x(data.length - 1))
+    .attr('cy', y(last.value))
+    .attr('r', 3.6)
+    .attr('fill', '#6366f1')
+    .attr('stroke', '#fff')
+    .attr('stroke-width', 1.5);
+
+  // ===== ملصق للقيمة الأخيرة (يمين أعلى)
+  const label = g.append('g').attr('class', 'last-label');
+  const labelPad = 4;
+  const labelText = `${last.value}`;
+  const tx = x(data.length - 1);
+  const ty = y(last.value) - 10;
+
+  const t = label.append('text')
+    .attr('x', tx)
+    .attr('y', Math.max(12, ty))
+    .attr('text-anchor', 'end')
+    .attr('font-size', 11)
+    .attr('fill', '#111827')
+    .text(labelText);
+
+  // خلفية لطيفة للنص (كبسولة)
+  const bbox = (t.node() as SVGTextElement).getBBox();
+  label.insert('rect', 'text')
+    .attr('x', bbox.x - labelPad)
+    .attr('y', bbox.y - labelPad)
+    .attr('width', bbox.width + labelPad * 2)
+    .attr('height', bbox.height + labelPad * 2)
+    .attr('rx', 6).attr('ry', 6)
+    .attr('fill', 'rgba(255,255,255,0.9)')
+    .attr('stroke', 'rgba(0,0,0,0.06)');
+
+  // ===== تاريخ البداية/النهاية أسفل الرسم
+  const fmt = d3.timeFormat('%m/%d');
+  g.append('text')
+    .attr('x', 0)
+    .attr('y', H - M.b + 16)
+    .attr('fill', '#6b7280')
+    .attr('font-size', 10)
+    .text(fmt(data[0].date));
+
+  g.append('text')
+    .attr('x', innerW)
+    .attr('y', H - M.b + 12)
+    .attr('text-anchor', 'end')
+    .attr('fill', '#6b7280')
+    .attr('font-size', 10)
+    .text(fmt(data[data.length - 1].date));
+
+  // ===== Tooltip تفاعلي عربي
+  const tip = d3.select(host)
+    .append('div')
+    .attr('class', 'micro__tooltip')
+    .style('display', 'none');
+
+  const fmtLong = d3.timeFormat('%Y/%m/%d');
+
+  const overlay = g.append('rect')
+    .attr('class', 'overlay')
+    .attr('x', 0).attr('y', 0)
+    .attr('width', innerW).attr('height', innerH)
+    .attr('fill', 'transparent')
+    .on('mousemove', (event) => {
+      const [mx] = d3.pointer(event);
+      const i = Math.min(data.length - 1, Math.max(0, Math.round(x.invert(mx))));
+      const d = data[i];
+      const pageX = (event as MouseEvent).pageX;
+      const pageY = (event as MouseEvent).pageY;
+
+      tip.style('display', 'block')
+        .style('left', `${pageX - 50}px`)
+        .style('top', `${pageY - 36}px`)
+        .style('font-size', '13px')
+        .html(
+          `<div class="t-date">${fmtLong(d.date)}</div>
+           <div class="t-val"><b>${d.value}</b> قيمة</div>`
+        );
+    })
+    .on('mouseleave', () => tip.style('display', 'none'));
+}
+
 }
