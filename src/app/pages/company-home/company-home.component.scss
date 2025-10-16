@@ -142,10 +142,10 @@
 }
 
 /* ====== FEATURES ====== */
-/* =====  FEATURES BAND  ===== */
+
 .cd-features {
   min-height: var(--features-h);
-  background: $secondry-color;
+  background: rgba(198, 217, 244, 1);
   color: #fff;
 
   .features-wrap {
@@ -162,6 +162,7 @@
     margin: 60px 0 10px;
     font-size: 34px;
     font-weight: 800;
+    color: rgba(27, 87, 170, 1);
   }
 
   .f-text {
@@ -169,11 +170,12 @@
     font-size: 18px;
     opacity: .9;
     line-height: 1.9;
+    color: rgba(27, 87, 170, 1);
   }
 
   .f-btn {
-    background: #fff;
-    color: $secondry-color;
+    background: rgba(27, 87, 170, 1);
+    color: rgba(255, 255, 255, 1);
     border-radius: 10px;
     padding: 12px 20px;
     border: 0;
@@ -240,7 +242,7 @@
 }
 
 /* ====== PRICING ====== */
-/* ===== 4) PRICING (مبسّط وواضح) ===== */
+
 .cd-pricing {
   min-height: var(--pricing-h);
   background: #f5f8fd;
@@ -383,7 +385,7 @@
 /* ===== 5) HIRING TYPES ===== */
 
 #hiring-types-sec {
-  background: $dark-blue-color;
+  background: rgba(198, 217, 244, 1);
   color: #fff;
   position: relative;
   /* مهم لإضافة العناصر المطلقة لاحقاً */
@@ -460,8 +462,10 @@
   padding: 12px;
   border: 1px solid rgba(255, 255, 255, 0.5);
   border-radius: 10px;
-  background: rgba(255, 255, 255, 0.05);
+  background-color: rgba(27, 87, 170, 1);
 }
+
+
 
 /* اليد بجانب الصندوق من اليسار */
 .h-right .h-hand {
@@ -520,7 +524,7 @@
   padding: 12px;
   border: 1px solid rgba(255, 255, 255, 0.5);
   border-radius: 10px;
-  background: rgba(255, 255, 255, 0.05);
+  background-color: rgba(27, 87, 170, 1);
 }
 
 /* اليد بجانب الصندوق من اليمين */

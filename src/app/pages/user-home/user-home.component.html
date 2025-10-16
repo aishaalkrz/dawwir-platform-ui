@@ -76,9 +76,9 @@
     
   <div class="hero__image">
     <!-- صورة الشخص -->
-    <img src="/images/hero-person.png" alt="Professional" class="hero__person" />
+    <img src="/images/user.png" alt="Professional" class="hero__person" />
 
-    <img src="/svgs/Rectangle.svg" alt="Rectangle" class="hero__rectengle" />
+    
     <!-- الشبكة خلف الشخص -->
     <img src="/svgs/Pattern.svg" alt="grid background" class="hero__bg-grid" />
 
@@ -180,31 +180,59 @@
 </section>
 
 
-<footer class="contact-us" id="footer">
-  <div class="contact-us__grid">
-    <div class="footer-logo">
-      <h4>خدمات منصة دوّر</h4>
-      <p>منصة دور لتسهيل الوصول للوظائف المناسبة لك بسرعة وسهولة</p>
-    </div>
-    <div class="footer-links">
-      <h4>روابط سريعة</h4>
-      <ul>
-        <li><a href="#recommended">الوظائف الموصى بها</a></li>
-        <li><a href="#features">المزايا</a></li>
-        <li><a href="#plans">الباقات</a></li>
-        <li><a href="#testimonials">تقييم المستخدمين</a></li>
-      </ul>
-    </div>
-    <div class="footer-contact">
-      <h4>تواصل معنا</h4>
-      <p>البريد الإلكتروني: info@door.com</p>
-      <p>الهاتف: 1234-567-890</p>
-      <div class="contact-us__social">
-    <a href="#" aria-label="X"><img src="/icons/x.svg" alt="X" /></a>
-    <a href="#" aria-label="Facebook"><img src="/icons/facebook.svg" alt="Facebook" /></a>
-    <a href="#" aria-label="Instagram"><img src="/icons/instagram.svg" alt="Instagram" /></a>
-    <a href="#" aria-label="Website"><img src="/icons/world.svg" alt="Website" /></a>
+<section class="contact-us" aria-labelledby="cu-title">
+    <div class="contact-us__grid">
+      <!-- عن دُوّر -->
+      <div class="contact-us__col contact-us__about">
+        <h3 id="cu-title" class="contact-us__heading">عن دُوّر</h3>
+        <p class="contact-us__text">
+          منصة تربط أصحاب العمل بالباحثين عن فرص العمل لتسهيل عملية
+          التوظيف في مختلف المجالات
+        </p>
+      </div>
+  
+      <!-- خدمات دُوّر -->
+      <nav class="contact-us__col">
+        <h3 class="contact-us__heading">خدمات دُوّر</h3>
+        <ul class="contact-us__links">
+          <li>- أفضل المحترفين</li>
+          <li>- انشر وظيفة</li>
+          <li>- وظّف محترفين</li>
+        </ul>
+      </nav>
+  
+      <!-- روابط سريعة -->
+      <nav class="contact-us__col">
+        <h3 class="contact-us__heading">روابط سريعة</h3>
+        <ul class="contact-us__links">
+          <li>- الوظائف</li>
+          <li>- عن المنصة</li>
+          <li>- تسجيل الدخول</li>
+        </ul>
+      </nav>
+  
+      <!-- الاشتراك بالقائمة البريدية -->
+      <div class="contact-us__col contact-us__newsletter">
+        <h3 class="contact-us__heading">الاشتراك بالقائمة البريدية</h3>
+  
+        <!-- فورم شكلي فقط (بدون ربط TS) -->
+        <form class="newsletter__form" action="#" method="post">
+          <input
+            type="email"
+            class="newsletter__input"
+            placeholder="ادخل البريد الالكتروني"
+            required
+          />
+          <button type="button" class="newsletter__btn">انضم الآن</button>
+        </form>
       </div>
     </div>
-  </div>
-</footer>
+  
+    <!-- الأيقونات أسفل اليسار -->
+    <div class="contact-us__social">
+      <a href="#" aria-label="X"><img src="/icons/x.svg" alt="X" /></a>
+      <a href="#" aria-label="Facebook"><img src="/icons/facebook.svg" alt="Facebook" /></a>
+      <a href="#" aria-label="Instagram"><img src="/icons/instagram.svg" alt="Instagram" /></a>
+      <a href="#" aria-label="Website"><img src="/icons/world.svg" alt="Website" /></a>
+    </div>
+  </section>
