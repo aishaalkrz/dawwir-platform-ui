@@ -66,6 +66,16 @@ export class CompanyEditJobComponent implements OnInit {
   private categoryApi = inject(JobCategoryApiService); // ⬅️ مستخدمة الآن
   private notify = inject(NotificationService);
 
+
+  readonly SYRIA_GOVERNORATES: string[] = [
+  'دمشق','ريف دمشق','حلب','حمص','حماة','اللاذقية','طرطوس',
+  'إدلب','دير الزور','الحسكة','الرقة','درعا','السويداء','القنيطرة'
+];
+
+// NEW: مشتق يحدد إن كانت الدولة المختارة هي "سوريا"
+get isSyria(): boolean {
+  return (this.jobForm.get('locationCountry')?.value ?? '') === 'سوريا';
+}
   // ===== State =====
   submitted = false;
   loading = true;
@@ -140,6 +150,7 @@ export class CompanyEditJobComponent implements OnInit {
     }
 
     this.loadJob();
+ 
   }
 
   // ===== UI helpers =====

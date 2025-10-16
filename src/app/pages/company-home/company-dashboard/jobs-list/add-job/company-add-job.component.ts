@@ -95,6 +95,13 @@ export class CompanyAddJobComponent implements OnInit {
 
   // ===== بيانات القوائم =====
   countries = ['سوريا', 'تركيا', 'السعودية', 'الإمارات'];
+
+  readonly SYRIA_GOVERNORATES = [
+  'دمشق','ريف دمشق','حلب','حمص','حماة','اللاذقية','طرطوس',
+  'إدلب','دير الزور','الحسكة','الرقة','درعا','السويداء','القنيطرة'
+];
+
+
   jobTypes = Object.keys(mapJobType);
   jobStatuses = Object.keys(mapStatus);
   experienceLevels = Object.keys(mapExp);
@@ -119,12 +126,18 @@ export class CompanyAddJobComponent implements OnInit {
     this.skills.push(this.createSkillGroup());
   }
 
-  ngOnInit(): void {
-    // داخل /company/:id/dashboard/jobs/add
-    const idFromParents = Number(getParamDeep(this.route, 'id') ?? 0);
-    const saved = this.auth.getPrimaryCompanyId() ?? 0;
-    this.companyId = idFromParents || saved || 0;
-  }
+ ngOnInit(): void {
+  const idFromParents = Number(getParamDeep(this.route, 'id') ?? 0);
+  const saved = this.auth.getPrimaryCompanyId() ?? 0;
+  this.companyId = idFromParents || saved || 0;
+
+  // عند تغيير الدولة، صفّر المحافظة لتفادي بقاء قيمة قديمة غير مناسبة
+  this.jobForm.get('locationCountry')?.valueChanges.subscribe(() => {
+    this.jobForm.get('locationState')?.setValue('');
+    // ممكن أيضًا غلق أي قوائم مفتوحة
+    this.closeDropdowns();
+  });
+}
 
   // ===== Helpers UI =====
   addSkill(): void { this.skills.push(this.createSkillGroup()); }
@@ -132,6 +145,10 @@ export class CompanyAddJobComponent implements OnInit {
     this.skills.removeAt(i);
     this.skills.updateValueAndValidity();
   }
+
+get isSyria(): boolean {
+  return (this.jobForm.get('locationCountry')?.value ?? '') === 'سوريا';
+}
 
   addCategoryFromInput(): void {
     const name = (this.categoryInput || '').trim();

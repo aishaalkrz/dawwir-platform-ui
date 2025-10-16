@@ -79,23 +79,8 @@
           >
         </div>
 
-        <div class="form-group" [class.invalid]="isInvalid('locationCity')">
-          <label>المدينة *</label>
-          <input type="text" formControlName="locationCity" />
-          <small *ngIf="isInvalid('locationCity')" class="error"
-            >هذا الحقل مطلوب.</small
-          >
-        </div>
-
-        <div class="form-group" [class.invalid]="isInvalid('locationState')">
-          <label>المحافظة *</label>
-          <input type="text" formControlName="locationState" />
-          <small *ngIf="isInvalid('locationState')" class="error"
-            >هذا الحقل مطلوب.</small
-          >
-        </div>
-
-        <div class="form-group" [class.invalid]="isInvalid('locationCountry')">
+     
+<div class="form-group" [class.invalid]="isInvalid('locationCountry')">
           <label>الدولة *</label>
           <details class="dd dd--field">
             <summary class="dd__btn dd__btn--block">
@@ -131,6 +116,54 @@
             >هذا الحقل مطلوب.</small
           >
         </div>
+     <div class="form-group" [class.invalid]="isInvalid('locationState')">
+  <label>المحافظة *</label>
+
+  <!-- NEW: عندما الدولة = سوريا نعرض Drop-down بمحافظات سوريا -->
+  <ng-container *ngIf="isSyria; else stateTextInput">
+    <details class="dd dd--field">
+      <summary class="dd__btn dd__btn--block">
+        {{ getValueOr('اختر المحافظة', 'locationState') }}
+      </summary>
+      <div class="dd__menu" role="listbox">
+        <button
+          type="button"
+          class="dd__item"
+          [attr.aria-selected]="(jobForm.get('locationState')?.value === '') ? 'true' : 'false'"
+          (click)="setSelect('locationState','')"
+        >
+          اختر من القائمة
+        </button>
+
+        <button
+          type="button"
+          class="dd__item"
+          *ngFor="let g of SYRIA_GOVERNORATES"
+          [attr.aria-selected]="(jobForm.get('locationState')?.value === g) ? 'true' : 'false'"
+          (click)="setSelect('locationState', g)"
+        >
+          {{ g }}
+        </button>
+      </div>
+    </details>
+  </ng-container>
+
+  <!-- NEW: إن لم تكن الدولة سوريا، نبقيه إدخال نصّي -->
+  <ng-template #stateTextInput>
+    <input type="text" formControlName="locationState" placeholder="أدخل المحافظة" />
+  </ng-template>
+
+  <small *ngIf="isInvalid('locationState')" class="error">هذا الحقل مطلوب.</small>
+</div>
+
+   <div class="form-group" [class.invalid]="isInvalid('locationCity')">
+          <label>المدينة *</label>
+          <input type="text" formControlName="locationCity" />
+          <small *ngIf="isInvalid('locationCity')" class="error"
+            >هذا الحقل مطلوب.</small
+          >
+        </div>
+        
         <div class="form-group" [class.invalid]="isInvalid('jobType')">
           <label>نوع الوظيفة *</label>
           <details class="dd dd--field">
@@ -419,40 +452,9 @@
               placeholder="أدخل المهارة"
             />
 
-            <!-- الإتقان + سلايدر -->
-            <div class="skill-proficiency">
-              <label class="skill-proficiency__label">
-                الإتقان:
-                <strong
-                  >{{
-                    grp.get('requiredProficiency')?.value ?? 60
-                      | number : '1.0-0'
-                  }}%</strong
-                >
-              </label>
 
-              <input
-                class="skill-proficiency__range"
-                type="range"
-                min="0"
-                max="100"
-                step="5"
-                [value]="grp.get('requiredProficiency')?.value ?? 60"
-                (input)="
-                  grp
-                    .get('requiredProficiency')
-                    ?.setValue($any($event.target).valueAsNumber)
-                "
-              />
-            </div> 
 
-            <!-- إلزامية -->
-            <label class="skill-mandatory">
-              <input type="checkbox" formControlName="isMandatory" />
-              إلزامية
-            </label>
-
-            <!-- حذف -->
+        <!-- حذف -->
             <button type="button" class="remove-btn" (click)="removeSkill(i)">
               حذف
             </button>

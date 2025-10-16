@@ -27,7 +27,7 @@
   width: 320px;
   max-width: 100%;
   height: 42px;
-  padding: 0 40px 0 22px;     // أيقونة داخلية على اليمين (RTL)
+  padding: 0 40px 0 22px;   
   border: 1px solid $secoundry-white-color;
   border-radius: 10px;
   background: $white-color;
@@ -47,8 +47,8 @@
 
 .search__icon {
   position: absolute;
-  right: 10px;                // RTL: أيقونة في طرف الحقل الأيمن
-  top: 25%;
+  right: 12px;                // RTL: أيقونة في طرف الحقل الأيمن
+  top: 13%;
   transform: translateY(-50%);
   width: 18px;
   height: 18px;
