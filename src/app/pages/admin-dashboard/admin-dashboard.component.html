@@ -79,17 +79,7 @@
         </a>
 
      
-        <!-- إعدادات النظام مسار مستقل -->
-        <a
-          [routerLink]="['/admin','settings']"
-          routerLinkActive="dashSide__menuItem--active"
-          [routerLinkActiveOptions]="{ exact: true }"
-          class="dashSide__menuItem"
-          #rlaSettings="routerLinkActive"
-          [attr.aria-current]="rlaSettings.isActive ? 'page' : null">
-          <img src="/icons/setting.svg" class="dashSide__ico" alt="" />
-          إعدادات النظام
-        </a>
+   
       </nav>
     </section>
 
@@ -129,15 +119,7 @@
           <img src="/icons/task.svg" alt="" />
         </a>
         <!-- إعدادات النظام مسار مستقل -->
-        <a
-          [routerLink]="['/admin','settings']"
-          routerLinkActive="dashSide__railItem--active"
-          [routerLinkActiveOptions]="{ exact: true }"
-          class="dashSide__railItem"
-          #rlrSettings="routerLinkActive"
-          [attr.aria-current]="rlrSettings.isActive ? 'page' : null">
-          <img src="/icons/setting.svg" alt="" />
-        </a>
+     
       </nav>
     </div>
   </aside>

@@ -50,10 +50,19 @@ export class UserSavedJobsComponent {
     });
   }
 
-  toggleSave(j: JobSummaryDto & { isSaved?: boolean }, ev?: Event) {
+async toggleSave(j: JobSummaryDto & { isSaved?: boolean }, ev?: Event) {
     ev?.stopPropagation();
+
     const isSaved = !!j.isSaved;
+
+    // عند إزالة الحفظ: اسأل المستخدم أولًا
+    if (isSaved) {
+      const ok = await this.notify.confirm('هل تريد إزالة الحفظ لهذه الوظيفة؟', 'تأكيد');
+      if (!ok) return; // المستخدم ألغى
+    }
+
     const req = isSaved ? this.api.unsaveJob(j.jobId) : this.api.saveJob(j.jobId);
+
     req.subscribe({
       next: () => {
         if (isSaved) {
@@ -65,7 +74,9 @@ export class UserSavedJobsComponent {
           this.notify.success('تمت الإضافة إلى المحفوظة', '', { positionClass: 'toast-top-center' });
         }
       },
-      error: () => this.notify.error('تعذر تنفيذ العملية', '', { positionClass: 'toast-top-center' })
+      error: () => {
+        this.notify.error('تعذر تنفيذ العملية', '', { positionClass: 'toast-top-center' });
+      }
     });
   }
 

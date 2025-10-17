@@ -23,7 +23,7 @@ import { RouterLink } from '@angular/router';
             <th>الشركة</th>
             <th>المالك</th>
             <th>الموظفون</th>
-            <th>وظائف مفتوحة</th>
+            <th>وظائف متاحة</th>
           </tr>
         </thead>
         <tbody>

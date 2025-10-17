@@ -89,7 +89,7 @@
     </section>
 
     <footer class="modal__footer">
-      <button class="btn btn-ghost" type="button" (click)="closeDangerDialog()" [disabled]="dangerBusy">إلغاء</button>
+     
 
       <button class="btn"
               type="button"
@@ -106,6 +106,8 @@
               [disabled]="dangerBusy || deleteConfirmText.trim()!=='أوافق' || !deleteAcknowledge">
         {{ dangerBusy ? 'جارٍ الحذف…' : 'حذف نهائي' }}
       </button>
+
+       <button class="btn btn-ghost" type="button" (click)="closeDangerDialog()" [disabled]="dangerBusy">إلغاء</button>
     </footer>
   </div>
 </div>

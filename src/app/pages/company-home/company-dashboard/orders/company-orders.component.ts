@@ -59,10 +59,8 @@ export class CompanyOrdersComponent implements OnDestroy {
 
   companyId = signal<number>(0);
 
-  // سنحتفظ بمعرّف Role افتراضي (Employee) ليُسند للمُوظَّف الجديد
   employeeRoleId = signal<number | null>(null);
 
-  // قائمة الطلبات + فلترة
   orders = signal<OrderSummaryDto[]>([]);
   q = signal<string>('');
   st = signal<OrderStatus | 'ALL'>('ALL');
@@ -76,17 +74,14 @@ export class CompanyOrdersComponent implements OnDestroy {
   selected = signal<OrderSummaryDto | null>(null);
   detail = signal<OrderDetailDto | null>(null);
 
-  // حوار المقابلة
   interviewModalOpen = signal<boolean>(false);
-  interviewAt = signal<string>(''); // ISO string
+  interviewAt = signal<string>(''); 
   interviewNote = signal<string>('');
 
-  // حوار التوظيف
   hireModalOpen = signal<boolean>(false);
   hireJobId = signal<number | null>(null);
   hireNote = signal<string>('');
 
-  // مودال الملف الشخصي
   profileModalOpen = signal<boolean>(false);
   profileLoading = signal<boolean>(false);
   profileError = signal<string | null>(null);
@@ -103,13 +98,11 @@ export class CompanyOrdersComponent implements OnDestroy {
 
   statusLabels = this.statusOptions.map(s => s.label);
 
-// تحويل من القيمة (EN) إلى العنوان (AR)
 toStatusLabel(v: OrderStatus | 'ALL'): string {
   const f = this.statusOptions.find(x => x.value === v);
   return f?.label ?? 'الكل';
 }
 
-// تحويل من العنوان (AR) إلى القيمة (EN)
 labelToStatus(lbl: string): OrderStatus | 'ALL' {
   const f = this.statusOptions.find(x => x.label === lbl);
   return (f?.value ?? 'ALL') as OrderStatus | 'ALL';
@@ -141,7 +134,6 @@ labelToStatus(lbl: string): OrderStatus | 'ALL' {
     this.companyId.set(cid);
     this.loadOrders(cid);
 
-    // حمّل أدوار الشركة لتحديد Role افتراضي (Employee)
     this.companyApi.getCompanyRoles(cid).subscribe({
       next: roles => {
         const byName = roles.find(r => /employee|staff|member/i.test((r as any).name));
@@ -151,17 +143,15 @@ labelToStatus(lbl: string): OrderStatus | 'ALL' {
       }
     });
 
-    // ★ SignalR: الاتصال + الاشتراك على حدث "NewOrderSubmitted"
     await this.hub.connect();
 
-    // نحول السجنال إلى Observable ونفلتر null
     toObservable(this.hub.lastCompanyPing)
       .pipe(
         filter((p): p is NewOrderSubmittedPayload => !!p),
         takeUntil(this.destroy$)
       )
       .subscribe((p) => {
-        if (p.companyId !== this.companyId()) return; // تجاهل شركات أخرى
+        if (p.companyId !== this.companyId()) return; 
         this.notify.info(`وصل طلب جديد لوظيفة "${p.jobTitle}" من ${p.applicantName}.`);
         this.loadOrders(this.companyId());
       });
@@ -227,14 +217,12 @@ labelToStatus(lbl: string): OrderStatus | 'ALL' {
   
   closeDetail() { this.detailOpen.set(false); }
 
-  /* ===== عرض الملف الشخصي للمتقدم ===== */
   viewApplicantProfile(userId: number) {
     this.profileModalOpen.set(true);
     this.profileLoading.set(true);
     this.profileError.set(null);
     this.applicantProfile.set(null);
     
-    // استخدام endpoint profiles المتاح للجميع
     this.http.get<any>(`${environment.apiBase}/profiles/${userId}`).subscribe({
       next: res => {
         this.applicantProfile.set(res.data ?? res.Data ?? res);
@@ -253,14 +241,11 @@ labelToStatus(lbl: string): OrderStatus | 'ALL' {
     this.applicantProfile.set(null);
   }
 
-  /* ===== تغيير الحالة ===== */
 onUpdateStatus(o: OrderSummaryDto, next: OrderStatus) {
   const old = o.orderStatus as OrderStatus;
 
-  // ✅ ممنوع أي تغيير بعد التوظيف
   if (old === 'Hired' && next !== 'Hired') {
     this.notify.warning('لا يمكن تعديل الحالة بعد التوظيف.');
-    // أعِد اختيار القائمة بصريًا لحالة Hired (لو تغيّرت بالخطأ)
     o.orderStatus = 'Hired';
     return;
   }
