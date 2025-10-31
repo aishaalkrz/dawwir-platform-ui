@@ -32,7 +32,7 @@ export class CompanyJobsListComponent implements OnInit {
   jobs = signal<JobSummaryDto[]>([]);
   total = signal<number>(0);
   page = signal<number>(1);
-  pageSize = 10;
+  pageSize = 9;
   loading = signal<boolean>(false);
   error = signal<string | null>(null);
 
@@ -63,27 +63,42 @@ export class CompanyJobsListComponent implements OnInit {
   }
 
   // تحميل الصفحة
-  load(page: number) {
-    this.loading.set(true);
-    this.error.set(null);
+load(page: number) {
+  this.loading.set(true);
+  this.error.set(null);
 
-    this.q.page = page;
-    this.q.pageSize = this.pageSize;
+  // ✅ الواجهة هي المصدر (1-based)
+  const current = Math.max(1, page);
+  this.page.set(current);
+  this.q.page = current;
+  this.q.pageSize = this.pageSize;
 
-    this.jobApi.getCompanyJobs(this.companyId, this.q).subscribe({
-      next: (res: PagedResult<JobSummaryDto>) => {
-        this.jobs.set(res.items);
-        this.total.set(res.totalCount);
-        this.page.set(res.pageIndex);
-      },
-      error: (err) => {
-        const msg = err?.error?.message || 'تعذر تحميل الوظائف';
-        this.error.set(msg);
-        this.notify.error(msg, 'خطأ');
-      },
-      complete: () => this.loading.set(false),
-    });
-  }
+  // إن كان الـ API يتوقع 0-based:
+  // const payload: any = { ...this.q, page: current - 1 };
+  // وإلا اكتفِ بـ:
+  const payload: any = { ...this.q };
+
+  this.jobApi.getCompanyJobs(this.companyId, payload).subscribe({
+    next: (res: PagedResult<JobSummaryDto> | any) => {
+      this.jobs.set(res?.items ?? []);
+      // ✅ التقط الإجمالي مهما كان اسمه
+      const total =
+        (res?.totalCount ?? res?.total ?? res?.totalItems ?? 0) as number;
+      this.total.set(total);
+
+      // ⛔ لا تعيد كتابة this.page من السيرفر (غالبًا 0-based فيخرب المنطق)
+      // لو اضطررت لقراءة قيمة السيرفر وكانت 0-based:
+      // if (res?.pageIndex != null) this.page.set((res.pageIndex as number) + 1);
+    },
+    error: (err) => {
+      const msg = err?.error?.message || 'تعذر تحميل الوظائف';
+      this.error.set(msg);
+      this.notify.error(msg, 'خطأ');
+    },
+    complete: () => this.loading.set(false),
+  });
+}
+
 
   // بحث سريع بالعنوان/الشركة
   onSearch(val: string) {
@@ -199,4 +214,42 @@ export class CompanyJobsListComponent implements OnInit {
     const one = fmt((min ?? max) as number);
     return `${one} ${sym}`;
   }
+
+  // اجعل Math متاحًا في القالب لاستخدام Math.min
+readonly Math = Math;
+
+// إرجاع فهرس الصفحة الحالي (1-based) كدالة للاستخدام بالقالب
+pageIndex(): number {
+  return this.page();
+}
+
+// إرجاع حجم الصفحة كدالة للاستخدام بالقالب
+PageSize(): number {
+  return this.pageSize;
+}
+
+// إجمالي العناصر كدالة للاستخدام بالقالب
+totalCount(): number {
+  return this.total() || 0;
+}
+
+// بناء مصفوفة الصفحات [1..N]
+pages(): number[] {
+  const count = this.pageCount();
+  return Array.from({ length: count }, (_, i) => i + 1);
+}
+
+// أزرار الترقيم بنفس أسماء أمثلتك
+prevPage() {
+  if (this.pageIndex() > 1) this.load(this.pageIndex() - 1);
+}
+
+nextPage() {
+  if (this.pageIndex() < this.pages().length) this.load(this.pageIndex() + 1);
+}
+
+goToPage(p: number) {
+  if (p >= 1 && p <= this.pages().length) this.load(p);
+}
+
 }

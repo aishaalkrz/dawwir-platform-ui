@@ -329,6 +329,12 @@ onImgError(ev: Event) {
       }
     });
   }
+  resumeHref(path?: string | null): string | null {
+  const raw = (path ?? '').trim();
+  if (!raw) return null;
+  return this.fileUrl(raw);
+}
+
 
   // ===== Helpers =====
   isOwnerRow = (m: CompanyTeamMemberDto) => (m.roleName || '').toLowerCase() === 'owner';
