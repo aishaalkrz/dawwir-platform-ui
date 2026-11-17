@@ -1,0 +1,230 @@
+<!-- eslint-disable @angular-eslint/template/label-has-associated-control -->
+<!-- eslint-disable @angular-eslint/template/interactive-supports-focus -->
+<!-- eslint-disable @angular-eslint/template/click-events-have-key-events -->
+<!-- src/app/pages/admin-dashboard/users/admin-users-page.component.html -->
+<section class="adminUsers" dir="rtl">
+  <div class="adminUsers__container">
+    
+    <!-- Header Card -->
+    <div class="headerCard">
+      <div class="headerCard__content">
+        <div class="headerCard__text">
+          <h1 class="headerCard__title">مستخدمو النظام</h1>
+          <p class="headerCard__subtitle">إدارة حسابات المستخدمين </p>
+        </div>
+        <div class="headerCard__badge">
+          <span class="headerCard__count">{{ totalCount() }}</span>
+          <span>مستخدم</span>
+        </div>
+      </div>
+
+      <!-- Filters -->
+      <form class="filters" (submit)="submitSearch($event)">
+        <div class="filters__search">
+          <svg class="filters__icon" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/>
+          </svg>
+          <input 
+            class="filters__input" 
+            type="text" 
+            placeholder="بحث بالاسم أو البريد الإلكتروني..." 
+            [(ngModel)]="q" 
+            name="q"
+          />
+        </div>
+        
+        <select class="filters__select" [(ngModel)]="isActive" name="active">
+          <option [ngValue]="null">جميع الحالات</option>
+          <option [ngValue]="true">المفعّلون فقط</option>
+          <option [ngValue]="false">المعطّلون فقط</option>
+        </select>
+
+        <button class="btn btn--primary" type="submit">
+          <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <polygon points="22 3 2 3 10 12.46 10 19 14 21 14 12.46 22 3"/>
+          </svg>
+          بحث
+        </button>
+
+        <button class="btn btn--ghost" type="button" (click)="clearSearch()">مسح</button>
+      </form>
+    </div>
+
+    <!-- Table Card -->
+    <div class="tableCard">
+      <div *ngIf="loading()" class="state state--loading">
+        <div class="spinner"></div>
+        <p>جارٍ التحميل...</p>
+      </div>
+      
+      <div *ngIf="errorMsg()" class="state state--error">
+        <svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/>
+        </svg>
+        <p>{{ errorMsg() }}</p>
+      </div>
+
+      <div class="tableWrap" *ngIf="!loading() && !errorMsg()">
+        <table class="usersTable">
+          <thead>
+            <tr>
+              <th (click)="changeSort('FullName')">الاسم</th>
+              <th (click)="changeSort('Email')">البريد الإلكتروني</th>
+              <th (click)="changeSort('IsActive')" class="text-center">الحالة</th>
+              <th (click)="changeSort('CreatedAt')" class="text-center">تاريخ التسجيل</th>
+              <th class="text-center">الإجراءات</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr *ngFor="let u of items(); trackBy: trackByUserId" class="usersTable__row">
+              <td>
+                <div class="userCell">
+  <img
+    class="userCell__avatarImg"
+    [src]="fileUrl(u.avatarUrl)"
+    [alt]="u.fullName"
+    
+    width="36" height="36"
+  />
+  <span class="userCell__name">{{ u.fullName }}</span>
+</div>
+
+              </td>
+              <td>
+                <span class="email" dir="ltr">{{ u.email }}</span>
+              </td>
+              <td class="text-center">
+                <span class="badge" [class.badge--active]="u.isActive" [class.badge--inactive]="!u.isActive">
+                  <svg *ngIf="u.isActive" xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/>
+                  </svg>
+                  <svg *ngIf="!u.isActive" xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><line x1="17" y1="8" x2="22" y2="13"/><line x1="22" y1="8" x2="17" y2="13"/>
+                  </svg>
+                  {{ statusLabel(u) }}
+                </span>
+              </td>
+              <td class="text-center">
+                <span class="dateText">{{ u.createdAt | date:'yyyy/MM/dd' }}</span>
+              </td>
+              <td>
+                <div class="actions">
+                  <button class="actionBtn actionBtn--warning" *ngIf="u.isActive" (click)="deactivate(u)">
+                    تعطيل
+                  </button>
+                  <button class="actionBtn actionBtn--success" *ngIf="!u.isActive" (click)="activate(u)">
+                    تفعيل
+                  </button>
+                  <button class="actionBtn actionBtn--danger" (click)="hardDelete(u)">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                      <polyline points="3 6 5 6 21 6"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/>
+                    </svg>
+                    حذف
+                  </button>
+                </div>
+              </td>
+            </tr>
+            <tr *ngIf="!items().length">
+              <td colspan="5" class="empty">
+                <svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                  <circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/>
+                </svg>
+                <p>لا توجد نتائج</p>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <!-- Pagination -->
+      <footer class="pagination" *ngIf="pages().length > 1">
+        <div class="pagination__info">
+          عرض <strong>{{ ((pageIndex() - 1) * pageSize()) + 1 }}-{{ Math.min(pageIndex() * pageSize(), totalCount()) }}</strong> من <strong>{{ totalCount() }}</strong> مستخدمين
+        </div>
+        <div class="pagination__controls">
+          <button class="pagination__btn" (click)="prevPage()" [disabled]="pageIndex() === 1">
+            <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <polyline points="15 18 9 12 15 6"/>
+            </svg>
+          </button>
+          <button 
+            class="pagination__btn" 
+            *ngFor="let p of pages()" 
+            [class.pagination__btn--active]="p === pageIndex()" 
+            (click)="goToPage(p)"
+          >
+            {{ p }}
+          </button>
+          <button class="pagination__btn" (click)="nextPage()" [disabled]="pageIndex() === pages().length">
+            <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <polyline points="9 18 15 12 9 6"/>
+            </svg>
+          </button>
+        </div>
+      </footer>
+    </div>
+
+  </div>
+</section>
+
+
+<!-- Confirmation Modal -->
+<div class="modal" *ngIf="confirmModal().show" (click)="closeConfirmModal()">
+  <div class="modal__panel" (click)="$event.stopPropagation()">
+    <div class="modal__icon" [ngClass]="{
+      'modal__icon--warning': confirmModal().type === 'deactivate',
+      'modal__icon--danger': confirmModal().type === 'delete',
+      'modal__icon--success': confirmModal().type === 'activate'
+    }">
+      <svg *ngIf="confirmModal().type === 'deactivate'" xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/>
+      </svg>
+      <svg *ngIf="confirmModal().type === 'delete'" xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <polyline points="3 6 5 6 21 6"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/><line x1="10" y1="11" x2="10" y2="17"/><line x1="14" y1="11" x2="14" y2="17"/>
+      </svg>
+      <svg *ngIf="confirmModal().type === 'activate'" xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/>
+      </svg>
+    </div>
+
+    <div class="modal__content">
+      <h3 class="modal__title">{{ confirmModal().title }}</h3>
+      <p class="modal__message">{{ confirmModal().message }}</p>
+      <div class="modal__userInfo" *ngIf="confirmModal().user">
+        <div class="modal__userAvatar">{{ confirmModal().user?.fullName }}</div>
+        <div class="modal__userDetails">
+          <div class="modal__userName">{{ confirmModal().user?.fullName }}</div>
+          <div class="modal__userEmail">{{ confirmModal().user?.email }}</div>
+        </div>
+      </div>
+
+      <!-- حقل السبب للتعطيل أو الحذف -->
+      <div class="modal__input" *ngIf="confirmModal().type === 'deactivate' || confirmModal().type === 'delete'">
+        <label class="modal__label">{{ confirmModal().type === 'deactivate' ? 'سبب التعطيل (اختياري)' : 'سبب الحذف (اختياري)' }}</label>
+        <textarea 
+          class="modal__textarea" 
+          [(ngModel)]="reasonText"
+          [placeholder]="confirmModal().type === 'deactivate' ? 'أدخل سبب التعطيل...' : 'أدخل سبب الحذف...'"
+          rows="3"
+        ></textarea>
+      </div>
+    </div>
+
+    <div class="modal__actions">
+      <button class="modal__btn modal__btn--cancel" (click)="closeConfirmModal()">
+        إلغاء
+      </button>
+      <button 
+        class="modal__btn modal__btn--confirm" 
+        [ngClass]="{
+          'modal__btn--warning': confirmModal().type === 'deactivate',
+          'modal__btn--danger': confirmModal().type === 'delete',
+          'modal__btn--success': confirmModal().type === 'activate'
+        }"
+        (click)="confirmAction()"
+      >
+        {{ confirmModal().confirmText }}
+      </button>
+    </div>
+  </div>
+</div>

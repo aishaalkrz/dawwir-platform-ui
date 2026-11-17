@@ -1,0 +1,104 @@
+<!-- company-jobs.component.html -->
+<section class="jobs-section" dir="rtl" aria-label="وظائف الشركة">
+  <!-- العنوان -->
+ <div class="list-head">
+  <button class="btn-back"  [routerLink]="['/company/home']" aria-label="رجوع">
+    <img src="/icons/arrow-right.svg" alt="">
+  </button>
+
+  <h2 class="section-title">وظائف الشركة</h2>
+  <span class="muted" *ngIf="result().totalCount as c">{{ c }} وظيفة</span>
+</div>
+
+  <!-- بحث بالعنوان -->
+  <div class="title-search">
+    <input
+      type="text"
+      class="title-search__input"
+      placeholder="ابحث بعنوان الوظيفة…"
+      [ngModel]="search()"
+      (ngModelChange)="search.set($event)"
+      (keyup.enter)="page.set(1); fetch()"
+    />
+    <button class="title-search__btn" (click)="page.set(1); fetch()">بحث</button>
+    <button
+      *ngIf="search()"
+      class="title-search__btn title-search__btn--ghost"
+      (click)="search.set(''); page.set(1); fetch()"
+    >
+      مسح
+    </button>
+  </div>
+
+  <!-- حالات -->
+  <div *ngIf="loading()" class="state loading">جاري التحميل...</div>
+  <div *ngIf="!loading() && error()" class="state error">{{ error() }}</div>
+  <div *ngIf="!loading() && !error() && !result().items.length" class="state empty">لا توجد وظائف الآن.</div>
+
+  <!-- شبكة الكروت -->
+  <div class="jobs-grid" *ngIf="!loading() && !error() && result().items.length">
+    <article class="job-card" *ngFor="let j of result().items; trackBy: trackByJobId">
+ <div class="job-header">
+  <span class="salary">
+    <ng-container *ngIf="j.salaryMin || j.salaryMax; else noSalary">
+      {{ formatSalary(j.salaryMin, j.salaryMax) }} دولار أمريكي
+    </ng-container>
+    <ng-template #noSalary>غير محدد</ng-template>
+  </span>
+
+<span
+  class="status statusChip"
+  [attr.data-status]="statusKey(j.jobStatus)"
+  aria-label="حالة الوظيفة"
+>
+  {{ toArStatus(j.jobStatus) }}
+</span>
+</div>
+
+
+      <!-- العنوان + أيقونة صغيرة -->
+      <div class="title-wrapper">
+        <h3 class="job-title">{{ j.title }}</h3>
+        <img src="/icons/Pattern.svg" alt="" class="latest-icon-right" />
+      </div>
+
+      <!-- المدينة + الشركة -->
+      <div class="job-detailsLocation">
+        <div class="job-location">
+          <img src="/icons/Asia.svg" alt="" class="flag" />
+          <span>{{ j.locationCity || 'غير محددة' }}</span>
+        </div>
+        <div class="job-companyName">
+          <img src="/icons/Group.svg" alt="" class="company" />
+          <span>{{ j.companyName }}</span>
+        </div>
+      </div>
+
+      <!-- النوع / النمط / الخبرة -->
+      <div class="job-info">
+        <span class="job-type">{{ toArType(j.jobType) }}</span>
+        <span class="job-remote" [ngClass]="{ remote: j.isRemote, office: !j.isRemote }">
+          {{ j.isRemote ? 'عن بُعد' : 'مكتبي' }}
+        </span>
+        <span class="experience">{{ toArLevel(j.experienceLevel) }}</span>
+      </div>
+
+      <!-- الموعد النهائي -->
+      <p class="deadline"
+         [ngClass]="{ 'is-open': statusKey(j.jobStatus)==='open',
+                      'is-closed': statusKey(j.jobStatus)!=='open' }">
+        {{ deadlineText(j) || (statusKey(j.jobStatus) === 'open' ? ('نُشرت: ' + (j.postedAt | date:'yyyy/MM/dd')) : 'انتهى وقت التقديم على الوظيفة') }}
+      </p>
+
+      <!-- زر التفاصيل -->
+      <button class="details-btn"  [routerLink]="['/company', companyId, 'dashboard', 'jobs', j.jobId]">مشاهدة التفاصيل</button>
+    </article>
+  </div>
+
+  <!-- الترقيم -->
+  <div class="pagination" *ngIf="totalPages() > 1">
+    <button class="pg" [disabled]="page()===1" (click)="page.set(page()-1); fetch()">السابق</button>
+    <span class="pg__info">صفحة {{ page() }} من {{ totalPages() }}</span>
+    <button class="pg" [disabled]="page()===totalPages()" (click)="page.set(page()+1); fetch()">التالي</button>
+  </div>
+</section>

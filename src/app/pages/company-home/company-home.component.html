@@ -1,0 +1,251 @@
+<!-- eslint-disable @angular-eslint/template/interactive-supports-focus -->
+<!-- eslint-disable @angular-eslint/template/click-events-have-key-events -->
+<section id="header-sec" class="cd-sec" aria-label="Header">
+
+
+<app-header
+  [logoTemplate]="logoTpl"
+  [menuTemplate]="menuTpl"
+  [authTemplate]="authTpl">
+</app-header>
+
+<!-- Logo Template -->
+<ng-template #logoTpl>
+  <div class="logo-header">منصة توظيف</div>
+</ng-template>
+
+<!-- Menu Template -->
+<ng-template #menuTpl>
+  <ul class="menu-header">
+    <li (click)="goToJobs()">الوظائف</li>
+    <li (click)="goToApplications()">الطلبات</li>
+    <li (click)="scrollTo('pricing-sec')">الخطط المتوفرة</li>
+    <li (click)="scrollTo('hiring-types-sec')">عن منصة دوّر</li>
+    <li (click)="scrollTo('contact-us-sec')">تواصل معنا</li>
+  </ul>
+</ng-template>
+
+<!-- Auth Buttons Template -->
+<ng-template #authTpl>
+<app-account-switcher
+  [mode]="accountMode()"
+  [avatarUrl]="userAvatar()"
+  [userName]="userName()"
+  [companies]="companies()"
+  [manageableCompanies]="manageableCompanies()"  
+  [activeId]="companyId() || 0"
+  [activeCompanyLogo]="companyLogo()"
+  (modeChange)="onModeChange($event)"
+  (selectCompany)="onSwitchCompany($event)"
+  (settings)="onSettings()"
+  (logout)="onLogout()">
+</app-account-switcher>
+
+
+</ng-template>
+
+
+
+
+</section>
+
+<!-- HERO -->
+<section id="hero-sec" class="cd-sec cd-hero" aria-label="Hero">
+  <div class="cd-hero__container">
+    <!-- النصوص (يمين) -->
+    <div class="cd-hero__copy">
+      <h1 class="cd-hero__title">
+        وظائفك بين أيدي أفضل الكفاءات!
+      </h1>
+      <p class="cd-hero__subtitle">
+        انشر الشاغر خلال دقائق ، واستقبل طلبات
+        <br />
+        المرشحين مباشرة عبر المنصة
+      </p>
+      <button (click)="goToCompanyDashboard()" class="cd-btn cd-btn-primary">قم بإدارة شركتك</button>
+    </div>
+
+    <!-- الرسومات (يسار) -->
+    <div class="cd-hero__art">
+      <img class="art art--network" src="/svgs/Pattern (2).svg"  alt="" aria-hidden="true" />
+      <img class="art art--logo" src="/icons/logo.svg" alt="" aria-hidden="true" />
+      <img src="/svgs/Rectangle.svg" alt="Rectangle" class="art art--rectengle" />
+      <img class="art art--circle" src="/svgs/circle.svg" alt="" aria-hidden="true" />
+      <img class="art art--circle2" src="/svgs/circle2.svg" alt="" aria-hidden="true" />
+    </div>
+  </div>
+</section>
+
+<!-- _____________________________________________________________________-->
+<!-- 3) FEATURES BAND -->
+<section id="features-sec" class="cd-sec cd-features" aria-label="Features">
+  <div class="features-wrap">
+    <!-- شبكة خفيفة خلف النص -->
+    <img class="f-art f-network"  src="/svgs/network2.svg" alt="" />
+
+    <!-- أيقونات بسيطة حول النص -->
+    <img class="f-art f-circles"  src="/svgs/Circles.svg"  alt="" />
+    <img class="f-art f-tri-r"    src="/svgs/triangleR.svg" alt="" />
+    <img class="f-art f-tri-l"    src="/svgs/triangleL.svg" alt="" />
+    <img class="f-art f-star"     src="/svgs/star.svg"      alt="" />
+    <img class="f-art f-circle3"  src="/svgs/circle3.svg"   alt="" />
+
+    <h2 class="f-title">كل ما تحتاجه لتوظيف أفضل الكفاءات</h2>
+    <p class="f-text">
+      من نشر الوظائف بسهولة، إلى متابعة المتقدمين، وتحليل البيانات<br />
+      منصة دَوْر تجعل عملية التوظيف أسهل وأسرع
+    </p>
+    <button class="cd-btn f-btn">تواصل الآن</button>
+  </div>
+</section>
+<!-- _____________________________________________________________________-->
+<!-- 4) PRICING -->
+<section id="pricing-sec" class="cd-sec cd-pricing" aria-label="Pricing">
+  <div class="pricing-wrap">
+    <!-- زخارف القسم -->
+    <img class="p-art p-circle2" src="/svgs/circle2.svg" alt="" />
+    <img class="p-art p-circle3" src="/svgs/circle3.svg" alt="" />
+    <img class="p-art p-circle"  src="/svgs/circle.svg"  alt="" />
+    <img class="p-art p-tri"     src="/svgs/triangle.svg" alt="" />
+
+    <h2 class="p-title">الباقات الخاصة مع منصة دَوْر</h2>
+
+    <div class="cards">
+      <!-- 1) الاحترافية -->
+      <article class="card">
+        <span class="badge badge-red">100$</span>
+        <h3 class="card-title">الباقة الاحترافية</h3>
+        <p class="card-text">
+          باشتراكك بهذه الخدمة ستحصل على<br />
+          رصيد 3 من الوظائف المتاحة للنشر
+        </p>
+        <p class="card-note note-red">ثلاث وظائف</p>
+        
+        <button class="cd-btn card-btn">شراء</button>
+      </article>
+      <!-- 2) الأساسية -->
+      <article class="card">
+        <span class="badge badge-red">50$</span>
+        <h3 class="card-title">الباقة الأساسية</h3>
+        <p class="card-text">
+          باشتراكك بهذه الخدمة ستحصل على<br />
+          رصيد 1 من الوظائف المتاحة للنشر
+        </p>
+        <p class="card-note note-red">وظيفة واحدة فقط</p>
+        <button class="cd-btn card-btn">شراء</button>
+      </article>
+      <!-- 3) المجانية -->
+      <article class="card">
+        <span class="badge badge-green">مجانا</span>
+        <h3 class="card-title">الباقة المجانية</h3>
+        <p class="card-text">
+          بمجرد تسجيلك في الموقع ستحصل<br />
+          على باقة مجانية لوظيفة واحدة
+        </p>
+        <p class="card-note note-green">اشترك الآن واحصل على وظيفة واحدة مجانا</p>
+        <button class="cd-btn card-btn">الاشتراك الآن</button>
+      </article>
+    </div>
+  </div>
+</section>
+<!-- _____________________________________________________________________-->
+<!-- 5) HIRING TYPES -->
+<section id="hiring-types-sec" class="cd-sec cd-hiring" aria-label="Hiring Types">
+  <div class="hiring-wrap">
+    <!-- خلفية وزخارف -->
+    <img class="h-art h-net"    src="/svgs/network2.svg"  alt="" />
+    <img class="h-art h-star-c" src="/svgs/star1.svg"      alt="" />
+    <img class="h-art h-tri-r"  src="/svgs/triangleL.svg" alt="" />
+    <img class="h-art h-circ-r" src="/svgs/circle3.svg"   alt="" />
+    <img class="h-art h-star-r" src="/svgs/star.svg"      alt="" />
+
+    <!-- يسار -->
+<div class="h-col h-left">
+  <h3 class="h-title" > : وبالطريقة التي تناسبك </h3>
+  <div class="h-box">
+    <ul class="h-list">
+      <li><span>دوام كامل</span><img src="/svgs/material-symbols-light_incomplete-circle.svg" alt="" /></li>
+      <li><span>دوام جزئي</span><img src="/svgs/Vector.svg" alt="" /></li>
+      <li><span>عمل بالساعة</span><img src="/svgs/dashicons_hourglass.svg" alt="" /></li>
+      <li><span>عمل بالمشروع</span><img src="/svgs/eos-icons_project.svg" alt="" /></li>
+    </ul>
+  </div>
+  <img class="h-hand" src="/icons/rightHand.svg" alt="" />
+</div>
+
+    <!-- يمين -->
+    <div class="h-col h-right">
+      <h3 class="hh-title"> : وظّف حسب احتياجك</h3>
+    
+      <div class="box-wrap">
+        <img class="h-hand" src="/icons/leftHand.svg" alt="" />
+        <div class="h-box">
+          <ul class="h-list">
+            <li><span>خبـيـر</span> <img src="/svgs/grommet-icons_user-expert.svg" alt="" /></li>
+            <li><span>مـوظـف</span> <img src="/svgs/clarity_employee-solid.svg" alt="" /></li>
+            <li><span>مجموعـة</span> <img src="/svgs/Vector (1).svg" alt="" /></li>
+            <li><span>موظفين</span> <img src="/svgs/clarity_employee-group-solid.svg" alt="" /></li>
+            <li><span>متـدرب</span> <img src="/svgs/Vector (2).svg" alt="" /></li>
+          </ul>
+        </div>
+      </div>
+    </div>    
+  </div> 
+</section>
+<!-- _____________________________________________________________________-->
+<!-- ==================== CONTACT US / FOOTER ==================== -->
+<section class="contact-us" aria-labelledby="cu-title" id="contact-us-sec">
+  <div class="contact-us__grid">
+    <!-- عن دُوّر -->
+    <div class="contact-us__col contact-us__about">
+      <h3 id="cu-title" class="contact-us__heading">عن دُوّر</h3>
+      <p class="contact-us__text">
+        منصة تربط أصحاب العمل بالباحثين عن فرص العمل لتسهيل عملية
+        التوظيف في مختلف المجالات
+      </p>
+    </div>
+
+    <!-- خدمات دُوّر -->
+    <nav class="contact-us__col">
+      <h3 class="contact-us__heading">خدمات دُوّر</h3>
+      <ul class="contact-us__links">
+        <li>- أفضل المحترفين</li>
+        <li>- انشر وظيفة</li>
+        <li>- وظّف محترفين</li>
+      </ul>
+    </nav>
+
+    <!-- روابط سريعة -->
+    <nav class="contact-us__col">
+      <h3 class="contact-us__heading">روابط سريعة</h3>
+      <ul class="contact-us__links">
+        <li>- الوظائف</li>
+        <li>- عن المنصة</li>
+        <li>- تسجيل الدخول</li>
+      </ul>
+    </nav>
+
+    <!-- الاشتراك بالقائمة البريدية -->
+    <div class="contact-us__col contact-us__newsletter">
+      <h3 class="contact-us__heading">الاشتراك بالقائمة البريدية</h3>
+      <form class="newsletter__form" action="#" method="post">
+        <input
+          type="email"
+          class="newsletter__input"
+          placeholder="ادخل البريد الالكتروني"
+          required
+        />
+        <button type="button" class="newsletter__btn">انضم الآن</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- أيقونات السوشيال -->
+  <div class="contact-us__social">
+    <a href="#" aria-label="X"><img src="/icons/x.svg" alt="X" /></a>
+    <a href="#" aria-label="Facebook"><img src="/icons/facebook.svg" alt="Facebook" /></a>
+    <a href="#" aria-label="Instagram"><img src="/icons/instagram.svg" alt="Instagram" /></a>
+    <a href="#" aria-label="Website"><img src="/icons/world.svg" alt="Website" /></a>
+  </div>
+</section>
+

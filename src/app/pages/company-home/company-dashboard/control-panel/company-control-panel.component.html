@@ -1,0 +1,410 @@
+<!-- eslint-disable @angular-eslint/template/role-has-required-aria -->
+<!-- eslint-disable @angular-eslint/template/click-events-have-key-events -->
+<!-- eslint-disable @angular-eslint/template/interactive-supports-focus -->
+<!-- eslint-disable @angular-eslint/template/eqeqeq -->
+<!-- ===== Summary / Stats ===== -->
+<section class="sumSection" dir="rtl" aria-label="احصائيات سريعة">
+
+
+  <div class="sumGrid">
+  <article class="sumCard">
+  <div class="sumCard__icon sumCard__icon--pink">
+    <img src="/icons/rating.svg" alt="" />
+  </div>
+
+  <div class="sumCard__body">
+    <div class="sumCard__title">التقييمات</div>
+
+    <!-- ✅ العدد من السيرفس -->
+    <div class="sumCard__value">+{{ reviewsCount() | number }}</div>
+
+    <div class="sumCard__meta" aria-label="متوسط التقييم">
+      <span class="sumCard__avgLabel">
+        متوسط: {{ averageRating() | number:'1.1-1' }}
+      </span>
+    </div>
+  </div>
+</article>
+
+
+
+    <article class="sumCard">
+      <div class="sumCard__icon sumCard__icon--gold">
+        <img src="/icons/task.svg" alt="" />
+      </div>
+      <div class="sumCard__body">
+        <div class="sumCard__title">عدد الطلبات</div>
+        <div class="sumCard__value">+{{ ordersCount() }}</div>
+        <div class="sumCard__meta">طلب</div>
+      </div>
+    </article>
+
+    <article class="sumCard">
+      <div class="sumCard__icon sumCard__icon--mint">
+        <img src="/icons/jobs.svg" alt="" />
+      </div>
+   <div class="sumCard__body">
+    <div class="sumCard__title">عدد الوظائف</div>
+    <div class="sumCard__value">+{{ (company()?.jobsCount ?? 0) | number }}</div>
+    <div class="sumCard__meta">وظيفة</div>
+  </div>
+    </article>
+
+    <article class="sumCard">
+      <div class="sumCard__icon sumCard__icon--sky">
+        <img src="/icons/employees.svg" alt="" />
+      </div>
+      <div class="sumCard__body">
+        <div class="sumCard__title">عدد الموظفين</div>
+        <div class="sumCard__value">+{{ employeesCount() }}</div>
+        <div class="sumCard__meta">موظف</div>
+      </div>
+    </article>
+  </div>
+</section>
+
+<!-- ===== Employees Table ===== -->
+<section class="empTableSection" dir="rtl" aria-label="سجلّ الموظفين">
+  <div class="empCard">
+    <div *ngIf="loading()" class="empTable__loading">جارٍ التحميل…</div>
+    <div *ngIf="!loading() && errorMsg()" class="empTable__error">
+      {{ errorMsg() }}
+    </div>
+
+    <div class="empTable__scroll" *ngIf="!loading()">
+      <table class="empTable" role="table">
+        <thead>
+          <tr>
+            <th scope="col">الحساب</th>
+            <th scope="col">الاسم</th>
+            <th scope="col">الصلاحية</th>
+            <th scope="col" class="empTable__colActions">الإجراءات</th>
+          </tr>
+        </thead>
+<tbody>
+  <!-- أولاً: صف المالك -->
+  <tr
+    *ngFor="let m of teamItems(); trackBy: trackByCompanyUserId"
+    class="empRow empRow--owner"
+    [hidden]="!isOwnerRow(m)"
+  >
+    <td data-label="الحساب">
+      <div class="empAcc">
+        <a class="empAcc__avatarLink">
+          <img class="empAcc__avatar" [src]="avatarSrc(m)" [alt]="m.fullName" />
+        </a>
+
+
+
+        <div class="empAcc__info">
+          <div class="empAcc__name">{{ m.fullName }}</div>
+          <div class="empAcc__mail">{{ m.email }}</div>
+        </div>
+      </div>
+    </td>
+
+    <td data-label="الاسم">{{ m.fullName }}</td>
+    <td data-label="الصلاحية">{{ toArRole(m.roleName) }}</td>
+    <td data-label="الإجراءات" class="empActions" (click)="$event.stopPropagation()">
+      <button class="empBtn empBtn--info" type="button" (click)="onView(m)">تفاصيل</button>
+    </td>
+  </tr>
+
+  <!-- ثانياً: بقية الأعضاء (غير المالك) -->
+  <tr
+    *ngFor="let m of teamItems(); trackBy: trackByCompanyUserId"
+    class="empRow"
+    [hidden]="isOwnerRow(m)"
+  >
+    <td data-label="الحساب">
+      <div class="empAcc">
+        <a class="empAcc__avatarLink">
+          <img class="empAcc__avatar" [src]="avatarSrc(m)" [alt]="m.fullName" />
+        </a>
+        <div class="empAcc__info">
+          <div class="empAcc__name">{{ m.fullName }}</div>
+          <div class="empAcc__mail">{{ m.email }}</div>
+        </div>
+      </div>
+    </td>
+
+    <td data-label="الاسم">{{ m.fullName }}</td>
+    <td data-label="الصلاحية">{{ toArRole(m.roleName) }}</td>
+
+    <td data-label="الإجراءات" class="empActions" (click)="$event.stopPropagation()">
+      <ng-container *ngIf="isOwnerRow(m); else nonOwnerActions">
+        <button class="empBtn empBtn--info" type="button" (click)="onView(m)">تفاصيل</button>
+      </ng-container>
+
+      <ng-template #nonOwnerActions>
+        <button class="empBtn empBtn--success" *ngIf="canEdit(m)" type="button" (click)="onEdit(m)">تعديل</button>
+        <button
+          class="empBtn empBtn--danger"
+          *ngIf="canRemove(m)"
+          type="button"
+          (click)="onDeleteMember(m)"
+          [disabled]="deletingId() === m.companyUserId || !canRemove(m)"
+        >
+          حذف
+        </button>
+        <button class="empBtn empBtn--info" type="button" (click)="onView(m)">تفاصيل</button>
+      </ng-template>
+    </td>
+  </tr>
+
+  <tr *ngIf="teamItems().length === 0">
+    <td colspan="4" class="empTable__empty">لا يوجد موظفون حاليًا.</td>
+  </tr>
+</tbody>
+
+      </table>
+    </div>
+
+    <!-- Pager -->
+    <nav
+      class="empPager"
+      role="navigation"
+      aria-label="ترقيم الصفحات"
+      *ngIf="pages().length > 1"
+    >
+      <button
+        class="empPager__page empPager__page--nav"
+        aria-label="السابق"
+        (click)="prevPage()"
+      >
+        <img src="/icons/arrow-right.svg" alt="" />
+      </button>
+
+      <button
+        class="empPager__page"
+        *ngFor="let p of pages()"
+        [class.empPager__page--current]="p === pageIndex()"
+        (click)="goToPage(p)"
+      >
+        {{ p }}
+      </button>
+
+      <button
+        class="empPager__page empPager__page--nav"
+        aria-label="التالي"
+        (click)="nextPage()"
+      >
+        <img style="width: 5px" src="/icons/arrow-left.svg" alt="" />
+      </button>
+    </nav>
+  </div>
+</section>
+
+<div class="drawer-backdrop" [class.drawer-backdrop--visible]="profileOpen()" (click)="closeProfile()"></div>
+
+<!-- Drawer -->
+<aside class="drawer" [class.drawer--open]="profileOpen()" role="dialog" aria-modal="true" aria-labelledby="drawerTitle">
+  <!-- شريط السحب للأجهزة اللمسية (جمالي) -->
+  <div class="drawer__grip" aria-hidden="true"></div>
+
+  <!-- Header -->
+  <div class="drawer__header">
+    <div class="drawer__titlewrap">
+      <h3 id="drawerTitle" class="drawer__title">بروفايل الموظف</h3>
+      <p class="drawer__subtitle" *ngIf="profile() as u">{{ u?.fullName || '—' }}</p>
+    </div>
+    <button class="btn btn-icon btn-plain" type="button" (click)="closeProfile()" aria-label="إغلاق">
+      ✕
+    </button>
+  </div>
+
+  <!-- Body -->
+  <div class="drawer__body" *ngIf="!loadingProfile(); else loadingProfileTpl">
+    <ng-container *ngIf="profile() as u; else emptyProfileTpl">
+      <header class="profile-head profile-head--rich">
+        <img class="avatar avatar--xl" [src]="fileUrl(u.profilePhoto)" [alt]="u.fullName" (error)="onImgError($event)" />
+        <div class="profile-head__meta">
+          <div class="name">
+            {{ u.fullName }}
+            <span class="chip chip--owner"
+      *ngIf="selectedMember() && isOwnerRow(selectedMember()!)">مالك</span>
+
+          </div>
+          <div class="email">{{ u.email }}</div>
+          <div class="links" *ngIf="u.linkedInUrl || u.gitHubUrl">
+            <a *ngIf="u.linkedInUrl" [href]="u.linkedInUrl" target="_blank" rel="noopener">LinkedIn</a>
+            <span *ngIf="u.linkedInUrl && u.gitHubUrl"> • </span>
+            <a *ngIf="u.gitHubUrl" [href]="u.gitHubUrl" target="_blank" rel="noopener">GitHub</a>
+          </div>
+        </div>
+      </header>
+
+      <section class="drawer__section">
+        <h4 class="section__title">البيانات الأساسية</h4>
+        <div class="profile-grid profile-grid--cozy">
+          <div>
+            <div class="label">الحالة الوظيفية</div>
+            <div class="value">{{ employmentStatusToAr(u.employmentStatus) }}</div>
+
+          </div>
+          <div *ngIf="u.gender != null && u.gender !== ''">
+            <div class="label">الجنس</div>
+            <div class="value">{{ toArGender(u.gender) }}</div>
+          </div>
+          <div *ngIf="u.dateOfBirth">
+            <div class="label">تاريخ الميلاد</div>
+            <div class="value">
+              {{ u.dateOfBirth | date:'yyyy/MM/dd' }}
+              <span *ngIf="calcAge(u.dateOfBirth) as age"> ({{ age }} سنة)</span>
+            </div>
+          </div>
+          <div *ngIf="u.addressCity || u.addressState || u.addressCountry">
+            <div class="label">الموقع</div>
+            <div class="value">
+              {{ u.addressCity || '' }}
+              <span *ngIf="u.addressCity && (u.addressState || u.addressCountry)">،</span>
+              {{ u.addressState || '' }}
+              <span *ngIf="u.addressState && u.addressCountry">،</span>
+              {{ u.addressCountry || '' }}
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="drawer__section" *ngIf="u.educationLevel || u.educationField || u.salaryMin != null">
+        <h4 class="section__title">التعليم والراتب</h4>
+        <div class="profile-grid profile-grid--cozy">
+          <div *ngIf="u.educationLevel || u.educationField">
+            <div class="label">التعليم</div>
+            <div class="value">
+              {{ u.educationLevel || '' }}
+              <span *ngIf="u.educationField">— {{ u.educationField }}</span>
+            </div>
+          </div>
+          <div *ngIf="u.salaryMin != null">
+            <div class="label">الراتب الأدنى</div>
+            <div class="value">{{ u.salaryMin | number }}</div>
+          </div>
+        </div>
+      </section>
+
+      <section class="drawer__section" *ngIf="u.bio">
+        <h4 class="section__title">نبذة</h4>
+        <p class="paragraph">{{ u.bio }}</p>
+      </section>
+
+      <section class="drawer__section" *ngIf="u.skills?.length">
+        <h4 class="section__title">المهارات</h4>
+        <ul class="chips">
+          <li class="chip" *ngFor="let s of u.skills">{{ getSkillLabel(s) }}</li>
+        </ul>
+      </section>
+
+      <section class="drawer__section" *ngIf="u.languages?.length">
+        <h4 class="section__title">اللغات</h4>
+        <ul class="chips">
+          <li class="chip" *ngFor="let l of u.languages">{{ l }}</li>
+        </ul>
+      </section>
+
+<section class="drawer__section" *ngIf="u.resumePath">
+  <h4 class="section__title">السيرة الذاتية</h4>
+  <a class="link" [href]="fileUrl(u.resumePath)" target="_blank" rel="noopener">فتح السيرة</a>
+  <div class="sub" *ngIf="u.resumeUploadedAt">تم الرفع: {{ u.resumeUploadedAt | date:'yyyy/MM/dd' }}</div>
+</section>
+
+    </ng-container>
+  </div>
+
+
+  <ng-template #loadingProfileTpl>
+  <div class="state state--loading" style="padding: 16px;">جارٍ تحميل البروفايل…</div>
+</ng-template>
+
+<ng-template #emptyProfileTpl>
+  <div style="padding: 16px;">لا توجد بيانات للعرض.</div>
+</ng-template>
+
+</aside>
+
+<!-- ===== Edit Role Modal ===== -->
+<div class="modal" *ngIf="editOpen()"      [class.modal--menu-open]="roleDdOpen()" role="dialog">
+  <div class="modal__backdrop" (click)="!editSaving() && closeEdit()"></div>
+  <div
+    class="modal__panel"
+
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="editRoleTitle"
+  >
+    <div class="modal__header">
+      <h3 id="editRoleTitle">تعديل صلاحية الموظف</h3>
+    </div>
+
+    <div class="modal__body">
+      <div *ngIf="editLoading()" class="state state--loading">
+        جارٍ تحميل الأدوار…
+      </div>
+      <div *ngIf="!editLoading()">
+        <div class="formRow">
+          <label for="roleId" class="formLabel">الصلاحية</label>
+
+          <div
+            class="select2"
+            [class.is-open]="roleDdOpen()"
+            (keydown)="onDdKeydown($event)"
+            (click)="$event.stopPropagation()"
+            dir="rtl"
+          >
+            <button
+              type="button"
+              class="select2__btn"
+              (click)="toggleRoleDd()"
+              aria-haspopup="listbox"
+              [attr.aria-expanded]="roleDdOpen()"
+            >
+              <span>{{ selectedRoleLabel() }}</span>
+              <svg class="select2__chev" viewBox="0 0 20 20" aria-hidden="true">
+                <path d="M5 7l5 6 5-6" fill="currentColor" />
+              </svg>
+            </button>
+
+            <ul class="select2__menu" *ngIf="roleDdOpen()" role="listbox">
+              <li
+                class="select2__item select2__item--placeholder"
+                *ngIf="!editRoleId()"
+              >
+                — اختر الصلاحية —
+              </li>
+              <li
+                class="select2__item"
+                *ngFor="let r of roleOptions(); let i = index"
+                [class.is-selected]="r.id === editRoleId()"
+                role="option"
+                (click)="chooseRole(r.id)"
+              >
+                {{ toArRole(r.name) }}
+              </li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="alert alert--error" *ngIf="editError()">
+          {{ editError() }}
+        </div>
+      </div>
+    </div>
+
+    <div class="modal__footer">
+      <button
+        class="btn btn-ghost"
+        (click)="closeEdit()"
+        [disabled]="editSaving()"
+      >
+        إلغاء
+      </button>
+      <button
+        class="btn btn-primary"
+        (click)="saveEdit()"
+        [disabled]="editSaving() || !editRoleId()"
+      >
+        {{ editSaving() ? 'جارٍ الحفظ…' : 'حفظ' }}
+      </button>
+    </div>
+  </div>
+</div>

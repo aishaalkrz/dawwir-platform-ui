@@ -40,3 +40,29 @@ export interface RegisterUserRequest {
   nationalNumber: string;
   password: string;
 }
+
+
+export interface RegisterCompanyRequest {
+  // بيانات المستخدم
+  fullName: string;
+  email: string;
+  nationalNumber: string;
+  password: string;
+
+  // بيانات الشركة
+  companyName: string;
+  industry: string;
+  city: string;
+  state: string;
+  country: string;
+  website: string;
+  sizeRange: string;
+}
+
+
+export interface DeactivateAccountRequest {
+  reason?: string | null;
+}
+export interface DeleteAccountRequest {
+  reason?: string | null;
+}

@@ -1,5 +1,13 @@
+@use 'variables' as *;
 @use "node_modules/ngx-toastr/toastr.css";
 
+#toast-container {
+  &.toast-top-center,
+  &.toast-top-right,
+  &.toast-top-left {
+    top: 30px; // المسافة من أعلى الشاشة
+  }
+}
 
 /* تحميل جميع أوزان خط Tajawal */
 @font-face {
@@ -144,6 +152,12 @@ ul.menu-header {
       color: #fff;
       border: none;
     }
+    &.logout {
+
+      background-color: $red-color;
+      color: $white-color;
+      border: none;
+    }
 
     &.signup {
       background-color: #fff;
@@ -271,4 +285,50 @@ ul.menu-header {
     width: 180px;
     margin: 0 auto;
   }
+}
+
+// ========================================================================
+
+/* لون منصتك */
+:root{
+  --brand-primary: #6F4EF6;           /* غيّره كما تريد */
+  --brand-primary-hover: #5B3EE0;
+  --brand-text-on-primary: #fff;
+
+  --btn-radius: 10px;
+}
+
+/* أساس أزرار السويت ألرت */
+.pj-btn{
+  border: 0;
+  border-radius: var(--btn-radius);
+  font-weight: 700;
+  padding: 10px 22px;
+  cursor: pointer;
+}
+
+/* زر التأكيد (نعم) */
+.pj-confirm{
+  background: var(--brand-primary);
+  color: var(--brand-text-on-primary);
+}
+.pj-confirm:hover{
+  background: var(--brand-primary-hover);
+  box-shadow: 0 6px 18px rgba(111,78,246,.35);
+}
+
+/* زر الإلغاء */
+.pj-cancel{
+  background:#e5e7eb; /* slate-200 */
+  color:#111827;      /* gray-900 */
+}
+.pj-cancel:hover{
+  background:#d1d5db; /* slate-300 */
+}
+
+/* لمسات على صندوق الحوار */
+.pj-swal{
+  direction: rtl;
+  border-radius: 16px;
+  padding-bottom: 24px;
 }

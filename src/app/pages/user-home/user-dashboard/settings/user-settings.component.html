@@ -1,0 +1,116 @@
+<!-- eslint-disable @angular-eslint/template/interactive-supports-focus -->
+<!-- eslint-disable @angular-eslint/template/click-events-have-key-events -->
+<section class="settings" dir="rtl" aria-label="الإعدادات">
+  <!-- رأس البحث -->
+  <header class="settings__head">
+    <label class="search" aria-label="بحث في الإعدادات">
+      <input class="search__input" type="search" placeholder="بحث في الإعدادات" />
+      <img class="search__icon" src="/icons/search.svg" alt="" />
+    </label>
+  </header>
+
+  <div class="settings__grid">
+    <!-- إعدادات الحساب (Profile) -->
+    <a class="tile" [routerLink]="['/user', userId(), 'dashboard', 'profile']">
+      <span class="tile__icon"><img src="/icons/profile.svg" alt="" /></span>
+      <span class="tile__title">إعدادات الحساب</span>
+    </a>
+<!-- بطاقة تحذيرية بدل الرابط -->
+<a type="button" class="tile tile--danger"   (click)="onDangerClick($event)">
+  <span class="tile__icon"><img src="/icons/warn.svg"  alt="" /></span>
+  <span class="tile__title">إجراءات خطيرة</span>
+</a>
+
+<div class="modal" *ngIf="dangerOpen" id="dangerDialog">
+  <div class="modal__backdrop" (click)="closeDangerDialog()" aria-hidden="true"></div>
+
+  <div class="modal__panel" role="dialog" aria-modal="true" aria-labelledby="dangerTitle">
+    <header class="modal__header">
+      <h3 id="dangerTitle" class="modal__title">إدارة الحساب</h3>
+      <button class="icon-btn" type="button" (click)="closeDangerDialog()" aria-label="إغلاق">
+        ✕
+      </button>
+    </header>
+
+    <section class="modal__body">
+      <p class="muted">اختر إجراءً:</p>
+
+      <div class="segmented" role="tablist" aria-label="اختيار الإجراء">
+        <button type="button"
+                class="segmented__btn"
+                role="tab"
+                [attr.aria-selected]="dangerChoice==='deactivate'"
+                [class.is-active]="dangerChoice==='deactivate'"
+                (click)="dangerChoice='deactivate'">
+          تعطيل مؤقت
+        </button>
+        <button type="button"
+                class="segmented__btn segmented__btn--danger"
+                role="tab"
+                [attr.aria-selected]="dangerChoice==='delete'"
+                [class.is-active]="dangerChoice==='delete'"
+                (click)="dangerChoice='delete'">
+          حذف نهائي
+        </button>
+      </div>
+
+      <!-- التعطيل -->
+      <div *ngIf="dangerChoice==='deactivate'" class="pane">
+        <ul class="bullets">
+  <li>لن تتمكن من تسجيل الدخول، ولا يمكنك إعادة التفعيل بنفسك؛ يجب التواصل مع مدير المنصّة لإعادة تفعيل الحساب.</li>
+          <li>لن تُحذف بياناتك ويمكنك استرجاعها لاحقًا.</li>
+        </ul>
+
+        <label class="stack">
+          <span class="label">سبب (اختياري)</span>
+          <input type="text" class="input" [(ngModel)]="deactivateReason" placeholder="مثال: إجازة مؤقتة" />
+        </label>
+      </div>
+
+      <!-- الحذف -->
+      <div *ngIf="dangerChoice==='delete'" class="pane pane--danger">
+        <ul class="bullets bullets--dense">
+          <li>سيُحذف حسابك وجميع بياناتك نهائيًا (السيرة، المهارات، اللغات…)</li>
+          <li>لا يمكن التراجع عن هذا الإجراء.</li>
+        </ul>
+
+        <label class="stack">
+          <span class="label">اكتب <strong>أوافق</strong> للتأكيد</span>
+          <input type="text" class="input" [(ngModel)]="deleteConfirmText" placeholder="أوافق" />
+        </label>
+
+        <label class="check">
+          <input type="checkbox" [(ngModel)]="deleteAcknowledge" />
+          <span>أفهم أن الحذف لا يمكن التراجع عنه.</span>
+        </label>
+
+        <div class="alert alert--error" *ngIf="dangerError">{{ dangerError }}</div>
+      </div>
+    </section>
+
+    <footer class="modal__footer">
+     
+
+      <button class="btn"
+              type="button"
+              *ngIf="dangerChoice==='deactivate'"
+              (click)="submitDeactivate()"
+              [disabled]="dangerBusy">
+        {{ dangerBusy ? 'جارٍ التعطيل…' : 'تعطيل الحساب' }}
+      </button>
+
+      <button class="btn btn-danger"
+              type="button"
+              *ngIf="dangerChoice==='delete'"
+              (click)="submitDelete()"
+              [disabled]="dangerBusy || deleteConfirmText.trim()!=='أوافق' || !deleteAcknowledge">
+        {{ dangerBusy ? 'جارٍ الحذف…' : 'حذف نهائي' }}
+      </button>
+
+       <button class="btn btn-ghost" type="button" (click)="closeDangerDialog()" [disabled]="dangerBusy">إلغاء</button>
+    </footer>
+  </div>
+</div>
+
+  </div>
+</section>

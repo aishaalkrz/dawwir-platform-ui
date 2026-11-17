@@ -1,0 +1,84 @@
+<!-- eslint-disable @angular-eslint/template/interactive-supports-focus -->
+<!-- eslint-disable @angular-eslint/template/click-events-have-key-events -->
+<details class="ctx-dd" dir="rtl">
+  <summary class="ctx-btn ctx-only-avatar" aria-label="فتح قائمة الحساب">
+    <img
+      class="ctx-avatar"
+[src]="mode === 'company' ? resolvedCompanyLogo : resolvedAvatar"
+[attr.alt]="mode === 'company' ? 'شعار الشركة' : 'صورة الحساب'"
+
+      (error)="onAvatarError($event)"
+    />
+  </summary>
+
+  <div class="ctx-menu" (click)="$event.stopPropagation()">
+    <!-- لا شركات قابلة للإدارة: قائمة مختصرة (شخصي فقط) -->
+    <ng-container *ngIf="!hasManageable; else withManageable">
+      <div class="ctx-sec">
+        <button class="ctx-item has-avatar" [class.active]="mode==='personal'" (click)="toPersonal()">
+          <img class="ctx-ico ctx-ico--avatar" [src]="resolvedAvatar" alt="" (error)="onAvatarError($event)" />
+          <span>ملفي الشخصي</span>
+          <span class="ctx-check" *ngIf="mode==='personal'"></span>
+        </button>
+      </div>
+
+      <div class="ctx-sec ctx-actions">
+        <button class="ctx-item" (click)="onSettings()">
+          <img class="ctx-ico" src="/icons/stting.svg" alt="" />
+          <span>إعدادات الحساب</span>
+        </button>
+
+        <button class="ctx-item danger" (click)="onLogout()">
+          <img class="ctx-ico" src="/icons/logout.svg" alt="" />
+          <span>تسجيل الخروج</span>
+        </button>
+      </div>
+    </ng-container>
+
+    <!-- مع شركات قابلة للإدارة فقط -->
+    <ng-template #withManageable>
+      <div class="ctx-sec">
+        <div class="ctx-sec__title">الوضع</div>
+
+        <button class="ctx-item has-avatar" [class.active]="mode==='personal'" (click)="toPersonal()">
+          <img class="ctx-ico ctx-ico--avatar" [src]="resolvedAvatar" alt="" (error)="onAvatarError($event)" />
+          <span>ملفي الشخصي</span>
+          <span class="ctx-check" *ngIf="mode==='personal'"></span>
+        </button>
+
+        <button class="ctx-item has-avatar" [class.active]="mode==='company'" (click)="toCompany()">
+          <img class="ctx-ico ctx-ico--avatar" [src]="resolvedCompanyLogo" alt="" />
+          <span>شركتي</span>
+          <span class="ctx-check" *ngIf="mode==='company'"></span>
+        </button>
+      </div>
+
+      <!-- قائمة الشركات القابلة للإدارة عند توفر أكثر من شركة -->
+      <div class="ctx-sec" *ngIf="multipleManageable">
+        <div class="ctx-sec__title">اختر شركة</div>
+        <button
+          class="ctx-item has-avatar"
+          *ngFor="let c of manageableCompanies"
+          [class.active]="c.id === activeId"
+          (click)="toCompany(c)"
+        >
+          <img class="ctx-ico ctx-ico--avatar" [src]="logoOf(c)" alt="" />
+          <span>{{ c.name }}</span>
+          <span class="ctx-check" *ngIf="c.id === activeId"></span>
+        </button>
+      </div>
+
+      <div class="ctx-sec ctx-actions">
+        <button class="ctx-item" (click)="onSettings()">
+          <img class="ctx-ico" src="/icons/stting.svg" alt="" />
+          <span>إعدادات الحساب</span>
+        </button>
+
+        <button class="ctx-item danger" (click)="onLogout()">
+          <img class="ctx-ico" src="/icons/logout.svg" alt="" />
+          <span>تسجيل الخروج</span>
+        </button>
+      </div>
+    </ng-template>
+  </div>
+</details>

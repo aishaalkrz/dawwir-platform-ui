@@ -1,1 +1,131 @@
-<p>admin-dashboard works!</p>
+<!-- src/app/pages/admin/admin-shell.component.html -->
+
+<!-- Header ثابت -->
+<header class="dashHeader" role="banner">
+  <div class="dashHeader__right">
+    <button class="dashHeader__accountBtn" type="button">
+      حساب المسؤول
+    </button>
+  </div>
+
+  <div class="dashHeader__left">
+    <button class="dashHeader__logoutBtn" type="button" (click)="logout()" aria-label="تسجيل الخروج">
+      <img src="/icons/logout.svg" alt="" />
+      <span>تسجيل الخروج</span>
+    </button>
+  </div>
+</header>
+
+<!-- Shell: Sidebar + Main -->
+<div class="dashShell" role="region" aria-label="لوحة تحكم الأدمن">
+  <!-- Sidebar -->
+  <aside class="dashSide" [attr.data-state]="state()">
+    <!-- زر التبديل -->
+    <button
+      class="dashSide__pinBtn"
+      type="button"
+      [attr.aria-label]="toggleAriaLabel()"
+      (click)="toggleSide()">
+      <img src="/icons/arrow-right.svg" alt="" />
+    </button>
+
+    <!-- Expanded -->
+    <section class="dashSide__card" [attr.hidden]="state() === 'compact' ? true : null">
+      <header class="dashSide__profile">
+        <div class="dashSide__profileInfo">
+          <strong class="dashSide__name">{{ adminName }}</strong>
+          <span class="dashSide__email">{{ adminEmail }}</span>
+        </div>
+        <a class="dashSide__avatarLink">
+          <img [src]="avatarUrl" alt="Avatar" class="dashSide__avatar" />
+        </a>
+      </header>
+
+      <img src="/icons/Divider.svg" alt="" class="dashSide__divider" />
+
+      <!-- الروابط (Expanded menu) -->
+      <nav class="dashSide__menu" aria-label="روابط الأدمن">
+        <a
+          [routerLink]="['/admin','control-panel']"
+          routerLinkActive="dashSide__menuItem--active"
+          [routerLinkActiveOptions]="{ exact: true }"
+          class="dashSide__menuItem"
+          #rlaCp="routerLinkActive"
+          [attr.aria-current]="rlaCp.isActive ? 'page' : null">
+          <img src="/icons/control-g.svg" class="dashSide__ico" alt="" />
+          لوحة التحكم
+        </a>
+
+        <a
+          [routerLink]="['/admin','users']"
+          routerLinkActive="dashSide__menuItem--active"
+          [routerLinkActiveOptions]="{ exact: true }"
+          class="dashSide__menuItem"
+          #rlaUsers="routerLinkActive"
+          [attr.aria-current]="rlaUsers.isActive ? 'page' : null">
+          <img src="/icons/employee.svg" class="dashSide__ico" alt="" />
+          المستخدمون
+        </a>
+
+        <a
+          [routerLink]="['/admin','companies']"
+          routerLinkActive="dashSide__menuItem--active"
+          [routerLinkActiveOptions]="{ exact: true }"
+          class="dashSide__menuItem"
+          #rlaCo="routerLinkActive"
+          [attr.aria-current]="rlaCo.isActive ? 'page' : null">
+          <img src="/icons/task.svg" class="dashSide__ico" alt="" />
+          الشركات
+        </a>
+
+     
+   
+      </nav>
+    </section>
+
+    <!-- Compact Rail -->
+    <div class="dashSide__rail" [attr.hidden]="state() === 'expanded' ? true : null">
+      <a class="dashSide__avatarLink">
+        <img [src]="avatarUrl" alt="Avatar" class="dashSide__avatar" />
+      </a>
+      <nav class="dashSide__railMenu" aria-label="روابط مختصرة">
+        <a
+          [routerLink]="['/admin','control-panel']"
+          routerLinkActive="dashSide__railItem--active"
+          [routerLinkActiveOptions]="{ exact: true }"
+          class="dashSide__railItem"
+          #rlrCp="routerLinkActive"
+          [attr.aria-current]="rlrCp.isActive ? 'page' : null">
+          <img src="/icons/control-g.svg" alt="" />
+        </a>
+
+        <a
+          [routerLink]="['/admin','users']"
+          routerLinkActive="dashSide__railItem--active"
+          [routerLinkActiveOptions]="{ exact: true }"
+          class="dashSide__railItem"
+          #rlrUsers="routerLinkActive"
+          [attr.aria-current]="rlrUsers.isActive ? 'page' : null">
+          <img src="/icons/employee.svg" alt="" />
+        </a>
+
+        <a
+          [routerLink]="['/admin','companies']"
+          routerLinkActive="dashSide__railItem--active"
+          [routerLinkActiveOptions]="{ exact: true }"
+          class="dashSide__railItem"
+          #rlrCompanies="routerLinkActive"
+          [attr.aria-current]="rlrCompanies.isActive ? 'page' : null">
+          <img src="/icons/task.svg" alt="" />
+        </a>
+        <!-- إعدادات النظام مسار مستقل -->
+     
+      </nav>
+    </div>
+  </aside>
+
+  <!-- Main -->
+  <main class="dashMain">
+    <router-outlet></router-outlet>
+  </main>
+</div>

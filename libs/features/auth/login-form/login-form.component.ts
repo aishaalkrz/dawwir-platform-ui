@@ -1,33 +1,29 @@
-/* eslint-disable @typescript-eslint/no-inferrable-types */
 /* eslint-disable @angular-eslint/prefer-inject */
 import { Component } from '@angular/core';
-import { Router } from '@angular/router';
-import {
-  FormBuilder,
-  FormGroup,
-  ReactiveFormsModule,
-  Validators,
-} from '@angular/forms';
-import { AuthService } from '../../../data-access/auth/auth.service';
-import { LoginRequest } from '../../../data-access/auth/auth.models';
+import { Router, ActivatedRoute } from '@angular/router';
+import { FormBuilder, FormGroup, ReactiveFormsModule, Validators, FormsModule } from '@angular/forms';
 import { CommonModule } from '@angular/common';
+import { AuthService } from '../../../data-access/auth/auth.service';
+import { LoginRequest } from 'libs/data-access/auth/auth.models';
 
 @Component({
   selector: 'app-login-form',
+  standalone: true,
   templateUrl: './login-form.component.html',
   styleUrls: ['./login-form.component.scss'],
-  imports: [CommonModule, ReactiveFormsModule],
+  imports: [CommonModule, ReactiveFormsModule, FormsModule],
 })
 export class LoginFormComponent {
   loginForm: FormGroup;
   errorMessage: string | null = null;
-  showPassword: boolean = false;
-  rememberMe: boolean = false; // ✅ تذكرني
+  showPassword = false;
+  rememberMe   = false;
 
   constructor(
     private fb: FormBuilder,
-    private authService: AuthService,
-    private router: Router
+    private auth: AuthService,
+    private router: Router,
+    private route: ActivatedRoute
   ) {
     this.loginForm = this.fb.group({
       email: ['', [Validators.required, Validators.email]],
@@ -35,57 +31,99 @@ export class LoginFormComponent {
     });
   }
 
-  togglePasswordVisibility() {
-    this.showPassword = !this.showPassword;
-  }
+  togglePasswordVisibility() { this.showPassword = !this.showPassword; }
 
   submit() {
     this.loginForm.markAllAsTouched();
+    if (this.loginForm.invalid) return;
 
-    if (!this.loginForm.dirty || this.loginForm.invalid) {
-      this.loginForm.markAllAsTouched();
-      return;
-    }
+    const payload: LoginRequest = this.loginForm.value;
 
-    const request: LoginRequest = this.loginForm.value;
-    console.log('Sending login request', request);
-
-    // تمرير خيار rememberMe إلى خدمة AuthService
-    this.authService.login(request, this.rememberMe).subscribe({
-      next: (res) => {
-        console.log('Login successful', res);
-        this.redirectByRoles(res.data!.roles);
+    this.auth.login(payload, this.rememberMe).subscribe({
+      next: async () => {
+        // بعد حفظ التوكن والأدوار بالـ AuthService
+        if (!(await this.tryReturnUrlIfAllowed())) {
+          await this.afterLoginNavigate();
+        }
       },
-      error: (err) => {
+      error: () => {
         this.errorMessage = 'البريد الإلكتروني أو كلمة المرور غير صحيحة';
-        this.loginForm.get('password')?.reset(); // اختياري لمسح كلمة المرور
+        this.loginForm.get('password')?.reset();
       },
     });
   }
 
-  private redirectByRoles(roles: { roleName: string }[]) {
-    const roleNames = roles.map((r) => r.roleName);
-
-    if (roleNames.includes('Admin')) {
-      this.router.navigate(['/admin/dashboard']);
-    } else if (roleNames.includes('Owner')) {
-      this.router.navigate(['/company/dashboard']);
-    } else if (roleNames.includes('User')) {
-      this.router.navigate(['/user/dashboard']);
-    } else {
-      this.router.navigate(['']);
+  /** منطق التوجيه الافتراضي بعد الدخول */
+private async afterLoginNavigate() {
+  // ✅ لو أدمن النظام → للوحة الأدمن
+  if (this.auth.isSystemAdmin?.()) {
+    const target = '/admin';
+    try {
+      const ok = await this.router.navigateByUrl(target, { replaceUrl: true });
+      if (!ok) window.location.href = target;
+    } catch {
+      window.location.href = target;
     }
+    return;
   }
 
-  goToHome() {
-    this.router.navigate(['']);
+  // 🔹 وإلا لو عنده شركات قابلة للإدارة → شركة
+  const manageableIds = this.auth.getManageableCompanyIds?.() ?? [];
+  if (manageableIds.length > 0) {
+    this.auth.setActingMode?.('company');
+    this.auth.setPrimaryCompanyId(manageableIds[0]);
+
+    const target = '/company/home';
+    try {
+      const ok = await this.router.navigateByUrl(target, { replaceUrl: true });
+      if (!ok) window.location.href = target;
+    } catch {
+      window.location.href = target;
+    }
+    return;
   }
 
-  goToForgetPasswordPage() {
-    this.router.navigate(['/forget-password']);
+  // 🔸 خلاف ذلك → مستخدم عادي
+  this.auth.setActingMode?.('personal');
+  const target = '/user/home';
+  try {
+    const ok = await this.router.navigateByUrl(target, { replaceUrl: true });
+    if (!ok) window.location.href = target;
+  } catch {
+    window.location.href = target;
+  }
+}
+
+  /** استخدم returnUrl فقط إذا كان داخليًا ومسموحًا حسب الأدوار (بدون Employee) */
+  private async tryReturnUrlIfAllowed(): Promise<boolean> {
+    const url = this.route.snapshot.queryParamMap.get('returnUrl') ?? '';
+    if (!url) return false;
+
+    const isSafe = url.startsWith('/') && !url.startsWith('//') && !/^https?:\/\//i.test(url);
+    if (!isSafe) return false;
+
+    if (!this.isAllowedForRoles(url)) return false;
+
+    const ok = await this.router.navigateByUrl(url, { replaceUrl: true });
+    if (!ok) window.location.href = url;
+    return true;
   }
 
-    goToRegister() {
-    this.router.navigate(['/register']);
+  /** تصريح الوصول وفق الدور
+   *  - /company ==> يتطلب شركة قابلة للإدارة (NOT employee)
+   *  - /user    ==> دائمًا مسموح
+   */
+  private isAllowedForRoles(url: string): boolean {
+    if (url.startsWith('/company')) {
+      const manageableIds = this.auth.getManageableCompanyIds?.() ?? [];
+      return manageableIds.length > 0;
+    }
+    // بقية الروابط (ومنها /user) مسموحة
+    return true;
   }
+
+  // روابط سريعة
+  goToHome() { this.router.navigate(['']); }
+  goToForgetPasswordPage() { this.router.navigate(['/forget-password']); }
+  goToRegister() { this.router.navigate(['/register']); }
 }

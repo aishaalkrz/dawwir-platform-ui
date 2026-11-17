@@ -1,11 +1,12 @@
+/* eslint-disable @typescript-eslint/no-non-null-assertion */
 /* eslint-disable no-useless-escape */
-/* eslint-disable @angular-eslint/prefer-inject */
+ 
 import { Component, inject, signal } from '@angular/core';
 import { Router } from '@angular/router';
 import { FormBuilder, Validators, AbstractControl, ValidationErrors, ReactiveFormsModule } from '@angular/forms';
 import { CommonModule } from '@angular/common';
-import { AuthService } from 'libs/data-access/auth/auth.service';
-import { NotificationService } from 'libs/shared/ui/notification/notification.service';
+import { AuthService } from '../../../../data-access/auth/auth.service';
+import { NotificationService } from '../../../../shared/ui/notification';
 
 @Component({
   selector: 'app-user-register-form',

@@ -1,0 +1,183 @@
+<!-- eslint-disable @angular-eslint/template/interactive-supports-focus -->
+<!-- eslint-disable @angular-eslint/template/click-events-have-key-events -->
+<div class="companies-page" dir="rtl">
+  <!-- شريط علوي: رجوع (أيقونة) + العنوان -->
+  <header class="board-toolbar">
+    <div class="__left-section">
+      <button class="icon-btn back" type="button" (click)="goBack()" aria-label="رجوع">
+        <img src="/icons/arrow-right.svg" alt="رجوع" />
+      </button>
+      <h1 class="__board-name">الشركات</h1>
+    </div>
+  </header>
+
+  <!-- شريط الأدوات: يسار = البحث / يمين = العداد + فلترة النجوم -->
+  <div class="tools-row">
+    <div class="tools-row__left">
+      <div class="search">
+        <input
+          class="__board-name-input"
+          type="text"
+          [value]="searchTerm()"
+          (input)="onSearchChange($any($event.target).value)"
+          placeholder="ابحث عن شركة..."
+          aria-label="ابحث عن شركة"
+        />
+        <img class="search__icon" src="/icons/search.svg" alt="بحث" />
+      </div>
+    </div>
+
+    <div class="tools-row__right">
+      <span class="chip count">عدد الشركات: {{ visibleCount() }} / {{ totalCount() }}</span>
+
+     <!-- فلترة مخصصة للنجوم (بديل عن <select>) -->
+<div class="stars-filter custom-select" [class.open]="starOpen()">
+  <button
+    type="button"
+    class="select-trigger"
+    (click)="toggleStarDropdown($event)"
+    [attr.aria-expanded]="starOpen()"
+    aria-haspopup="listbox"
+    aria-label="تصفية حسب التقييم"
+  >
+    <span class="icon-star" aria-hidden="true"></span>
+    <span class="trigger-label">{{ starLabel() }}</span>
+    <span class="chevron" aria-hidden="true"></span>
+  </button>
+
+  <!-- القائمة المنسدلة -->
+  @if (starOpen()) {
+    <ul class="select-menu" role="listbox">
+      @for (opt of starOptions; track opt.label) {
+        <li
+          class="select-option"
+          role="option"
+          [attr.aria-selected]="opt.value === starFilter()"
+          (click)="chooseStar(opt.value)"
+        >
+          <span class="option-check" aria-hidden="true"></span>
+          <span class="option-text">{{ opt.label }}</span>
+        </li>
+      }
+    </ul>
+  }
+</div>
+
+    </div>
+  </div>
+
+  <!-- Loading State -->
+  @if (loading()) {
+    <div class="loading-state">
+      <div class="spinner"></div>
+      <p>جاري التحميل...</p>
+    </div>
+  }
+
+  <!-- Error State -->
+  @if (error()) {
+    <div class="error-state">
+      <p>{{ error() }}</p>
+      <button (click)="loadCompanies()" class="retry-btn">إعادة المحاولة</button>
+    </div>
+  }
+
+  <!-- شبكة الكروت -->
+  @if (!loading() && !error()) {
+    <section class="cards" aria-label="قائمة الشركات">
+      @for (company of filteredCompanies(); track company.companyId) {
+        <article class="company-card">
+          <div class="company-card__header">
+            <div class="company-card__avatar">
+              <img
+                [src]="getCompanyLogo(company.logoUrl)"
+                [alt]="company.companyName"
+              />
+            </div>
+
+            <div class="company-card__info">
+              <h3 class="company-card__name">{{ company.companyName }}</h3>
+              <p class="company-card__subtitle">
+                <img src="/icons/location.svg" alt="موقع" style="width: 14px; height: 14px;" />
+                {{ getLocationDisplay(company) }}
+              </p>
+
+              <!-- الصناعة (وسم نصّي خفيف) -->
+              <div class="industry-inline">
+                <img src="/icons/industry.svg" alt="صناعة" style="width: 14px;" />
+                <span class="text">{{ company.industry }}</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- التقييم -->
+          <div class="company-card__rating">
+            @for (i of [1,2,3,4,5]; track i) {
+              <svg
+                width="18"
+                height="18"
+                viewBox="0 0 18 18"
+                [class.is-filled]="i <= company.averageRating"
+                [class.is-empty]="i > company.averageRating"
+                aria-hidden="true"
+              >
+                <path d="M9 1.5L11.163 6.405L16.5 7.185L12.75 10.845L13.635 16.5L9 13.905L4.365 16.5L5.25 10.845L1.5 7.185L6.837 6.405L9 1.5Z" fill="currentColor"/>
+              </svg>
+            }
+            <span class="rating-text">{{ formatRating(company.averageRating) }}</span>
+            <span class="reviews-count">({{ company.totalReviews }} تقييم)</span>
+          </div>
+
+          <!-- زر التفاصيل -->
+           <button
+    class="company-card__btn"
+    type="button"
+    (click)="onDetailsClick(company.companyId, $event)"
+    aria-label="تفاصيل الشركة"
+  >
+    <span>تفاصيل الشركة</span>
+    <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+      <path d="M10 12L6 8L10 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+    </svg>
+  </button>
+        </article>
+      }
+    </section>
+
+    <!-- Empty State -->
+    @if (filteredCompanies().length === 0) {
+      <div class="empty-state">
+        <img src="/icons/search.svg" alt="لا توجد نتائج" />
+        <h3>لا توجد شركات</h3>
+        <p>جرّب تغيير معايير الفلترة</p>
+      </div>
+    }
+
+    <!-- Pagination -->
+    @if (totalPages() > 1) {
+      <div class="pagination">
+        <button
+          (click)="previousPage()"
+          [disabled]="currentPage() === 1"
+          class="pagination-btn"
+          type="button"
+        >
+          السابق
+        </button>
+
+        <span class="pagination-info">
+          صفحة {{ currentPage() }} من {{ totalPages() }}
+        </span>
+
+        <button
+          (click)="nextPage()"
+          [disabled]="currentPage() === totalPages()"
+          class="pagination-btn"
+          type="button"
+        >
+          التالي
+        </button>
+      </div>
+    }
+  }
+</div>

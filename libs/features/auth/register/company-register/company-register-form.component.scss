@@ -1,0 +1,421 @@
+@use 'src/variables.scss' as *;
+
+.login-page {
+  position: relative;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+  padding: 2rem;
+
+  .bg-bacground {
+    position: absolute;
+    top: 0;
+    width: 100%;
+    height: 65%;
+  }
+
+  .login-card {
+    position: relative;
+    z-index: 1;
+    width: 920px;
+    max-width: 95vw;
+    background: $white-color;
+    border-radius: 26px;
+    box-shadow: 0 6px 18px rgba($black-color, 0.15);
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+
+    /* Header */
+    .card-header {
+      text-align: center;
+      padding: 2rem 1rem 1.25rem;
+      position: relative;
+
+      .back-btn {
+        position: absolute;
+        inset-inline-start: 1.5rem;
+        top: 1.5rem;
+        background: transparent;
+        border: none;
+        cursor: pointer;
+
+        img {
+          width: 38px;
+          height: 38px;
+        }
+
+        &:hover {
+          opacity: .85;
+        }
+      }
+
+      h2 {
+        margin: .5rem 0;
+        font-size: 30px;
+        font-weight: 800;
+        background: $dark-blue-color;
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+      }
+
+      p {
+        margin-top: 30px;
+        font-size: 16px;
+        color: $black-color;
+      }
+    }
+
+    /* Content */
+    .content {
+      padding: 1.75rem 2rem 2rem;
+
+      /* Stepper */
+      .stepper {
+        display: flex;
+        justify-content: center;
+        gap: 2rem;
+        list-style: none;
+        padding: 0;
+        margin: 0 0 1.25rem;
+        border-bottom: 1px solid rgba($gray-color, .6);
+
+        li {
+          position: relative;
+          bottom: -1px;
+          /* حتى يركب حدّه على خط الحاوية */
+          font-size: 15px;
+          font-weight: 700;
+          color: $gray-color;
+          padding: .5rem 0;
+
+          &.active {
+            color: $primary-color;
+            border-bottom: 3px solid $primary-color;
+          }
+
+          &.done {
+            color: $green-color;
+            border-bottom: 3px solid $green-color;
+          }
+        }
+      }
+
+      .form-area {
+        display: flex;
+        flex-direction: column;
+        gap: 1.25rem;
+
+        .form-row {
+          display: grid;
+          grid-template-columns: 1fr 1fr;
+          gap: 1.25rem;
+
+          &.full-width {
+            grid-template-columns: 1fr;
+          }
+        }
+
+        .form-group {
+          display: flex;
+          flex-direction: column;
+          gap: .5rem;
+          margin-bottom: 20px;
+
+          label {
+            font-size: 14px;
+            font-weight: 700;
+            color: $black-color;
+            text-align: right;
+          }
+
+          .input-wrapper,
+          .select-wrapper {
+            position: relative;
+          }
+
+          /* الحقول */
+          .input-wrapper input,
+          .select-wrapper select,
+          .input-wrapper select {
+            width: 100%;
+            height: 52px;
+            border-radius: 12px;
+            border: 1px solid $gray-color;
+            background: $white-color;
+            color: $black-color;
+            font-size: 15px;
+            text-align: right;
+            box-sizing: border-box;
+            /* الأيقونة على يمين الحقل (RTL = inline-start) */
+            padding-inline-start: 44px;
+            /* يمين */
+            padding-inline-end: 12px;
+            /* يسار */
+            transition: border-color .2s, box-shadow .2s, background-color .2s;
+            outline: none;
+            box-shadow: none;
+
+            &::placeholder {
+              color: rgba($black-color, .45);
+            }
+
+            &:hover:not(:disabled):not(:focus) {
+              border-color: mix($primary-color, $gray-color, 35%);
+            }
+
+            &:focus {
+              background: $white-color;
+              box-shadow: 0 0 0 1px rgba($primary-color, 0.35);
+            }
+
+            &:disabled {
+              background: rgba($gray-color, .12);
+              color: rgba($black-color, .55);
+              cursor: not-allowed;
+            }
+          }
+
+          /* أيقونة الحقل على اليمين فعليًا */
+          .input-icon {
+            position: absolute;
+            inset-inline-end: 12px;
+            /* يمين في RTL */
+            top: 50%;
+            transform: translateY(-50%);
+            width: 20px;
+            height: 20px;
+            opacity: .8;
+            pointer-events: auto;
+            cursor: pointer;
+          }
+
+          /* select مخصص لحجم الشركة */
+          &.is-select {
+            .select-wrapper select {
+              appearance: none;
+              background: $white-color url('/icons/arrow-down.svg') no-repeat left 12px center;
+              background-size: 16px;
+              cursor: pointer;
+              padding-inline-start: 12px;
+              /* ما في أيقونة داخلية يمين */
+              padding-inline-end: 44px;
+              /* حجز للسهم يسار */
+            }
+          }
+
+          .field-error {
+            font-size: 12px;
+            color: $error-color;
+            line-height: 1.4;
+          }
+
+          /* ====== تصحيح واستكمال تنسيق حقل الهاتف فقط ====== */
+          &.phone-group {
+            --h: 52px;
+            --rad: 12px;
+
+            .phone-input {
+              display: flex;
+              gap: 10px;
+              align-items: stretch;
+
+              .dial-select,
+              input[type="tel"] {
+                flex: 1;
+                height: var(--h);
+                border: 1px solid $gray-color;
+                border-radius: var(--rad);
+                background: $white-color;
+                color: $black-color;
+                font-size: 15px;
+                padding: 0 14px;
+                text-align: right;
+                /* RTL */
+                outline: none;
+                transition: border-color .2s, box-shadow .2s, background-color .2s;
+
+                &::placeholder {
+                  color: rgba($black-color, .45);
+                }
+
+                &:hover:not(:disabled):not(:focus) {
+                  border-color: mix($primary-color, $gray-color, 35%);
+                }
+
+                &:focus {
+                  background: $white-color;
+                  box-shadow: 0 0 0 1px rgba($primary-color, .35);
+                }
+
+                &:disabled {
+                  background: rgba($gray-color, .12);
+                  color: rgba($black-color, .55);
+                  cursor: not-allowed;
+                }
+              }
+
+              /* رمز الدولة كبِلّة واحدة */
+              .dial {
+                position: relative;
+                min-width: 60px;
+                height: var(--h);
+                border: 1px solid $gray-color;
+                border-radius: var(--rad);
+                background: $white-color;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                gap: 8px;
+                padding: 0 14px 0 32px;
+         
+  
+
+                /* أعلام */
+                .flag {
+                  width: 20px;
+                  height: 14px;
+                  border-radius: 2px;
+                 background: none;
+                }
+
+                /* الكود */
+                .code {
+                  font-size: 15px;
+                  font-weight: 600;
+                  color: $black-color;
+                  line-height: 1;
+                  text-align: left;
+                 
+                }
+
+                /* الـselect الأصلي يغطي الكتلة للنفاذية/الوصول، لكن غير مرئي */
+                .dial-native {
+                  position: absolute;
+                  inset: 0;
+                  width: 100%;
+                  height: 100%;
+                  opacity: 0;
+                  appearance: none;
+                  cursor: pointer;
+                }
+
+                /* حالة التركيز */
+                &:focus-within {
+                  background: $white-color;
+                  box-shadow: 0 0 0 1px rgba($primary-color, .35);
+                }
+
+                /* حالات أخرى */
+                &:hover:not(:has(.dial-native:disabled)) {
+                  border-color: mix($primary-color, $gray-color, 35%);
+                }
+
+                &:has(.dial-native:disabled) {
+                  background: rgba($gray-color, .12);
+                  cursor: not-allowed;
+                }
+              }
+            }
+
+            /* نص الإرشاد أسفل الحقل */
+            .hint {
+              font-size: 12px;
+              color: rgba($black-color, .6);
+              margin-top: 4px;
+
+              code {
+                background: rgba($gray-color, .25);
+                padding: 1px 6px;
+                border-radius: 6px;
+              }
+            }
+          }
+
+          /* ====== نهاية تعديل الهاتف ====== */
+        }
+
+        /* أزرار الخطوات */
+        .wizard-controls {
+          display: flex;
+          gap: 12px;
+          margin-top: .25rem;
+
+          &:only-child,
+          &>.btn:only-child {
+            width: 100%;
+          }
+
+          .btn {
+            flex: 1;
+            height: 52px;
+            border-radius: 12px;
+            border: 0;
+            font-size: 16px;
+            font-weight: 800;
+            cursor: pointer;
+            transition: opacity .2s, transform .05s;
+
+            &.primary {
+              background: $primary-color;
+              color: $white-color;
+
+              &:hover {
+                opacity: .93;
+              }
+
+              &:active {
+                transform: translateY(1px);
+              }
+
+              &:disabled {
+                opacity: .65;
+                cursor: not-allowed;
+              }
+            }
+
+            &.secondary {
+              background: $secoundry-white-color;
+              color: $black-color;
+              border: 1px solid $gray-color;
+
+              &:hover {
+                opacity: .92;
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+
+  /* تصليح أوتوفل */
+  input:-webkit-autofill,
+  input:-webkit-autofill:hover,
+  input:-webkit-autofill:focus,
+  input:-webkit-autofill:active {
+    -webkit-box-shadow: 0 0 0 1000px $white-color inset !important;
+    -webkit-text-fill-color: $black-color !important;
+    transition: background-color 9999s ease-out 0s;
+  }
+
+  /* Responsive */
+  @media (max-width: 992px) {
+    .login-card {
+      width: 100%;
+    }
+
+    .content {
+      padding: 1.25rem 1rem 1.5rem;
+
+      .form-area .form-row {
+        grid-template-columns: 1fr;
+      }
+
+      .wizard-controls {
+        flex-direction: column;
+      }
+    }
+  }
+}

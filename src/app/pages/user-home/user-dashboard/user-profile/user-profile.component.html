@@ -1,0 +1,275 @@
+<!-- eslint-disable @angular-eslint/template/role-has-required-aria -->
+<!-- eslint-disable @angular-eslint/template/click-events-have-key-events -->
+<!-- eslint-disable @angular-eslint/template/interactive-supports-focus -->
+<!-- eslint-disable @angular-eslint/template/label-has-associated-control -->
+ 
+<section class="uprofe" dir="rtl" aria-label="بروفايل المستخدم">
+  <!-- Skeleton أثناء التحميل -->
+  <div *ngIf="loading()" class="skeleton">
+    <div class="sk-head"></div>
+    <div class="sk-rows">
+      <div class="sk-row"></div>
+      <div class="sk-row"></div>
+      <div class="sk-row"></div>
+    </div>
+  </div>
+
+  <!-- حالة خطأ -->
+  <div *ngIf="!loading() && error()" class="state state--error">{{ error() }}</div>
+
+  <!-- ===== عرض (بطاقتان) ===== -->
+  <ng-container *ngIf="!loading() && profile() as p">
+    <!-- الكارد العلوي: ملخّص -->
+    <article class="card card--summary" [hidden]="isEdit()">
+      <header class="card__head">
+        <!-- مسار تنقّل (اختياري) -->
+        <nav class="crumbs crumbs--in-card" aria-label="مسار التنقّل">
+          <button class="linkLike" type="button" (click)="back()" >الإعدادات</button>
+          <span class="sep" aria-hidden="true">›</span>
+          <span class="current" aria-current="page">ملفي الشخصي</span>
+        </nav>
+
+        <!-- زر القلم (تعديل) -->
+        <button class="editBtn--plain" type="button" aria-label="تعديل" (click)="enableEdit()">
+          <img src="/icons/edit.svg" alt="" />
+        </button>
+      </header>
+
+      <div class="sumRow">
+        <div class="headCol">
+          <div class="avatar">
+            <img class="logo" [src]="toFileUrl(p.profilePhoto) || '/images/avatar-placeholder.png'" alt="صورة المستخدم" />
+          </div>
+
+          <div class="titleBox">
+            <h2 class="name">{{ p.fullName || '—' }}</h2>
+            <div class="meta">
+              <a class="link" [href]="'mailto:'+p.email">{{ p.email || '—' }}</a>
+              <span class="dot" *ngIf="p.linkedInUrl || p.gitHubUrl">•</span>
+              <a class="link" *ngIf="p.linkedInUrl" [href]="p.linkedInUrl" target="_blank" rel="noopener">LinkedIn</a>
+              <span class="dot" *ngIf="p.gitHubUrl">•</span>
+              <a class="link" *ngIf="p.gitHubUrl" [href]="p.gitHubUrl" target="_blank" rel="noopener">GitHub</a>
+            </div>
+          </div>
+        </div>
+
+
+
+      </div>
+
+      <!-- معلومات قصيرة اضافية -->
+      <div class="sumExtra">
+        <div class="item">
+          <div class="label">تاريخ الميلاد</div>
+          <div class="value">{{ p.dateOfBirth || '—' }}</div>
+        </div>
+        <div class="item">
+          <div class="label">الحد الأدنى للراتب</div>
+          <div class="value">{{ p.salaryMin ?? '—' }}</div>
+        </div>
+      </div>
+    </article>
+
+    <!-- الكارد السفلي: بقية التفاصيل -->
+    <article class="card card--details" [hidden]="isEdit()">
+
+        <!-- ===== اللغات (عرض كامل العرض مع طي/توسيع) ===== -->
+<section class="pillSection" *ngIf="p.languages?.length">
+  <h4>اللغات</h4>
+
+    <summary class="pillFold__btn" *ngIf="(p.languages?.length || 0) > 12">
+      <span class="txt-more">عرض الكل ({{ p.languages.length }})</span>
+    </summary>
+
+    <div class="chips">
+      <span class="chip" *ngFor="let l of p.languages">{{ l }}</span>
+    </div>
+</section>
+
+<!-- ===== المهارات (عرض كامل العرض مع طي/توسيع) ===== -->
+<section class="pillSection" *ngIf="p.skills?.length">
+  <h4>المهارات</h4>
+
+    <summary class="pillFold__btn" *ngIf="(p.skills?.length || 0) > 12">
+      <span class="txt-more">عرض الكل ({{ p.skills.length }})</span>
+      
+    </summary>
+
+    <div class="chips">
+      <span class="chip" *ngFor="let s of p.skills">{{ s.skillName }}</span>
+    </div>
+</section>
+
+         <section class="pillSection infoSection">
+  <h4>المعلومات</h4>
+
+  <div class="infoRows">
+    <div class="row">
+      <div class="label">الدولة</div>
+      <div class="value">{{ p.addressCountry || '—' }}</div>
+    </div>
+
+    <div class="row">
+      <div class="label">المحافظة</div>
+      <div class="value">{{ p.addressState || '—' }}</div>
+    </div>
+
+    <div class="row">
+      <div class="label">المدينة</div>
+      <div class="value">{{ p.addressCity || '—' }}</div>
+    </div>
+
+<div class="row">
+  <div class="label">الحالة الوظيفية</div>
+  <div class="value">{{ toArEmploymentStatus(p.employmentStatus) }}</div>
+</div>
+
+
+    <div class="row">
+      <div class="label">المؤهل</div>
+      <div class="value">{{ p.educationLevel || '—' }}</div>
+    </div>
+
+    <div class="row">
+      <div class="label">التخصص</div>
+      <div class="value">{{ p.educationField || '—' }}</div>
+    </div>
+
+    <div class="row">
+      <div class="label">نبذة</div>
+      <div class="value pre">{{ p.bio || '—' }}</div>
+    </div>
+
+    <div class="row">
+      <div class="label">السيرة الذاتية</div>
+      <div class="value">
+        <a class="link" *ngIf="p.resumePath" [href]="toFileUrl(p.resumePath)" target="_blank" rel="noopener">عرض السيرة</a>
+        <span *ngIf="!p.resumePath">—</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+    </article>
+  </ng-container>
+
+  <!-- ===== وضع التعديل ===== -->
+  <form *ngIf="!loading() && isEdit()" class="form" (ngSubmit)="save()">
+    <header class="form__head">
+      <h3 class="form__title">تعديل ملفي</h3>
+      <div class="form__actions">
+        <button type="button" class="btn" (click)="cancelEdit()" [disabled]="saving()">إلغاء</button>
+        <button type="submit" class="btn primary" [disabled]="saving()">حفظ</button>
+      </div>
+    </header>
+
+    <div class="grid">
+      <label class="f"><span>الدولة</span><input type="text" [(ngModel)]="form.addressCountry" name="addressCountry"></label>
+      <label class="f"><span>المحافظة</span><input type="text" [(ngModel)]="form.addressState" name="addressState"></label>
+      <label class="f"><span>المدينة</span><input type="text" [(ngModel)]="form.addressCity" name="addressCity"></label>
+<label class="f">
+  <span>الحالة الوظيفية</span>
+
+  <div class="select2"
+       [class.is-open]="statusOpen()"
+       (keydown)="onStatusDdKeydown($event)"
+       (click)="$event.stopPropagation()"
+       dir="rtl">
+    <button type="button"
+            class="select2__btn"
+            (click)="toggleStatusDd(); $event.stopPropagation()"
+            aria-haspopup="listbox"
+            [attr.aria-expanded]="statusOpen()">
+      <span>{{ toArEmploymentStatus(form.employmentStatus) }}</span>
+      <svg class="select2__chev" viewBox="0 0 20 20" aria-hidden="true">
+        <path d="M5 7l5 6 5-6" fill="currentColor" />
+      </svg>
+    </button>
+
+    <ul class="select2__menu" *ngIf="statusOpen()" role="listbox">
+
+      <li class="select2__item"
+          *ngFor="let o of employmentStatusOptions; let i = index"
+          [class.is-selected]="o.value === form.employmentStatus"
+          role="option"
+          tabindex="0"
+          (click)="selectStatus(o.value); $event.stopPropagation()"
+          (keydown.enter)="selectStatus(o.value); $event.preventDefault()"
+          (keydown.space)="selectStatus(o.value); $event.preventDefault()">
+        {{ o.label }}
+      </li>
+    </ul>
+  </div>
+</label>
+      <label class="f"><span>المؤهل</span><input type="text" [(ngModel)]="form.educationLevel" name="educationLevel"></label>
+      <label class="f"><span>التخصص</span><input type="text" [(ngModel)]="form.educationField" name="educationField"></label>
+
+      <label class="f"><span>تاريخ الميلاد</span><input type="date" [(ngModel)]="form.dateOfBirth" name="dateOfBirth"></label>
+      <label class="f"><span>الحد الأدنى للراتب</span><input type="number" min="0" [(ngModel)]="form.salaryMin" name="salaryMin"></label>
+
+      <label class="f f--full"><span>نبذة</span><textarea rows="4" [(ngModel)]="form.bio" name="bio"></textarea></label>
+
+      <label class="f"><span>LinkedIn</span><input type="url" [(ngModel)]="form.linkedInUrl" name="linkedInUrl"></label>
+      <label class="f"><span>GitHub</span><input type="url" [(ngModel)]="form.gitHubUrl" name="gitHubUrl"></label>
+    </div>
+
+    <!-- رفع الصورة والسيرة -->
+    <div class="uploadRow">
+      <div class="uploader">
+        <img class="logo" [src]="toFileUrl(profile()?.profilePhoto) || '/images/avatar-placeholder.png'" alt="">
+        <div class="uploader__controls">
+          <input #photoInput type="file" accept="image/png,image/jpeg,image/webp" (change)="onPhotoChange($event)" hidden>
+          <button class="btn" type="button" (click)="photoInput.click()" [disabled]="saving()">تغيير الصورة</button>
+        </div>
+      </div>
+
+      <div class="uploader">
+        <div class="uploader__controls">
+          <input #resumeInput type="file" accept=".pdf,.doc,.docx" (change)="onResumeChange($event)" hidden>
+          <button class="btn" type="button" (click)="resumeInput.click()" [disabled]="saving()">رفع السيرة الذاتية</button>
+          <a class="btn" *ngIf="profile()?.resumePath" [href]="toFileUrl(profile()?.resumePath)" target="_blank" rel="noopener">عرض السيرة</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- ===== اللغات ===== -->
+    <div class="langs">
+      <h4>اللغات</h4>
+      <div class="edit-row">
+        <div class="chips">
+          <span class="chip chip--with-x" *ngFor="let l of profile()?.languages">
+            {{ l }}
+            <button type="button" class="chip__x" (click)="removeLanguage(l)" aria-label="حذف اللغة">×</button>
+          </span>
+          <span class="chip chip--empty" *ngIf="!(profile()?.languages?.length)">لا توجد لغات بعد</span>
+        </div>
+
+        <div class="add-inline">
+          <input type="text" class="add-input" placeholder="أضف لغة (مثال: العربية)"
+                 [(ngModel)]="langInput" name="langInput" (keyup.enter)="addLanguage()">
+          <button class="btn" type="button" (click)="addLanguage()" [disabled]="!langInput?.trim()">إضافة</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- ===== المهارات ===== -->
+    <div class="skills">
+      <h4>المهارات</h4>
+      <div class="edit-row">
+        <div class="chips">
+          <span class="chip chip--with-x" *ngFor="let s of profile()?.skills">
+            {{ s.skillName }}
+            <button type="button" class="chip__x" (click)="removeSkill(s.skillId)" aria-label="حذف المهارة">×</button>
+          </span>
+          <span class="chip chip--empty" *ngIf="!(profile()?.skills?.length)">لا توجد مهارات بعد</span>
+        </div>
+
+        <div class="add-skill">
+          <input type="text" class="add-input" placeholder="اسم المهارة (مثال: Figma)"
+                 [(ngModel)]="skillNameInput" name="skillNameInput" (blur)="trimSkillName()">
+          <button class="btn" type="button" (click)="addSkill()">إضافة</button>
+        </div>
+      </div>
+    </div>
+  </form>
+</section>

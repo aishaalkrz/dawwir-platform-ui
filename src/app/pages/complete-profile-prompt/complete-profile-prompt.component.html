@@ -1,0 +1,96 @@
+<!-- eslint-disable @angular-eslint/template/no-autofocus -->
+<div class="cpp-container" dir="rtl">
+  <!-- Backdrop -->
+  <div class="cpp-backdrop"
+       *ngIf="mode === 'blocking'"
+       [@fadeIn]
+       aria-hidden="true"></div>
+
+  <!-- Modal -->
+  <div class="cpp-modal" @slideUp
+       [class.cpp-modal--blocking]="mode === 'blocking'"
+       [class.cpp-modal--floating]="mode === 'floating'"
+       [attr.role]="mode === 'blocking' ? 'dialog' : null"
+       [attr.aria-modal]="mode === 'blocking' ? 'true' : null"
+       [attr.aria-labelledby]="'cpp-title'"
+       [attr.aria-describedby]="'cpp-desc'"
+       [attr.aria-busy]="loading ? 'true' : 'false'"
+       tabindex="-1"
+       [@slideUp]>
+
+    <!-- Header -->
+    <div class="cpp-header">
+      <div class="cpp-header-text">
+        <h2 class="cpp-title" id="cpp-title">أكمل ملفك الشخصي</h2>
+        <p class="cpp-subtitle">لتتمكن من التقديم على وظائف</p>
+      </div>
+
+      <!-- زر تحديث -->
+      <button type="button"
+              class="cpp-icon-btn"
+              [disabled]="loading"
+              (click)="refresh.emit()"
+              aria-label="تحديث الحالة">
+        <span class="cpp-icon" [class.spinning]="loading">⟳</span>
+      </button>
+    </div>
+
+    <!-- Content -->
+    <div class="cpp-body" id="cpp-desc">
+      <!-- Loading -->
+      <div *ngIf="loading" class="cpp-loading" aria-live="polite">
+        <div class="cpp-spinner" role="status" aria-label="جاري التحديث"></div>
+      </div>
+
+      <!-- Error -->
+      <div *ngIf="!loading && error" class="cpp-error" role="alert">
+        <p>{{ error }}</p>
+        <button class="cpp-btn" (click)="refresh.emit()">إعادة المحاولة</button>
+      </div>
+
+      <!-- Content -->
+      <ng-container *ngIf="!loading && !error">
+        <!-- Progress -->
+        <div class="cpp-progress">
+          <div class="cpp-progress-bar" 
+               aria-label="نسبة الاكتمال" 
+               [attr.aria-valuenow]="percent" 
+               aria-valuemin="0" 
+               aria-valuemax="100" 
+               role="progressbar">
+            <div class="cpp-progress-fill" [style.width.%]="percent"></div>
+          </div>
+          <div class="cpp-progress-row">
+            <span class="cpp-progress-text">{{ percent }}% مكتمل</span>
+            <span class="cpp-missing-count" *ngIf="missing?.length">({{ missing.length }} عناصر ناقصة)</span>
+          </div>
+        </div>
+
+        <!-- Missing Items -->
+        <div class="cpp-missing" *ngIf="missing?.length">
+          <p class="cpp-missing-title">الأقسام الناقصة:</p>
+          <div class="cpp-items" role="list">
+            <div *ngFor="let item of missing" class="cpp-item" role="listitem">
+              <span class="cpp-dot" aria-hidden="true">•</span>
+              <span>{{ missingLabel(item) }}</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Actions -->
+        <div class="cpp-actions">
+          <button class="cpp-btn cpp-btn-primary" (click)="goProfile()" autofocus>
+            إكمال الملف
+          </button>
+
+          <!-- زر تخطي -->
+          <button class="cpp-btn-text"
+                  *ngIf="allowSkip && mode !== 'blocking'"
+                  (click)="skip.emit()">
+            تخطي الآن
+          </button>
+        </div>
+      </ng-container>
+    </div>
+  </div>
+</div>

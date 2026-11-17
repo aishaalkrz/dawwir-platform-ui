@@ -1,0 +1,36 @@
+/* eslint-disable @typescript-eslint/no-explicit-any */
+// job-category-api.service.ts
+import { Injectable, inject } from '@angular/core';
+import { HttpClient } from '@angular/common/http';
+import { environment } from 'src/environments/environment';
+import { Observable, map } from 'rxjs';
+import { NamedId } from '../models/shared.model';
+
+
+@Injectable({ providedIn: 'root' })
+export class JobCategoryApiService {
+  private http = inject(HttpClient);
+  private base = `${environment.apiBase}/job-categories`;
+
+  getAll(): Observable<NamedId[]> {
+    return this.http.get<{ data: { categoryId: number; categoryName: string }[] }>(this.base).pipe(
+      map(r => (r?.data ?? []).map(c => ({ id: c.categoryId, name: c.categoryName })))
+    );
+  }
+
+  search(q: string, take = 20): Observable<NamedId[]> {
+    const url = `${this.base}/search?q=${encodeURIComponent(q)}&take=${take}`;
+    return this.http.get<{ data: { categoryId: number; categoryName: string }[] }>(url).pipe(
+      map(r => (r?.data ?? []).map(c => ({ id: c.categoryId, name: c.categoryName })))
+    );
+  }
+
+ensure(names: string[]): Observable<NamedId[]> {
+  return this.http.post<any>(`${this.base}/ensure`, { names }).pipe(
+    map(r => (r?.data ?? r ?? []).map((c: any) => ({
+      id: c.categoryId ?? c.id,
+      name: c.categoryName ?? c.name
+    })))
+  );
+}
+}

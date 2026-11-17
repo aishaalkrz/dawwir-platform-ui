@@ -1,0 +1,27 @@
+<section class="settings" dir="rtl" aria-label="الإعدادات">
+  <!-- رأس البحث -->
+  <header class="settings__head">
+    <label class="search" aria-label="بحث في الإعدادات">
+      <input class="search__input" type="search" placeholder="بحث في الإعدادات" />
+      <img class="search__icon" src="/icons/search.svg" alt="">
+    </label>
+  </header>
+
+  <div class="settings__grid">
+     <a class="tile" [routerLink]="['/company', companyId(), 'dashboard', 'profile']">
+      <span class="tile__icon"><img src="/icons/profile.svg" alt=""></span>
+      <span class="tile__title">إعدادات الحساب</span>
+    </a>
+
+    <a class="tile" [routerLink]="['/company', companyId(), 'dashboard', 'team']">
+      <span class="tile__icon"><img src="/icons/users.svg" alt=""></span>
+      <span class="tile__title">إدارة المستخدمين</span>
+    </a>
+
+<!-- 
+    <a class="tile" [routerLink]="['backup']">
+      <span class="tile__icon"><img src="/icons/backup.svg" alt=""></span>
+      <span class="tile__title">النسخ الاحتياطي</span>
+    </a> -->
+  </div>
+</section>

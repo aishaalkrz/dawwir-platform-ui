@@ -1,0 +1,426 @@
+@use 'sass:color';
+
+/* ===== ألوان عامة ===== */
+$white: #ffffff;
+$bg: #f7f9fc;
+$ink: #111827;
+$primary: #0B63D6;
+$primary-dark: #0639A3;
+$danger: #ef4444;
+
+/* ===== صفحة لوحة الأدمن (غلاف) ===== */
+.admin-shell {
+  min-height: 100dvh;
+  background: $bg;
+  display: grid;
+  grid-template-rows: auto 1fr;
+}
+
+/* ===== الهيدر ===== */
+.dashHeader {
+  direction: rtl;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  background: $white;
+  border-radius: 12px;
+  padding: 10px 16px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, .06);
+  color: $ink;
+
+  &__right,
+  &__left {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  &__accountBtn {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: none;
+    border: 0;
+    cursor: pointer;
+    font-weight: 700;
+    font-size: 15px;
+    color: $ink;
+
+    .dashHeader__arrow {
+      width: 16px;
+      height: 16px;
+      opacity: .8;
+    }
+
+    &:focus-visible {
+      outline: 2px solid $primary;
+      outline-offset: 2px;
+      border-radius: 8px;
+    }
+  }
+
+  &__logoutBtn {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: #fef2f2;
+    color: color.scale($danger, $blackness: 10%);
+    border: 1px solid #fee2e2;
+    border-radius: 999px;
+    padding: 8px 12px;
+    cursor: pointer;
+    transition: background .2s, box-shadow .2s, border-color .2s;
+    margin-inline-start: auto;
+
+    img {
+      width: 16px;
+      height: 16px;
+    }
+
+    &:hover {
+      background: #fee2e2;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, .06);
+    }
+
+    &:focus-visible {
+      outline: 2px solid $danger;
+      outline-offset: 2px;
+    }
+  }
+}
+
+/* ===== هيكل الصفحة ===== */
+.dashShell {
+  direction: rtl;
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 20px;
+  padding: 20px;
+}
+
+.dashMain {
+  grid-column: 2;
+  display: grid;
+  align-content: start;
+  gap: 16px;
+}
+
+/* ===== السايدبار ===== */
+.dashSide {
+  grid-column: 1;
+  position: sticky;
+  top: 20px;
+  align-self: start;
+  min-height: 650px;
+  --avatar-offset: 80px;
+
+  /* زر توسيع/طيّ */
+  &__pinBtn {
+    position: absolute;
+    right: calc(255px + 12px);
+    top: 26px;
+    width: 32px;
+    height: 32px;
+    border-radius: 999px;
+    border: 0;
+    cursor: pointer;
+    background: $white;
+    color: $primary;
+    box-shadow: 0 6px 16px rgba(0, 0, 0, .08);
+    display: grid;
+    place-items: center;
+    font-weight: 800;
+    transition: transform .2s, box-shadow .2s;
+    z-index: 5;
+
+    img {
+      width: 18px;
+      height: 18px;
+      transition: transform .2s;
+      display: block;
+    }
+
+    &:hover {
+      transform: translateX(-1px);
+      box-shadow: 0 8px 18px rgba(0, 0, 0, .12);
+    }
+  }
+
+  &[data-state="compact"] &__pinBtn {
+    right: calc(62px + 12px);
+  }
+
+  &[data-state="compact"] &__pinBtn img {
+    transform: rotate(180deg);
+  }
+
+  /* toggle عرض البطاقة/الريل */
+  &[data-state="expanded"] &__card {
+    display: block;
+  }
+
+  &[data-state="expanded"] &__rail {
+    display: none;
+  }
+
+  &[data-state="compact"] &__card {
+    display: none;
+  }
+
+  &[data-state="compact"] &__rail {
+    display: flex;
+  }
+
+  /* البطاقة الموسّعة */
+  &__card {
+    width: 260px;
+    min-height: 760px;
+    padding: 16px 12px;
+    padding-top: var(--avatar-offset) !important;
+    border-radius: 18px;
+    color: #fff;
+    margin-top: 0;
+    box-shadow: 0 10px 26px rgba(0, 0, 0, .08);
+    background: linear-gradient(180deg, $primary 0%, $primary-dark 100%);
+
+    .dashSide__divider {
+      margin: 16px;
+      margin-bottom: 20px;
+      max-width: 100%;
+    }
+  }
+
+  &__profile {
+    display: flex;
+    flex-direction: row-reverse;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 16px;
+    margin: 0 4px 20px 0 !important;
+  }
+
+  &__avatarLink {
+    display: inline-block;
+    position: relative;
+    z-index: 2;
+  }
+
+  &__avatar {
+    width: 45px;
+    height: 45px;
+    border-radius: 50%;
+    object-fit: cover;
+    box-shadow: 0 0 0 2px rgba(255, 255, 255, .25);
+    cursor: pointer;
+  }
+
+  &__avatar:hover {
+    background: rgba(255, 255, 255, .12);
+    transform: translateY(-1px);
+  }
+
+  &__avatar:focus-visible {
+    outline: 2px solid rgba(255, 255, 255, .6);
+    outline-offset: 2px;
+  }
+
+  &__profileInfo {
+    display: grid;
+    gap: 6px;
+    text-align: end;
+  }
+
+  &__name {
+    font-weight: 700;
+    line-height: 1.1;
+    font-size: 16px;
+    text-align: right;
+  }
+
+  &__email {
+    font-size: 13px;
+    direction: ltr;
+    font-weight: 300;
+  }
+
+  /* قائمة الروابط */
+  &__menu {
+    display: grid;
+    margin-top: 6px;
+  }
+
+  &__menuItem {
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 22px;
+    padding: 10px 12px;
+    min-height: 24px;
+    margin-bottom: 20px;
+    border-radius: 12px;
+    color: #fff;
+    text-decoration: none;
+    font-weight: 400;
+    font-size: 14px;
+    transition: background .12s, transform .08s, opacity .12s, box-shadow .12s;
+
+    .dashSide__ico {
+      width: 20px;
+      height: 20px;
+      display: block;
+      object-fit: contain;
+    }
+
+    /* ضغط فوري */
+    &:active {
+      background: rgba(255, 255, 255, .18);
+      transform: translateY(-1px);
+      box-shadow: 0 4px 12px rgba(0, 0, 0, .12);
+    }
+
+    /* تركيز */
+    &:focus-visible {
+      outline: 2px solid rgba(255, 255, 255, .6);
+      outline-offset: 2px;
+      background: rgba(255, 255, 255, .14);
+    }
+  }
+
+  /* === الحالة النشطة الدائمة عبر الراوتر === */
+  &__menuItem--active,
+  &__menuItem[aria-current="page"] {
+    background: #fff !important;
+    color: $ink !important;
+    box-shadow: 0 4px 14px rgba(0, 0, 0, .10);
+    border: 1px solid rgba(0, 0, 0, .04);
+  }
+
+  &__menuItem--active .dashSide__ico,
+  &__menuItem[aria-current="page"] .dashSide__ico {
+    /* لو الأيقونات ليست currentColor */
+    filter: brightness(0) saturate(100%) invert(18%) sepia(92%) saturate(3127%) hue-rotate(207deg) brightness(93%) contrast(96%);
+  }
+
+  /* ===== Rail (الوضع المضغوط) ===== */
+  &__rail {
+    flex-direction: column;
+    align-items: center;
+    gap: 14px;
+    width: 72px;
+    min-height: 770px;
+    padding: 16px 8px;
+    padding-top: var(--avatar-offset) !important;
+    background: linear-gradient(180deg, $primary 0%, $primary-dark 100%);
+    border-radius: 18px;
+    box-shadow: 0 10px 26px rgba(0, 0, 0, .08);
+  }
+
+  &__railMenu {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-top: 8px;
+  }
+
+  &__railItem {
+    cursor: pointer;
+    width: 44px;
+    height: 44px;
+    border-radius: 50px;
+    display: grid;
+    place-items: center;
+    background: transparent;
+    border: 1px solid rgba(255, 255, 255, .18);
+    transition: background .12s, transform .08s, opacity .12s, box-shadow .12s;
+
+    img {
+      width: 20px;
+      height: 20px;
+      display: block;
+      object-fit: contain;
+      filter: brightness(0) invert(1);
+    }
+
+    &:active {
+      background: rgba(255, 255, 255, .18);
+      transform: translateY(-1px);
+      box-shadow: 0 4px 12px rgba(0, 0, 0, .14);
+    }
+
+    &:focus-visible {
+      outline: 2px solid rgba(255, 255, 255, .6);
+      outline-offset: 2px;
+      background: rgba(255, 255, 255, .14);
+    }
+  }
+
+  /* نشطة دائمة للريل */
+  &__railItem--active,
+  &__railItem[aria-current="page"] {
+    background: #fff !important;
+    border-color: #fff !important;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, .15);
+
+    img {
+      filter: brightness(0) saturate(100%) invert(18%) sepia(92%) saturate(3127%) hue-rotate(207deg) brightness(93%) contrast(96%);
+    }
+  }
+}
+
+/* ===== تجاوب ===== */
+@media (max-width: 992px) {
+  .dashShell {
+    gap: 16px;
+    padding: 16px;
+  }
+
+  .dashSide__card {
+    width: 248px;
+  }
+
+  .dashSide__pinBtn {
+    right: calc(248px + 12px);
+  }
+
+  .dashSide[data-state="compact"] .dashSide__pinBtn {
+    right: calc(72px + 12px);
+  }
+}
+
+@media (max-width: 640px) {
+  .dashShell {
+    grid-template-columns: 1fr;
+  }
+
+  .dashMain {
+    grid-column: 1 / -1;
+  }
+
+  .dashSide {
+    position: relative;
+    top: 0;
+    min-height: auto;
+    grid-column: 1 / -1;
+  }
+
+  .dashSide__pinBtn {
+    right: 8px;
+    top: 8px;
+  }
+
+  .dashSide__card,
+  .dashSide__rail {
+    width: 100%;
+    min-height: auto;
+    border-radius: 12px;
+  }
+}
+
+/* تقليل الحركة */
+@media (prefers-reduced-motion: reduce) {
+  * {
+    transition: none !important;
+    animation: none !important;
+  }
+}

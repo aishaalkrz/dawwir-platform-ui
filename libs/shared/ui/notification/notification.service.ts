@@ -12,76 +12,58 @@ export type ToastPosition =
   | 'toast-bottom-left'
   | 'toast-bottom-center';
 
-@Injectable({
-  providedIn: 'root'
-})
+@Injectable({ providedIn: 'root' })
 export class NotificationService {
+  private readonly DEFAULT_POSITION: ToastPosition = 'toast-top-center';
 
   constructor(private toastr: ToastrService) {}
 
-  // 🌟 رسائل سريعة (Toasts)
+  private buildOptions(
+    options: Partial<IndividualConfig> & { positionClass?: ToastPosition } | undefined,
+    fallbackTimeout: number
+  ): Partial<IndividualConfig> {
+    return {
+      positionClass: options?.positionClass ?? this.DEFAULT_POSITION,
+      timeOut: options?.timeOut ?? fallbackTimeout,
+      closeButton: options?.closeButton ?? true,
+      progressBar: options?.progressBar ?? true,
+      enableHtml: options?.enableHtml ?? true,
+      ...options,
+    };
+  }
+
   success(
     message: string,
-    title: string = 'نجاح',
+    title?: string,
     options?: Partial<IndividualConfig> & { positionClass?: ToastPosition }
   ) {
-    this.toastr.success(message, title, {
-      positionClass: options?.positionClass || 'toast-top-right',
-      timeOut: options?.timeOut ?? 3000,
-      closeButton: true,
-      progressBar: true,
-      enableHtml: true,
-      ...options
-    });
+    this.toastr.success(message, title || '', this.buildOptions(options, 3000));
   }
 
   error(
     message: string,
-    title: string = 'خطأ',
+    title?: string,
     options?: Partial<IndividualConfig> & { positionClass?: ToastPosition }
   ) {
-    this.toastr.error(message, title, {
-      positionClass: options?.positionClass || 'toast-top-right',
-      timeOut: options?.timeOut ?? 4000,
-      closeButton: true,
-      progressBar: true,
-      enableHtml: true,
-      
-      ...options
-    });
+    this.toastr.error(message, title || '', this.buildOptions(options, 4000));
   }
 
   warning(
     message: string,
-    title: string = 'تحذير',
+    title?: string,
     options?: Partial<IndividualConfig> & { positionClass?: ToastPosition }
   ) {
-    this.toastr.warning(message, title, {
-      positionClass: options?.positionClass || 'toast-top-right',
-      timeOut: options?.timeOut ?? 3500,
-      closeButton: true,
-      progressBar: true,
-      enableHtml: true,
-      ...options
-    });
+    this.toastr.warning(message, title || '', this.buildOptions(options, 3500));
   }
 
   info(
     message: string,
-    title: string = 'معلومة',
+    title?: string,
     options?: Partial<IndividualConfig> & { positionClass?: ToastPosition }
   ) {
-    this.toastr.info(message, title, {
-      positionClass: options?.positionClass || 'toast-top-right',
-      timeOut: options?.timeOut ?? 3000,
-      closeButton: true,
-      progressBar: true,
-      enableHtml: true,
-      ...options
-    });
+    this.toastr.info(message, title || '', this.buildOptions(options, 3000));
   }
 
-  // 🌟 رسائل منبثقة (Modals) باستخدام SweetAlert2
   async confirm(message: string, title: string = 'تأكيد'): Promise<boolean> {
     const result = await Swal.fire({
       title,
@@ -90,7 +72,7 @@ export class NotificationService {
       showCancelButton: true,
       confirmButtonText: 'نعم',
       cancelButtonText: 'إلغاء',
-      focusCancel: true
+      focusCancel: true,
     });
     return result.isConfirmed;
   }
@@ -119,12 +101,8 @@ export class NotificationService {
       confirmButtonText: 'موافق',
       timer: 5000,
       timerProgressBar: true,
-      showClass: {
-        popup: 'animate__animated animate__fadeInDown'
-      },
-      hideClass: {
-        popup: 'animate__animated animate__fadeOutUp'
-      }
+      showClass: { popup: 'animate__animated animate__fadeInDown' },
+      hideClass: { popup: 'animate__animated animate__fadeOutUp' },
     });
   }
 }

@@ -1,0 +1,491 @@
+<!-- eslint-disable @angular-eslint/template/label-has-associated-control -->
+<div class="job-form-container" dir="rtl">
+  <h2 class="title">
+    تعديل وظيفة
+    <span class="title-icon"><span class="title-icon2"></span></span>
+  </h2>
+
+  <div
+    *ngIf="errorMsg"
+    style="margin-bottom: 10px; color: #b91c1c; font-weight: 700"
+  >
+    {{ errorMsg }}
+  </div>
+  <div
+    *ngIf="statusMsg"
+    style="margin-bottom: 10px; color: #166534; font-weight: 700"
+  >
+    {{ statusMsg }}
+  </div>
+
+  <form [formGroup]="jobForm" (ngSubmit)="submitForm()">
+    <!-- ===== بيانات الوظيفة ===== -->
+    <div class="section">
+      <div class="section-header">
+        <h3 class="section-title">بيانات الوظيفة</h3>
+
+        <!-- toggle -->
+        <div class="toggle-wrapper">
+          <label class="switch">
+            <input type="checkbox" formControlName="isRemote" />
+            <span class="slider round"></span>
+          </label>
+          <span class="toggle-label">وظيفة عن بُعد</span>
+        </div>
+      </div>
+
+      <div class="form-grid">
+        <div class="form-group" [class.invalid]="isInvalid('title')">
+          <label>عنوان الوظيفة *</label>
+          <input
+            type="text"
+            formControlName="title"
+            placeholder="أدخل عنوان الوظيفة"
+          />
+          <small *ngIf="isInvalid('title')" class="error"
+            >هذا الحقل مطلوب.</small
+          >
+        </div>
+
+        <div class="form-group" [class.invalid]="isInvalid('salaryMin')">
+          <label>الحد الأدنى للراتب $ *</label>
+          <input type="number" formControlName="salaryMin" placeholder="2000" />
+          <small *ngIf="isInvalid('salaryMin')" class="error"
+            >هذا الحقل مطلوب.</small
+          >
+        </div>
+
+        <div class="form-group" [class.invalid]="isInvalid('salaryMax')">
+          <label>الحد الأعلى للراتب $ *</label>
+          <input type="number" formControlName="salaryMax" placeholder="5000" />
+          <small *ngIf="isInvalid('salaryMax')" class="error"
+            >هذا الحقل مطلوب.</small
+          >
+          <small
+            *ngIf="
+              (submitted || jobForm.dirty) && jobForm.hasError('salaryRange')
+            "
+            class="error"
+          >
+            قيمة الحد الأدنى يجب أن تكون أقل من أو تساوي الحد الأعلى.
+          </small>
+        </div>
+
+        <div class="form-group" [class.invalid]="isInvalid('jobDeadline')">
+          <label>تاريخ انتهاء التقديم *</label>
+          <input type="date" formControlName="jobDeadline" />
+          <small *ngIf="isInvalid('jobDeadline')" class="error"
+            >هذا الحقل مطلوب.</small
+          >
+        </div>
+
+     
+<div class="form-group" [class.invalid]="isInvalid('locationCountry')">
+          <label>الدولة *</label>
+          <details class="dd dd--field">
+            <summary class="dd__btn dd__btn--block">
+              {{ getValueOr('اختر الدولة', 'locationCountry') }}
+            </summary>
+            <div class="dd__menu" role="listbox">
+              <button
+                type="button"
+                class="dd__item"
+                [attr.aria-selected]="
+                  jobForm.get('locationCountry')?.value === ''
+                    ? 'true'
+                    : 'false'
+                "
+                (click)="setSelect('locationCountry', '')"
+              >
+                اختر من القائمة
+              </button>
+              <button
+                type="button"
+                class="dd__item"
+                *ngFor="let c of countries"
+                [attr.aria-selected]="
+                  jobForm.get('locationCountry')?.value === c ? 'true' : 'false'
+                "
+                (click)="setSelect('locationCountry', c)"
+              >
+                {{ c }}
+              </button>
+            </div>
+          </details>
+          <small *ngIf="isInvalid('locationCountry')" class="error"
+            >هذا الحقل مطلوب.</small
+          >
+        </div>
+     <div class="form-group" [class.invalid]="isInvalid('locationState')">
+  <label>المحافظة *</label>
+
+  <!-- NEW: عندما الدولة = سوريا نعرض Drop-down بمحافظات سوريا -->
+  <ng-container *ngIf="isSyria; else stateTextInput">
+    <details class="dd dd--field">
+      <summary class="dd__btn dd__btn--block">
+        {{ getValueOr('اختر المحافظة', 'locationState') }}
+      </summary>
+      <div class="dd__menu" role="listbox">
+        <button
+          type="button"
+          class="dd__item"
+          [attr.aria-selected]="(jobForm.get('locationState')?.value === '') ? 'true' : 'false'"
+          (click)="setSelect('locationState','')"
+        >
+          اختر من القائمة
+        </button>
+
+        <button
+          type="button"
+          class="dd__item"
+          *ngFor="let g of SYRIA_GOVERNORATES"
+          [attr.aria-selected]="(jobForm.get('locationState')?.value === g) ? 'true' : 'false'"
+          (click)="setSelect('locationState', g)"
+        >
+          {{ g }}
+        </button>
+      </div>
+    </details>
+  </ng-container>
+
+  <!-- NEW: إن لم تكن الدولة سوريا، نبقيه إدخال نصّي -->
+  <ng-template #stateTextInput>
+    <input type="text" formControlName="locationState" placeholder="أدخل المحافظة" />
+  </ng-template>
+
+  <small *ngIf="isInvalid('locationState')" class="error">هذا الحقل مطلوب.</small>
+</div>
+
+   <div class="form-group" [class.invalid]="isInvalid('locationCity')">
+          <label>المدينة *</label>
+          <input type="text" formControlName="locationCity" />
+          <small *ngIf="isInvalid('locationCity')" class="error"
+            >هذا الحقل مطلوب.</small
+          >
+        </div>
+        
+        <div class="form-group" [class.invalid]="isInvalid('jobType')">
+          <label>نوع الوظيفة *</label>
+          <details class="dd dd--field">
+            <summary class="dd__btn dd__btn--block">
+              {{ jobForm.get('jobType')?.value }}
+            </summary>
+            <div class="dd__menu" role="listbox">
+              <button
+                type="button"
+                class="dd__item"
+                [attr.aria-selected]="
+                  jobForm.get('jobType')?.value === '' ? 'true' : 'false'
+                "
+                (click)="setSelect('jobType', '')"
+              >
+                 اختر من القائمة
+              </button>
+
+              <button
+                type="button"
+                class="dd__item"
+                *ngFor="let jt of jobTypes"
+                [attr.aria-selected]="
+                  jobForm.get('jobType')?.value === jt ? 'true' : 'false'
+                "
+                (click)="setSelect('jobType', jt)"
+              >
+                {{ jt }}
+              </button>
+            </div>
+          </details>
+          <small *ngIf="isInvalid('jobType')" class="error"
+            >هذا الحقل مطلوب.</small
+          >
+        </div>
+
+        <div class="form-group" [class.invalid]="isInvalid('jobStatus')">
+          <label>حالة الوظيفة *</label>
+          <details class="dd dd--field">
+            <summary class="dd__btn dd__btn--block">
+              {{ jobForm.get('jobStatus')?.value || 'Choose status' }}
+            </summary>
+            <div class="dd__menu" role="listbox">
+              <button
+                type="button"
+                class="dd__item"
+                *ngFor="let st of jobStatuses"
+                [attr.aria-selected]="
+                  jobForm.get('jobStatus')?.value === st ? 'true' : 'false'
+                "
+                (click)="setSelect('jobStatus', st)"
+              >
+                {{ st }}
+              </button>
+            </div>
+          </details>
+          <small *ngIf="isInvalid('jobStatus')" class="error"
+            >هذا الحقل مطلوب.</small
+          >
+        </div>
+      </div>
+    </div>
+
+    <!-- ===== وصف الوظيفة (اختياري) ===== -->
+    <div class="section">
+      <h3>وصف الوظيفة (اختياري)</h3>
+      <div class="form-group">
+        <label>الوصف</label>
+        <textarea
+          class="job-description"
+          formControlName="description"
+          rows="4"
+          placeholder="أدخل وصف الوظيفة"
+        ></textarea>
+      </div>
+
+      <div class="form-group">
+        <label>المزايا (اختياري)</label>
+        <textarea
+          formControlName="benefits"
+          rows="3"
+          placeholder="مثال: تأمين صحي
+بدل مواصلات
+مكافآت شهرية"
+        ></textarea>
+      </div>
+    </div>
+
+    <!-- ===== المتطلبات والمهارات ===== -->
+    <div class="section">
+      <h3>المتطلبات والمهارات</h3>
+      <div class="form-grid">
+        <div class="form-group" [class.invalid]="isInvalid('educationLevel')">
+          <label>المستوى التعليمي *</label>
+          <details class="dd dd--field">
+            <summary class="dd__btn dd__btn--block">
+              {{ getValueOr('اختر المستوى', 'educationLevel') }}
+            </summary>
+            <div class="dd__menu" role="listbox">
+              <button
+                type="button"
+                class="dd__item"
+                [attr.aria-selected]="
+                  jobForm.get('educationLevel')?.value === '' ? 'true' : 'false'
+                "
+                (click)="setSelect('educationLevel', '')"
+              >
+                اختر المستوى
+              </button>
+              <button
+                type="button"
+                class="dd__item"
+                *ngFor="let e of educationLevels"
+                [attr.aria-selected]="
+                  jobForm.get('educationLevel')?.value === e ? 'true' : 'false'
+                "
+                (click)="setSelect('educationLevel', e)"
+              >
+                {{ e }}
+              </button>
+            </div>
+          </details>
+          <small *ngIf="isInvalid('educationLevel')" class="error"
+            >هذا الحقل مطلوب.</small
+          >
+        </div>
+
+        <div class="form-group" [class.invalid]="isInvalid('experienceLevel')">
+          <label>سنوات الخبرة *</label>
+          <details class="dd dd--field">
+            <summary class="dd__btn dd__btn--block">
+              {{ jobForm.get('experienceLevel')?.value || 'Choose experience' }}
+            </summary>
+            <div class="dd__menu" role="listbox">
+              <button
+                type="button"
+                class="dd__item"
+                *ngFor="let exp of experienceLevels"
+                [attr.aria-selected]="
+                  jobForm.get('experienceLevel')?.value === exp
+                    ? 'true'
+                    : 'false'
+                "
+                (click)="setSelect('experienceLevel', exp)"
+              >
+                {{ exp }}
+              </button>
+            </div>
+          </details>
+          <small *ngIf="isInvalid('experienceLevel')" class="error"
+            >هذا الحقل مطلوب.</small
+          >
+        </div>
+
+        <div
+          class="form-group"
+          [class.invalid]="isInvalid('languagesRequired')"
+        >
+          <label>اللغات المطلوبة *</label>
+          <details class="dd dd--field">
+            <summary class="dd__btn dd__btn--block">
+              {{ getValueOr('اختر اللغة', 'languagesRequired') }}
+            </summary>
+            <div class="dd__menu" role="listbox">
+              <button
+                type="button"
+                class="dd__item"
+                [attr.aria-selected]="
+                  jobForm.get('languagesRequired')?.value === ''
+                    ? 'true'
+                    : 'false'
+                "
+                (click)="setSelect('languagesRequired', '')"
+              >
+                اختر اللغة
+              </button>
+              <button
+                type="button"
+                class="dd__item"
+                *ngFor="let lang of languages"
+                [attr.aria-selected]="
+                  jobForm.get('languagesRequired')?.value === lang
+                    ? 'true'
+                    : 'false'
+                "
+                (click)="setSelect('languagesRequired', lang)"
+              >
+                {{ lang }}
+              </button>
+            </div>
+          </details>
+          <small *ngIf="isInvalid('languagesRequired')" class="error"
+            >هذا الحقل مطلوب.</small
+          >
+        </div>
+
+        <!-- ===== التصنيفات (Chips) ===== -->
+        <div
+          class="form-group"
+          [class.invalid]="submitted && categoryNames.length === 0"
+        >
+          <label>التصنيفات *</label>
+          <div
+            style="
+              display: flex;
+              gap: 8px;
+              align-items: center;
+              flex-wrap: wrap;
+            "
+          >
+            <input
+              type="text"
+              [(ngModel)]="categoryInput"
+              [ngModelOptions]="{ standalone: true }"
+              placeholder="أدخل تصنيف ثم اضغط Enter"
+              (keydown.enter)="addCategoryFromInput()"
+              style="flex: 1; min-width: 220px"
+            />
+            <button
+              type="button"
+              class="add-btn"
+              (click)="addCategoryFromInput()"
+            >
+              + إضافة
+            </button>
+          </div>
+
+          <!-- Chips -->
+          <div
+            style="display: flex; gap: 8px; flex-wrap: wrap; margin-top: 10px"
+          >
+            <span
+              *ngFor="let cat of categoryNames; let i = index"
+              style="
+                display: inline-flex;
+                align-items: center;
+                gap: 6px;
+                background: #f1f5f9;
+                border: 1px solid #e2e8f0;
+                padding: 6px 10px;
+                border-radius: 999px;
+                font-size: 12px;
+              "
+            >
+              {{ cat }}
+              <button
+                type="button"
+                (click)="removeCategoryAt(i)"
+                aria-label="حذف"
+                style="
+                  border: 0;
+                  background: transparent;
+                  cursor: pointer;
+                  font-weight: 700;
+                "
+              >
+                ✕
+              </button>
+            </span>
+          </div>
+
+          <small *ngIf="submitted && categoryNames.length === 0" class="error">
+            أضف تصنيفًا واحدًا على الأقل.
+          </small>
+        </div>
+      </div>
+
+      <!-- ===== المهارات ===== -->
+      <div
+        class="skills-section"
+        [class.invalid]="submitted && skills.hasError('noSkill')"
+      >
+        <label class="section-title">المهارات *</label>
+
+        <div class="skills-list" formArrayName="skills">
+          <div
+            class="skill-item"
+            *ngFor="let grp of skills.controls; let i = index"
+            [formGroupName]="i"
+          >
+            <!-- الاسم -->
+            <input
+              class="skill-input"
+              type="text"
+              formControlName="name"
+              placeholder="أدخل المهارة"
+            />
+
+
+
+        <!-- حذف -->
+            <button type="button" class="remove-btn" (click)="removeSkill(i)">
+              حذف
+            </button>
+          </div>
+        </div>
+
+        <small *ngIf="submitted && skills.hasError('noSkill')" class="error">
+          أدخل مهارة واحدة على الأقل.
+        </small>
+
+        <button type="button" class="add-btn" (click)="addSkill()">
+          + إضافة مهارة
+        </button>
+      </div>
+    </div>
+
+    <!-- ===== الأزرار ===== -->
+    <div class="buttons">
+      <button type="submit" class="publish" [disabled]="submitting">
+        {{ submitting ? '...جاري الحفظ' : 'حفظ التعديلات' }}
+      </button>
+      <button
+        type="reset"
+        class="cancel"
+        [disabled]="submitting"
+        (click)="onCancel($event)"
+      >
+        إلغاء
+      </button>
+    </div>
+  </form>
+
+  <img src="/icons/Rectangle.svg" class="decor-shape" alt="decor shape" />
+</div>

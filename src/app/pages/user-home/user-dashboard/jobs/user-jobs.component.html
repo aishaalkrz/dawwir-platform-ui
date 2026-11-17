@@ -1,0 +1,224 @@
+<!-- all-jobs.component.html -->
+<section class="jobs-section" dir="rtl" aria-label="كل الوظائف">
+
+  <!-- العنوان مع العداد -->
+  <div class="list-head">
+      <button class="btn-back"  [routerLink]="['/user/home']" aria-label="رجوع">
+    <img src="/icons/arrow-right.svg" alt="">
+  </button>
+
+    <h2 class="section-title">كل الوظائف</h2>
+    <span class="jobs-count" *ngIf="result().totalCount as c">
+      <span class="count-number">{{ c }}</span> وظيفة متاحة
+    </span>
+  </div>
+
+  <!-- البحث والفلاتر -->
+  <div class="filters-container">
+    <!-- شريط البحث -->
+<!-- استبدل <div class="search-box"> ... </div> بهذا -->
+<form class="search-box" (ngSubmit)="onSearch($event)">
+  <input
+    type="text"
+    name="q"                      
+    class="search-input"
+    placeholder="ابحث بعنوان الوظيفة"
+    [ngModel]="search()"
+    (ngModelChange)="onSearchChange($event)"
+    aria-label="ابحث بعنوان الوظيفة"
+  />
+  <button type="submit" class="search-btn">
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+      <circle cx="11" cy="11" r="8"></circle>
+      <path d="m21 21-4.35-4.35"></path>
+    </svg>
+    بحث
+  </button>
+
+  <button
+    type="button"
+    *ngIf="search()"
+    class="clear-btn"
+    (click)="clearSearch()"
+    title="مسح البحث"
+  >
+    ✕
+  </button>
+</form>
+
+    <!-- التصنيفات -->
+    <div class="categories-wrapper">
+      <h3 class="categories-label">التصنيفات:</h3>
+      <div class="categories" role="group" aria-label="تصنيف الوظائف">
+        <button
+          class="category-btn"
+          [class.active]="!selectedCategory()"
+          (click)="selectCategory(null)"
+        >
+          الكل
+        </button>
+
+        <button
+          class="category-btn"
+          *ngFor="let c of CATEGORIES"
+          [class.active]="selectedCategory()===c.key"
+          (click)="selectCategory(c.key)"
+        >
+          {{ c.label }}
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- الحالات -->
+  <div *ngIf="loading()" class="state-message loading">
+    <div class="spinner"></div>
+    جاري تحميل الوظائف...
+  </div>
+  
+  <div *ngIf="!loading() && error()" class="state-message error">
+    <span class="error-icon">⚠️</span>
+    {{ error() }}
+  </div>
+  
+  <div *ngIf="!loading() && !error() && !result().items.length" class="state-message empty">
+    <span class="empty-icon">📭</span>
+    <p>لا توجد وظائف متاحة حاليًا</p>
+    <button class="retry-btn" (click)="clearSearch(); selectCategory(null)">
+      إعادة تعيين الفلاتر
+    </button>
+  </div>
+
+  <!-- شبكة الوظائف -->
+  <div class="jobs-grid" *ngIf="!loading() && !error() && result().items.length">
+    <article 
+      class="job-card" 
+      *ngFor="let j of result().items; trackBy: trackByJobId"
+    >
+
+      <!-- رأس الكارد -->
+      <div class="job-header">
+
+                  <button
+    type="button"
+    class="save-btn"
+    [class.active]="j.isSaved"
+    (click)="toggleSave(j, $event)"
+    [attr.aria-pressed]="j.isSaved"
+    title="{{ j.isSaved ? 'إزالة من المحفوظة' : 'حفظ الوظيفة' }}"
+  >
+    <img [src]="j.isSaved ? '/icons/fill-saved.svg' : '/icons/saved.svg'" alt="" />
+  </button>
+        <span class="salary">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+            <rect x="2" y="5" width="20" height="14" rx="2"/>
+            <path d="M2 10h20"/>
+          </svg>
+          <ng-container *ngIf="j.salaryMin || j.salaryMax;">
+            {{ formatSalary(j.salaryMin, j.salaryMax) }} USD
+          </ng-container>
+         
+        </span>
+
+        <span
+          class="status-badge"
+          [attr.data-status]="statusKey(j.jobStatus)"
+          aria-label="حالة الوظيفة"
+        >
+          {{ toArStatus(j.jobStatus) }}
+        </span>
+
+
+      </div>
+
+      <!-- العنوان -->
+      <div class="job-title-wrapper">
+        <h3 class="job-title">{{ j.title }}</h3>
+      </div>
+
+      <!-- تفاصيل الموقع والشركة -->
+      <div class="job-meta">
+        <div class="meta-item location">
+          <img src="/icons/Asia.svg" alt="" style="width: 16px; height: 16px;">
+          <span>{{ j.locationCity }}</span>
+        </div>
+
+        <div class="meta-item company">
+          <img src="/icons/Group.svg" alt="">
+          <span>{{ j.companyName }}</span>
+        </div>
+      </div>
+
+      <!-- معلومات إضافية -->
+      <div class="job-tags">
+   <span class="tag tag-type">
+  {{ toArType(j.jobType) || j.jobType }}
+</span>
+
+        <span 
+          class="tag tag-remote" 
+          [class.remote]="j.isRemote"
+          [class.onsite]="!j.isRemote"
+        >
+          {{ j.isRemote ? '🏠 عن بُعد' : '🏢 مكتبي' }}
+        </span>
+     <span class="tag tag-level">
+  {{ toArLevel(j.experienceLevel) || j.experienceLevel }}
+</span>
+      </div>
+
+      <!-- التاريخ -->
+      <p 
+        class="job-deadline"
+        [class.open]="statusKey(j.jobStatus)==='open'"
+        [class.closed]="statusKey(j.jobStatus)!=='open'"
+      >
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+          <circle cx="12" cy="12" r="10"/>
+          <polyline points="12 6 12 12 16 14"/>
+        </svg>
+        {{ deadlineText(j) || (statusKey(j.jobStatus) === 'open' ? 
+           ('نُشرت: ' + (j.postedAt | date:'yyyy/MM/dd')) : 
+           'انتهى وقت التقديم') }}
+      </p>
+
+      <!-- زر التفاصيل -->
+      <button class="view-details-btn" (click)="gotoJob(j)">
+        مشاهدة التفاصيل
+
+      </button>
+    </article>
+  </div>
+  <!-- الترقيم -->
+  <nav class="pagination" *ngIf="totalPages() > 1" aria-label="ترقيم الصفحات">
+    <button 
+      class="pagination-btn prev" 
+      [disabled]="page()===1" 
+      (click)="page.set(page()-1); fetch()"
+      aria-label="الصفحة السابقة"
+    >
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+        <polyline points="15 18 9 12 15 6"/>
+      </svg>
+      السابق
+    </button>
+
+    <div class="pagination-info">
+      <span class="current-page">{{ page() }}</span>
+      <span class="separator">/</span>
+      <span class="total-pages">{{ totalPages() }}</span>
+    </div>
+
+    <button 
+      class="pagination-btn next" 
+      [disabled]="page()===totalPages()" 
+      (click)="page.set(page()+1); fetch()"
+      aria-label="الصفحة التالية"
+    >
+      التالي
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+        <polyline points="9 18 15 12 9 6"/>
+      </svg>
+    </button>
+  </nav>
+</section>

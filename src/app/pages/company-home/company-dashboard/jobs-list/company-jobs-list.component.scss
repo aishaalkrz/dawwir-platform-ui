@@ -1,0 +1,622 @@
+@use '../../../../../variables.scss' as *;
+
+/* ==== design tokens ==== */
+:host {
+    --radius-lg: 14px;
+    --radius-md: 10px;
+    --radius-sm: 8px;
+
+    --shadow-1: 0 1px 2px rgba(2, 6, 23, .06);
+    --shadow-2: 0 6px 18px rgba(2, 6, 23, .06);
+    --shadow-3: 0 10px 24px rgba(2, 6, 23, .07);
+
+    --border: #e6e8ee;
+    --muted: #64748b;
+    --ink: #0f172a;
+    --ink-strong: #0d1b4c;
+
+    --bg-soft: #f7f9fc;
+    --bg-soft-2: #fcfdff;
+}
+
+/* ================= ROOT ================= */
+.jobs {
+    display: grid;
+    gap: 16px;
+    color: var(--ink);
+}
+
+/* ================= Toolbar ================= */
+.toolbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    flex-wrap: wrap;
+    padding: 10px 12px;
+
+    &__left,
+    &__right {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        flex-wrap: wrap;
+    }
+}
+
+/* search inputs */
+.search {
+    height: 42px;
+    padding: 0 12px;
+    min-width: 260px;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-md);
+    background: #fff;
+    outline: none;
+    transition: box-shadow .18s, border-color .18s;
+
+    &:focus {
+        border-color: $secondry-color;
+        box-shadow: 0 0 0 4px rgba($secondry-color, .18);
+    }
+
+    &.city {
+        min-width: 180px;
+    }
+}
+
+/* ================= Toggle ================= */
+.toggle {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 14px;
+    color: var(--ink-strong);
+    font-weight: 700;
+    user-select: none;
+
+    input {
+        position: absolute;
+        opacity: 0;
+        width: 1px;
+        height: 1px;
+        pointer-events: none;
+    }
+
+    .toggle__track {
+        width: 46px;
+        height: 26px;
+        background: #e5e7eb;
+        border-radius: 50px;
+        position: relative;
+        box-shadow: var(--shadow-1);
+        transition: background .18s;
+    }
+
+    .toggle__thumb {
+        position: absolute;
+        top: 3px;
+        inset-inline-start: 3px;
+        width: 20px;
+        height: 20px;
+        border-radius: 50%;
+        background: #fff;
+        box-shadow: 0 1px 2px rgba(2, 6, 23, .20), 0 1px 1px rgba(2, 6, 23, .10);
+        transition: transform .18s;
+    }
+
+    input:checked+.toggle__track {
+        background: $secondry-color;
+    }
+
+    [dir="ltr"] & input:checked+.toggle__track .toggle__thumb {
+        transform: translateX(20px);
+    }
+
+    [dir="rtl"] & input:checked+.toggle__track .toggle__thumb {
+        transform: translateX(-20px);
+    }
+
+    input:focus-visible+.toggle__track {
+        box-shadow: 0 0 0 4px rgba($secondry-color, .22);
+    }
+}
+
+/* ================= Generic Buttons ================= */
+.btn {
+    --h: 40px;
+    --px: 16px;
+    --r: 10px;
+
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    height: var(--h);
+    padding: 0 var(--px);
+    border-radius: var(--r);
+    font-weight: 800;
+    border: 1px solid transparent;
+    cursor: pointer;
+    user-select: none;
+    background: #fff;
+    color: var(--ink);
+    box-shadow: var(--shadow-1);
+    transition: transform .06s, filter .16s, background .18s, border-color .18s;
+
+    &:hover {
+        filter: brightness(.98);
+    }
+
+    &:active {
+        transform: translateY(1px);
+    }
+
+    &:disabled {
+        opacity: .6;
+        cursor: not-allowed;
+    }
+
+    &.sm {
+        --h: 30px;
+        --px: 10px;
+        border-radius: 8px;
+        font-weight: 700;
+        font-size: 13px;
+    }
+
+    .btn__icon {
+        width: 18px;
+        height: 18px;
+    }
+}
+
+.btn-primary {
+    background: $sky-color;
+    color: $black-color;
+
+    img {
+        width: 22px;
+        height: 22px;
+    }
+}
+
+/* ===== soft color button mixin ===== */
+@mixin soft-btn($color) {
+    background: rgba($color, .14);
+    color: $color;
+    border-color: rgba($color, .22);
+
+    &:hover {
+        background: rgba($color, .22);
+    }
+
+    &:focus-visible {
+        outline: none;
+        box-shadow: 0 0 0 4px rgba($color, .26);
+    }
+}
+
+/* إجراءات – نفس لوحتك اللونية */
+.btn-info {
+    @include soft-btn($light-blue-color);
+}
+
+// تفاصيل
+.btn-edit {
+    @include soft-btn($green-color);
+}
+
+// تعديل
+.btn-danger {
+    @include soft-btn($red-color);
+}
+
+// حذف
+
+/* ================= Dropdown (Chip style) ================= */
+.dd {
+    position: relative;
+    display: inline-block;
+}
+
+.dd.dd--chip .dd__btn {
+    height: 38px;
+    padding-inline: 12px 34px;
+    border-radius: 999px;
+    background: #fff;
+    border: 1px solid rgba(2, 6, 23, .08);
+    box-shadow: var(--shadow-1);
+}
+
+.dd__btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    cursor: pointer;
+    font-size: 14px;
+    color: #0f172a;
+    position: relative;
+    border: 0;
+    list-style: none;
+    transition: box-shadow .18s, background .18s;
+
+    .dd__label {
+        color: #64748b;
+        font-weight: 500;
+    }
+
+    .dd__value {
+        color: #0d1b4c;
+        font-weight: 600;
+    }
+
+    &::-webkit-details-marker {
+        display: none;
+    }
+}
+
+.dd__btn::after {
+    content: "";
+    position: absolute;
+    width: 0;
+    height: 0;
+    border-left: 4px solid transparent;
+    border-right: 4px solid transparent;
+    border-top: 4px solid #0d1b4c;
+    top: 50%;
+    transform: translateY(-50%);
+    pointer-events: none;
+    transition: transform .18s;
+}
+
+[dir="rtl"] .dd__btn::after {
+    left: 12px;
+}
+
+[dir="ltr"] .dd__btn::after {
+    right: 12px;
+}
+
+
+.dd__menu {
+    position: absolute;
+    z-index: 40;
+    min-width: 220px;
+    margin-top: 8px;
+    padding: 6px;
+    background: #fff;
+    border-radius: 12px;
+    box-shadow: 0 16px 32px rgba(2, 6, 23, .12);
+    animation: ddIn .14s ease-out both;
+    max-height: 320px;
+    overflow: auto;
+}
+
+[dir="rtl"] .dd__menu {
+    right: 0;
+}
+
+[dir="ltr"] .dd__menu {
+    left: 0;
+}
+
+.dd__item {
+    display: flex;
+    align-items: center;
+    width: 100%;
+    gap: 8px;
+    padding: 10px 12px;
+    border-radius: 10px;
+    background: transparent;
+    color: #0f172a;
+    font-size: 14px;
+    border: 0;
+    text-align: start;
+    cursor: pointer;
+    transition: background .12s;
+
+    &:hover,
+    &:focus {
+        background: #f1f5f9;
+        outline: none;
+    }
+}
+
+.dd__item[aria-selected="true"]::before {
+    content: "●";
+    color: $secondry-color;
+    font-size: 16px;
+    line-height: 1;
+    margin-inline-end: 6px;
+}
+
+@keyframes ddIn {
+    from {
+        opacity: 0;
+        transform: translateY(-6px) scale(.98);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+/* ================= States ================= */
+.state {
+    padding: 12px 14px;
+    border-radius: var(--radius-md);
+    font-weight: 700;
+
+    &--loading {
+        background: #f8fafc;
+        color: var(--ink);
+    }
+
+    &--error {
+        background: #fee2e2;
+        color: #991b1b;
+    }
+}
+
+/* ================= Table ================= */
+.tableWrap {
+    background: #fff;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-3);
+    overflow: hidden;
+}
+
+.jobsTable {
+    width: 100%;
+    border-collapse: separate;
+    border-spacing: 0;
+    font-size: 14px;
+
+    thead th {
+        position: sticky;
+        top: 0;
+        z-index: 1;
+        text-align: right;
+        background: var(--bg-soft);
+        color: var(--ink-strong);
+        font-weight: 800;
+        padding: 14px 12px;
+        border-bottom: 1px solid var(--border);
+        box-shadow: inset 0 -1px 0 var(--border);
+        white-space: nowrap;
+    }
+
+    tbody td {
+        padding: 16px;
+        border-bottom: 1px solid #f1f5f9;
+        vertical-align: middle;
+        height: 40px;
+        
+    }
+
+    tbody tr {
+        transition: background-color .12s;
+
+        &:nth-child(odd) {
+            background: #fff;
+        }
+
+        &:nth-child(even) {
+            background: var(--bg-soft-2);
+        }
+
+        &:hover {
+            background: #f5f9ff;
+        }
+    }
+
+    td.titleCell {
+        max-width: 360px;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+
+        a {
+            color: $secondry-color;
+            font-weight: 800;
+            text-decoration: none;
+
+            &:hover {
+                text-decoration: underline;
+            }
+        }
+
+        .sub {
+            font-size: 12px;
+            color: var(--muted);
+            margin-top: 2px;
+        }
+    }
+
+    td.center {
+        text-align: center;
+    }
+}
+.jobsTable tbody tr[data-status="open"] td.titleCell::before      { background: #10b981; } /* أخضر */
+.jobsTable tbody tr[data-status="paused"] td.titleCell::before    { background: #eab308; } /* أصفر */
+.jobsTable tbody tr[data-status="closed"] td.titleCell::before    { background: #94a3b8; } /* رمادي */
+.jobsTable tbody tr[data-status="filled"] td.titleCell::before    { background: #3b82f6; } /* أزرق */
+.jobsTable tbody tr[data-status="cancelled"] td.titleCell::before { background: #ef4444; } /* أحمر */
+.jobsTable tbody tr[data-status="default"] td.titleCell::before   { background: #cbd5e1; }
+
+/* هَوَر ملوّن خفيف لكل حالة (يتفوّق على الهفر الافتراضي) */
+.jobsTable tbody tr[data-status="open"]:hover      { background: rgba(16,185,129,.08); }
+.jobsTable tbody tr[data-status="paused"]:hover    { background: rgba(234,179,8,.10); }
+.jobsTable tbody tr[data-status="closed"]:hover    { background: rgba(148,163,184,.12); }
+.jobsTable tbody tr[data-status="filled"]:hover    { background: rgba(59,130,246,.10); }
+.jobsTable tbody tr[data-status="cancelled"]:hover { background: rgba(239,68,68,.10); }
+.jobsTable tbody tr[data-status="default"]:hover   { background: #f5f7fb; }
+
+/* ================= Badges ================= */
+.badge {
+    display: inline-flex;
+    align-items: center;
+    padding: 4px 9px;
+    border-radius: 999px;
+    font-size: 12px;
+    font-weight: 800;
+    border: 1px solid transparent;
+
+    &[data-variant="open"] {
+        background: rgba(16, 185, 129, .12);
+        color: #047857;
+        border-color: rgba(16, 185, 129, .28);
+    }
+
+    &[data-variant="paused"] {
+        background: rgba(234, 179, 8, .13);
+        color: #854d0e;
+        border-color: rgba(234, 179, 8, .28);
+    }
+
+    &[data-variant="closed"] {
+        background: #eef2f7;
+        color: #334155;
+        border-color: #e3e8ef;
+    }
+
+    &[data-variant="filled"] {
+        background: rgba(59, 130, 246, .12);
+        color: #1d4ed8;
+        border-color: rgba(59, 130, 246, .28);
+    }
+
+    &[data-variant="cancelled"] {
+        background: rgba(239, 68, 68, .12);
+        color: #991b1b;
+        border-color: rgba(239, 68, 68, .28);
+    }
+
+    &[data-variant="default"] {
+        background: #f1f5f9;
+        color: #334155;
+        border-color: #e3e8ef;
+    }
+}
+
+/* ================= Actions (row buttons) ================= */
+.actions {
+    display: inline-flex;
+    gap: 10px;
+    align-items: center;
+    flex-wrap: wrap;
+    min-width: 260px;
+}
+
+/* ================= Responsive ================= */
+@media (max-width: 992px) {
+    .jobsTable {
+        font-size: 13px;
+    }
+
+    .jobsTable td.titleCell {
+        max-width: 300px;
+    }
+}
+
+@media (max-width: 768px) {
+    .toolbar__left {
+        width: 100%;
+    }
+
+    .search {
+        flex: 1;
+        min-width: 0;
+        height: 40px;
+    }
+
+    .jobsTable thead th {
+        font-size: 13px;
+        padding: 10px;
+    }
+
+    .jobsTable tbody td {
+        padding: 10px;
+    }
+
+    .actions {
+        gap: 6px;
+    }
+
+    .btn.sm {
+        --h: 30px;
+        --px: 8px;
+        font-size: 12px;
+    }
+}
+
+@media (max-width: 540px) {
+
+    .jobsTable thead th:nth-child(3),
+    .jobsTable thead th:nth-child(7),
+    .jobsTable tbody td:nth-child(3),
+    .jobsTable tbody td:nth-child(7) {
+        display: none;
+    }
+
+    .jobsTable td.titleCell {
+        max-width: 200px;
+    }
+}
+/* ===== Pagination ===== */
+.pagination {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 16px 24px;
+  border-top: 1px solid #e2e8f0;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.pagination__info {
+  color: #64748b;
+  font-weight: 500;
+  font-size: 14px;
+
+  strong {
+    color: #0f172a;
+    font-weight: 700;
+  }
+}
+
+.pagination__controls {
+  display: flex;
+  gap: 8px;
+}
+
+.pagination__btn {
+  min-width: 40px;
+  height: 40px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid #e2e8f0;
+  border-radius: 10px;
+  background: #fff;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.2s;
+
+  &:hover:not(:disabled):not(.pagination__btn--active) {
+    background: #f8fafc;
+  }
+
+  &:disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
+  }
+
+  &--active {
+    background: #0ea5e9;
+    color: #fff;
+    border-color: #0ea5e9;
+  }
+}
