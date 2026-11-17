@@ -1,84 +1,70 @@
-# PlatformJobsUi
+# Dawwir (دوّر) · Job Platform
 
-<a alt="Nx logo" href="https://nx.dev" target="_blank" rel="noreferrer"><img src="https://raw.githubusercontent.com/nrwl/nx/master/images/nx-logo.png" width="45"></a>
+An Arabic job platform that connects job seekers with companies. People and companies sign up separately, job seekers find and save jobs and apply to them, and companies post openings, review applicants and manage their team. Admins oversee users and companies.
 
-✨ Your new, shiny [Nx workspace](https://nx.dev) is almost ready ✨.
+This is the frontend of our university graduation project: an Angular 20 app in an Nx workspace that talks to an ASP.NET Core 8 API. It's a fork of [TeamUniversity/platform-jobs-ui](https://github.com/TeamUniversity/platform-jobs-ui), where the team built it.
 
-[Learn more about this workspace setup and its capabilities](https://nx.dev/getting-started/tutorials/angular-standalone-tutorial?utm_source=nx_project&amp;utm_medium=readme&amp;utm_campaign=nx_projects) or run `npx nx graph` to visually explore what was created. Now, let's get you up to speed!
+**Stack:** Angular 20 · TypeScript · Nx · SCSS · RxJS · SignalR · ngx-toastr · ASP.NET Core 8 API
 
-## Finish your remote caching setup
+## Features
 
-[Click here to finish setting up your workspace!](https://cloud.nx.app/connect/2drWDvg9ss)
+**Public pages**
+- Home page with job search, the latest openings with salary ranges, and an about section
+- Contact form
 
+**Accounts**
+- Separate sign-up for job seekers and for companies
+- Log in, forgot password and reset password
+- Switching between accounts, and a prompt to complete the profile after sign-up
 
-## Run tasks
+**Job seekers**
+- Browse jobs and view job details
+- Save jobs to apply to later
+- Browse companies and see each company's open jobs
+- Manage a profile with LinkedIn and GitHub links
 
-To run the dev server for your app, use:
+**Companies**
+- Add, edit and view job openings
+- Review applications with search and filters
+- Manage a company profile
+- Build a team: invite members by email and give each a role
 
-```sh
+**Admins**
+- List and manage users and companies, and view company details
+- Platform settings
+
+**Notifications**
+- Real-time notifications pushed from the API over SignalR
+
+## Project structure
+
+```
+src/app/pages/
+  home/               Hero, job search, latest jobs, about, contact
+  user-home/          Job seeker dashboard: jobs, saved jobs, companies, profile, settings
+  company-home/       Company dashboard: jobs, applications, team, profile, settings
+  admin-dashboard/    Admin control panel: users, companies, settings
+  notifications/      Notifications page
+src/app/services/     API services and the SignalR notifications hub
+libs/
+  features/auth/      Login, register, forgot and reset password
+  data-access/auth/   Authentication service and state
+  shared/ui/          Header, account switcher and notifications
+```
+
+## Running locally
+
+The app expects the API at `https://localhost:7160`. Change `apiBase` and `signalR.hubUrl` in `src/environments/environment.ts` if yours runs elsewhere.
+
+```bash
+npm install --legacy-peer-deps
 npx nx serve platform-jobs-ui
 ```
 
-To create a production bundle:
+Then open `http://localhost:4200`. To build for production, run `npx nx build platform-jobs-ui`.
 
-```sh
-npx nx build platform-jobs-ui
-```
+## Team
 
-To see all available targets to run for a project, run:
-
-```sh
-npx nx show project platform-jobs-ui
-```
-
-These targets are either [inferred automatically](https://nx.dev/concepts/inferred-tasks?utm_source=nx_project&utm_medium=readme&utm_campaign=nx_projects) or defined in the `project.json` or `package.json` files.
-
-[More about running tasks in the docs &raquo;](https://nx.dev/features/run-tasks?utm_source=nx_project&utm_medium=readme&utm_campaign=nx_projects)
-
-## Add new projects
-
-While you could add new projects to your workspace manually, you might want to leverage [Nx plugins](https://nx.dev/concepts/nx-plugins?utm_source=nx_project&utm_medium=readme&utm_campaign=nx_projects) and their [code generation](https://nx.dev/features/generate-code?utm_source=nx_project&utm_medium=readme&utm_campaign=nx_projects) feature.
-
-Use the plugin's generator to create new projects.
-
-To generate a new application, use:
-
-```sh
-npx nx g @nx/angular:app demo
-```
-
-To generate a new library, use:
-
-```sh
-npx nx g @nx/angular:lib mylib
-```
-
-You can use `npx nx list` to get a list of installed plugins. Then, run `npx nx list <plugin-name>` to learn about more specific capabilities of a particular plugin. Alternatively, [install Nx Console](https://nx.dev/getting-started/editor-setup?utm_source=nx_project&utm_medium=readme&utm_campaign=nx_projects) to browse plugins and generators in your IDE.
-
-[Learn more about Nx plugins &raquo;](https://nx.dev/concepts/nx-plugins?utm_source=nx_project&utm_medium=readme&utm_campaign=nx_projects) | [Browse the plugin registry &raquo;](https://nx.dev/plugin-registry?utm_source=nx_project&utm_medium=readme&utm_campaign=nx_projects)
-
-
-[Learn more about Nx on CI](https://nx.dev/ci/intro/ci-with-nx#ready-get-started-with-your-provider?utm_source=nx_project&utm_medium=readme&utm_campaign=nx_projects)
-
-## Install Nx Console
-
-Nx Console is an editor extension that enriches your developer experience. It lets you run tasks, generate code, and improves code autocompletion in your IDE. It is available for VSCode and IntelliJ.
-
-[Install Nx Console &raquo;](https://nx.dev/getting-started/editor-setup?utm_source=nx_project&utm_medium=readme&utm_campaign=nx_projects)
-
-## Useful links
-
-Learn more:
-
-- [Learn more about this workspace setup](https://nx.dev/getting-started/tutorials/angular-standalone-tutorial?utm_source=nx_project&amp;utm_medium=readme&amp;utm_campaign=nx_projects)
-- [Learn about Nx on CI](https://nx.dev/ci/intro/ci-with-nx?utm_source=nx_project&utm_medium=readme&utm_campaign=nx_projects)
-- [Releasing Packages with Nx release](https://nx.dev/features/manage-releases?utm_source=nx_project&utm_medium=readme&utm_campaign=nx_projects)
-- [What are Nx plugins?](https://nx.dev/concepts/nx-plugins?utm_source=nx_project&utm_medium=readme&utm_campaign=nx_projects)
-
-And join the Nx community:
-- [Discord](https://go.nx.dev/community)
-- [Follow us on X](https://twitter.com/nxdevtools) or [LinkedIn](https://www.linkedin.com/company/nrwl)
-- [Our Youtube channel](https://www.youtube.com/@nxdevtools)
-- [Our blog](https://nx.dev/blog?utm_source=nx_project&utm_medium=readme&utm_campaign=nx_projects)
-
-# platform-jobs-ui
+- **Aisha Alkrz** ([@aishaalkrz](https://github.com/aishaalkrz))
+- **Ahlam Mousa** ([@AhlamMousaI](https://github.com/AhlamMousaI))
+- **Hadeel Suleman** ([@hadeel-suleman](https://github.com/hadeel-suleman))
