@@ -1,3 +1,4 @@
+import { SecureResumeDirective } from 'src/app/directives/secure-resume.directive';
 // src/app/pages/company-orders/company-orders.component.ts
 import { CommonModule } from '@angular/common';
 import { Component, computed, inject, signal, OnDestroy, effect } from '@angular/core';
@@ -43,7 +44,7 @@ interface NewOrderSubmittedPayload {
 
 @Component({
   selector: 'app-company-orders.component',
-  imports: [CommonModule, FormsModule, RouterLink, ReactiveFormsModule, CustomSelectComponent],
+  imports: [SecureResumeDirective, CommonModule, FormsModule, RouterLink, ReactiveFormsModule, CustomSelectComponent],
   templateUrl: './company-orders.component.html',
   styleUrls: ['./company-orders.component.scss'],
 })

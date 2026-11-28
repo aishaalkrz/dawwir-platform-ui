@@ -143,7 +143,7 @@
     <div class="row">
       <div class="label">السيرة الذاتية</div>
       <div class="value">
-        <a class="link" *ngIf="p.resumePath" [href]="toFileUrl(p.resumePath)" target="_blank" rel="noopener">عرض السيرة</a>
+        <a class="link" *ngIf="p.resumePath" [secureResume]="p.resumePath" [resumeUserId]="p.userId" target="_blank" rel="noopener">عرض السيرة</a>
         <span *ngIf="!p.resumePath">—</span>
       </div>
     </div>
@@ -225,9 +225,9 @@
 
       <div class="uploader">
         <div class="uploader__controls">
-          <input #resumeInput type="file" accept=".pdf,.doc,.docx" (change)="onResumeChange($event)" hidden>
+          <input #resumeInput type="file" accept=".pdf,.docx" (change)="onResumeChange($event)" hidden>
           <button class="btn" type="button" (click)="resumeInput.click()" [disabled]="saving()">رفع السيرة الذاتية</button>
-          <a class="btn" *ngIf="profile()?.resumePath" [href]="toFileUrl(profile()?.resumePath)" target="_blank" rel="noopener">عرض السيرة</a>
+          <a class="btn" *ngIf="profile()?.resumePath" [secureResume]="profile()?.resumePath" [resumeUserId]="profile()?.userId" target="_blank" rel="noopener">عرض السيرة</a>
         </div>
       </div>
     </div>

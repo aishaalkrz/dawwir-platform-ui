@@ -65,7 +65,7 @@
           <td>
             <a *ngIf="resumeHref(o) as href"
                class="link"
-               [attr.href]="href"
+               [secureResume]="o.resumePath" [resumeOrderId]="o.orderId"
                target="_blank"
                rel="noopener noreferrer">السيرة الذاتية</a>
             <span *ngIf="!resumeHref(o)" class="muted">—</span>
@@ -312,7 +312,7 @@
           <h5 class="section-title">السيرة الذاتية</h5>
           <div class="resume-info">
             <a 
-              [href]="fileUrl(profile.resumePath)" 
+              [secureResume]="profile.resumePath" [resumeUserId]="profile.userId"
               target="_blank" 
               rel="noopener noreferrer"
               class="link">
@@ -427,7 +427,7 @@
               <div class="label">السيرة الذاتية</div>
               
               <div class="value">
-                <a *ngIf="resumeHref(d) as href" class="link" [attr.href]="href" target="_blank" rel="noopener noreferrer">
+                <a *ngIf="resumeHref(d) as href" class="link" [secureResume]="d.resumePath" [resumeOrderId]="d.orderId" target="_blank" rel="noopener noreferrer">
                   فتح السيرة
                 </a>
                 <span *ngIf="!resumeHref(d)" class="muted">—</span>
