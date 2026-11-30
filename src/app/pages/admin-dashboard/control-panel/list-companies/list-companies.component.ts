@@ -251,7 +251,9 @@ export class ListCompaniesComponent {
     const parent = img.parentElement;
     if (parent) {
       const companyName = parent.closest('tr')?.querySelector('.companyCell__name')?.textContent || '?';
-      parent.innerHTML = `<span>${companyName.charAt(0)}</span>`;
+      const fallback = document.createElement('span');
+      fallback.textContent = companyName.charAt(0);
+      parent.replaceChildren(fallback);
     }
   }
 
