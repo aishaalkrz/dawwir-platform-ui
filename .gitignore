@@ -42,3 +42,50 @@ Thumbs.db
 .nx/workspace-data
 
 .angular
+
+# Local secrets and private signing/client-key material (examples contain placeholders only)
+.env
+.env.*
+!.env.example
+!.env.template
+secrets.json
+secrets.*.json
+!secrets.example.json
+*.pfx
+*.p12
+*.key
+*.pem
+
+# Disposable verification artifacts; retain source tests and documentation
+/tmp/
+/temp/
+/artifacts/
+/TestResults/
+/test-results/
+/playwright-report/
+/dw*-build/
+/dw*-tests/
+/dw*-stage/
+/dawwir-dw*/
+
+# Local database copies/backups
+/backups/
+/database-backups/
+*.bak
+*.mdf
+*.ldf
+
+# Unexpected runtime/private documents are not frontend assets
+/uploads/
+/private-resumes/
+/App_Data/
+/public/uploads/
+/src/assets/uploads/
+
+# Local Angular overrides; all compiled frontend configuration is public
+/src/environments/environment.local.ts
+/src/environments/environment.*.local.ts
+/cypress/screenshots/
+/cypress/videos/
+/e2e/screenshots/
+/e2e/videos/
