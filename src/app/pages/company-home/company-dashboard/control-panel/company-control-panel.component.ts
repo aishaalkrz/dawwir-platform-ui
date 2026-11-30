@@ -1,3 +1,4 @@
+import { SecureResumeDirective } from 'src/app/directives/secure-resume.directive';
 /* eslint-disable @typescript-eslint/no-explicit-any */
 /* eslint-disable @typescript-eslint/no-non-null-assertion */
 /* eslint-disable @angular-eslint/use-lifecycle-interface */
@@ -23,7 +24,7 @@ type RoleOption = { id: number; name: string; scope: string };
 @Component({
   selector: 'app-company-control-panel',
   standalone: true,
-  imports: [CommonModule, RouterLink, FormsModule],
+  imports: [SecureResumeDirective, CommonModule, RouterLink, FormsModule],
   templateUrl: './company-control-panel.component.html',
   styleUrls: ['./company-control-panel.component.scss'],
 })

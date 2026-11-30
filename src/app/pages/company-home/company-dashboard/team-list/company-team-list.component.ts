@@ -1,3 +1,4 @@
+import { SecureResumeDirective } from 'src/app/directives/secure-resume.directive';
 import { Component, inject, signal, computed, Renderer2, ElementRef } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { ActivatedRoute, RouterLink } from '@angular/router';
@@ -18,7 +19,7 @@ function getParamDeep(route: ActivatedRoute, key: string): string | null {
 @Component({
   selector: 'app-company-team-list',
   standalone: true,
-  imports: [CommonModule, RouterLink ],
+  imports: [SecureResumeDirective, CommonModule, RouterLink ],
   templateUrl: './company-team-list.component.html',
   styleUrls: ['./company-team-list.component.scss'],
 })

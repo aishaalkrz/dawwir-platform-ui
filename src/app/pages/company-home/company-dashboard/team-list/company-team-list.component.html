@@ -255,7 +255,7 @@
 
       <section class="drawer__section" *ngIf="u.resumePath">
         <h4 class="section__title">السيرة الذاتية</h4>
-        <a class="link" [href]="u.resumePath" target="_blank" rel="noopener">فتح السيرة</a>
+        <a class="link" [secureResume]="u.resumePath" [resumeUserId]="u.userId" target="_blank" rel="noopener">فتح السيرة</a>
         <div class="sub" *ngIf="u.resumeUploadedAt">تم الرفع: {{ u.resumeUploadedAt | date:'yyyy/MM/dd' }}</div>
       </section>
     </ng-container>

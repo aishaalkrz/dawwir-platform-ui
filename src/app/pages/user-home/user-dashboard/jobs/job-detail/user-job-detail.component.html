@@ -181,7 +181,7 @@
               <label>السيرة الذاتية (PDF/Docx) <span class="req">*</span></label>
 
               <label class="fileBox">
-                <input type="file" (change)="onCvChange($event)" accept=".pdf,.doc,.docx,.rtf" hidden />
+                <input type="file" (change)="onCvChange($event)" accept=".pdf,.docx" hidden />
                 <span class="fileBox__btn">رفع السيرة الذاتية</span>
                 <span class="fileBox__name">{{ cvFile()?.name || 'لم يتم اختيار ملف' }}</span>
               </label>
