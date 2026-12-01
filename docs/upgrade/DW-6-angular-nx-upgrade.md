@@ -270,3 +270,64 @@ Resume with the DW-7 style/contract backlog and DW-8 performance recommendations
 - Validate final production static assets and host SPA fallback once production builds pass; review deployment environment API/CORS/proxy settings separately without changing policies in this task.
 
 No backend/database files were changed, no real database was accessed, no new product feature or auth/authorization policy was introduced, and no unauthorized dependency was added. No push, merge, reset, rebase or history rewrite occurred.
+
+## DW-6.10 — Live Regression Fixes and Verification
+
+Date: 2026-12-01
+
+### Completed fixes
+
+- Resolved Angular NG0203 injection-context errors.
+- Corrected notification unread-count integration with the existing backend API.
+- Corrected frontend-owned fallback asset paths.
+- Prevented repeated failed-image fallback assignments.
+- Removed sensitive SignalR, router and API payload logging.
+- Added focused automated regression coverage.
+
+### Verification results
+
+- Frontend security regression checks: PASS (66/66).
+- Cypress browser regression tests: PASS (18/18), using isolated mocked fixtures.
+- SignalR client regression script: PASS (mock transport).
+- DW-6.10 regression script: PASS.
+- TypeScript and Angular template compilation: PASS.
+- Development build: PASS.
+- Full and production npm audits: zero known vulnerabilities reported.
+- Git diff checks: PASS.
+
+### Manual live-backend verification
+
+All seven reported manual checks passed:
+
+- Company dashboard initialization without NG0203.
+- No unexpected unread-count API 404.
+- Correct default user icon.
+- Correct default company icon.
+- No JWT printed in application console logs.
+- Notifications and unread counts functioning.
+- SignalR connection and dashboard navigation functioning.
+
+Manual results were confirmed by the project developer. These focused checks do not replace comprehensive backend authorization, SignalR reconnection and revocation testing.
+
+### DW-6.10 commits
+
+- f2d6d3f — Notification lifecycle and API integration regressions.
+- 034617e — Fallback asset paths and sensitive logging.
+- 6fa50fe — Notification and asset regression tests.
+
+### Outstanding technical debt and release gates
+
+Based on the last recorded production and lint verification:
+
+- 20 component-style budget violations.
+- 507 ESLint errors.
+- 45 ESLint warnings.
+- 27 Angular template warnings.
+
+Production build and lint remain unresolved. These counts must be revalidated after subsequent changes.
+
+UI-related SCSS and accessibility issues are proposed for DW-7. Performance-related issues are proposed for DW-8. Remaining correctness and security findings must be classified and resolved independently.
+
+No build budgets, compiler checks or lint policies were weakened.
+
+DW-6 framework modernization and focused runtime stabilization are complete. Production readiness remains pending until all mandatory release gates are satisfied.
