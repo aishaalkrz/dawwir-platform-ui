@@ -1,3 +1,13 @@
+# DW-6.9 test checkpoint — 2026-12-01
+
+Correctness checkpoint: `a2058a0` — `DW-6.8: Fix lifecycle typing and Angular runtime correctness`.
+
+Replaced the unchanged generated Welcome assertion with three deterministic product tests: Arabic heading and actual public asset/job rendering, primary navigation/anonymous login access, and keyword search/reset to latest jobs. Focused run passed 3/3 on the Vite server. Retained the original nine compatibility tests unchanged; the isolated config also includes two correctness browser regressions. Removed the fake `cy.login` command which merely logged arguments. Added a Node/TypeScript-based mocked SignalR client regression using existing dependencies: separately exported URL, overlapping connection guard, malformed event handling, unread delivery and disconnect pass. This is client behavior evidence only, not live backend/SignalR authorization evidence.
+
+All test API/hub traffic is intercepted or mocked. No real accounts, credentials, emails or database operations are involved. Final clean-install verification and consolidated report are next.
+
+---
+
 # DW-6.8 correctness checkpoint — 2026-12-01
 
 Prior combined upgrade/compatibility/builder checkpoint: `4f92826` — `DW-6: Upgrade Angular 22 and Nx 24 with modern application builder`. It combines the tightly coupled original uncommitted migration work; no intermediate broken toast/runtime checkpoint was created.
