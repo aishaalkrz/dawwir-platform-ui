@@ -1,5 +1,5 @@
 @use 'sass:color';
-@use 'src/variables.scss' as *;
+@use '../styles/abstracts' as *;
 
 .csel {
   position: relative;
@@ -16,7 +16,7 @@
     position: relative;
     display: block;                 // يمنع مزاحمة السهم للنص
     width: 100%;
-    height: 52px;
+    height: $dw-control-lg;
     border-radius: 12px;
     border: 1px solid $gray-color;
     background: $white-color;
@@ -45,7 +45,7 @@
   /* النص يمتد بالكامل ويقص الزائد */
   &__label {
     display: block;
-    line-height: 52px;              // محاذاة عمودية لطيفة
+    line-height: $dw-control-lg;              // محاذاة عمودية لطيفة
     white-space: nowrap;
     overflow: hidden;
     text-overflow: ellipsis;

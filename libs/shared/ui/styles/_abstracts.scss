@@ -1,0 +1,3 @@
+// Component entrypoint: variables/functions/mixins only. Never emit global CSS here.
+@forward 'tokens';
+@forward 'mixins';

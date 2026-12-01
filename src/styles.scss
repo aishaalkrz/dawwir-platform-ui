@@ -64,14 +64,14 @@
 body {
   margin: 0;
   padding: 0;
-  font-family: 'Tajawal', sans-serif;
+  font-family: $dw-font-family;
   font-weight: 400; // Regular افتراضي
   user-select: none; 
 }
 
 
 button, input, select, textarea {
-  font-family: 'Tajawal', sans-serif !important;
+  font-family: $dw-font-family !important;
   font-weight: inherit; // يخلي الزر يرث الوزن من البدي أو من الكلاس
 }
 
@@ -98,7 +98,7 @@ button, input, select, textarea {
   }
 
   .logo-header {
-    font-family: 'Tajawal', sans-serif;
+    font-family: $dw-font-family;
     font-size: 20px;
     font-weight: 700;
     color: #007bff;
@@ -116,7 +116,7 @@ ul.menu-header {
   padding: 0;
 
   li {
-    font-family: 'Tajawal', sans-serif;
+    font-family: $dw-font-family;
     font-size: 16px;
     font-weight: 500;
     cursor: pointer;
@@ -291,8 +291,8 @@ ul.menu-header {
 
 /* لون منصتك */
 :root{
-  --brand-primary: #6F4EF6;           /* غيّره كما تريد */
-  --brand-primary-hover: #5B3EE0;
+  --brand-primary: #{$dw-color-confirm};           /* غيّره كما تريد */
+  --brand-primary-hover: #{$dw-color-confirm-hover};
   --brand-text-on-primary: #fff;
 
   --btn-radius: 10px;
