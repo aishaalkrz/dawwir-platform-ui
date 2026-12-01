@@ -1,3 +1,4 @@
+@use 'sass:color';
 @use 'src/variables.scss' as *;
 
 .csel {
@@ -32,7 +33,7 @@
     cursor: pointer;
     transition: border-color .2s, box-shadow .2s;
 
-    &:hover { border-color: mix($primary-color, $gray-color, 35%); }
+    &:hover { border-color: color.mix($primary-color, $gray-color, 35%); }
     &:focus-visible { outline: none; box-shadow: 0 0 0 1px rgba($primary-color, .35); }
     &:disabled {
       background: rgba($gray-color, .12);

@@ -1,8 +1,9 @@
 /* eslint-disable @typescript-eslint/no-inferrable-types */
-/* eslint-disable @angular-eslint/prefer-inject */
-import { Injectable } from '@angular/core';
-import { ToastrService, IndividualConfig } from 'ngx-toastr';
-import Swal, { SweetAlertIcon } from 'sweetalert2';
+import { ApplicationRef, ComponentRef, createComponent, DestroyRef, DOCUMENT, EnvironmentInjector, inject, Injectable, signal } from '@angular/core';
+import { ToastContainerComponent, type NotificationToast } from './toast-container.component';
+import type { IndividualConfig } from 'ngx-toastr';
+import Swal from 'sweetalert2/dist/sweetalert2.esm.all.js';
+import type { SweetAlertIcon } from 'sweetalert2';
 
 export type ToastPosition =
   | 'toast-top-right'
@@ -16,7 +17,97 @@ export type ToastPosition =
 export class NotificationService {
   private readonly DEFAULT_POSITION: ToastPosition = 'toast-top-center';
 
-  constructor(private toastr: ToastrService) {}
+  private readonly application = inject(ApplicationRef);
+  private readonly destroyRef = inject(DestroyRef);
+  private readonly environment = inject(EnvironmentInjector);
+  private readonly document = inject(DOCUMENT);
+  private readonly items = signal<readonly NotificationToast[]>([]);
+  private readonly timers = new Map<number, ReturnType<typeof setTimeout>>();
+  private readonly options = new Map<number, Partial<IndividualConfig>>();
+  private nextId = 0;
+  private mounted = false;
+  private view?: ComponentRef<ToastContainerComponent>;
+
+  private mount() {
+    if (this.mounted) return;
+    const element = this.document.createElement('app-notification-toasts');
+    const component = createComponent(ToastContainerComponent, { environmentInjector: this.environment, hostElement: element });
+    component.setInput('items', this.items.asReadonly());
+    component.setInput('dismiss', (id: number) => this.dismiss(id));
+    component.setInput('pause', (id: number) => this.pause(id));
+    component.setInput('resume', (id: number) => this.resume(id));
+    this.document.body.appendChild(element);
+    this.application.attachView(component.hostView);
+    component.changeDetectorRef.detectChanges();
+    this.view = component;
+    this.mounted = true;
+    this.destroyRef.onDestroy(() => {
+      for (const timer of this.timers.values()) clearTimeout(timer);
+      this.application.detachView(component.hostView);
+      component.destroy();
+      element.remove();
+    });
+  }
+
+  private show(kind: NotificationToast['kind'], message: string, title: string, options: Partial<IndividualConfig>) {
+    // Match the existing preventDuplicates + includeTitleDuplicates=false configuration.
+    if (message && this.items().some(toast => toast.message === message)) return;
+    this.mount();
+    const id = ++this.nextId;
+    const duration = options.timeOut ?? 5000;
+    const timed = options.disableTimeOut !== true && options.disableTimeOut !== 'timeOut' && duration > 0;
+    this.options.set(id, options);
+    this.items.update(items => [{ id, kind, message, title, position: options.positionClass ?? this.DEFAULT_POSITION,
+      closeButton: options.closeButton ?? true, progressBar: options.progressBar ?? true,
+      enableHtml: options.enableHtml ?? true, tapToDismiss: options.tapToDismiss ?? true,
+      easeTime: Number(options.easeTime ?? 300), easing: options.easing ?? 'ease-in',
+      duration, progressActive: timed, increasing: options.progressAnimation === 'increasing', removing: false }, ...items]);
+    this.render();
+    if (timed) this.schedule(id, duration);
+  }
+
+  private render() {
+    // The view is created programmatically and can receive notifications outside the Angular zone.
+    if (this.view && !this.view.hostView.destroyed) this.view.changeDetectorRef.detectChanges();
+  }
+
+  private patch(id: number, changes: Partial<NotificationToast>) {
+    this.items.update(items => items.map(toast => toast.id === id ? { ...toast, ...changes } : toast));
+    this.render();
+  }
+
+  private schedule(id: number, duration: number) {
+    clearTimeout(this.timers.get(id));
+    this.timers.set(id, setTimeout(() => this.dismiss(id), duration));
+  }
+
+  private pause(id: number) {
+    if (this.items().find(toast => toast.id === id)?.removing || this.options.get(id)?.disableTimeOut === 'extendedTimeOut') return;
+    clearTimeout(this.timers.get(id));
+    this.patch(id, { progressActive: false });
+  }
+
+  private resume(id: number) {
+    const options = this.options.get(id);
+    const toast = this.items().find(item => item.id === id);
+    const duration = options?.extendedTimeOut ?? 2000;
+    if (!options || !toast || toast.removing || options.disableTimeOut === true || options.disableTimeOut === 'extendedTimeOut' || duration === 0) return;
+    this.patch(id, { duration, progressActive: true });
+    this.schedule(id, duration);
+  }
+
+  private dismiss(id: number) {
+    const toast = this.items().find(item => item.id === id);
+    if (!toast || toast.removing) return;
+    clearTimeout(this.timers.get(id));
+    this.patch(id, { removing: true, progressActive: false });
+    this.timers.set(id, setTimeout(() => {
+      this.items.update(items => items.filter(item => item.id !== id));
+      this.render();
+      this.options.delete(id);
+      this.timers.delete(id);
+    }, toast.easeTime));
+  }
 
   private buildOptions(
     options: Partial<IndividualConfig> & { positionClass?: ToastPosition } | undefined,
@@ -37,7 +128,7 @@ export class NotificationService {
     title?: string,
     options?: Partial<IndividualConfig> & { positionClass?: ToastPosition }
   ) {
-    this.toastr.success(message, title || '', this.buildOptions(options, 3000));
+    this.show('success', message, title || '', this.buildOptions(options, 3000));
   }
 
   error(
@@ -45,7 +136,7 @@ export class NotificationService {
     title?: string,
     options?: Partial<IndividualConfig> & { positionClass?: ToastPosition }
   ) {
-    this.toastr.error(message, title || '', this.buildOptions(options, 4000));
+    this.show('error', message, title || '', this.buildOptions(options, 4000));
   }
 
   warning(
@@ -53,7 +144,7 @@ export class NotificationService {
     title?: string,
     options?: Partial<IndividualConfig> & { positionClass?: ToastPosition }
   ) {
-    this.toastr.warning(message, title || '', this.buildOptions(options, 3500));
+    this.show('warning', message, title || '', this.buildOptions(options, 3500));
   }
 
   info(
@@ -61,7 +152,7 @@ export class NotificationService {
     title?: string,
     options?: Partial<IndividualConfig> & { positionClass?: ToastPosition }
   ) {
-    this.toastr.info(message, title || '', this.buildOptions(options, 3000));
+    this.show('info', message, title || '', this.buildOptions(options, 3000));
   }
 
   async confirm(message: string, title: string = 'تأكيد'): Promise<boolean> {

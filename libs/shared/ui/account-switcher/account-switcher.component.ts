@@ -1,6 +1,6 @@
 /* eslint-disable @typescript-eslint/no-explicit-any */
 import { CommonModule } from '@angular/common';
-import { Component, EventEmitter, Input, Output } from '@angular/core';
+import { Component, EventEmitter, Input, Output, ChangeDetectionStrategy } from '@angular/core';
 import { fileUrl } from 'src/environments/environment';
 
 export type CompanyRef = { id: number; name: string; logoUrl?: string | null };
@@ -10,6 +10,7 @@ export type CompanyRef = { id: number; name: string; logoUrl?: string | null };
   standalone: true,
   imports: [CommonModule],
   templateUrl: './account-switcher.component.html',
+  changeDetection: ChangeDetectionStrategy.Eager,
   styleUrls: ['./account-switcher.component.scss'],
 })
 export class AccountSwitcherComponent {

@@ -1,3 +1,4 @@
+@use 'sass:color';
 @use 'src/variables.scss' as *;
 
 .login-page {
@@ -162,7 +163,7 @@
             }
 
             &:hover:not(:disabled):not(:focus) {
-              border-color: mix($primary-color, $gray-color, 35%);
+              border-color: color.mix($primary-color, $gray-color, 35%);
             }
 
             &:focus {
@@ -241,7 +242,7 @@
                 }
 
                 &:hover:not(:disabled):not(:focus) {
-                  border-color: mix($primary-color, $gray-color, 35%);
+                  border-color: color.mix($primary-color, $gray-color, 35%);
                 }
 
                 &:focus {
@@ -309,7 +310,7 @@
 
                 /* حالات أخرى */
                 &:hover:not(:has(.dial-native:disabled)) {
-                  border-color: mix($primary-color, $gray-color, 35%);
+                  border-color: color.mix($primary-color, $gray-color, 35%);
                 }
 
                 &:has(.dial-native:disabled) {

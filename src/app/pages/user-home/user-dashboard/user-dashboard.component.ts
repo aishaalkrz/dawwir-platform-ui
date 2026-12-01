@@ -1,6 +1,6 @@
 /* eslint-disable @angular-eslint/use-lifecycle-interface */
 /* eslint-disable @typescript-eslint/no-explicit-any */
-import { Component, computed, inject, signal } from '@angular/core';
+import { Component, computed, inject, signal, ChangeDetectionStrategy } from '@angular/core';
 import { Router, RouterLinkActive, RouterModule } from '@angular/router';
 import { AuthService } from 'libs/data-access/auth/auth.service';
 import { ProfileApiService } from 'src/app/services/profile-api.service';
@@ -11,6 +11,7 @@ import { NotificationsHubService } from 'src/app/services/notifications.hub.serv
   selector: 'app-user-dashboard',
   imports: [RouterModule, RouterLinkActive, NotificationsComponent],
   templateUrl: './user-dashboard.component.html',
+  changeDetection: ChangeDetectionStrategy.Eager,
   styleUrl: './user-dashboard.component.scss',
 })
 export class UserDashboardComponent {

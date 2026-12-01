@@ -1,5 +1,5 @@
 /* eslint-disable @typescript-eslint/no-empty-function */
-import { Component, computed, HostBinding, inject, signal } from '@angular/core';
+import { Component, computed, HostBinding, inject, signal, ChangeDetectionStrategy } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { ActivatedRoute, Router, RouterLink, RouterLinkActive, RouterOutlet } from '@angular/router';
 import { CompanyDetailDto, CompanyRatingStatsDto } from '../../../models/company.models';
@@ -17,6 +17,7 @@ type SideState = 'expanded' | 'compact';
   standalone: true,
   imports: [CommonModule, RouterLink, RouterLinkActive, RouterOutlet, NotificationsComponent],
   templateUrl: './company-dashboard.component.html',
+  changeDetection: ChangeDetectionStrategy.Eager,
   styleUrls: ['./company-dashboard.component.scss'],
 })
 export class CompanyDashboardComponent {

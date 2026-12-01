@@ -1,6 +1,6 @@
 /* eslint-disable @angular-eslint/prefer-inject */
 import { CommonModule, Location } from '@angular/common';
-import { Component, OnInit, signal, computed, ElementRef, HostListener } from '@angular/core';
+import { Component, OnInit, signal, computed, ElementRef, HostListener, ChangeDetectionStrategy } from '@angular/core';
 import { Router } from '@angular/router';
 import { CompanyListDto, CompanySearchParams } from 'src/app/models/company.models';
 import { CompanyService } from 'src/app/services/company.service';
@@ -10,6 +10,7 @@ import { fileUrl } from 'src/environments/environment';
   selector: 'app-list-copmany.component',
   imports: [CommonModule],
   templateUrl: './list-copmany.component.html',
+  changeDetection: ChangeDetectionStrategy.Eager,
   styleUrl: './list-copmany.component.scss',
 })
 export class ListCompanyComponent implements OnInit {

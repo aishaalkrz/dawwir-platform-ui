@@ -1,6 +1,6 @@
 /* eslint-disable @typescript-eslint/no-inferrable-types */
 import { CommonModule } from '@angular/common';
-import { Component, OnInit, inject } from '@angular/core';
+import { Component, OnInit, inject, ChangeDetectionStrategy } from '@angular/core';
 import {
   FormBuilder, FormGroup, Validators, FormArray,
   ReactiveFormsModule, FormsModule, AbstractControl, ValidationErrors
@@ -53,6 +53,7 @@ function invert(obj: Record<string, string>): Record<string, string> {
   standalone: true,
   imports: [CommonModule, ReactiveFormsModule, FormsModule],
   templateUrl: './company-edit-job.component.html',
+  changeDetection: ChangeDetectionStrategy.Eager,
   styleUrls: ['./company-edit-job.component.scss'],
 })
 export class CompanyEditJobComponent implements OnInit {

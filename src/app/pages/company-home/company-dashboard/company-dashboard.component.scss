@@ -1,3 +1,4 @@
+@use 'sass:color';
 @use '../../../../variables.scss' as *;
 
 /* ===== Header ===== */
@@ -54,7 +55,7 @@
         border-radius: 50%;
         border: 0;
         cursor: pointer;
-        background: mix($white-color, $secondry-light-color, 95%);
+        background: color.mix($white-color, $secondry-light-color, 95%);
         transition: background .2s, box-shadow .2s;
 
         img {
@@ -63,7 +64,7 @@
         }
 
         &:hover {
-            background: mix($white-color, $secondry-light-color, 90%);
+            background: color.mix($white-color, $secondry-light-color, 90%);
             box-shadow: 0 2px 8px rgba(0, 0, 0, .06);
         }
 

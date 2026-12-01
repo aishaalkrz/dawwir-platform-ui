@@ -1,7 +1,7 @@
 /* eslint-disable @typescript-eslint/no-inferrable-types */
-import { Component, inject, signal, computed } from '@angular/core';
+import { Component, inject, signal, computed, ChangeDetectionStrategy } from '@angular/core';
 import { CommonModule } from '@angular/common';
-import { ActivatedRoute, Router, RouterLink } from '@angular/router';
+import { ActivatedRoute, Router } from '@angular/router';
 import { NotificationService } from 'libs/shared/ui/notification/notification.service';
 import { JobApiService } from 'src/app/services/job-api.service';
 import {JobDetailDto,UpdateJobStatusDto,} from '../../../../../models/jobs.model';
@@ -16,8 +16,9 @@ function getParamDeep(route: ActivatedRoute, key: string): string | null {
 @Component({
   selector: 'app-company-job-details',
   standalone: true,
-  imports: [CommonModule, RouterLink],
+  imports: [CommonModule],
   templateUrl: './company-job-details.component.html',
+  changeDetection: ChangeDetectionStrategy.Eager,
   styleUrls: ['./company-job-details.component.scss'],
 })
 export class CompanyJobDetailsComponent {

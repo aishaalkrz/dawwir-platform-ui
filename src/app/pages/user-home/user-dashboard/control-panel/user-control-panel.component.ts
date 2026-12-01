@@ -1,6 +1,6 @@
 import { CommonModule } from '@angular/common';
-import { Component, computed, inject, signal, effect } from '@angular/core';
-import { ActivatedRoute, RouterLink } from '@angular/router';
+import { Component, computed, inject, signal, effect, ChangeDetectionStrategy } from '@angular/core';
+import { ActivatedRoute } from '@angular/router';
 import { AuthService } from 'libs/data-access/auth/auth.service';
 import { OrdersService } from 'src/app/services/orders.service';
 import { JobApiService } from 'src/app/services/job-api.service';
@@ -15,8 +15,9 @@ import { toObservable } from '@angular/core/rxjs-interop'; // ⬅️ لمراق�
 @Component({
   selector: 'app-user-control-panel',
   standalone: true,
-  imports: [CommonModule, RouterLink],
+  imports: [CommonModule],
   templateUrl: './user-control-panel.component.html',
+  changeDetection: ChangeDetectionStrategy.Eager,
   styleUrls: ['./user-control-panel.component.scss'],
 })
 export class UserControlPanelComponent {

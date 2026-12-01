@@ -11,6 +11,7 @@ import {
   computed,
   inject,
   signal,
+  ChangeDetectionStrategy
 } from '@angular/core';
 import { Router, RouterModule } from '@angular/router';
 
@@ -33,6 +34,7 @@ type CompanyRef = { id: number; name: string; logoUrl?: string | null };
   standalone: true,
   imports: [CommonModule, RouterModule, HeaderComponent, AccountSwitcherComponent],
   templateUrl: './user-home.component.html',
+  changeDetection: ChangeDetectionStrategy.Eager,
   styleUrls: ['./user-home.component.scss'],
 })
 export class UserHomeComponent implements OnInit, AfterViewInit {

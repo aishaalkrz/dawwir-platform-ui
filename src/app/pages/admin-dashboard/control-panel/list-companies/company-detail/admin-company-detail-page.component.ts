@@ -1,6 +1,6 @@
 /* eslint-disable @angular-eslint/prefer-inject */
 import { CommonModule } from '@angular/common';
-import { Component, inject, signal, computed } from '@angular/core';
+import { Component, inject, signal, computed, ChangeDetectionStrategy } from '@angular/core';
 import { ActivatedRoute, Router } from '@angular/router';
 import { AdminCompanyDetailDto } from 'src/app/models/admin.models';
 import { AdminService } from 'src/app/services/admin.service';
@@ -11,6 +11,7 @@ import { fileUrl } from 'src/environments/environment';
   standalone: true,
   imports: [CommonModule],
   templateUrl: './admin-company-detail-page.component.html',
+  changeDetection: ChangeDetectionStrategy.Eager,
   styleUrls: ['./admin-company-detail-page.component.scss'],
 })
 export class AdminCompanyDetailPageComponent {

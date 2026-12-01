@@ -2,7 +2,7 @@
 /* eslint-disable @angular-eslint/prefer-inject */
 /* eslint-disable @typescript-eslint/no-inferrable-types */
 import { CommonModule } from '@angular/common';
-import { Component, HostListener, Input, OnChanges, OnInit, SimpleChanges } from '@angular/core';
+import { Component, HostListener, Input, OnChanges, OnInit, SimpleChanges, ChangeDetectionStrategy } from '@angular/core';
 import { RouterModule } from '@angular/router';
 import { JobsService } from 'src/app/services/latest-jobs.service';
 import { JobSearchDto, JobSummaryDto } from 'src/app/models/jobs.model';
@@ -13,6 +13,7 @@ import { LEVEL_LABELS, STATUS_LABELS, TYPE_LABELS } from 'src/app/models/shared.
   standalone: true,
   imports: [CommonModule, RouterModule],
   templateUrl: './latest-jobs.component.html',
+  changeDetection: ChangeDetectionStrategy.Eager,
   styleUrls: ['./latest-jobs.component.scss'],
 })
 export class LatestJobsComponent implements OnInit, OnChanges {

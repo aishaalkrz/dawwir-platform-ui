@@ -1,5 +1,5 @@
 import { CommonModule } from '@angular/common';
-import { Component, inject, signal } from '@angular/core';
+import { Component, inject, signal, ChangeDetectionStrategy } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { NotificationService } from 'libs/shared/ui/notification/notification.service';
 import { JobSummaryDto, JobDetailDto } from 'src/app/models/jobs.model';
@@ -11,6 +11,7 @@ import { EDU_LABELS, LEVEL_LABELS, STATUS_LABELS, TYPE_LABELS } from 'src/app/mo
   standalone: true,
   imports: [CommonModule, RouterLink],
   templateUrl: './user-saved-jobs.component.html',
+  changeDetection: ChangeDetectionStrategy.Eager,
   styleUrls: ['./user-saved-jobs.component.scss'],
 })
 export class UserSavedJobsComponent {

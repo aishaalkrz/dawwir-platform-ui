@@ -1,5 +1,5 @@
 // company-jobs.component.ts
-import { Component, OnDestroy, OnInit, computed, effect, inject, signal } from '@angular/core';
+import { Component, OnDestroy, OnInit, computed, effect, inject, signal, ChangeDetectionStrategy } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { ActivatedRoute, Router, RouterModule } from '@angular/router';
@@ -15,6 +15,7 @@ import { EDU_LABELS, LEVEL_LABELS, PagedResult, STATUS_LABELS, TYPE_LABELS } fro
   standalone: true,
   imports: [CommonModule, FormsModule, RouterModule],
   templateUrl: './company-jobs.component.html',
+  changeDetection: ChangeDetectionStrategy.Eager,
   styleUrls: ['./company-jobs.component.scss'],
 })
 export class CompanyJobsComponent implements OnInit, OnDestroy {

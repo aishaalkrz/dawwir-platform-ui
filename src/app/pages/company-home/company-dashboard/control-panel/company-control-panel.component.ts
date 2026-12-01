@@ -3,8 +3,8 @@ import { SecureResumeDirective } from 'src/app/directives/secure-resume.directiv
 /* eslint-disable @typescript-eslint/no-non-null-assertion */
 /* eslint-disable @angular-eslint/use-lifecycle-interface */
 import { CommonModule } from '@angular/common';
-import { Component, HostListener, computed, inject, signal } from '@angular/core';
-import { ActivatedRoute, RouterLink } from '@angular/router';
+import { Component, HostListener, computed, inject, signal, ChangeDetectionStrategy } from '@angular/core';
+import { ActivatedRoute } from '@angular/router';
 import { FormsModule } from '@angular/forms';
 
 import { CompanyService } from '../../../../services/company.service';
@@ -24,8 +24,9 @@ type RoleOption = { id: number; name: string; scope: string };
 @Component({
   selector: 'app-company-control-panel',
   standalone: true,
-  imports: [SecureResumeDirective, CommonModule, RouterLink, FormsModule],
+  imports: [SecureResumeDirective, CommonModule, FormsModule],
   templateUrl: './company-control-panel.component.html',
+  changeDetection: ChangeDetectionStrategy.Eager,
   styleUrls: ['./company-control-panel.component.scss'],
 })
 export class CompanyControlPanelComponent {

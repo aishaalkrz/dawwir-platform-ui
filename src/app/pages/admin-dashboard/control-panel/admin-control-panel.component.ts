@@ -1,8 +1,8 @@
 /* src/app/pages/admin-dashboard/control-panel/admin-control-panel.component.ts */
 import { CommonModule } from '@angular/common';
-import { Component, computed, inject, signal } from '@angular/core';
+import { Component, computed, inject, signal, ChangeDetectionStrategy } from '@angular/core';
 import { FormsModule } from '@angular/forms';
-import { RouterLink } from '@angular/router';
+
 import { AdminService } from 'src/app/services/admin.service';
 import {
   PagedResult,
@@ -20,8 +20,9 @@ type SortDir = 'asc' | 'desc';
 @Component({
   selector: 'app-admin-control-panel',
   standalone: true,
-  imports: [CommonModule, FormsModule, RouterLink ,AdminMicroChartsComponent,TopCompaniesWidgetComponent  ],
+  imports: [CommonModule, FormsModule, AdminMicroChartsComponent, TopCompaniesWidgetComponent],
   templateUrl: './admin-control-panel.component.html',
+  changeDetection: ChangeDetectionStrategy.Eager,
   styleUrls: ['./admin-control-panel.component.scss'],
 })
 export class AdminControlPanelComponent {

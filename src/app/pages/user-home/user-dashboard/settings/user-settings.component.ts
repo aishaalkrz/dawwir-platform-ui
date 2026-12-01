@@ -1,14 +1,15 @@
 import { CommonModule } from '@angular/common';
-import { Component, inject, signal } from '@angular/core';
+import { Component, inject, signal, ChangeDetectionStrategy } from '@angular/core';
 import { FormsModule } from '@angular/forms';
-import { ActivatedRoute, Router, RouterLink, RouterLinkActive } from '@angular/router';
+import { ActivatedRoute, Router, RouterLink } from '@angular/router';
 import { AuthService } from 'libs/data-access/auth/auth.service';
 import { NotificationService } from 'libs/shared/ui/notification';
 
 @Component({
   selector: 'app-user-settings',
-  imports: [RouterLinkActive, RouterLink, FormsModule ,CommonModule],
+  imports: [RouterLink, FormsModule, CommonModule],
   templateUrl: './user-settings.component.html',
+  changeDetection: ChangeDetectionStrategy.Eager,
   styleUrls: ['./user-settings.component.scss'],       
 })
 export class UserSettingsComponent {

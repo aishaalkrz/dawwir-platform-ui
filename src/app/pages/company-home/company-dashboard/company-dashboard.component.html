@@ -49,7 +49,7 @@
           <span class="dashSide__email">{{ companyEmail() }}</span>
         </div>
         <a class="dashSide__avatarLink" routerLink="profile">
-          <img class="dashSide__avatar"  [src]="fileUrl(company()?.logoUrl)" [alt]="companyName()" />
+          <img class="dashSide__avatar"  [src]="fileUrl($safeNavigationMigration(company()?.logoUrl))" [alt]="companyName()" />
     
 
         </a>
@@ -100,7 +100,7 @@
     <!-- السكة (compact) -->
     <div class="dashSide__rail" [attr.hidden]="state() === 'expanded' ? true : null">
       <a class="dashSide__avatarLink" [routerLink]="['/company', companyId(), 'profile']">
-        <img class="dashSide__avatar"  [src]="fileUrl(company()?.logoUrl)" alt="" />
+        <img class="dashSide__avatar"  [src]="fileUrl($safeNavigationMigration(company()?.logoUrl))" alt="" />
       </a>
 
       <nav class="dashSide__railMenu" aria-label="اختصارات">

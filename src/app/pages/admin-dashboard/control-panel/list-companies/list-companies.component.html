@@ -178,8 +178,8 @@
       <div class="modal__companyInfo" *ngIf="confirmModal().company">
         <div class="modal__companyLogo">
           <img *ngIf="confirmModal().company?.logoUrl"
-     [src]="fileUrl(confirmModal().company?.logoUrl)"
-     [alt]="confirmModal().company?.companyName"
+     [src]="fileUrl($safeNavigationMigration($safeNavigationMigration(confirmModal().company?.logoUrl)))"
+     [alt]="$safeNavigationMigration($safeNavigationMigration(confirmModal().company?.companyName))"
      (error)="onImgError($event)">
 
           <span *ngIf="!confirmModal().company?.logoUrl">{{ confirmModal().company?.companyName?.charAt(0) }}</span>

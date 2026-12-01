@@ -1,6 +1,6 @@
 /* eslint-disable @angular-eslint/no-output-native */
 import { CommonModule } from '@angular/common';
-import { Component, EventEmitter, Input, Output, inject } from '@angular/core';
+import { Component, EventEmitter, Input, Output, inject, ChangeDetectionStrategy } from '@angular/core';
 import { Router } from '@angular/router';
 import { AuthService } from 'libs/data-access/auth/auth.service';
 import { trigger, transition, style, animate } from '@angular/animations';
@@ -13,6 +13,7 @@ export type PromptMode = 'blocking' | 'inline' | 'floating';
   imports: [CommonModule],
   templateUrl: './complete-profile-prompt.component.html',
   styleUrls: ['./complete-profile-prompt.component.scss'],
+  changeDetection: ChangeDetectionStrategy.Eager,
   animations: [
     trigger('slideUp', [
       transition(':enter', [

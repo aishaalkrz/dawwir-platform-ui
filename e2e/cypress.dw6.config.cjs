@@ -1,0 +1,13 @@
+const { defineConfig } = require('cypress');
+
+// Separate from the existing Nx preset: this suite uses an already-running isolated frontend.
+module.exports = defineConfig({
+  video: false,
+  screenshotOnRunFailure: false,
+  defaultCommandTimeout: 6000,
+  e2e: {
+    baseUrl: 'http://127.0.0.1:4306',
+    supportFile: false,
+    specPattern: 'e2e/src/e2e/dw6-compatibility.cy.ts',
+  },
+});

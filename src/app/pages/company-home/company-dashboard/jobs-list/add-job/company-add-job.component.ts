@@ -2,7 +2,7 @@
 /* eslint-disable @typescript-eslint/no-non-null-assertion */
  
 import { CommonModule } from '@angular/common';
-import { Component, OnInit, inject } from '@angular/core';
+import { Component, OnInit, inject, ChangeDetectionStrategy } from '@angular/core';
 import {
   FormBuilder, FormGroup, Validators, FormArray,
   ReactiveFormsModule, FormsModule, AbstractControl, ValidationErrors
@@ -53,6 +53,7 @@ function atLeastOneSkillValidator(arr: AbstractControl): ValidationErrors | null
   standalone: true,
   imports: [CommonModule, ReactiveFormsModule, FormsModule],
   templateUrl: './company-add-job.component.html',
+  changeDetection: ChangeDetectionStrategy.Eager,
   styleUrls: ['./company-add-job.component.scss'],
 })
 export class CompanyAddJobComponent implements OnInit {

@@ -1,3 +1,4 @@
+@use 'sass:color';
 @use "../../../../../variables.scss" as *;
 
 /* ========= الحاوية العامة ========= */
@@ -19,8 +20,8 @@
   color: $black-color;
   background: linear-gradient(
     180deg,
-    mix($white-color, $sky-color, 98%) 0%,
-    mix($white-color, $secoundry-white-color, 97%) 40%,
+    color.mix($white-color, $sky-color, 98%) 0%,
+    color.mix($white-color, $secoundry-white-color, 97%) 40%,
     $white-color 100%
   );
   min-height: 100vh;
@@ -35,9 +36,9 @@
     animation: fadeIn .25s ease;
 
     &--error {
-      background: linear-gradient(135deg, $red-light 0%, mix($red-light, $white-color, 85%) 100%);
+      background: linear-gradient(135deg, $red-light 0%, color.mix($red-light, $white-color, 85%) 100%);
       color: $error-color;
-      border: 2px solid mix($red-color, $red-light, 40%);
+      border: 2px solid color.mix($red-color, $red-light, 40%);
       box-shadow: 0 4px 16px rgba($error-color, .15);
     }
   }
@@ -119,7 +120,7 @@
 /* ========= Breadcrumbs ========= */
 .crumbs {
   display: flex; align-items: center; gap: 10px;
-  color: mix($black-color, $gray-color, 55%); font-weight: 700; font-size: 13px;
+  color: color.mix($black-color, $gray-color, 55%); font-weight: 700; font-size: 13px;
 
   .linkLike {
     background: none; border: 0; padding: 0;
@@ -134,7 +135,7 @@
 /* ========= بطاقة الملخّص ========= */
 .card--summary {
   padding: 14px 18px 20px;
-  background: linear-gradient(135deg, $white-color 0%, mix($white-color, $sky-color, 98%) 100%);
+  background: linear-gradient(135deg, $white-color 0%, color.mix($white-color, $sky-color, 98%) 100%);
 
   .sumRow {
     display: grid;
@@ -172,7 +173,7 @@
 
     .meta {
       display: flex; align-items: center; gap: 10px; flex-wrap: wrap;
-      color: mix($black-color, $gray-color, 50%); font-size: 13px; font-weight: 600;
+      color: color.mix($black-color, $gray-color, 50%); font-size: 13px; font-weight: 600;
 
       .link {
         color: $dark-blue-color; text-decoration: none; position: relative; font-weight: 800;
@@ -193,14 +194,14 @@
     .statBox {
       display: grid; place-items: center; gap: 6px;
       padding: 10px 8px; border-radius: var(--r-sm);
-      background: linear-gradient(135deg, $white-color, mix($white-color, $sky-color, 96%));
+      background: linear-gradient(135deg, $white-color, color.mix($white-color, $sky-color, 96%));
       border: 1px solid rgba($secondry-color, .10);
       box-shadow: var(--sh-sm);
       text-align: center;
       transition: transform .15s ease, box-shadow .2s ease, border-color .2s ease;
 
       b { font-size: 18px; color: $dark-blue-color; font-weight: 900; }
-      span { font-size: 12px; font-weight: 800; color: mix($black-color, $gray-color, 55%); }
+      span { font-size: 12px; font-weight: 800; color: color.mix($black-color, $gray-color, 55%); }
 
       &:hover {
         transform: translateY(-2px);
@@ -218,10 +219,10 @@
 
     .item {
       padding: 12px 14px; border-radius: var(--r-sm);
-      background: linear-gradient(135deg, $white-color, mix($white-color, $sky-color, 96%));
+      background: linear-gradient(135deg, $white-color, color.mix($white-color, $sky-color, 96%));
       border: 1px solid rgba($secondry-color, .08);
 
-      .label { font-size: 12px; font-weight: 900; color: mix($black-color, $gray-color, 55%); margin-bottom: 6px; }
+      .label { font-size: 12px; font-weight: 900; color: color.mix($black-color, $gray-color, 55%); margin-bottom: 6px; }
       .value { font-size: 16px; font-weight: 800; color: $dark-blue-color; }
     }
   }
@@ -245,7 +246,7 @@
 
   .label {
     font-size: 12px; font-weight: 900; letter-spacing: .4px; text-transform: uppercase;
-    color: mix($black-color, $gray-color, 55%);
+    color: color.mix($black-color, $gray-color, 55%);
   }
   .value {
     font-size: 15px; font-weight: 700; color: $black-color; line-height: 1.55;
@@ -300,7 +301,7 @@
     font-size: 14px; font-weight: 600;
     outline: none; transition: border-color .18s ease, box-shadow .18s ease, transform .1s ease;
 
-    &::placeholder { color: mix($black-color, $gray-color, 70%); opacity: .65; }
+    &::placeholder { color: color.mix($black-color, $gray-color, 70%); opacity: .65; }
     &:hover { border-color: rgba($secondry-light-color, .30); }
     &:focus { border-color: $secondry-light-color; box-shadow: 0 0 0 4px rgba($secondry-light-color, .15); transform: translateY(-1px); }
   }
@@ -389,7 +390,7 @@
   display:flex; align-items:center; gap: 14px;
   padding: 14px; border: 2px dashed rgba($secondry-light-color, .35);
   border-radius: var(--r-md);
-  background: linear-gradient(135deg, #fff, mix($white-color, $sky-color, 97%));
+  background: linear-gradient(135deg, #fff, color.mix($white-color, $sky-color, 97%));
   transition: border-color .2s ease, background .2s ease, box-shadow .2s ease;
 }
 .uploader:hover { border-color: rgba($secondry-light-color, .55); box-shadow: var(--sh-sm); }

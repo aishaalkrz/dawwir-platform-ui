@@ -3,7 +3,7 @@
 /* eslint-disable @angular-eslint/use-lifecycle-interface */
  
 import { CommonModule } from '@angular/common';
-import { Component, computed, effect, inject, signal } from '@angular/core';
+import { Component, computed, effect, inject, signal, ChangeDetectionStrategy } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { ActivatedRoute, Router, RouterLink } from '@angular/router';
 import { JobApiService } from 'src/app/services/job-api.service';
@@ -17,6 +17,7 @@ import { JobQuery, JobSummaryDto} from 'src/app/models/jobs.model';
   standalone: true,
   imports: [CommonModule, FormsModule, RouterLink],
   templateUrl: './user-jobs.component.html',
+  changeDetection: ChangeDetectionStrategy.Eager,
   styleUrls: ['./user-jobs.component.scss'],
 })
 export class UserJobsComponent {

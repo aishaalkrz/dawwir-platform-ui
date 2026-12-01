@@ -1,9 +1,9 @@
 import { SecureResumeDirective } from 'src/app/directives/secure-resume.directive';
 // src/app/pages/company-orders/company-orders.component.ts
 import { CommonModule } from '@angular/common';
-import { Component, computed, inject, signal, OnDestroy, effect } from '@angular/core';
+import { Component, computed, inject, signal, OnDestroy, effect, ChangeDetectionStrategy } from '@angular/core';
 import { FormsModule, ReactiveFormsModule } from '@angular/forms';
-import { ActivatedRoute, Router, RouterLink } from '@angular/router';
+import { ActivatedRoute, Router } from '@angular/router';
 import { NotificationService } from 'libs/shared/ui/notification';
 import { switchMap, catchError, of, tap, mapTo, Subject, takeUntil, filter, map } from 'rxjs';
 import { OrderDetailDto, OrderSummaryDto } from 'src/app/models/order.model';
@@ -44,8 +44,9 @@ interface NewOrderSubmittedPayload {
 
 @Component({
   selector: 'app-company-orders.component',
-  imports: [SecureResumeDirective, CommonModule, FormsModule, RouterLink, ReactiveFormsModule, CustomSelectComponent],
+  imports: [SecureResumeDirective, CommonModule, FormsModule, ReactiveFormsModule, CustomSelectComponent],
   templateUrl: './company-orders.component.html',
+  changeDetection: ChangeDetectionStrategy.Eager,
   styleUrls: ['./company-orders.component.scss'],
 })
 export class CompanyOrdersComponent implements OnDestroy {

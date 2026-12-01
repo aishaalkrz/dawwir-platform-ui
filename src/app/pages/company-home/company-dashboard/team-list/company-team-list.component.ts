@@ -1,5 +1,5 @@
 import { SecureResumeDirective } from 'src/app/directives/secure-resume.directive';
-import { Component, inject, signal, computed, Renderer2, ElementRef } from '@angular/core';
+import { Component, inject, signal, computed, Renderer2, ElementRef, ChangeDetectionStrategy } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { ActivatedRoute, RouterLink } from '@angular/router';
 import { CompanyService } from '../../../../services/company.service';
@@ -21,6 +21,7 @@ function getParamDeep(route: ActivatedRoute, key: string): string | null {
   standalone: true,
   imports: [SecureResumeDirective, CommonModule, RouterLink ],
   templateUrl: './company-team-list.component.html',
+  changeDetection: ChangeDetectionStrategy.Eager,
   styleUrls: ['./company-team-list.component.scss'],
 })
 export class CompanyTeamListComponent {

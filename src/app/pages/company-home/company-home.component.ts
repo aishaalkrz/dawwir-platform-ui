@@ -1,5 +1,5 @@
 /* eslint-disable @angular-eslint/prefer-inject */
-import { Component, DOCUMENT, Inject, signal, OnInit, computed } from '@angular/core';
+import { Component, DOCUMENT, Inject, signal, OnInit, computed, ChangeDetectionStrategy } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { Router } from '@angular/router';
 
@@ -19,6 +19,7 @@ type CompanyRef = { id: number; name: string; logoUrl?: string | null };
   standalone: true,
   imports: [CommonModule, HeaderComponent, AccountSwitcherComponent],
   templateUrl: './company-home.component.html',
+  changeDetection: ChangeDetectionStrategy.Eager,
   styleUrls: ['./company-home.component.scss'],
 })
 export class CompanyHomeComponent implements OnInit {

@@ -1,6 +1,6 @@
 /* admin-micro-charts.component.ts */
 import { CommonModule } from '@angular/common';
-import { Component, ElementRef, OnDestroy, AfterViewInit, ViewChild, inject, signal } from '@angular/core';
+import { Component, ElementRef, OnDestroy, AfterViewInit, ViewChild, inject, signal, ChangeDetectionStrategy } from '@angular/core';
 import * as d3 from 'd3';
 import { AdminService } from 'src/app/services/admin.service';
 
@@ -53,6 +53,7 @@ type DayPoint = { date: Date; value: number };
     تعذر تحميل السلاسل: {{ errMsg() }}
   </div>
   `,
+  changeDetection: ChangeDetectionStrategy.Eager,
   styleUrls: ['./admin-micro-charts.component.scss']
 })
 export class AdminMicroChartsComponent implements AfterViewInit, OnDestroy {

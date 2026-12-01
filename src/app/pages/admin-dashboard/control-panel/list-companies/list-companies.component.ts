@@ -1,6 +1,6 @@
 /* eslint-disable @typescript-eslint/no-empty-function */
 import { CommonModule } from '@angular/common';
-import { Component, computed, inject, signal, TrackByFunction } from '@angular/core';
+import { Component, computed, inject, signal, TrackByFunction, ChangeDetectionStrategy } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { Router } from '@angular/router';
 import { AdminCompanyListItemDto, AdminCompanyListRequest, PagedResult } from 'src/app/models/admin.models';
@@ -14,6 +14,7 @@ type SortDir = 'asc' | 'desc';
   standalone: true,
   imports: [CommonModule, FormsModule],
   templateUrl: './list-companies.component.html',
+  changeDetection: ChangeDetectionStrategy.Eager,
   styleUrl: './list-companies.component.scss',
 })
 export class ListCompaniesComponent {

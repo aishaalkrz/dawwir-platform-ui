@@ -1,3 +1,5 @@
+@use 'sass:math';
+@use 'sass:color';
 @use '../../../../../variables.scss' as *;
 
 /* ==========================================================================
@@ -186,7 +188,7 @@ $status-hired: #10b981;
         background: $status-submitted;
       }
       b {
-        color: darken($status-submitted, 12%);
+        color: color.adjust($status-submitted, $lightness: -1 * math.min(12%, color.channel($status-submitted, "lightness", $space: hsl)));
       }
     }
 
@@ -195,7 +197,7 @@ $status-hired: #10b981;
         background: $status-under;
       }
       b {
-        color: darken($status-under, 12%);
+        color: color.adjust($status-under, $lightness: -1 * math.min(12%, color.channel($status-under, "lightness", $space: hsl)));
       }
     }
 
@@ -204,7 +206,7 @@ $status-hired: #10b981;
         background: $status-interview;
       }
       b {
-        color: darken($status-interview, 12%);
+        color: color.adjust($status-interview, $lightness: -1 * math.min(12%, color.channel($status-interview, "lightness", $space: hsl)));
       }
     }
 
@@ -213,7 +215,7 @@ $status-hired: #10b981;
         background: $status-rejected;
       }
       b {
-        color: darken($status-rejected, 12%);
+        color: color.adjust($status-rejected, $lightness: -1 * math.min(12%, color.channel($status-rejected, "lightness", $space: hsl)));
       }
     }
 
@@ -222,7 +224,7 @@ $status-hired: #10b981;
         background: $status-hired;
       }
       b {
-        color: darken($status-hired, 12%);
+        color: color.adjust($status-hired, $lightness: -1 * math.min(12%, color.channel($status-hired, "lightness", $space: hsl)));
       }
     }
   }
@@ -449,27 +451,27 @@ $col6: 120px;
 
     &.Submitted {
       background: rgba($status-submitted, .12);
-      color: darken($status-submitted, 12%);
+      color: color.adjust($status-submitted, $lightness: -1 * math.min(12%, color.channel($status-submitted, "lightness", $space: hsl)));
     }
 
     &.UnderReview {
       background: rgba($status-under, .12);
-      color: darken($status-under, 12%);
+      color: color.adjust($status-under, $lightness: -1 * math.min(12%, color.channel($status-under, "lightness", $space: hsl)));
     }
 
     &.Interview {
       background: rgba($status-interview, .12);
-      color: darken($status-interview, 12%);
+      color: color.adjust($status-interview, $lightness: -1 * math.min(12%, color.channel($status-interview, "lightness", $space: hsl)));
     }
 
     &.Rejected {
       background: rgba($status-rejected, .12);
-      color: darken($status-rejected, 12%);
+      color: color.adjust($status-rejected, $lightness: -1 * math.min(12%, color.channel($status-rejected, "lightness", $space: hsl)));
     }
 
     &.Hired {
       background: rgba($status-hired, .12);
-      color: darken($status-hired, 12%);
+      color: color.adjust($status-hired, $lightness: -1 * math.min(12%, color.channel($status-hired, "lightness", $space: hsl)));
     }
   }
 }
