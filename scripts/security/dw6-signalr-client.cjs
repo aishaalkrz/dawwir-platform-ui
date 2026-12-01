@@ -5,7 +5,8 @@ const assert = require('node:assert/strict');
 const root = process.env.DW6_REPO || path.resolve(__dirname, '../..');
 const ts = require(path.join(root, 'node_modules/typescript'));
 let configuredUrl, starts = 0, unreadLoads = 0;
-let finishStart;
+let finishStart, logger;
+const diagnostics = [];
 const handlers = new Map();
 const connection = {
   state: 'Disconnected',
@@ -17,6 +18,7 @@ const connection = {
 };
 class HubConnectionBuilder {
   withUrl(url, options) { assert.equal(typeof options.accessTokenFactory, 'function'); configuredUrl = url; return this; }
+  configureLogging(value) { logger = value; return this; }
   withAutomaticReconnect() { return this; }
   build() { return connection; }
 }
@@ -34,11 +36,11 @@ vm.runInNewContext(code, {
   exports: moduleFixture.exports,
   require(name) {
     if (name === '@angular/core') return { Injectable: () => type => type, signal, computed: fn => fn, inject: () => ({ getToken: () => '' }) };
-    if (name === '@microsoft/signalr') return { HubConnectionBuilder, HubConnectionState: { Connected: 'Connected', Connecting: 'Connecting', Disconnected: 'Disconnected' }, HttpTransportType: { WebSockets: 1 } };
+    if (name === '@microsoft/signalr') return { LogLevel: { Warning: 3, Error: 4, None: 6 }, HubConnectionBuilder, HubConnectionState: { Connected: 'Connected', Connecting: 'Connecting', Disconnected: 'Disconnected' }, HttpTransportType: { WebSockets: 1 } };
     if (name === 'src/environments/environment') return { environment: { apiBase: 'https://fixture.example.invalid/api' }, signalR: { hubUrl: expectedUrl } };
     return {};
   },
-  console: { error() {} },
+  console: { error(message) { diagnostics.push(message); }, warn(message) { diagnostics.push(message); } },
 });
 (async () => {
   const api = { unreadCount$: { value: 0, next(value) { this.value = value; } }, loadUnreadCount() { unreadLoads++; return { subscribe() {} }; } };
@@ -46,6 +48,9 @@ vm.runInNewContext(code, {
   const first = service.connect();
   await service.connect();
   assert.equal(configuredUrl, expectedUrl, 'uses the separately exported configured hub URL');
+  assert.equal(typeof logger?.log, 'function', 'transport logger must be explicitly controlled');
+  for (let level = 0; level <= 6; level++) logger.log(level, 'transport URL with sensitive query marker');
+  assert.deepEqual(diagnostics, ['SignalR transport warning', 'SignalR transport error', 'SignalR transport error']);
   assert.equal(starts, 1, 'overlapping connect calls must not create a second session');
   finishStart(); await first;
   assert.equal(service.state(), 'connected'); assert.equal(unreadLoads, 1);
