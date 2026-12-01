@@ -1,0 +1,47 @@
+@use 'tokens' as t;
+
+:root {
+  --dw-color-primary: #{t.$dw-color-primary};
+  --dw-color-primary-hover: #{t.$dw-color-deep-blue};
+  --dw-color-secondary: #{t.$dw-color-secondary};
+  --dw-color-secondary-hover: #{t.$dw-color-dark-blue};
+  --dw-color-accent: #{t.$dw-color-accent};
+  --dw-color-public-action: #{t.$dw-color-public-action};
+  --dw-color-confirm: #{t.$dw-color-confirm};
+  --dw-color-background: #{t.$dw-color-background};
+  --dw-color-surface: #{t.$dw-color-surface};
+  --dw-color-surface-muted: #{t.$dw-color-surface-muted};
+  --dw-color-text: #{t.$dw-color-text};
+  --dw-color-muted: #{t.$dw-color-muted};
+  --dw-color-border: #{t.$dw-color-border};
+  --dw-color-divider: #{t.$dw-color-divider};
+  --dw-color-on-primary: #{t.$dw-color-on-primary};
+  --dw-color-success: #{t.$dw-color-success};
+  --dw-color-success-text: #{t.$dw-color-success-text};
+  --dw-color-success-surface: #{t.$dw-color-success-surface};
+  --dw-color-warning: #{t.$dw-color-warning};
+  --dw-color-warning-text: #{t.$dw-color-warning-text};
+  --dw-color-warning-surface: #{t.$dw-color-warning-surface};
+  --dw-color-error: #{t.$dw-color-error};
+  --dw-color-danger: #{t.$dw-color-danger};
+  --dw-color-danger-hover: #{t.$dw-color-danger-hover};
+  --dw-color-danger-text: #{t.$dw-color-danger-hover};
+  --dw-color-danger-surface: #{t.$dw-color-danger-surface};
+  --dw-color-info: #{t.$dw-color-info};
+  --dw-color-info-text: #{t.$dw-color-info-text};
+  --dw-color-info-surface: #{t.$dw-color-info-surface};
+  --dw-font-family: #{t.$dw-font-family};
+  @each $name, $value in t.$dw-font-sizes { --dw-font-#{$name}: #{$value}; }
+  @each $name, $value in t.$dw-font-weights { --dw-weight-#{$name}: #{$value}; }
+  @each $name, $value in t.$dw-line-heights { --dw-leading-#{$name}: #{$value}; }
+  @each $name, $value in t.$dw-spacing { --dw-space-#{$name}: #{$value}; }
+  @each $name, $value in t.$dw-radii { --dw-radius-#{$name}: #{$value}; }
+  @each $name, $value in t.$dw-layers { --dw-layer-#{$name}: #{$value}; }
+  --dw-shadow-card: #{t.$dw-shadow-card};
+  --dw-shadow-floating: #{t.$dw-shadow-floating};
+  --dw-transition-fast: #{t.$dw-transition-fast};
+  --dw-transition-normal: #{t.$dw-transition-normal};
+  --dw-control-sm: #{t.$dw-control-sm};
+  --dw-control-md: #{t.$dw-control-md};
+  --dw-control-lg: #{t.$dw-control-lg};
+}

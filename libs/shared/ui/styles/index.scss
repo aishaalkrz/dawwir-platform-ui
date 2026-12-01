@@ -1,0 +1,3 @@
+// Global entrypoint: load ONLY from src/styles.scss, once. Components use abstracts.
+@use 'theme';
+@use 'layout';

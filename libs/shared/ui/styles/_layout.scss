@@ -1,0 +1,33 @@
+@use 'abstracts' as dw;
+
+// Opt-in only: never reset existing pages or hide overflow at the document level.
+.dw-page {
+  @include dw.container;
+  --dw-page-gutter: var(--dw-space-4);
+  @include dw.up(tablet) { --dw-page-gutter: var(--dw-space-6); }
+  @include dw.up(laptop) { --dw-page-gutter: var(--dw-space-8); }
+}
+.dw-page--fluid { max-inline-size: none; }
+.dw-page--narrow { max-inline-size: dw.$dw-container-narrow; }
+.dw-section { padding-block: var(--dw-section-space, var(--dw-space-8)); }
+.dw-stack { @include dw.stack; }
+.dw-cluster { @include dw.cluster; }
+.dw-cluster--between { justify-content: space-between; }
+.dw-stack--center { align-items: center; }
+.dw-grid { @include dw.grid; }
+.dw-grid--two {
+  grid-template-columns: minmax(0, 1fr);
+  @include dw.up(tablet) { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+.dw-dashboard {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--dw-layout-gap, var(--dw-space-4));
+  @include dw.up(landscape) { grid-template-columns: minmax(0, dw.$dw-sidebar) minmax(0, 1fr); }
+}
+.dw-stack > *, .dw-cluster > *, .dw-grid > *, .dw-dashboard > * { min-inline-size: 0; overflow-wrap: anywhere; }
+.dw-gap-fluid { --dw-layout-gap: clamp(var(--dw-space-3), 2vw, var(--dw-space-6)); }
+.dw-full { inline-size: 100%; min-inline-size: 0; }
+.dw-text-start { text-align: start; }
+.dw-text-center { text-align: center; }
+.dw-text-end { text-align: end; }
