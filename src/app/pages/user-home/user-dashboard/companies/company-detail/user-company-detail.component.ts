@@ -1,8 +1,8 @@
-/* eslint-disable @angular-eslint/prefer-inject */
+import type { OnInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
-import { Component, inject, signal, computed } from '@angular/core';
+import { Component, inject, signal, computed, ChangeDetectionStrategy } from '@angular/core';
 import { FormsModule } from '@angular/forms';
-import { ActivatedRoute, Router, RouterLink } from '@angular/router';
+import { ActivatedRoute, Router } from '@angular/router';
 import { Location as NgLocation } from '@angular/common';
 
 import {
@@ -30,11 +30,12 @@ type CompanyDetailsView = CompanyDetailDto & {
 @Component({
   selector: 'app-user-company-detail',
   standalone: true,
-  imports: [CommonModule, FormsModule, RouterLink],
+  imports: [CommonModule, FormsModule],
   templateUrl: './user-company-detail.component.html',
+  changeDetection: ChangeDetectionStrategy.Eager,
   styleUrls: ['./user-company-detail.component.scss'],
 })
-export class UserCompanyDetailComponent {
+export class UserCompanyDetailComponent implements OnInit {
   private route = inject(ActivatedRoute);
   private router = inject(Router);
   private companyService = inject(CompanyService);

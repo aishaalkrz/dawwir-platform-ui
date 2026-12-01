@@ -1,4 +1,5 @@
-import { Component, inject, signal } from '@angular/core';
+import type { OnInit } from '@angular/core';
+import { Component, inject, signal, ChangeDetectionStrategy } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { ReactiveFormsModule, FormBuilder, Validators } from '@angular/forms';
 import { ActivatedRoute, Router } from '@angular/router';
@@ -20,9 +21,10 @@ type RoleOption = { id: number; nameEn: string; nameAr: string };
   standalone: true,
   imports: [CommonModule, ReactiveFormsModule],
   templateUrl: './company-add-member.component.html',
+  changeDetection: ChangeDetectionStrategy.Eager,
   styleUrls: ['./company-add-member.component.scss'],
 })
-export class CompanyAddMemberComponent {
+export class CompanyAddMemberComponent implements OnInit {
   private fb = inject(FormBuilder);
   private route = inject(ActivatedRoute);
   private router = inject(Router);
@@ -108,13 +110,16 @@ export class CompanyAddMemberComponent {
       return;
     }
 
+    const roleId = this.form.controls.roleId.value;
+    if (roleId == null) { this.form.markAllAsTouched(); return; }
+
     this.loading.set(true);
     this.errorMsg.set(null);
     this.successMsg.set(null);
 
     const payload: AddCompanyUserDto = {
       email: (this.form.value.email ?? '').trim().toLowerCase(),
-      roleId: this.form.value.roleId!,
+      roleId,
     };
 
     this.companyService.addCompanyMember(this.companyId(), payload)

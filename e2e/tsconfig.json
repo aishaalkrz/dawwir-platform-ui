@@ -3,8 +3,11 @@
   "compilerOptions": {
     "allowJs": true,
     "outDir": "../dist/out-tsc",
-    "module": "commonjs",
-    "types": ["cypress", "node"],
+    "module": "preserve",
+    "types": [
+      "cypress",
+      "node"
+    ],
     "sourceMap": false,
     "forceConsistentCasingInFileNames": true,
     "strict": true,

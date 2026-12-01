@@ -1,6 +1,5 @@
 /* eslint-disable @typescript-eslint/no-empty-function */
-/* eslint-disable @typescript-eslint/no-explicit-any */
-import { Component, computed, inject, signal, HostListener, OnInit, OnDestroy, Input } from '@angular/core';
+import { Component, computed, inject, signal, HostListener, OnInit, OnDestroy, Input, ChangeDetectionStrategy } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { Router } from '@angular/router';
@@ -26,6 +25,7 @@ type FilterKind =
   standalone: true,
   imports: [CommonModule, FormsModule],
   templateUrl: './notifications.component.html',
+  changeDetection: ChangeDetectionStrategy.Eager,
   styleUrl: './notifications.component.scss'
 })
 export class NotificationsComponent implements OnInit, OnDestroy {
@@ -129,25 +129,20 @@ private applyModeFilter(list: NotificationDto[]): NotificationDto[] {
   return list.filter(n => !isCompanyType(n.notificationType));
 }
 
-  async ngOnInit() {
+  // Construct signal bridges while Angular creates this component, before any await.
+  private readonly userPing$ = toObservable(this.notifHub.lastUserPing);
+  private readonly companyPing$ = toObservable(this.notifHub.lastCompanyPing);
+
+  ngOnInit() {
     this.loadNotifications();
-
-    // اتصال الهب
-    try {
-      await this.notifHub.connect();
-    } catch (err) {
-      console.error('SignalR connection error', err);
-    }
-
-    // أحداث المستخدم → أعد التحميل
-    toObservable(this.notifHub.lastUserPing)
+    this.userPing$
       .pipe(takeUntil(this.destroy$), filter((d): d is Date => !!d))
       .subscribe(() => this.loadNotifications());
-
-    // أحداث الشركة (NewOrderSubmitted) → أعد التحميل
-    toObservable(this.notifHub.lastCompanyPing)
+    this.companyPing$
       .pipe(takeUntil(this.destroy$), filter((p): p is NewOrderSubmittedPayload => !!p))
       .subscribe(() => this.loadNotifications());
+    // Subscriptions already exist; late connection completion cannot recreate them after destruction.
+    void this.notifHub.connect().catch(() => console.error('Notification connection failed'));
   }
 
   ngOnDestroy(): void {
@@ -172,9 +167,9 @@ private applyModeFilter(list: NotificationDto[]): NotificationDto[] {
   // --- API ---
   loadNotifications(onlyUnread = false) {
     // نستخدم نفس API القديم (ثم نفلتر حسب الوضع في الواجهة)
-    this.notifApi.getMy(onlyUnread).subscribe({
+    this.notifApi.getMy(onlyUnread).pipe(takeUntil(this.destroy$)).subscribe({
       next: (data) => this.notifications.set(Array.isArray(data) ? data : []),
-      error: (err) => { console.error('خطأ تحميل الإشعارات:', err); this.notifications.set([]); }
+      error: () => { console.error('Notification retrieval failed'); this.notifications.set([]); }
     });
   }
 
@@ -182,13 +177,13 @@ private applyModeFilter(list: NotificationDto[]): NotificationDto[] {
     if (event) event.stopPropagation();
     if (notif.isRead) return;
 
-    this.notifApi.markRead(notif.notificationId).subscribe({
+    this.notifApi.markRead(notif.notificationId).pipe(takeUntil(this.destroy$)).subscribe({
       next: () => {
         this.notifications.update(list =>
           list.map(n => n.notificationId === notif.notificationId ? { ...n, isRead: true } : n)
         );
       },
-      error: (err) => console.error('خطأ في تأشير الإشعار:', err)
+      error: () => console.error('Notification read update failed')
     });
   }
 
@@ -197,9 +192,9 @@ private applyModeFilter(list: NotificationDto[]): NotificationDto[] {
     if (items.length === 0) return;
 
     // خيار سريع: استدعاء markAllRead() القديمة ثم تحديث محلي
-    this.notifApi.markAllRead().subscribe({
+    this.notifApi.markAllRead().pipe(takeUntil(this.destroy$)).subscribe({
       next: () => this.notifications.update(list => list.map(n => ({ ...n, isRead: true }))),
-      error: (err) => console.error('خطأ في تأشير الكل:', err)
+      error: () => console.error('Notification read-all update failed')
     });
   }
 

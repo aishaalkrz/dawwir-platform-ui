@@ -1,6 +1,6 @@
 /* admin-micro-charts.component.ts */
 import { CommonModule } from '@angular/common';
-import { Component, ElementRef, OnDestroy, AfterViewInit, ViewChild, inject, signal } from '@angular/core';
+import { Component, ElementRef, OnDestroy, AfterViewInit, ViewChild, inject, signal, ChangeDetectionStrategy } from '@angular/core';
 import * as d3 from 'd3';
 import { AdminService } from 'src/app/services/admin.service';
 
@@ -53,6 +53,7 @@ type DayPoint = { date: Date; value: number };
     تعذر تحميل السلاسل: {{ errMsg() }}
   </div>
   `,
+  changeDetection: ChangeDetectionStrategy.Eager,
   styleUrls: ['./admin-micro-charts.component.scss']
 })
 export class AdminMicroChartsComponent implements AfterViewInit, OnDestroy {
@@ -93,9 +94,9 @@ export class AdminMicroChartsComponent implements AfterViewInit, OnDestroy {
           const d = new Date(s);
           return new Date(Date.UTC(d.getUTCFullYear(), d.getUTCMonth(), d.getUTCDate()));
         };
-        this.usersSeries.set((res.users  || []).map((p: any) => ({ date: toDate(p.date), value: p.count })));
-        this.jobsSeries.set( (res.jobs   || []).map((p: any) => ({ date: toDate(p.date),  value: p.count })));
-        this.ordersSeries.set((res.orders|| []).map((p: any) => ({ date: toDate(p.date), value: p.count })));
+        this.usersSeries.set((res.users  || []).map(p => ({ date: toDate(p.date), value: p.count })));
+        this.jobsSeries.set( (res.jobs   || []).map(p => ({ date: toDate(p.date),  value: p.count })));
+        this.ordersSeries.set((res.orders|| []).map(p => ({ date: toDate(p.date), value: p.count })));
 
         this.drawSparkline(this.usersHost.nativeElement,  this.usersSeries());
         this.drawSparkline(this.jobsHost.nativeElement,   this.jobsSeries());
@@ -264,7 +265,7 @@ private drawSparkline(host: HTMLDivElement, data: DayPoint[]) {
 
   const fmtLong = d3.timeFormat('%Y/%m/%d');
 
-  const overlay = g.append('rect')
+  g.append('rect')
     .attr('class', 'overlay')
     .attr('x', 0).attr('y', 0)
     .attr('width', innerW).attr('height', innerH)

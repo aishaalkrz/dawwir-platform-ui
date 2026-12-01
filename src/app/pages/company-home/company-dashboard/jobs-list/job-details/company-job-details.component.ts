@@ -1,7 +1,7 @@
-/* eslint-disable @typescript-eslint/no-inferrable-types */
-import { Component, inject, signal, computed } from '@angular/core';
+import type { OnInit } from '@angular/core';
+import { Component, inject, signal, computed, ChangeDetectionStrategy } from '@angular/core';
 import { CommonModule } from '@angular/common';
-import { ActivatedRoute, Router, RouterLink } from '@angular/router';
+import { ActivatedRoute, Router } from '@angular/router';
 import { NotificationService } from 'libs/shared/ui/notification/notification.service';
 import { JobApiService } from 'src/app/services/job-api.service';
 import {JobDetailDto,UpdateJobStatusDto,} from '../../../../../models/jobs.model';
@@ -16,11 +16,12 @@ function getParamDeep(route: ActivatedRoute, key: string): string | null {
 @Component({
   selector: 'app-company-job-details',
   standalone: true,
-  imports: [CommonModule, RouterLink],
+  imports: [CommonModule],
   templateUrl: './company-job-details.component.html',
+  changeDetection: ChangeDetectionStrategy.Eager,
   styleUrls: ['./company-job-details.component.scss'],
 })
-export class CompanyJobDetailsComponent {
+export class CompanyJobDetailsComponent implements OnInit {
   private route = inject(ActivatedRoute);
   private router = inject(Router);
   private api    = inject(JobApiService);
@@ -71,7 +72,7 @@ export class CompanyJobDetailsComponent {
     return endOfDay.getTime() < Date.now();
   });
 
-  remainingText(_: JobDetailDto | null): string | null {
+  remainingText(): string | null {
     const end = this.deadlineDate(); if (!end) return null;
     const eod = new Date(end); eod.setHours(23,59,59,999);
     const ms = eod.getTime() - Date.now();
@@ -81,7 +82,7 @@ export class CompanyJobDetailsComponent {
                     : `متبقّي: ${hours} ساعة`;
   }
 
-  remainingVariant(_: JobDetailDto | null): 'ok'|'warn'|'danger'|'neutral' {
+  remainingVariant(): 'ok'|'warn'|'danger'|'neutral' {
     const end = this.deadlineDate(); if (!end) return 'neutral';
     const eod = new Date(end); eod.setHours(23,59,59,999);
     const days = Math.floor((eod.getTime() - Date.now()) / 86400000);

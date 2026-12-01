@@ -1,3 +1,5 @@
+@use 'sass:math';
+@use 'sass:color';
 .hero {
   display: flex;
   align-items: center;
@@ -120,7 +122,7 @@
     transition: 0.3s ease;
 
     &:hover {
-      background-color: darken(#007bff, 10%);
+      background-color: color.adjust(#007bff, $lightness: -1 * math.min(10%, color.channel(#007bff, "lightness", $space: hsl)));
     }
   }
 

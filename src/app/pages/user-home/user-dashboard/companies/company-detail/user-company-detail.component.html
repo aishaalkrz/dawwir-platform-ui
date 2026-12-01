@@ -97,15 +97,15 @@
             <ul class="kv">
               <li *ngIf="detail()?.email">
                 <span class="k">البريد</span>
-                <span class="v"><a [href]="'mailto:' + detail()?.email">{{ detail()?.email }}</a></span>
+                <span class="v"><a [href]="'mailto:' + $safeNavigationMigration(detail()?.email)">{{ detail()?.email }}</a></span>
               </li>
               <li *ngIf="detail()?.phone">
                 <span class="k">الهاتف</span>
-                <span class="v"><a [href]="'tel:' + detail()?.phone">{{ detail()?.phone }}</a></span>
+                <span class="v"><a [href]="'tel:' + $safeNavigationMigration(detail()?.phone)">{{ detail()?.phone }}</a></span>
               </li>
               <li *ngIf="detail()?.website">
                 <span class="k">الموقع</span>
-                <span class="v"><a [href]="detail()?.website" target="_blank" rel="noopener">زيارة الموقع</a></span>
+                <span class="v"><a [href]="$safeNavigationMigration(detail()?.website)" target="_blank" rel="noopener">زيارة الموقع</a></span>
               </li>
             </ul>
           </div>

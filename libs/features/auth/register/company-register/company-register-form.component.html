@@ -217,10 +217,10 @@
                 <code>9xxxxxxxx</code>).
               </div>
 
-              <div class="field-error" *ngIf="phoneNumberCtrl?.touched && phoneNumberCtrl?.hasError('required')">
+              <div class="field-error" *ngIf="phoneNumberCtrl.touched && phoneNumberCtrl.hasError('required')">
                 يرجى إدخال رقم الهاتف.
               </div>
-              <div class="field-error" *ngIf="phoneNumberCtrl?.touched && phoneNumberCtrl?.hasError('pattern')">
+              <div class="field-error" *ngIf="phoneNumberCtrl.touched && phoneNumberCtrl.hasError('pattern')">
                 صيغة رقم الهاتف غير صحيحة.
               </div>
             </div>

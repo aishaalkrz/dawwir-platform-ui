@@ -1,10 +1,11 @@
+import { assetUrl, setImageFallback } from 'src/environments/environment';
 import { SecureResumeDirective } from 'src/app/directives/secure-resume.directive';
 /* eslint-disable @typescript-eslint/no-explicit-any */
 /* eslint-disable @typescript-eslint/no-non-null-assertion */
 /* eslint-disable @angular-eslint/use-lifecycle-interface */
 import { CommonModule } from '@angular/common';
-import { Component, HostListener, computed, inject, signal } from '@angular/core';
-import { ActivatedRoute, RouterLink } from '@angular/router';
+import { Component, HostListener, computed, inject, signal, ChangeDetectionStrategy } from '@angular/core';
+import { ActivatedRoute } from '@angular/router';
 import { FormsModule } from '@angular/forms';
 
 import { CompanyService } from '../../../../services/company.service';
@@ -24,8 +25,9 @@ type RoleOption = { id: number; name: string; scope: string };
 @Component({
   selector: 'app-company-control-panel',
   standalone: true,
-  imports: [SecureResumeDirective, CommonModule, RouterLink, FormsModule],
+  imports: [SecureResumeDirective, CommonModule, FormsModule],
   templateUrl: './company-control-panel.component.html',
+  changeDetection: ChangeDetectionStrategy.Eager,
   styleUrls: ['./company-control-panel.component.scss'],
 })
 export class CompanyControlPanelComponent {
@@ -40,7 +42,7 @@ export class CompanyControlPanelComponent {
   companyName = computed(() => this.company()?.companyName ?? '—');
   companyLogo = computed(() => {
     const url = this.company()?.logoUrl?.trim();
-    return url && url.length > 0 ? url : '/icons/user.svg';
+    return url && url.length > 0 ? url : assetUrl('icons/user.svg');
   });
 
   // ===== Cards =====
@@ -190,7 +192,7 @@ roundedAvg = computed(() => Math.round(this.averageRating() || 0));
 }
   avatarSrc(m: CompanyTeamMemberDto): string {
   const p = (m.profilePhoto ?? '').trim();
-  return p ? this.fileUrl(p) : '/icons/user.svg';
+  return p ? this.fileUrl(p) : assetUrl('icons/user.svg');
 }
 
   loadTeam() {
@@ -279,7 +281,7 @@ roundedAvg = computed(() => Math.round(this.averageRating() || 0));
   // صورة بروفايل المستخدم في الـ drawer
 profileAvatar(u: UserProfileDto | null): string {
   const raw = (u?.profilePhoto ?? '').trim();
-  if (!raw) return '/icons/user.svg';
+  if (!raw) return assetUrl('icons/user.svg');
   // اسمح بروابط كاملة أو data URI، وإلا لفّها بـ fileUrl
   if (/^https?:\/\//i.test(raw) || raw.startsWith('data:')) return raw;
   return this.fileUrl(raw);
@@ -287,7 +289,7 @@ profileAvatar(u: UserProfileDto | null): string {
 
 // سقوط لطيف إذا فشلت الصورة
 onProfileImgError(ev: Event) {
-  (ev.target as HTMLImageElement).src = '/icons/user.svg';
+  setImageFallback(ev);
 }
 
   closeEdit() {
@@ -304,7 +306,7 @@ getAvatar(m: any): string {
 
 // سقوط جميل لو فشل التحميل
 onImgError(ev: Event) {
-  (ev.target as HTMLImageElement).src = '/icons/user.svg';
+  setImageFallback(ev);
 }
   saveEdit() {
     const target = this.editTarget();

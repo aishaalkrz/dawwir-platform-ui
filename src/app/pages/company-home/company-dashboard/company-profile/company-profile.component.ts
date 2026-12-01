@@ -1,7 +1,7 @@
 /* eslint-disable @typescript-eslint/no-non-null-assertion */
 /* eslint-disable @typescript-eslint/no-explicit-any */
 /* eslint-disable @angular-eslint/use-lifecycle-interface */
-import { Component, inject, signal } from '@angular/core';
+import { Component, inject, signal, ChangeDetectionStrategy } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
 import { ActivatedRoute, Router } from '@angular/router';
@@ -21,6 +21,7 @@ import { NotificationService } from 'libs/shared/ui/notification/notification.se
   standalone: true,
   imports: [CommonModule, ReactiveFormsModule],
   templateUrl: './company-profile.component.html',
+  changeDetection: ChangeDetectionStrategy.Eager,
   styleUrls: ['./company-profile.component.scss']
 })
 export class CompanyProfileComponent {
@@ -30,7 +31,7 @@ export class CompanyProfileComponent {
   private router = inject(Router);
   private notify = inject(NotificationService);
 
-  fileUrl = fileUrl;
+  fileUrl = (path?: string | null) => fileUrl(path, 'icons/building.svg');
 
   companyId = Number(
     this.route.parent?.snapshot.paramMap.get('id')

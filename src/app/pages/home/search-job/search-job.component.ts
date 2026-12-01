@@ -1,5 +1,5 @@
 /* eslint-disable @angular-eslint/no-output-native */
-import { Component, EventEmitter, Output } from '@angular/core';
+import { Component, EventEmitter, Output, ChangeDetectionStrategy } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { JobSearchDto } from 'src/app/models/jobs.model';
@@ -9,6 +9,7 @@ import { JobSearchDto } from 'src/app/models/jobs.model';
   standalone: true,
   imports: [CommonModule, FormsModule],
   templateUrl: './search-job.component.html',
+  changeDetection: ChangeDetectionStrategy.Eager,
   styleUrl: './search-job.component.scss',
 })
 export class SearchJobComponent {

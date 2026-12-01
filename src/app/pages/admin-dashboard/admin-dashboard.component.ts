@@ -1,5 +1,4 @@
-/* eslint-disable @typescript-eslint/no-inferrable-types */
-import { Component, signal, computed, inject } from '@angular/core';
+import { Component, signal, computed, inject, ChangeDetectionStrategy } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { Router, RouterLink, RouterLinkActive, RouterOutlet } from "@angular/router";
@@ -10,6 +9,7 @@ import { AuthService } from 'libs/data-access/auth/auth.service';
   standalone: true,
   imports: [CommonModule, FormsModule, RouterOutlet,RouterLinkActive ,RouterLink],
   templateUrl: './admin-dashboard.component.html',
+  changeDetection: ChangeDetectionStrategy.Eager,
   styleUrls: ['./admin-dashboard.component.scss']
 })
 export class AdminDashboardComponent {

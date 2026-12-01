@@ -1,5 +1,5 @@
 /* eslint-disable @angular-eslint/prefer-inject */
-import { Component, DOCUMENT, Inject } from '@angular/core';
+import { Component, DOCUMENT, Inject, ChangeDetectionStrategy } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { HomeHeroComponent } from './home-hero/home-hero.component';
 import { HeaderComponent } from '../../../../libs/shared/ui/header/header.component';
@@ -12,6 +12,7 @@ import { JobSearchDto } from 'src/app/models/jobs.model';
   selector: 'app-home-page',
   imports: [CommonModule, HomeHeroComponent, HeaderComponent, SearchJobComponent, LatestJobsComponent, RouterLink],
   templateUrl: './home-page.component.html',
+  changeDetection: ChangeDetectionStrategy.Eager,
   styleUrl: './home-page.component.scss',
 })
 export class HomePageComponent {

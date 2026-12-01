@@ -1,3 +1,5 @@
+@use 'sass:math';
+@use 'sass:color';
 // ================== VARIABLES ==================
 @use '../../../variables' as *;
 $primary: #0b63d6;
@@ -273,7 +275,7 @@ img {
     transition: 0.3s ease;
 
     &:hover {
-      background-color: darken(#007bff, 10%);
+      background-color: color.adjust(#007bff, $lightness: -1 * math.min(10%, color.channel(#007bff, "lightness", $space: hsl)));
     }
   }
 
@@ -911,7 +913,7 @@ img {
     outline: none;
 
     &:hover {
-      background: lighten($white-color, 10%);
+      background: color.adjust($white-color, $lightness: math.min(10%, 100% - color.channel($white-color, "lightness", $space: hsl)));
       color: $primary;
       transform: translateY(-2px);
       box-shadow: 0 6px 15px rgba(0, 0, 0, 0.1);

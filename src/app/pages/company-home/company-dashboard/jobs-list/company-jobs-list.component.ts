@@ -1,6 +1,6 @@
 /* eslint-disable @typescript-eslint/no-explicit-any */
  
-import { Component, OnInit, inject, signal } from '@angular/core';
+import { Component, OnInit, inject, signal, ChangeDetectionStrategy } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { ActivatedRoute, RouterLink } from '@angular/router';
@@ -19,6 +19,7 @@ import {
   standalone: true,
   imports: [CommonModule, FormsModule, RouterLink],
   templateUrl: './company-jobs-list.component.html',
+  changeDetection: ChangeDetectionStrategy.Eager,
   styleUrls: ['./company-jobs-list.component.scss']
 })
 export class CompanyJobsListComponent implements OnInit {

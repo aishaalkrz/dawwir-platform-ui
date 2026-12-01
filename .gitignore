@@ -89,3 +89,11 @@ secrets.*.json
 /cypress/videos/
 /e2e/screenshots/
 /e2e/videos/
+
+.claude/worktrees
+.nx/polygraph
+.nx/self-healing
+.nx/migrate-runs
+# Synthetic Cypress download artifacts
+/cypress/downloads/
+/e2e/downloads/

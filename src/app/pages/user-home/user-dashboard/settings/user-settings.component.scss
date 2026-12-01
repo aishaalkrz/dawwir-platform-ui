@@ -1,3 +1,4 @@
+@use 'sass:color';
 @use '../../../../../variables.scss' as *;
 
 /* ============= بطاقات الإعدادات ============= */
@@ -19,8 +20,8 @@
   &:hover {
     transform: translateY(-2px);
     box-shadow: 0 14px 32px rgba($black-color, .08);
-    border-color: mix($secoundry-white-color, $gray-color, 60%);
-    background: mix($white-color, $secoundry-white-color, 96%);
+    border-color: color.mix($secoundry-white-color, $gray-color, 60%);
+    background: color.mix($white-color, $secoundry-white-color, 96%);
   }
 
   &:focus-visible {
@@ -306,7 +307,7 @@
   gap: 20px;
   min-height: 60vh;
   color: $black-color;
-  background: mix($white-color, $secoundry-white-color, 88%);
+  background: color.mix($white-color, $secoundry-white-color, 88%);
   padding: 12px 0;
 }
 
@@ -355,7 +356,7 @@
   transition: box-shadow .16s ease, border-color .16s ease;
 
   &::placeholder {
-    color: mix($black-color, $gray-color, 35%);
+    color: color.mix($black-color, $gray-color, 35%);
   }
 
   &:focus {

@@ -1,7 +1,7 @@
 /* eslint-disable @typescript-eslint/no-non-null-assertion */
 /* eslint-disable no-useless-escape */
  
-import { Component, inject, signal } from '@angular/core';
+import { Component, inject, signal, ChangeDetectionStrategy } from '@angular/core';
 import { Router } from '@angular/router';
 import { FormBuilder, Validators, AbstractControl, ValidationErrors, ReactiveFormsModule } from '@angular/forms';
 import { CommonModule } from '@angular/common';
@@ -13,6 +13,7 @@ import { NotificationService } from '../../../../shared/ui/notification';
   standalone: true,
   imports: [CommonModule, ReactiveFormsModule],
   templateUrl: './user-register-form.component.html',
+  changeDetection: ChangeDetectionStrategy.Eager,
   styleUrl: './user-register-form.component.scss',
 })
 export class UserRegisterFormComponent {

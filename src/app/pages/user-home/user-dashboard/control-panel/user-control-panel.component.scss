@@ -1,3 +1,5 @@
+@use 'sass:math';
+@use 'sass:color';
 @use '../../../../../variables.scss' as *; // ← عدّل المسار لو لزم
 
 /* ----------------------------- ألوان/ثوابت عامة ----------------------------- */
@@ -50,7 +52,7 @@ $status-hired: #10b981; // أخضر
 
 @mixin chip-tone($c) {
   background: rgba($c, .12);
-  color: darken($c, 12%);
+  color: color.adjust($c, $lightness: -1 * math.min(12%, color.channel($c, "lightness", $space: hsl)));
   border-color: rgba($c, .25);
 }
 

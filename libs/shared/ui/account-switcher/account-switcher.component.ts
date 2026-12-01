@@ -1,6 +1,7 @@
+import { assetUrl, setImageFallback } from 'src/environments/environment';
 /* eslint-disable @typescript-eslint/no-explicit-any */
 import { CommonModule } from '@angular/common';
-import { Component, EventEmitter, Input, Output } from '@angular/core';
+import { Component, EventEmitter, Input, Output, ChangeDetectionStrategy } from '@angular/core';
 import { fileUrl } from 'src/environments/environment';
 
 export type CompanyRef = { id: number; name: string; logoUrl?: string | null };
@@ -10,6 +11,7 @@ export type CompanyRef = { id: number; name: string; logoUrl?: string | null };
   standalone: true,
   imports: [CommonModule],
   templateUrl: './account-switcher.component.html',
+  changeDetection: ChangeDetectionStrategy.Eager,
   styleUrls: ['./account-switcher.component.scss'],
 })
 export class AccountSwitcherComponent {
@@ -71,20 +73,20 @@ export class AccountSwitcherComponent {
   }
 
   private toLogo(raw: string): string {
-    if (!raw) return '/icons/building.svg';
+    if (!raw) return assetUrl('icons/building.svg');
     const abs = /^(https?:)?\/\//i.test(raw) || raw.startsWith('data:');
     return abs ? raw : fileUrl(raw);
   }
 
   private toAvatar(raw: string | null | undefined): string {
     const r = (raw || '').trim();
-    if (!r) return '/icons/user.svg';
+    if (!r) return assetUrl('icons/user.svg');
     const abs = /^(https?:)?\/\//i.test(r) || r.startsWith('data:');
     return abs ? r : fileUrl(r);
   }
 
   onAvatarError(e: Event) {
-    (e.target as HTMLImageElement).src = '/icons/user.svg';
+    setImageFallback(e);
   }
 
   // ===== تبديل الأوضاع =====

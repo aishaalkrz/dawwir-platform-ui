@@ -5,7 +5,8 @@
 import { CommonModule } from '@angular/common';
 import {
   Component, ElementRef, EventEmitter, forwardRef, HostListener, Input,
-  OnDestroy, OnInit, Output, ViewChild
+  OnDestroy, OnInit, Output, ViewChild,
+  ChangeDetectionStrategy
 } from '@angular/core';
 import { ControlValueAccessor, FormsModule, NG_VALUE_ACCESSOR } from '@angular/forms';
 
@@ -49,6 +50,7 @@ type Opt = string | { label: string; value: any };
     </div>
   </div>
   `,
+  changeDetection: ChangeDetectionStrategy.Eager,
   styleUrls: ['./app-custom-select.component.scss']
 })
 export class CustomSelectComponent implements ControlValueAccessor, OnInit, OnDestroy {

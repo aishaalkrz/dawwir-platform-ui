@@ -1,6 +1,7 @@
+import type { OnInit } from '@angular/core';
 /* eslint-disable @typescript-eslint/no-empty-function */
 import { CommonModule } from '@angular/common';
-import { Component, computed, inject, signal, TrackByFunction } from '@angular/core';
+import { Component, computed, inject, signal, TrackByFunction, ChangeDetectionStrategy } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { AdminUserListItemDto, AdminUserListRequest, PagedResult } from 'src/app/models/admin.models';
 import { AdminService } from 'src/app/services/admin.service';
@@ -11,9 +12,10 @@ type SortDir = 'asc' | 'desc';
   selector: 'app-list-users.component',
   imports: [CommonModule, FormsModule],
   templateUrl: './list-users.component.html',
+  changeDetection: ChangeDetectionStrategy.Eager,
   styleUrl: './list-users.component.scss',
 })
-export class ListUsersComponent {
+export class ListUsersComponent implements OnInit {
   private api = inject(AdminService);
   Math = Math;
   fileUrl = fileUrl;

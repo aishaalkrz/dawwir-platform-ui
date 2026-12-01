@@ -194,7 +194,7 @@
     <!-- رفع الشعار: يظهر فقط في وضع التعديل -->
     <div class="uploadRow">
       <div class="uploader">
-        <img class="logo" [src]="previewUrl() || fileUrl(company()?.logoUrl)" alt="">
+        <img class="logo" [src]="previewUrl() || fileUrl($safeNavigationMigration(company()?.logoUrl))" alt="">
         <div class="uploader__controls">
           <input #logoInput2 type="file" accept="image/png,image/jpeg,image/webp" (change)="onLogoSelected($event)" hidden>
           <button class="btn" type="button" (click)="logoInput2.click()" [disabled]="loading()">رفع الشعار</button>

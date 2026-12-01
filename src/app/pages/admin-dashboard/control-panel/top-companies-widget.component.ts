@@ -2,12 +2,12 @@
 import { CommonModule } from '@angular/common';
 import { Component, Input, ChangeDetectionStrategy } from '@angular/core';
 import { AdminTopCompanyDto } from 'src/app/models/admin.models';
-import { RouterLink } from '@angular/router';
+
 
 @Component({
   selector: 'app-top-companies-widget',
   standalone: true,
-  imports: [CommonModule, RouterLink],
+  imports: [CommonModule],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
   <article class="topCard" dir="rtl">

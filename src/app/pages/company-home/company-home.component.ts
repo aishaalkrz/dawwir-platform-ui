@@ -1,5 +1,6 @@
+import { assetUrl } from 'src/environments/environment';
 /* eslint-disable @angular-eslint/prefer-inject */
-import { Component, DOCUMENT, Inject, signal, OnInit, computed } from '@angular/core';
+import { Component, DOCUMENT, Inject, signal, OnInit, computed, ChangeDetectionStrategy } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { Router } from '@angular/router';
 
@@ -19,6 +20,7 @@ type CompanyRef = { id: number; name: string; logoUrl?: string | null };
   standalone: true,
   imports: [CommonModule, HeaderComponent, AccountSwitcherComponent],
   templateUrl: './company-home.component.html',
+  changeDetection: ChangeDetectionStrategy.Eager,
   styleUrls: ['./company-home.component.scss'],
 })
 export class CompanyHomeComponent implements OnInit {
@@ -38,13 +40,13 @@ export class CompanyHomeComponent implements OnInit {
   companyId  = signal<number>(0);
   companies  = signal<CompanyRef[]>([]);
   manageableCompanies = signal<CompanyRef[]>([]);   // ★ مهم: الشركات القابلة للإدارة فقط
-  userAvatar = signal<string>('/icons/user.svg');
+  userAvatar = signal<string>(assetUrl('icons/user.svg'));
   userName   = signal<string | null>(null);
 
   company = signal<CompanyDetailDto | null>(null);
   companyLogo = computed(() => {
     const raw = (this.company()?.logoUrl || '').trim();
-    return raw ? this.toResolvedUrl(raw, '/icons/building.svg') : '/icons/building.svg';
+    return raw ? this.toResolvedUrl(raw, assetUrl('icons/building.svg')) : assetUrl('icons/building.svg');
   });
 
   // ===== Helpers =====
@@ -69,11 +71,12 @@ export class CompanyHomeComponent implements OnInit {
       if ((r.roleScope || '').toLowerCase() !== 'company' || !r.companyId) continue;
 
       const companyId = Number(r.companyId);
-      const logoRaw = (r as any).companyLogoUrl || (r as any).logoUrl || null;
+      const companyRole = r as typeof r & { companyLogoUrl?: string | null; logoUrl?: string | null; companyName?: string | null };
+      const logoRaw = companyRole.companyLogoUrl || companyRole.logoUrl || null;
       const item: CompanyRef = {
         id: companyId,
-        name: (r as any).companyName || r.roleName || `شركة #${companyId}`,
-        logoUrl: logoRaw ? this.toResolvedUrl(logoRaw, '/icons/building.svg') : null,
+        name: companyRole.companyName || r.roleName || `شركة #${companyId}`,
+        logoUrl: logoRaw ? this.toResolvedUrl(logoRaw, assetUrl('icons/building.svg')) : null,
       };
 
       if (!uniqAll.has(companyId)) {
@@ -113,9 +116,9 @@ export class CompanyHomeComponent implements OnInit {
     this.profileApi.getMyProfile().subscribe({
       next: p => {
         this.userName.set(p.fullName || null);
-        this.userAvatar.set(this.toResolvedUrl(p.profilePhoto, '/icons/user.svg'));
+        this.userAvatar.set(this.toResolvedUrl(p.profilePhoto, assetUrl('icons/user.svg')));
       },
-      error: () => this.userAvatar.set('/icons/user.svg'),
+      error: () => this.userAvatar.set(assetUrl('icons/user.svg')),
     });
   }
 

@@ -38,8 +38,8 @@
         آخر موعد: {{ deadlineDate() | date:'yyyy/MM/dd' }}
       </span>
 
-      <span class="badge" *ngIf="deadlineDate()" [attr.data-variant]="remainingVariant(job())">
-        {{ remainingText(job()) }}
+      <span class="badge" *ngIf="deadlineDate()" [attr.data-variant]="remainingVariant()">
+        {{ remainingText() }}
       </span>
     </div>
   </header>
@@ -165,7 +165,7 @@
     <div class="row" *ngIf="deadlineDate()">
       <span class="label">آخر موعد</span>
       <span class="value">
-        {{ deadlineDate() | date:'yyyy/MM/dd' }} — {{ remainingText(job()) }}
+        {{ deadlineDate() | date:'yyyy/MM/dd' }} — {{ remainingText() }}
       </span>
     </div>
   </div>

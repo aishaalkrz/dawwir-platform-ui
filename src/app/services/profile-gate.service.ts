@@ -1,4 +1,4 @@
-/* eslint-disable @typescript-eslint/no-unused-expressions */
+import { HttpErrorResponse } from '@angular/common/http';
 /* eslint-disable @angular-eslint/prefer-inject */
 import {
   ApplicationRef,
@@ -20,6 +20,8 @@ import { ProfileCompletenessStore } from './profile-completeness.store';
 import { Subscription, of } from 'rxjs';
 import { timeout, catchError, finalize } from 'rxjs/operators';
 import type { ProfileCompletenessDto } from '../models/user.model';
+
+type ProfileStatus = Pick<ProfileCompletenessDto, 'percent' | 'missing' | 'canApply'>;
 
 @Injectable({ providedIn: 'root' })
 export class ProfileGateService implements OnDestroy {
@@ -66,14 +68,22 @@ export class ProfileGateService implements OnDestroy {
   }
 
   /** معيار السماح بالتقديم */
-  private effectiveCanApply(dto: ProfileCompletenessDto | undefined | null): boolean {
+  private effectiveCanApply(dto: ProfileStatus | undefined | null): boolean {
     const percent = Number(dto?.percent ?? 0);
     return percent >= 100;
   }
 
   /** type guard للـ DTO القادم */
-  private isCompletenessDto(v: any): v is ProfileCompletenessDto {
-    return v && typeof v.percent === 'number' && Array.isArray(v.missing);
+  private isCompletenessDto(v: unknown): v is ProfileStatus {
+    return v !== null && typeof v === 'object' && 'percent' in v && typeof v.percent === 'number'
+      && 'missing' in v && Array.isArray(v.missing) && v.missing.every((item: unknown) => typeof item === 'string')
+      && 'canApply' in v && typeof v.canApply === 'boolean';
+  }
+
+  private completenessError(error: unknown): string {
+    const body: unknown = error instanceof HttpErrorResponse ? error.error : null;
+    return body && typeof body === 'object' && 'message' in body && typeof body.message === 'string'
+      ? body.message : 'تعذر جلب حالة الاكتمال';
   }
 
   /** إنشاء/تحديث الكومبوننت وضبط الوضع */
@@ -180,13 +190,13 @@ export class ProfileGateService implements OnDestroy {
     this.completenessSub = this.api.getCompleteness()
       .pipe(
         timeout(12000),
-        catchError((e: any) => {
-          if (e?.status === 401) {
+        catchError((e: unknown) => {
+          if (e instanceof HttpErrorResponse && e.status === 401) {
             const returnUrl = this.router.url || '/';
             this.router.navigate(['/login'], { queryParams: { returnUrl } });
             return of({ __auth__: true });
           }
-          const msg = e?.error?.message || 'تعذر جلب حالة الاكتمال';
+          const msg = this.completenessError(e);
           return of({ percent: 0, missing: [], canApply: false, __error__: msg });
         }),
         finalize(() => {
@@ -195,20 +205,21 @@ export class ProfileGateService implements OnDestroy {
           this.setState({ loading: false });
         })
       )
-      .subscribe((raw: any) => {
+      .subscribe((raw: unknown) => {
+        const data = raw && typeof raw === 'object' ? raw as Record<string, unknown> : {};
         // معالجة فروع خاصة
-        if (raw?.__auth__) {
+        if (data['__auth__']) {
           this.pushToStore({ canApply: false });
           this.detach();
           return;
         }
 
         // إن كانت استجابة خطأ مُغلّفة
-        if (raw?.__error__) {
-          const msg = String(raw.__error__);
+        if (data['__error__']) {
+          const msg = String(data['__error__']);
           this.pushToStore({
-            percent: Number(raw?.percent ?? 0),
-            missing: Array.isArray(raw?.missing) ? raw.missing : [],
+            percent: Number(data['percent'] ?? 0),
+            missing: Array.isArray(data['missing']) ? data['missing'].filter((item: unknown): item is string => typeof item === 'string') : [],
             canApply: false,
             error: msg,
           });
@@ -216,11 +227,11 @@ export class ProfileGateService implements OnDestroy {
           return;
         }
 
-        const dto = this.isCompletenessDto(raw) ? raw : {
-          percent: Number(raw?.percent ?? 0),
-          missing: Array.isArray(raw?.missing) ? raw.missing : [],
-          canApply: !!raw?.canApply
-        } as ProfileCompletenessDto;
+        const dto = this.isCompletenessDto(data) ? data : {
+          percent: Number(data['percent'] ?? 0),
+          missing: Array.isArray(data['missing']) ? data['missing'].filter((item: unknown): item is string => typeof item === 'string') : [],
+          canApply: !!data['canApply']
+        };
 
         const can = this.effectiveCanApply(dto);
 
@@ -278,30 +289,31 @@ export class ProfileGateService implements OnDestroy {
       this.completenessSub = this.api.getCompleteness()
         .pipe(
           timeout(12000),
-          catchError((e: any) => {
-            if (e?.status === 401) {
+          catchError((e: unknown) => {
+            if (e instanceof HttpErrorResponse && e.status === 401) {
               const returnUrl = this.router.url || '/';
               this.router.navigate(['/login'], { queryParams: { returnUrl } });
               return of({ __auth__: true });
             }
-            const msg = e?.error?.message || 'تعذر جلب حالة الاكتمال';
+            const msg = this.completenessError(e);
             return of({ percent: 0, missing: [], canApply: false, __error__: msg });
           }),
           finalize(() => {
             this.pushToStore({ loading: false });
           })
         )
-        .subscribe((raw: any) => {
-          if (raw?.__auth__) {
+        .subscribe((raw: unknown) => {
+        const data = raw && typeof raw === 'object' ? raw as Record<string, unknown> : {};
+          if (data['__auth__']) {
             this.pushToStore({ canApply: false });
             resolve(false);
             return;
           }
 
-          if (raw?.__error__) {
-            const percent = Number(raw?.percent ?? 0);
-            const missing = Array.isArray(raw?.missing) ? raw.missing : [];
-            const err = String(raw.__error__);
+          if (data['__error__']) {
+            const percent = Number(data['percent'] ?? 0);
+            const missing = Array.isArray(data['missing']) ? data['missing'].filter((item: unknown): item is string => typeof item === 'string') : [];
+            const err = String(data['__error__']);
 
             this.pushToStore({ loading: false, error: err, percent, missing, canApply: false });
 
@@ -317,11 +329,11 @@ export class ProfileGateService implements OnDestroy {
             return;
           }
 
-          const dto = this.isCompletenessDto(raw) ? raw : {
-            percent: Number(raw?.percent ?? 0),
-            missing: Array.isArray(raw?.missing) ? raw.missing : [],
-            canApply: !!raw?.canApply
-          } as ProfileCompletenessDto;
+          const dto = this.isCompletenessDto(data) ? data : {
+            percent: Number(data['percent'] ?? 0),
+            missing: Array.isArray(data['missing']) ? data['missing'].filter((item: unknown): item is string => typeof item === 'string') : [],
+            canApply: !!data['canApply']
+          };
 
           const can = this.effectiveCanApply(dto);
 

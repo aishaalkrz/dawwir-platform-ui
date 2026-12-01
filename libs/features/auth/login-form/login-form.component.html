@@ -65,7 +65,7 @@
             <div class="extras">
               <div class="remember">
                 <label for="remember">تذكرني</label>
-                <input type="checkbox" id="remember" [(ngModel)]="rememberMe" />
+                <input type="checkbox" id="remember" [(ngModel)]="rememberMe" [ngModelOptions]="{ standalone: true }" />
               </div>
             </div>
 

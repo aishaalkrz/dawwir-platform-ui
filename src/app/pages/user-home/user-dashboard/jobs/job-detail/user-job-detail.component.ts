@@ -1,8 +1,9 @@
+import type { OnInit } from '@angular/core';
 import { CommonModule, Location as NgLocation } from '@angular/common';
 import { HttpErrorResponse } from '@angular/common/http';
-import { Component, computed, inject, signal } from '@angular/core';
+import { Component, computed, inject, signal, ChangeDetectionStrategy } from '@angular/core';
 import { FormsModule } from '@angular/forms';
-import { ActivatedRoute, Router, RouterLink } from '@angular/router';
+import { ActivatedRoute, Router } from '@angular/router';
 import { NotificationService } from 'libs/shared/ui/notification/notification.service';
 import { AuthService } from 'libs/data-access/auth/auth.service';
 import { JobApiService } from 'src/app/services/job-api.service';
@@ -16,11 +17,12 @@ import { ProfileGateService } from 'src/app/services/profile-gate.service';
 @Component({
   selector: 'app-user-job-detail',
   standalone: true,
-  imports: [CommonModule, RouterLink, FormsModule],
+  imports: [CommonModule, FormsModule],
   templateUrl: './user-job-detail.component.html',
+  changeDetection: ChangeDetectionStrategy.Eager,
   styleUrls: ['./user-job-detail.component.scss'],
 })
-export class UserJobDetailComponent {
+export class UserJobDetailComponent implements OnInit {
   private route = inject(ActivatedRoute);
   private router = inject(Router);
   private gate = inject(ProfileGateService);

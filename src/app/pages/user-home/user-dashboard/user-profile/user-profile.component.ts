@@ -3,7 +3,7 @@ import { SecureResumeDirective } from 'src/app/directives/secure-resume.directiv
 /* eslint-disable @typescript-eslint/no-explicit-any */
 /* eslint-disable @angular-eslint/use-lifecycle-interface */
 import { CommonModule } from '@angular/common';
-import { Component, ElementRef, HostListener, inject, signal } from '@angular/core';
+import { Component, ElementRef, HostListener, inject, signal, ChangeDetectionStrategy } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { ProfileApiService, UserProfileDto, UpdateUserProfileDto } from 'src/app/services/profile-api.service';
 import { NotificationService } from 'libs/shared/ui/notification';
@@ -19,6 +19,7 @@ import { ActivatedRoute, Router } from '@angular/router';
   standalone: true,
   imports: [SecureResumeDirective, CommonModule, FormsModule],
   templateUrl: './user-profile.component.html',
+  changeDetection: ChangeDetectionStrategy.Eager,
   styleUrls: ['./user-profile.component.scss']
 })
 export class UserProfileComponent {

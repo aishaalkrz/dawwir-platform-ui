@@ -1,8 +1,7 @@
-/* eslint-disable @typescript-eslint/adjacent-overload-signatures */
 /* eslint-disable @angular-eslint/prefer-inject */
 /* eslint-disable @typescript-eslint/no-inferrable-types */
 import { CommonModule } from '@angular/common';
-import { Component, HostListener, Input, OnChanges, OnInit, SimpleChanges } from '@angular/core';
+import { Component, HostListener, Input, OnChanges, OnInit, SimpleChanges, ChangeDetectionStrategy } from '@angular/core';
 import { RouterModule } from '@angular/router';
 import { JobsService } from 'src/app/services/latest-jobs.service';
 import { JobSearchDto, JobSummaryDto } from 'src/app/models/jobs.model';
@@ -13,6 +12,7 @@ import { LEVEL_LABELS, STATUS_LABELS, TYPE_LABELS } from 'src/app/models/shared.
   standalone: true,
   imports: [CommonModule, RouterModule],
   templateUrl: './latest-jobs.component.html',
+  changeDetection: ChangeDetectionStrategy.Eager,
   styleUrls: ['./latest-jobs.component.scss'],
 })
 export class LatestJobsComponent implements OnInit, OnChanges {
@@ -36,10 +36,10 @@ visibleJobsCount = this.INITIAL_COUNT;        // ← نعرض 8 مبدئيًا
 
   ngOnChanges(changes: SimpleChanges): void {
     if (changes['criteria']) {
-      if (this.isEmptyCriteria(this.criteria)) {
+      if (!this.criteria || this.isEmptyCriteria(this.criteria)) {
         this.fetchLatest();
       } else {
-        this.fetchSearch(this.criteria!);
+        this.fetchSearch(this.criteria);
       }
     }
   }
@@ -68,8 +68,8 @@ visibleJobsCount = this.INITIAL_COUNT;        // ← نعرض 8 مبدئيًا
         this.visibleJobsCount = Math.min(8, this.jobs.length);
         this.loading = false;
       },
-      error: (err) => {
-        console.error(err);
+      error: () => {
+        console.error('Request failed');
         this.error = 'حدث خطأ أثناء جلب أحدث الوظائف.';
         this.loading = false;
       }
@@ -95,8 +95,8 @@ visibleJobsCount = this.INITIAL_COUNT;        // ← نعرض 8 مبدئيًا
         this.visibleJobsCount = Math.min(8, this.jobs.length);
         this.loading = false;
       },
-      error: (err) => {
-        console.error(err);
+      error: () => {
+        console.error('Request failed');
         this.error = 'حدث خطأ أثناء البحث عن الوظائف.';
         this.loading = false;
       }

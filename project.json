@@ -8,13 +8,19 @@
   "tags": [],
   "targets": {
     "build": {
-      "executor": "@angular-devkit/build-angular:browser",
-      "outputs": ["{options.outputPath}"],
+      "outputs": [
+        "{workspaceRoot}/dist/platform-jobs-ui"
+      ],
+      "defaultConfiguration": "production",
       "options": {
-        "outputPath": "dist/platform-jobs-ui",
+        "outputPath": {
+          "base": "dist/platform-jobs-ui",
+          "browser": ""
+        },
         "index": "./src/index.html",
-        "main": "./src/main.ts",
-        "polyfills": ["zone.js"],
+        "polyfills": [
+          "zone.js"
+        ],
         "tsConfig": "tsconfig.app.json",
         "inlineStyleLanguage": "scss",
         "assets": [
@@ -23,8 +29,16 @@
             "input": "public"
           }
         ],
-        "styles": ["./src/styles.scss"],
-        "scripts": []
+        "styles": [
+          "./src/styles.scss"
+        ],
+        "scripts": [],
+        "browser": "./src/main.ts",
+        "stylePreprocessorOptions": {
+          "includePaths": [
+            "."
+          ]
+        }
       },
       "configurations": {
         "production": {
@@ -43,18 +57,15 @@
           "outputHashing": "all"
         },
         "development": {
-          "buildOptimizer": false,
           "optimization": false,
-          "vendorChunk": true,
           "extractLicenses": false,
-          "sourceMap": true,
-          "namedChunks": true
+          "sourceMap": true
         }
       },
-      "defaultConfiguration": "production"
+      "executor": "@angular/build:application"
     },
     "serve": {
-      "executor": "@angular-devkit/build-angular:dev-server",
+      "defaultConfiguration": "development",
       "configurations": {
         "production": {
           "buildTarget": "platform-jobs-ui:build:production"
@@ -63,22 +74,43 @@
           "buildTarget": "platform-jobs-ui:build:development"
         }
       },
-      "defaultConfiguration": "development"
+      "readyWhen": {
+        "signal": true
+      },
+      "executor": "@angular/build:dev-server"
     },
     "extract-i18n": {
-      "executor": "@angular-devkit/build-angular:extract-i18n",
       "options": {
         "buildTarget": "platform-jobs-ui:build"
-      }
+      },
+      "executor": "@angular/build:extract-i18n"
     },
     "lint": {
-      "executor": "@nx/eslint:lint",
+      "inputs": [
+        "default",
+        "^default",
+        "{workspaceRoot}/.eslintrc.json",
+        "{workspaceRoot}/.eslintignore",
+        "{workspaceRoot}/eslint.config.mjs",
+        "{workspaceRoot}/tools/eslint-rules/**/*",
+        {
+          "externalDependencies": [
+            "eslint"
+          ]
+        }
+      ],
       "options": {
-        "lintFilePatterns": ["./src"]
+        "command": "eslint ./src"
       }
     },
     "serve-static": {
       "executor": "@nx/web:file-server",
+      "readyWhen": {
+        "signal": true
+      },
+      "dependsOn": [
+        "build"
+      ],
       "options": {
         "buildTarget": "platform-jobs-ui:build",
         "port": 4200,

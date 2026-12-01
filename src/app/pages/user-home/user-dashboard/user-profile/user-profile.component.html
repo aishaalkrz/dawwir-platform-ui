@@ -1,5 +1,4 @@
 <!-- eslint-disable @angular-eslint/template/role-has-required-aria -->
-<!-- eslint-disable @angular-eslint/template/click-events-have-key-events -->
 <!-- eslint-disable @angular-eslint/template/interactive-supports-focus -->
 <!-- eslint-disable @angular-eslint/template/label-has-associated-control -->
  
@@ -216,7 +215,7 @@
     <!-- رفع الصورة والسيرة -->
     <div class="uploadRow">
       <div class="uploader">
-        <img class="logo" [src]="toFileUrl(profile()?.profilePhoto) || '/images/avatar-placeholder.png'" alt="">
+        <img class="logo" [src]="toFileUrl($safeNavigationMigration(profile()?.profilePhoto)) || '/images/avatar-placeholder.png'" alt="">
         <div class="uploader__controls">
           <input #photoInput type="file" accept="image/png,image/jpeg,image/webp" (change)="onPhotoChange($event)" hidden>
           <button class="btn" type="button" (click)="photoInput.click()" [disabled]="saving()">تغيير الصورة</button>
@@ -227,7 +226,7 @@
         <div class="uploader__controls">
           <input #resumeInput type="file" accept=".pdf,.docx" (change)="onResumeChange($event)" hidden>
           <button class="btn" type="button" (click)="resumeInput.click()" [disabled]="saving()">رفع السيرة الذاتية</button>
-          <a class="btn" *ngIf="profile()?.resumePath" [secureResume]="profile()?.resumePath" [resumeUserId]="profile()?.userId" target="_blank" rel="noopener">عرض السيرة</a>
+          <a class="btn" *ngIf="profile()?.resumePath" [secureResume]="$safeNavigationMigration($safeNavigationMigration(profile()?.resumePath))" [resumeUserId]="$safeNavigationMigration($safeNavigationMigration(profile()?.userId))" target="_blank" rel="noopener">عرض السيرة</a>
         </div>
       </div>
     </div>

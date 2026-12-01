@@ -1,6 +1,6 @@
 /* eslint-disable @angular-eslint/prefer-inject */
 import { CommonModule, Location } from '@angular/common';
-import { Component, OnInit, signal, computed, ElementRef, HostListener } from '@angular/core';
+import { Component, OnInit, signal, computed, ElementRef, HostListener, ChangeDetectionStrategy } from '@angular/core';
 import { Router } from '@angular/router';
 import { CompanyListDto, CompanySearchParams } from 'src/app/models/company.models';
 import { CompanyService } from 'src/app/services/company.service';
@@ -10,6 +10,7 @@ import { fileUrl } from 'src/environments/environment';
   selector: 'app-list-copmany.component',
   imports: [CommonModule],
   templateUrl: './list-copmany.component.html',
+  changeDetection: ChangeDetectionStrategy.Eager,
   styleUrl: './list-copmany.component.scss',
 })
 export class ListCompanyComponent implements OnInit {
@@ -86,8 +87,8 @@ export class ListCompanyComponent implements OnInit {
         this.totalPages.set(response.totalPages);
         this.loading.set(false);
       },
-      error: (err) => {
-        console.error('خطأ في تحميل الشركات:', err);
+      error: () => {
+        console.error('Request failed');
         this.error.set('حدث خطأ في تحميل البيانات');
         this.totalPages.set(1);
         this.loading.set(false);

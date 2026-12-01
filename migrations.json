@@ -1,140 +1,170 @@
 {
   "migrations": [
     {
-      "version": "21.0.0-beta.8",
-      "description": "Removes the legacy cache configuration from nx.json",
-      "implementation": "./src/migrations/update-21-0-0/remove-legacy-cache",
-      "package": "nx",
-      "name": "remove-legacy-cache"
-    },
-    {
-      "version": "21.0.0-beta.8",
-      "description": "Removes the legacy cache configuration from nx.json",
-      "implementation": "./src/migrations/update-21-0-0/remove-custom-tasks-runner",
-      "package": "nx",
-      "name": "remove-custom-tasks-runner"
-    },
-    {
-      "version": "21.0.0-beta.11",
-      "description": "Updates release version config based on the breaking changes in Nx v21",
-      "implementation": "./src/migrations/update-21-0-0/release-version-config-changes",
-      "package": "nx",
-      "name": "release-version-config-changes"
-    },
-    {
-      "version": "21.0.0-beta.11",
-      "description": "Updates release changelog config based on the breaking changes in Nx v21",
-      "implementation": "./src/migrations/update-21-0-0/release-changelog-config-changes",
-      "package": "nx",
-      "name": "release-changelog-config-changes"
-    },
-    {
-      "version": "21.1.0-beta.2",
-      "description": "Adds **/nx-rules.mdc and **/nx.instructions.md to .gitignore if not present",
-      "implementation": "./src/migrations/update-21-1-0/add-gitignore-entry",
-      "package": "nx",
-      "name": "21-1-0-add-ignore-entries-for-nx-rule-files"
-    },
-    {
-      "version": "21.0.0-beta.10",
-      "description": "Removes the `tsConfig` and `copyFiles` options from the `@nx/cypress:cypress` executor.",
-      "implementation": "./src/migrations/update-21-0-0/remove-tsconfig-and-copy-files-options-from-cypress-executor",
-      "package": "@nx/cypress",
-      "name": "remove-tsconfig-and-copy-files-options-from-cypress-executor"
-    },
-    {
-      "cli": "nx",
-      "version": "21.0.0-beta.3",
-      "description": "Set the `continuous` option to `true` for continuous tasks.",
-      "factory": "./src/migrations/update-21-0-0/set-continuous-option",
-      "package": "@nx/angular",
-      "name": "set-continuous-option"
-    },
-    {
-      "cli": "nx",
-      "version": "21.2.0-beta.3",
-      "requires": { "@angular/core": ">=20.0.0" },
-      "description": "Update the @angular/cli package version to ~20.0.0.",
-      "factory": "./src/migrations/update-21-2-0/update-angular-cli",
-      "package": "@nx/angular",
-      "name": "update-angular-cli-version-20-0-0"
-    },
-    {
-      "version": "21.2.0-beta.3",
-      "requires": { "@angular/core": ">=20.0.0" },
-      "description": "Migrate imports of `provideServerRendering` from `@angular/platform-server` to `@angular/ssr`.",
-      "factory": "./src/migrations/update-21-2-0/migrate-provide-server-rendering-import",
-      "package": "@nx/angular",
-      "name": "migrate-provide-server-rendering-import"
-    },
-    {
-      "version": "21.2.0-beta.3",
-      "requires": { "@angular/core": ">=20.0.0" },
-      "description": "Replace `provideServerRouting` and `provideServerRoutesConfig` with `provideServerRendering` using `withRoutes`.",
-      "factory": "./src/migrations/update-21-2-0/replace-provide-server-routing",
-      "package": "@nx/angular",
-      "name": "replace-provide-server-routing"
-    },
-    {
-      "version": "21.2.0-beta.3",
-      "requires": { "@angular/core": ">=20.0.0" },
-      "description": "Update the generator defaults to maintain the previous style guide behavior.",
-      "factory": "./src/migrations/update-21-2-0/set-generator-defaults-for-previous-style-guide",
-      "package": "@nx/angular",
-      "name": "set-generator-defaults-for-previous-style-guide"
-    },
-    {
-      "version": "21.2.0-beta.3",
-      "requires": { "@angular/core": ">=20.0.0" },
-      "description": "Update 'moduleResolution' to 'bundler' in TypeScript configurations. You can read more about this here: https://www.typescriptlang.org/tsconfig/#moduleResolution.",
-      "factory": "./src/migrations/update-21-2-0/update-module-resolution",
-      "package": "@nx/angular",
-      "name": "update-module-resolution"
-    },
-    {
-      "cli": "nx",
-      "version": "21.3.0-beta.4",
-      "requires": { "@angular/core": ">=20.1.0" },
-      "description": "Update the @angular/cli package version to ~20.1.0.",
-      "factory": "./src/migrations/update-21-3-0/update-angular-cli",
-      "package": "@nx/angular",
-      "name": "update-angular-cli-version-20-1-0"
-    },
-    {
-      "version": "20.0.0",
-      "description": "Replaces usages of the deprecated InjectFlags enum",
-      "factory": "./bundles/inject-flags.cjs#migrate",
+      "version": "22.0.0",
+      "description": "Adds `ChangeDetectionStrategy.Eager` to all components.",
+      "factory": "./bundles/change-detection-eager.cjs#migrate",
       "package": "@angular/core",
-      "name": "inject-flags"
+      "name": "change-detection-eager"
     },
     {
-      "version": "20.0.0",
-      "description": "Replaces usages of the deprecated TestBed.get method with TestBed.inject",
-      "factory": "./bundles/test-bed-get.cjs#migrate",
+      "version": "22.0.0",
+      "description": "Adds 'withXhr' to 'provideHttpClient' function calls when the 'HttpXhrBackend' is used. For more information see: https://angular.dev/api/common/http/withXhr",
+      "factory": "./bundles/http-xhr-backend.cjs#migrate",
       "package": "@angular/core",
-      "name": "test-bed-get"
+      "name": "http-xhr-backend"
     },
     {
-      "version": "20.0.0",
-      "description": "Converts the entire application to block control flow syntax",
-      "factory": "./bundles/control-flow-migration.cjs#migrate",
-      "optional": true,
+      "version": "22.0.0",
+      "description": "Adds 'strictTemplates: false' in tsconfig.json when not set.",
+      "factory": "./bundles/strict-templates-default.cjs#migrate",
       "package": "@angular/core",
-      "name": "control-flow-migration"
+      "name": "strict-templates-default"
     },
     {
-      "version": "20.0.0",
-      "description": "Moves imports of `DOCUMENT` from `@angular/common` to `@angular/core`",
-      "factory": "./bundles/document-core.cjs#migrate",
+      "version": "22.0.0",
+      "description": "Adds the required third argument to canMatch callsites.",
+      "factory": "./bundles/can-match-snapshot-required.cjs#migrate",
       "package": "@angular/core",
-      "name": "document-core"
+      "name": "can-match-snapshot-required"
     },
     {
-      "version": "20.0.0-alpha.0",
-      "description": "Updates @angular-eslint to v20",
-      "factory": "./migrations/update-20-0-0/update-20-0-0",
-      "package": "angular-eslint",
-      "name": "update-20-0-0"
+      "version": "22.0.0",
+      "description": "Adds withNoIncrementalHydration() opt out to provideClientHydration() when incremental hydration is not enabled to retain pre-v22 behavior-.",
+      "factory": "./bundles/incremental-hydration.cjs#migrate",
+      "package": "@angular/core",
+      "name": "incremental-hydration"
+    },
+    {
+      "version": "22.0.0",
+      "description": "Disables the 'nullishCoalescingNotNullable & optionalChainNotNullable extended diagnostics.",
+      "factory": "./bundles/strict-safe-navigation-narrow.cjs#migrate",
+      "package": "@angular/core",
+      "name": "strict-safe-navigation-narrow"
+    },
+    {
+      "version": "22.0.0",
+      "description": "Migrate broken duplicate outputs",
+      "factory": "./bundles/model-output.cjs#migrate",
+      "package": "@angular/core",
+      "name": "model-output"
+    },
+    {
+      "version": "22.0.0",
+      "description": "Wraps optional chaining expressions in $safeNavigationMigration().",
+      "factory": "./bundles/safe-optional-chaining.cjs#migrate",
+      "package": "@angular/core",
+      "name": "safe-optional-chaining"
+    },
+    {
+      "version": "23.1.0-beta.8",
+      "description": "Adds `\"ignoreDeprecations\": \"6.0\"` to tsconfig files whose compilerOptions (or ts-node.compilerOptions) carry a TypeScript 6 deprecated option value, set directly or inherited through `extends` including from a base this migration does not edit (e.g. moduleResolution node/node10/classic, baseUrl, target es5, esModuleInterop false, outFile, module amd/umd/system/none, alwaysStrict false, allowSyntheticDefaultImports false, downlevelIteration set). Also pins `\"strict\": false`, `\"noUncheckedSideEffectImports\": false`, `\"types\": [\"*\"]`, and `\"esModuleInterop\": false` in chain-root tsconfigs (no \"extends\") that lack each key, preserving pre-TS6 behavior where these defaults changed; `esModuleInterop` false is itself deprecated (removed in TS7) so it also receives `ignoreDeprecations`, deferring the interop change to the TS7 migration. Also adds `ignoreDeprecations` to every `tsconfig.json` (the exact name jest/ts-node auto-resolve when compiling a config file; ts-node injects a deprecated default `target: es5` there, so the load can hit a TS6 error even on a clean config), even one with no deprecated value of its own; a stale local `ignoreDeprecations` (e.g. `5.0`) that would otherwise override the inherited flag is upgraded.",
+      "requires": {
+        "typescript": "^6.0.0"
+      },
+      "factory": "./dist/src/migrations/update-23-1-0/add-ignore-deprecations-for-ts6",
+      "documentation": "./dist/src/migrations/update-23-1-0/add-ignore-deprecations-for-ts6.md",
+      "package": "@nx/js",
+      "name": "23-1-0-add-ignore-deprecations-for-ts6"
+    },
+    {
+      "version": "23.1.0-rc.2",
+      "description": "Sets an explicit `rootDir` on project `tsconfig*.json` files that lack one, pinned to the source directory TypeScript 5 inferred implicitly, so programs keep compiling and emitting the same layout under TypeScript 6, which otherwise hard-fails with TS5011 or TS6059 (for example a spec tsconfig importing another project's source through a `paths` alias). The pin is written even when the inferred directory already equals the tsconfig directory, because tools like ts-jest with `isolatedModules` compile a program per file and re-infer a deeper directory from that subset. The value is computed by the compiler, so emit layout is unchanged. Each config is written on its own; the migration never writes to a shared `extends` base, so a config never inherits a value computed for a sibling. Composite projects are pinned to their own directory: `rootDir` already defaults there under `tsc` so it is a no-op for a real composite build, but ts-jest strips `composite` for its per-file transpile and the explicit value is needed to avoid TS5011 there.",
+      "requires": {
+        "typescript": "^6.0.0"
+      },
+      "factory": "./dist/src/migrations/update-23-1-0/set-tsconfig-root-dir-for-ts6",
+      "documentation": "./dist/src/migrations/update-23-1-0/set-tsconfig-root-dir-for-ts6.md",
+      "package": "@nx/js",
+      "name": "23-1-0-set-tsconfig-root-dir-for-ts6"
+    },
+    {
+      "version": "23.1.0-beta.0",
+      "requires": {
+        "@angular/core": ">=22.0.0"
+      },
+      "description": "Rename the `ssr.experimentalPlatform` option to `ssr.platform` in `@angular/build:application`, `@angular-devkit/build-angular:application`, and `@nx/angular:application` targets, matching the Angular v22 rename.",
+      "factory": "./dist/src/migrations/update-23-1-0/rename-ssr-experimental-platform",
+      "documentation": "./dist/src/migrations/update-23-1-0/rename-ssr-experimental-platform.md",
+      "package": "@nx/angular",
+      "name": "update-23-1-0-rename-ssr-experimental-platform"
+    },
+    {
+      "version": "23.1.0-beta.0",
+      "requires": {
+        "@angular/core": ">=22.0.0"
+      },
+      "description": "Add `istanbul-lib-instrument` to `devDependencies` when a project runs unit tests with Karma (the `@angular-devkit/build-angular:karma` / `@angular/build:karma` builders, or `@angular/build:unit-test` / `@nx/angular:unit-test` with `runner: karma`), matching the Angular v22 `add-istanbul-instrumenter` migration.",
+      "factory": "./dist/src/migrations/update-23-1-0/add-istanbul-instrumenter",
+      "documentation": "./dist/src/migrations/update-23-1-0/add-istanbul-instrumenter.md",
+      "package": "@nx/angular",
+      "name": "update-23-1-0-add-istanbul-instrumenter"
+    },
+    {
+      "version": "23.1.0-beta.0",
+      "requires": {
+        "@angular/core": ">=22.0.0"
+      },
+      "description": "Add the `trustProxyHeaders` option to `AngularNodeAppEngine` and `AngularAppEngine` instantiations in SSR server files, matching the Angular v22 `trust-proxy-headers` migration.",
+      "factory": "./dist/src/migrations/update-23-1-0/add-trust-proxy-headers",
+      "documentation": "./dist/src/migrations/update-23-1-0/add-trust-proxy-headers.md",
+      "package": "@nx/angular",
+      "name": "update-23-1-0-add-trust-proxy-headers"
+    },
+    {
+      "version": "23.1.0-beta.0",
+      "requires": {
+        "@angular/core": ">=22.0.0"
+      },
+      "description": "Add `@angular/build` to `devDependencies` when a project uses the `@nx/angular:application` or `@nx/angular:unit-test` executor, or an `@angular/build:*` executor, and it is not already installed. These executors import `@angular/build` directly at runtime, but it has only ever been available transitively via `@angular-devkit/build-angular`, which is not reliable across package managers.",
+      "factory": "./dist/src/migrations/update-23-1-0/add-angular-build",
+      "documentation": "./dist/src/migrations/update-23-1-0/add-angular-build.md",
+      "package": "@nx/angular",
+      "name": "update-23-1-0-add-angular-build"
+    },
+    {
+      "version": "23.1.0-beta.0",
+      "requires": {
+        "@angular/core": ">=22.0.0"
+      },
+      "description": "Remove the `extendedDiagnostics` Angular compiler option from tsconfig files where `strictTemplates` resolves to `false`. Angular v22's `strict-templates-default` and `strict-safe-navigation-narrow` migrations can together produce this combination, which the Angular compiler rejects (`extendedDiagnostics` requires `strictTemplates` to be enabled).",
+      "factory": "./dist/src/migrations/update-23-1-0/remove-conflicting-extended-diagnostics",
+      "documentation": "./dist/src/migrations/update-23-1-0/remove-conflicting-extended-diagnostics.md",
+      "package": "@nx/angular",
+      "name": "update-23-1-0-remove-conflicting-extended-diagnostics"
+    },
+    {
+      "version": "24.0.0-beta.4",
+      "requires": {
+        "@angular/core": ">=22.1.0 <22.2.0"
+      },
+      "optionalUpdate": true,
+      "description": "Update the Angular packages to 22.2 unless the workspace uses Cypress component testing or webpack Module Federation in an Angular project, which break with the webpack-dev-server and webpack versions Angular 22.2 installs.",
+      "factory": "./dist/src/migrations/update-24-0-0/upgrade-to-angular-22-2",
+      "documentation": "./dist/src/migrations/update-24-0-0/upgrade-to-angular-22-2.md",
+      "package": "@nx/angular",
+      "name": "update-24-0-0-upgrade-to-angular-22-2"
+    },
+    {
+      "version": "22.0.0",
+      "factory": "./add-istanbul-instrumenter/migration",
+      "description": "Add 'istanbul-lib-instrument' to 'devDependencies' if Karma unit testing is used.",
+      "package": "@angular/cli",
+      "name": "add-istanbul-instrumenter"
+    },
+    {
+      "version": "22.0.0",
+      "factory": "./trust-proxy-headers/migration",
+      "description": "Add 'trustProxyHeaders' configuration to 'AngularNodeAppEngine' or 'AngularAppEngine'. For more information see: https://angular.dev/best-practices/security#configuring-trusted-proxy-headers",
+      "package": "@angular/cli",
+      "name": "trust-proxy-headers"
+    },
+    {
+      "version": "22.0.0",
+      "factory": "./update-workspace-config/migration",
+      "description": "Update the angular workspace configuration.",
+      "package": "@angular/cli",
+      "name": "update-workspace-config"
     }
   ]
 }

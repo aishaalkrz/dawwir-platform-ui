@@ -4,7 +4,7 @@
     <h2 class="section-title">أحدث الوظائف</h2>
 
     <span class="jobs-count" *ngIf="!loading && !error">
-      <span class="count-number">{{ jobs?.length || 0 }}</span> وظيفة متاحة
+      <span class="count-number">{{ jobs.length || 0 }}</span> وظيفة متاحة
     </span>
   </div>
 
@@ -18,13 +18,13 @@
     ⚠️ {{ error }}
   </div>
 
-  <div *ngIf="!loading && !error && !jobs?.length" class="state-message empty">
+  <div *ngIf="!loading && !error && !jobs.length" class="state-message empty">
     <span class="empty-icon">📭</span>
     <p>لا توجد وظائف الآن.</p>
   </div>
 
   <!-- شبكة الوظائف -->
-  <div class="jobs-grid" *ngIf="!loading && !error && jobs?.length">
+  <div class="jobs-grid" *ngIf="!loading && !error && jobs.length">
     <article
       class="job-card"
       *ngFor="let j of visibleJobs; trackBy: trackByJobId"
@@ -113,7 +113,7 @@
   </div>
 
 <div class="more-button"
-     *ngIf="!loading && !error && jobs?.length && hasMore">
+     *ngIf="!loading && !error && jobs.length && hasMore">
   <button type="button"
           (click)="toggleMore()"
           [attr.aria-expanded]="isExpanded">
