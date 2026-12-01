@@ -31,7 +31,7 @@ export class CompanyProfileComponent {
   private router = inject(Router);
   private notify = inject(NotificationService);
 
-  fileUrl = fileUrl;
+  fileUrl = (path?: string | null) => fileUrl(path, 'icons/building.svg');
 
   companyId = Number(
     this.route.parent?.snapshot.paramMap.get('id')

@@ -19,7 +19,7 @@ export class AdminCompanyDetailPageComponent implements OnInit {
   private router = inject(Router);
   private api = inject(AdminService);
 
-  fileUrl = fileUrl;
+  fileUrl = (path?: string | null) => fileUrl(path, 'icons/building.svg');
 
   loading = signal(true);
   errorMsg = signal<string | null>(null);

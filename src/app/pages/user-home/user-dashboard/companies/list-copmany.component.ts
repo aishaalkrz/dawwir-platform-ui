@@ -87,8 +87,8 @@ export class ListCompanyComponent implements OnInit {
         this.totalPages.set(response.totalPages);
         this.loading.set(false);
       },
-      error: (err) => {
-        console.error('خطأ في تحميل الشركات:', err);
+      error: () => {
+        console.error('Request failed');
         this.error.set('حدث خطأ في تحميل البيانات');
         this.totalPages.set(1);
         this.loading.set(false);

@@ -79,7 +79,6 @@ export class AdminControlPanelComponent implements OnInit {
     this.loadCardsError.set(null);
    this.api.getDashboardSummary().subscribe({
   next: (dto) => {
-    console.log('summary from API ->', dto); // ≤≤ تحقّق هنا
     this.summary.set({ ...dto });            // مهم: أنشئ مرجعًا جديدًا
     this.loadingCards.set(false);
   },

@@ -1,3 +1,4 @@
+import { assetUrl } from 'src/environments/environment';
 /* eslint-disable @angular-eslint/prefer-inject */
 import { Component, DOCUMENT, Inject, signal, OnInit, computed, ChangeDetectionStrategy } from '@angular/core';
 import { CommonModule } from '@angular/common';
@@ -39,13 +40,13 @@ export class CompanyHomeComponent implements OnInit {
   companyId  = signal<number>(0);
   companies  = signal<CompanyRef[]>([]);
   manageableCompanies = signal<CompanyRef[]>([]);   // ★ مهم: الشركات القابلة للإدارة فقط
-  userAvatar = signal<string>('/icons/user.svg');
+  userAvatar = signal<string>(assetUrl('icons/user.svg'));
   userName   = signal<string | null>(null);
 
   company = signal<CompanyDetailDto | null>(null);
   companyLogo = computed(() => {
     const raw = (this.company()?.logoUrl || '').trim();
-    return raw ? this.toResolvedUrl(raw, '/icons/building.svg') : '/icons/building.svg';
+    return raw ? this.toResolvedUrl(raw, assetUrl('icons/building.svg')) : assetUrl('icons/building.svg');
   });
 
   // ===== Helpers =====
@@ -75,7 +76,7 @@ export class CompanyHomeComponent implements OnInit {
       const item: CompanyRef = {
         id: companyId,
         name: companyRole.companyName || r.roleName || `شركة #${companyId}`,
-        logoUrl: logoRaw ? this.toResolvedUrl(logoRaw, '/icons/building.svg') : null,
+        logoUrl: logoRaw ? this.toResolvedUrl(logoRaw, assetUrl('icons/building.svg')) : null,
       };
 
       if (!uniqAll.has(companyId)) {
@@ -115,9 +116,9 @@ export class CompanyHomeComponent implements OnInit {
     this.profileApi.getMyProfile().subscribe({
       next: p => {
         this.userName.set(p.fullName || null);
-        this.userAvatar.set(this.toResolvedUrl(p.profilePhoto, '/icons/user.svg'));
+        this.userAvatar.set(this.toResolvedUrl(p.profilePhoto, assetUrl('icons/user.svg')));
       },
-      error: () => this.userAvatar.set('/icons/user.svg'),
+      error: () => this.userAvatar.set(assetUrl('icons/user.svg')),
     });
   }
 

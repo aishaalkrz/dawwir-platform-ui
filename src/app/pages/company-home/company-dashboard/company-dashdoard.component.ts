@@ -1,6 +1,7 @@
+import { assetUrl } from 'src/environments/environment';
 import type { OnInit, OnDestroy } from '@angular/core';
 /* eslint-disable @typescript-eslint/no-empty-function */
-import { Component, computed, HostBinding, inject, signal, ChangeDetectionStrategy } from '@angular/core';
+import { Component, computed, HostBinding, inject, DestroyRef, signal, ChangeDetectionStrategy } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { ActivatedRoute, Router, RouterLink, RouterLinkActive, RouterOutlet } from '@angular/router';
 import { CompanyDetailDto, CompanyRatingStatsDto } from '../../../models/company.models';
@@ -41,8 +42,9 @@ export class CompanyDashboardComponent implements OnInit, OnDestroy {
   private route = inject(ActivatedRoute);
   private companyService = inject(CompanyService);
   private auth = inject(AuthService);
+  private readonly destroyRef = inject(DestroyRef);
 
-  fileUrl = fileUrl;
+  fileUrl = (path?: string | null) => fileUrl(path, 'icons/building.svg');
 
   // ===== Company header =====
   companyId = signal<number>(0);
@@ -51,7 +53,7 @@ export class CompanyDashboardComponent implements OnInit, OnDestroy {
   companyEmail = computed(() => this.company()?.email ?? '');
   companyLogo  = computed(() => {
     const url = this.company()?.logoUrl?.trim();
-    return url && url.length > 0 ? url : '/icons/user.svg';
+    return url && url.length > 0 ? url : assetUrl('icons/user.svg');
   });
 
   // ===== Ratings / Reviews =====
@@ -74,9 +76,9 @@ export class CompanyDashboardComponent implements OnInit, OnDestroy {
     (async () => {
       try {
         await this.hub.connect();
-        if (id) await this.hub.joinCompany(id);
-      } catch (e) {
-        console.error('Hub connect/join error', e);
+        if (id && !this.destroyRef.destroyed) await this.hub.joinCompany(id);
+      } catch {
+        console.error('Request failed');
       }
     })();
   }

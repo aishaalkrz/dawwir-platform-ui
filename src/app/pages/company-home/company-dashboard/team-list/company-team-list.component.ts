@@ -1,3 +1,4 @@
+import { setImageFallback } from 'src/environments/environment';
 import type { OnInit } from '@angular/core';
 import { SecureResumeDirective } from 'src/app/directives/secure-resume.directive';
 import { Component, inject, signal, computed, Renderer2, ElementRef, ChangeDetectionStrategy } from '@angular/core';
@@ -155,7 +156,7 @@ getAvatar(m: any): string {
 
 // سقوط جميل لو فشل التحميل
 onImgError(ev: Event) {
-  (ev.target as HTMLImageElement).src = '/icons/user.svg';
+  setImageFallback(ev);
 }
 
   getJoinDate(m: CompanyTeamMemberDto): string | null {

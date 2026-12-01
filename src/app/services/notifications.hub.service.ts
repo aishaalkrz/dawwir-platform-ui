@@ -53,6 +53,13 @@ export class NotificationsHubService {
         accessTokenFactory: () => this.auth.getToken() ?? '',
         transport: signalR.HttpTransportType.WebSockets,
       })
+      .configureLogging({
+        // SignalR transport messages can contain access_token URLs. Do not forward message text.
+        log(level: signalR.LogLevel) {
+          if (level === signalR.LogLevel.Warning) console.warn('SignalR transport warning');
+          else if (level >= signalR.LogLevel.Error && level < signalR.LogLevel.None) console.error('SignalR transport error');
+        }
+      })
       .withAutomaticReconnect()
       .build();
 
@@ -92,11 +99,11 @@ export class NotificationsHubService {
       .then(() => {
         this._state.set('connected');
         // تحميل شارة غير المقروء بعد الاتصال
-        this.api.loadUnreadCount().subscribe();
+        this.api.loadUnreadCount().subscribe({ error: () => console.warn('Notification unread count unavailable') });
       })
-      .catch((err) => {
+      .catch(() => {
         this._state.set('disconnected');
-        console.error('Hub start error', err);
+        console.error('Hub start failed');
       });
   }
 
@@ -108,8 +115,8 @@ export class NotificationsHubService {
     if (!this.hub) return;
     try {
       await this.hub.invoke('JoinCompany', companyId);
-    } catch (e) {
-      console.error('JoinCompany failed', e);
+    } catch {
+      console.error('JoinCompany failed');
     }
   }
 
@@ -117,8 +124,8 @@ export class NotificationsHubService {
     if (!this.hub) return;
     try {
       await this.hub.invoke('LeaveCompany', companyId);
-    } catch (e) {
-      console.error('LeaveCompany failed', e);
+    } catch {
+      console.error('LeaveCompany failed');
     }
   }
 

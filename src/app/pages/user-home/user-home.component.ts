@@ -1,3 +1,4 @@
+import { assetUrl } from 'src/environments/environment';
 /* eslint-disable @angular-eslint/prefer-inject */
 /* eslint-disable @typescript-eslint/no-explicit-any */
 
@@ -62,12 +63,12 @@ export class UserHomeComponent implements OnInit, AfterViewInit {
   companies = signal<CompanyRef[]>([]);
   manageableCompanies = signal<CompanyRef[]>([]);
 
-  userAvatar = signal<string>('/icons/user.svg');
+  userAvatar = signal<string>(assetUrl('icons/user.svg'));
   userName = signal<string | null>(null);
 
   companyLogo = computed(() => {
     const raw = (this.company()?.logoUrl || '').trim();
-    return raw ? fileUrl(raw) : '/icons/building.svg';
+    return raw ? fileUrl(raw) : assetUrl('icons/building.svg');
   });
 
   // ================== Lifecycle ==================
@@ -81,9 +82,9 @@ export class UserHomeComponent implements OnInit, AfterViewInit {
       next: (p) => {
         this.userName.set(p.fullName || null);
         const raw = (p.profilePhoto || '').trim();
-        this.userAvatar.set(raw ? fileUrl(raw) : '/icons/user.svg');
+        this.userAvatar.set(raw ? fileUrl(raw) : assetUrl('icons/user.svg'));
       },
-      error: () => this.userAvatar.set('/icons/user.svg'),
+      error: () => this.userAvatar.set(assetUrl('icons/user.svg')),
     });
   }
 

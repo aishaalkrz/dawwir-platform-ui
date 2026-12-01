@@ -68,8 +68,8 @@ visibleJobsCount = this.INITIAL_COUNT;        // ← نعرض 8 مبدئيًا
         this.visibleJobsCount = Math.min(8, this.jobs.length);
         this.loading = false;
       },
-      error: (err) => {
-        console.error(err);
+      error: () => {
+        console.error('Request failed');
         this.error = 'حدث خطأ أثناء جلب أحدث الوظائف.';
         this.loading = false;
       }
@@ -95,8 +95,8 @@ visibleJobsCount = this.INITIAL_COUNT;        // ← نعرض 8 مبدئيًا
         this.visibleJobsCount = Math.min(8, this.jobs.length);
         this.loading = false;
       },
-      error: (err) => {
-        console.error(err);
+      error: () => {
+        console.error('Request failed');
         this.error = 'حدث خطأ أثناء البحث عن الوظائف.';
         this.loading = false;
       }

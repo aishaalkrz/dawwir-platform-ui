@@ -23,7 +23,6 @@ export class ContactUsComponent {
       this.formData.subject &&
       this.formData.message
     ) {
-      console.log('تم إرسال النموذج بنجاح:', this.formData);
       alert('تم إرسال رسالتك بنجاح!');
       this.formData = { name: '', email: '', subject: '', message: '' };
     } else {

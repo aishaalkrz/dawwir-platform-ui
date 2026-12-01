@@ -22,7 +22,7 @@ export class ListCompaniesComponent implements OnInit {
   private api = inject(AdminService);
   private router = inject(Router);
 
-  fileUrl = fileUrl;
+  fileUrl = (path?: string | null) => fileUrl(path, 'icons/building.svg');
   // جدول
   table = signal<PagedResult<AdminCompanyListItemDto> | null>(null);
   items = computed(() => this.table()?.items ?? []);

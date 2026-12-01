@@ -1,3 +1,4 @@
+import { assetUrl } from 'src/environments/environment';
 /* eslint-disable @angular-eslint/use-lifecycle-interface */
 /* eslint-disable @typescript-eslint/no-explicit-any */
 import { Component, computed, inject, signal, ChangeDetectionStrategy } from '@angular/core';
@@ -29,7 +30,7 @@ export class UserDashboardComponent {
   userId = signal<number>(0);
   userName = signal<string | null>(null);
   userEmail = signal<string | null>(null);
-  userAvatar = signal<string>('/icons/user.svg');
+  userAvatar = signal<string>(assetUrl('icons/user.svg'));
 
   async ngOnInit() {
     this.userId.set(this.auth.getUserId() ?? 0);
@@ -62,15 +63,15 @@ private loadUserHeader() {
       // إن كان اسم الحقل ProfilePhoto:
       const raw = (p.profilePhoto || '').trim();
       // لو عندك fileUrl حوله، وإلا استخدمه كما هو:
-      // const avatar = raw ? fileUrl(raw) : '/icons/user.svg';
-      const avatar = raw || '/icons/user.svg';
+      // const avatar = raw ? fileUrl(raw) : assetUrl('icons/user.svg');
+      const avatar = raw || assetUrl('icons/user.svg');
       this.userAvatar.set(avatar);
     },
     error: () => {
       // ممكن تحط Toast هنا لو حابب
       this.userName.set(null);
       this.userEmail.set(null);
-      this.userAvatar.set('/icons/user.svg');
+      this.userAvatar.set(assetUrl('icons/user.svg'));
     }
   });
 }
