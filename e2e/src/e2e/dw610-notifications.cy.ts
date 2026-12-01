@@ -64,6 +64,7 @@ describe('DW-6.10 notification integration regressions (isolated HTTP)', () => {
     cy.wait(50).then(() => expect(notificationGets).to.equal(before));
     cy.then(() => old.router.navigateByUrl('/company/987654/dashboard/team/add'));
     cy.get('app-notifications').should('be.visible');
+    cy.wait('@connection'); // Finish re-entry initialization before measuring a new ping.
     cy.wait('@notifications');
     consumer().then(component => { before = notificationGets; component.notifHub.lastUserPing.set(new Date()); });
     cy.wrap(null).should(() => expect(notificationGets).to.equal(before + 1));
