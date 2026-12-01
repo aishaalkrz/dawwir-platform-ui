@@ -1,7 +1,7 @@
 /* eslint-disable @angular-eslint/prefer-inject */
 import { Injectable, NgZone, signal, computed, inject } from '@angular/core';
 import * as signalR from '@microsoft/signalr';
-import { environment } from 'src/environments/environment';
+import { signalR as signalRConfig } from 'src/environments/environment';
 import { NotificationsApiService } from './notifications.api.service';
 import { AuthService } from 'libs/data-access/auth/auth.service';
 
@@ -42,13 +42,13 @@ export class NotificationsHubService {
   constructor(private zone: NgZone, private api: NotificationsApiService) {}
 
   async connect(): Promise<void> {
-    if (this.hub?.state === signalR.HubConnectionState.Connected) return;
+    if (this.hub && this.hub.state !== signalR.HubConnectionState.Disconnected) return;
 
     this._state.set('connecting');
 
-     const hubUrl = (environment as any).signalR?.hubUrl
+     const hubUrl = signalRConfig.hubUrl
 
-    this.hub = new signalR.HubConnectionBuilder()
+    const hub = this.hub = new signalR.HubConnectionBuilder()
       .withUrl(hubUrl, {
         accessTokenFactory: () => this.auth.getToken() ?? '',
         transport: signalR.HttpTransportType.WebSockets,
@@ -57,15 +57,15 @@ export class NotificationsHubService {
       .build();
 
     // ===== أحداث الشركة =====
-    this.hub.on('NewOrderSubmitted', (payload: NewOrderSubmittedPayload) => {
+    hub.on('NewOrderSubmitted', (payload: NewOrderSubmittedPayload) => {
       this.zone.run(() => {
         this.lastCompanyPing.set(payload);
       });
     });
 
     // ===== أحداث المستخدم =====
-    const onUser = (eventName: UserEvent, handler: (p: any) => void) => {
-      this.hub!.on(eventName, (payload) =>
+    const onUser = (eventName: UserEvent, handler: (p: unknown) => void) => {
+      hub.on(eventName, (payload) =>
         this.zone.run(() => {
           handler(payload);
           this.lastUserPing.set(new Date());
@@ -80,14 +80,14 @@ export class NotificationsHubService {
     onUser('OrderStatusChanged', () => this.bumpUnread(+1));
 
     onUser('notifications:readChanged', (p) => {
-      if (typeof p?.unread === 'number') this.api.unreadCount$.next(p.unread);
+      if (p && typeof p === 'object' && 'unread' in p && typeof p.unread === 'number') this.api.unreadCount$.next(p.unread);
     });
 
-    this.hub.onreconnecting(() => this.zone.run(() => this._state.set('reconnecting')));
-    this.hub.onreconnected(() => this.zone.run(() => this._state.set('connected')));
-    this.hub.onclose(() => this.zone.run(() => this._state.set('disconnected')));
+    hub.onreconnecting(() => this.zone.run(() => this._state.set('reconnecting')));
+    hub.onreconnected(() => this.zone.run(() => this._state.set('connected')));
+    hub.onclose(() => this.zone.run(() => this._state.set('disconnected')));
 
-    await this.hub
+    await hub
       .start()
       .then(() => {
         this._state.set('connected');
@@ -96,7 +96,6 @@ export class NotificationsHubService {
       })
       .catch((err) => {
         this._state.set('disconnected');
-        // eslint-disable-next-line no-console
         console.error('Hub start error', err);
       });
   }
@@ -110,7 +109,6 @@ export class NotificationsHubService {
     try {
       await this.hub.invoke('JoinCompany', companyId);
     } catch (e) {
-      // eslint-disable-next-line no-console
       console.error('JoinCompany failed', e);
     }
   }
@@ -120,7 +118,6 @@ export class NotificationsHubService {
     try {
       await this.hub.invoke('LeaveCompany', companyId);
     } catch (e) {
-      // eslint-disable-next-line no-console
       console.error('LeaveCompany failed', e);
     }
   }

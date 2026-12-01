@@ -1,3 +1,4 @@
+import type { OnInit, OnDestroy } from '@angular/core';
 /* eslint-disable @typescript-eslint/no-empty-function */
 import { Component, computed, HostBinding, inject, signal, ChangeDetectionStrategy } from '@angular/core';
 import { CommonModule } from '@angular/common';
@@ -20,7 +21,7 @@ type SideState = 'expanded' | 'compact';
   changeDetection: ChangeDetectionStrategy.Eager,
   styleUrls: ['./company-dashboard.component.scss'],
 })
-export class CompanyDashboardComponent {
+export class CompanyDashboardComponent implements OnInit, OnDestroy {
   private hub = inject(NotificationsHubService);
   private destroy$ = new Subject<void>();
 

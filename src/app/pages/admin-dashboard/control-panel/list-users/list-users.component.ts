@@ -1,3 +1,4 @@
+import type { OnInit } from '@angular/core';
 /* eslint-disable @typescript-eslint/no-empty-function */
 import { CommonModule } from '@angular/common';
 import { Component, computed, inject, signal, TrackByFunction, ChangeDetectionStrategy } from '@angular/core';
@@ -14,7 +15,7 @@ type SortDir = 'asc' | 'desc';
   changeDetection: ChangeDetectionStrategy.Eager,
   styleUrl: './list-users.component.scss',
 })
-export class ListUsersComponent {
+export class ListUsersComponent implements OnInit {
   private api = inject(AdminService);
   Math = Math;
   fileUrl = fileUrl;

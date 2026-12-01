@@ -1,4 +1,3 @@
-/* eslint-disable @typescript-eslint/adjacent-overload-signatures */
 /* eslint-disable @angular-eslint/prefer-inject */
 /* eslint-disable @typescript-eslint/no-inferrable-types */
 import { CommonModule } from '@angular/common';
@@ -37,10 +36,10 @@ visibleJobsCount = this.INITIAL_COUNT;        // ← نعرض 8 مبدئيًا
 
   ngOnChanges(changes: SimpleChanges): void {
     if (changes['criteria']) {
-      if (this.isEmptyCriteria(this.criteria)) {
+      if (!this.criteria || this.isEmptyCriteria(this.criteria)) {
         this.fetchLatest();
       } else {
-        this.fetchSearch(this.criteria!);
+        this.fetchSearch(this.criteria);
       }
     }
   }

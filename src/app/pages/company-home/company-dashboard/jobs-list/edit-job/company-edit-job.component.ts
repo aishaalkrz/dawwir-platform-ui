@@ -1,4 +1,3 @@
-/* eslint-disable @typescript-eslint/no-inferrable-types */
 import { CommonModule } from '@angular/common';
 import { Component, OnInit, inject, ChangeDetectionStrategy } from '@angular/core';
 import {
@@ -13,12 +12,7 @@ import { AuthService } from 'libs/data-access/auth/auth.service';
 import { JobApiService } from 'src/app/services/job-api.service';
 import { SkillApiService } from 'src/app/services/skill-api.service';
 import { JobCategoryApiService } from 'src/app/services/job-category-api.service';
-import {
-  UpdateJobRequestDto,
-  JobSkillInputDto,
-  JobDetailDto,
-  UpdateJobFullDto,
-} from '../../../../../models/jobs.model';
+import { JobSkillInputDto, JobDetailDto, UpdateJobFullDto } from '../../../../../models/jobs.model';
 
 import { NotificationService } from 'libs/shared/ui/notification/notification.service';
 import { mapEdu, mapExp, mapJobType, mapStatus, NamedId } from 'src/app/models/shared.model';

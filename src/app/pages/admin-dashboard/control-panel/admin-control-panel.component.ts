@@ -1,3 +1,4 @@
+import type { OnInit } from '@angular/core';
 /* src/app/pages/admin-dashboard/control-panel/admin-control-panel.component.ts */
 import { CommonModule } from '@angular/common';
 import { Component, computed, inject, signal, ChangeDetectionStrategy } from '@angular/core';
@@ -25,7 +26,7 @@ type SortDir = 'asc' | 'desc';
   changeDetection: ChangeDetectionStrategy.Eager,
   styleUrls: ['./admin-control-panel.component.scss'],
 })
-export class AdminControlPanelComponent {
+export class AdminControlPanelComponent implements OnInit {
   private api = inject(AdminService);
 
   // ===== Cards (Summary) =====

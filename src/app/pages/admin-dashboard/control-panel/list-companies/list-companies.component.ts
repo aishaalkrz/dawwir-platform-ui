@@ -1,3 +1,4 @@
+import type { OnInit } from '@angular/core';
 /* eslint-disable @typescript-eslint/no-empty-function */
 import { CommonModule } from '@angular/common';
 import { Component, computed, inject, signal, TrackByFunction, ChangeDetectionStrategy } from '@angular/core';
@@ -17,7 +18,7 @@ type SortDir = 'asc' | 'desc';
   changeDetection: ChangeDetectionStrategy.Eager,
   styleUrl: './list-companies.component.scss',
 })
-export class ListCompaniesComponent {
+export class ListCompaniesComponent implements OnInit {
   private api = inject(AdminService);
   private router = inject(Router);
 

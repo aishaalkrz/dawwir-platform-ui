@@ -1,4 +1,3 @@
-/* eslint-disable @angular-eslint/prefer-inject */
 import { Injectable, inject } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
 import { Observable } from 'rxjs';
@@ -208,10 +207,10 @@ export class AdminService {
 
   
 getDashboardTimeSeries(days = 30): Observable<AdminTimeSeriesResponse> {
-  return this.http.get<AdminTimeSeriesResponse>(`${this.base}/dashboard/timeseries`, { params: { days } as any });
+  return this.http.get<AdminTimeSeriesResponse>(`${this.base}/dashboard/timeseries`, { params: { days } });
 }
 getTopCompanies(top = 5) {
-  return this.http.get<AdminTopCompanyDto[]>(`${this.base}/dashboard/top-companies`, { params: { top } as any });
+  return this.http.get<AdminTopCompanyDto[]>(`${this.base}/dashboard/top-companies`, { params: { top } });
 }
 }
 

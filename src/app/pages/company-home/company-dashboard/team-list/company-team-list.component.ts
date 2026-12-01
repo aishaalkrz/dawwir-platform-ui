@@ -1,3 +1,4 @@
+import type { OnInit } from '@angular/core';
 import { SecureResumeDirective } from 'src/app/directives/secure-resume.directive';
 import { Component, inject, signal, computed, Renderer2, ElementRef, ChangeDetectionStrategy } from '@angular/core';
 import { CommonModule } from '@angular/common';
@@ -24,7 +25,7 @@ function getParamDeep(route: ActivatedRoute, key: string): string | null {
   changeDetection: ChangeDetectionStrategy.Eager,
   styleUrls: ['./company-team-list.component.scss'],
 })
-export class CompanyTeamListComponent {
+export class CompanyTeamListComponent implements OnInit {
   private route  = inject(ActivatedRoute);
   private svc    = inject(CompanyService);
   private notify = inject(NotificationService);

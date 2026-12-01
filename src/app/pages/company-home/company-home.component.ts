@@ -70,10 +70,11 @@ export class CompanyHomeComponent implements OnInit {
       if ((r.roleScope || '').toLowerCase() !== 'company' || !r.companyId) continue;
 
       const companyId = Number(r.companyId);
-      const logoRaw = (r as any).companyLogoUrl || (r as any).logoUrl || null;
+      const companyRole = r as typeof r & { companyLogoUrl?: string | null; logoUrl?: string | null; companyName?: string | null };
+      const logoRaw = companyRole.companyLogoUrl || companyRole.logoUrl || null;
       const item: CompanyRef = {
         id: companyId,
-        name: (r as any).companyName || r.roleName || `شركة #${companyId}`,
+        name: companyRole.companyName || r.roleName || `شركة #${companyId}`,
         logoUrl: logoRaw ? this.toResolvedUrl(logoRaw, '/icons/building.svg') : null,
       };
 

@@ -1,3 +1,4 @@
+import type { OnInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { Component, inject, signal, ChangeDetectionStrategy } from '@angular/core';
 import { FormsModule } from '@angular/forms';
@@ -12,7 +13,7 @@ import { NotificationService } from 'libs/shared/ui/notification';
   changeDetection: ChangeDetectionStrategy.Eager,
   styleUrls: ['./user-settings.component.scss'],       
 })
-export class UserSettingsComponent {
+export class UserSettingsComponent implements OnInit {
   private route = inject(ActivatedRoute);
   private auth  = inject(AuthService);
   private router  = inject(Router);

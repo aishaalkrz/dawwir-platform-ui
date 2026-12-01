@@ -4,7 +4,7 @@ import { DOCUMENT, Inject, Injectable, inject } from '@angular/core';
 import { HttpClient, HttpParams } from '@angular/common/http';
 import { Observable, catchError, map, throwError } from 'rxjs';
 import { environment } from '../../environments/environment'
-import { CompanyTeamMemberDto ,AddCompanyUserDto ,CompanyDetailDto, UpdateCompanyDto, CompanyReviewDto, CreateReviewDto, UpdateReviewDto, CompanyRatingStatsDto, CompanyJobDto, CompanyDetailsDto, CompanyListResponse, CompanySearchParams} from '../models/company.models';
+import { CompanyTeamMemberDto, AddCompanyUserDto, CompanyDetailDto, UpdateCompanyDto, CompanyReviewDto, CreateReviewDto, UpdateReviewDto, CompanyRatingStatsDto, CompanyJobDto, CompanyListResponse, CompanySearchParams } from '../models/company.models';
 import { Router } from '@angular/router';
 import { AuthService } from '../../../libs/data-access/auth/auth.service';
 import { UserProfileDto } from '../models/user.model';
@@ -158,7 +158,10 @@ getAllCompanies(params: CompanySearchParams): Observable<CompanyListResponse> {
   getCompanyRatingStats(companyId: number): Observable<CompanyRatingStatsDto> {
     return this.http
       .get<ApiResponse<CompanyRatingStatsDto>>(`${this.base}/companie/${companyId}/ratings/stats`)
-      .pipe(map(res => res.data!));
+      .pipe(map(res => {
+        if (res.data == null) throw new Error('تعذر تحميل بيانات الشركة');
+        return res.data;
+      }));
   }
 
   /**
@@ -257,7 +260,10 @@ addReview(companyId: number, reviewDto: CreateReviewDto) {
   return this.http
     .get<ApiResponse<CompanyDetailDto>>(`${this.base}/companie/${companyId}/details`)
     .pipe(
-      map(res => res.data!),
+      map(res => {
+        if (res.data == null) throw new Error('تعذر تحميل بيانات الشركة');
+        return res.data;
+      }),
     );
 }
 }

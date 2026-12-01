@@ -3,7 +3,6 @@
   <!-- Backdrop -->
   <div class="cpp-backdrop"
        *ngIf="mode === 'blocking'"
-       [@fadeIn]
        aria-hidden="true"></div>
 
   <!-- Modal -->
@@ -16,7 +15,7 @@
        [attr.aria-describedby]="'cpp-desc'"
        [attr.aria-busy]="loading ? 'true' : 'false'"
        tabindex="-1"
-       [@slideUp]>
+       >
 
     <!-- Header -->
     <div class="cpp-header">
@@ -62,12 +61,12 @@
           </div>
           <div class="cpp-progress-row">
             <span class="cpp-progress-text">{{ percent }}% مكتمل</span>
-            <span class="cpp-missing-count" *ngIf="missing?.length">({{ missing.length }} عناصر ناقصة)</span>
+            <span class="cpp-missing-count" *ngIf="missing.length">({{ missing.length }} عناصر ناقصة)</span>
           </div>
         </div>
 
         <!-- Missing Items -->
-        <div class="cpp-missing" *ngIf="missing?.length">
+        <div class="cpp-missing" *ngIf="missing.length">
           <p class="cpp-missing-title">الأقسام الناقصة:</p>
           <div class="cpp-items" role="list">
             <div *ngFor="let item of missing" class="cpp-item" role="listitem">

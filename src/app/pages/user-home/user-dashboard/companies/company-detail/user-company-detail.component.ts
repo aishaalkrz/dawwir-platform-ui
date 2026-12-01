@@ -1,4 +1,4 @@
-/* eslint-disable @angular-eslint/prefer-inject */
+import type { OnInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { Component, inject, signal, computed, ChangeDetectionStrategy } from '@angular/core';
 import { FormsModule } from '@angular/forms';
@@ -35,7 +35,7 @@ type CompanyDetailsView = CompanyDetailDto & {
   changeDetection: ChangeDetectionStrategy.Eager,
   styleUrls: ['./user-company-detail.component.scss'],
 })
-export class UserCompanyDetailComponent {
+export class UserCompanyDetailComponent implements OnInit {
   private route = inject(ActivatedRoute);
   private router = inject(Router);
   private companyService = inject(CompanyService);

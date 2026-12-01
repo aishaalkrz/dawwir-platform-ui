@@ -1,3 +1,4 @@
+import type { OnInit } from '@angular/core';
 import { CommonModule, Location as NgLocation } from '@angular/common';
 import { HttpErrorResponse } from '@angular/common/http';
 import { Component, computed, inject, signal, ChangeDetectionStrategy } from '@angular/core';
@@ -21,7 +22,7 @@ import { ProfileGateService } from 'src/app/services/profile-gate.service';
   changeDetection: ChangeDetectionStrategy.Eager,
   styleUrls: ['./user-job-detail.component.scss'],
 })
-export class UserJobDetailComponent {
+export class UserJobDetailComponent implements OnInit {
   private route = inject(ActivatedRoute);
   private router = inject(Router);
   private gate = inject(ProfileGateService);

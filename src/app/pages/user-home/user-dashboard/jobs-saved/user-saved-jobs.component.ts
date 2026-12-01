@@ -1,3 +1,4 @@
+import type { OnInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { Component, inject, signal, ChangeDetectionStrategy } from '@angular/core';
 import { RouterLink } from '@angular/router';
@@ -14,7 +15,7 @@ import { EDU_LABELS, LEVEL_LABELS, STATUS_LABELS, TYPE_LABELS } from 'src/app/mo
   changeDetection: ChangeDetectionStrategy.Eager,
   styleUrls: ['./user-saved-jobs.component.scss'],
 })
-export class UserSavedJobsComponent {
+export class UserSavedJobsComponent implements OnInit {
   private api = inject(JobApiService);
   private notify = inject(NotificationService);
 

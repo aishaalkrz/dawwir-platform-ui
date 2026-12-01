@@ -1,3 +1,19 @@
+# DW-6.8 correctness checkpoint — 2026-12-01
+
+Prior combined upgrade/compatibility/builder checkpoint: `4f92826` — `DW-6: Upgrade Angular 22 and Nx 24 with modern application builder`. It combines the tightly coupled original uncommitted migration work; no intermediate broken toast/runtime checkpoint was created.
+
+Current focused verification: application and Cypress TypeScript pass, strict Angular template compilation passes (27 visible warnings, previously 37), 66 security assertions remain intact, and two additional deterministic browser tests pass for company-job filters and floating/blocking completeness prompts. All previous 9 compatibility tests and 3 replacement public homepage tests passed on Vite; the homepage replacement is saved separately in the next checkpoint.
+
+Correctness fixes: effect injection context and scoped job navigation; SignalR uses the existing separately exported configuration and an owned connection reference instead of unchecked environment/hub assertions; duplicate connection-start attempts are avoided. Existing protocols and permissions are unchanged. Completeness handling uses unknown/checked envelopes and typed missing-field arrays; missing company response data now uses the existing observable error path. A missing selected role fails validation before submission. Removed undeclared `fadeIn` and duplicate `slideUp` bindings; the used 180ms/140ms legacy animation remains pending visual equivalence of native enter/leave during dynamically destroyed views. Notification implementation was reviewed: sanitized bindings, timer/view cleanup, duplicate handling, keyboard dismissal and explicit rendering remain unchanged.
+
+Lint: **507 errors / 45 warnings**, down from 507 / 106. Fixed all 15 missing lifecycle interfaces, all 7 unused-variable/import findings and all 15 unused suppression comments, 17 explicit-any findings and 7 non-null assertions. Remaining errors: 467 control-flow recommendations (legacy source), 39 OnPush recommendations (required behavior-preserving Eager migration metadata), 1 pre-existing secure-resume selector naming conflict. Remaining warnings: 42 explicit-any and 3 non-null assertions requiring broader API/DTO review. Applying the current rules to original Dev source reproduced all original warning categories and the 468 non-OnPush errors; the extra 39 errors are the explicit Angular migration metadata conflicting with a new recommendation, not evidence of a behavior regression. No rule was weakened or suppressed.
+
+Production remains failed on 20 original component-style budgets. Static CSS analysis found no repeated identical emitted rules in most affected files; the largest two control-panel stylesheets happen to match across separate encapsulated components, but a shared Sass import would still emit them twice. Removing small duplicates (370 expanded bytes in user-home) cannot reduce its 16.47kB compiled size below 8kB. No component CSS was moved globally or discarded. Detailed per-component sizes and DW-7 proposals follow in the final report.
+
+Final clean install, all-target checks and audits will be recorded at the final documentation checkpoint; no production-readiness claim is made here.
+
+---
+
 # DW-6.7 checkpoint — 2026-12-01
 
 The official Angular 22.2.8 application-builder schematic was evaluated in memory against an Nx-to-Angular workspace adapter, then its reviewed result was applied to the existing Nx targets. No upgrade migrations were rerun. The only new direct dependency is approved devDependency `@angular/build@22.2.8`; the unused direct `@angular-devkit/build-angular` was removed after checking all workspace targets. Build, serve and extract-i18n now use `@angular/build`; Nx cache metadata was adapted. Output uses `{base: 'dist/platform-jobs-ui', browser: ''}`, CSR only. Zone/withXhr/interceptor, versions and budgets are unchanged.

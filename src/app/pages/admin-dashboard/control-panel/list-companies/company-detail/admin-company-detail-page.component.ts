@@ -1,4 +1,4 @@
-/* eslint-disable @angular-eslint/prefer-inject */
+import type { OnInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { Component, inject, signal, computed, ChangeDetectionStrategy } from '@angular/core';
 import { ActivatedRoute, Router } from '@angular/router';
@@ -14,7 +14,7 @@ import { fileUrl } from 'src/environments/environment';
   changeDetection: ChangeDetectionStrategy.Eager,
   styleUrls: ['./admin-company-detail-page.component.scss'],
 })
-export class AdminCompanyDetailPageComponent {
+export class AdminCompanyDetailPageComponent implements OnInit {
   private route = inject(ActivatedRoute);
   private router = inject(Router);
   private api = inject(AdminService);

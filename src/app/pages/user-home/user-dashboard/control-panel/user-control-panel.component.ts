@@ -1,5 +1,6 @@
+import type { OnInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
-import { Component, computed, inject, signal, effect, ChangeDetectionStrategy } from '@angular/core';
+import { Component, computed, inject, signal, ChangeDetectionStrategy } from '@angular/core';
 import { ActivatedRoute } from '@angular/router';
 import { AuthService } from 'libs/data-access/auth/auth.service';
 import { OrdersService } from 'src/app/services/orders.service';
@@ -20,7 +21,7 @@ import { toObservable } from '@angular/core/rxjs-interop'; // ⬅️ لمراق�
   changeDetection: ChangeDetectionStrategy.Eager,
   styleUrls: ['./user-control-panel.component.scss'],
 })
-export class UserControlPanelComponent {
+export class UserControlPanelComponent implements OnInit {
   private route = inject(ActivatedRoute);
   private auth = inject(AuthService);
   private ordersSvc = inject(OrdersService);

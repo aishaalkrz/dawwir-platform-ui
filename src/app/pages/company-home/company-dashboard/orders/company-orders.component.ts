@@ -1,3 +1,4 @@
+import type { OnInit } from '@angular/core';
 import { SecureResumeDirective } from 'src/app/directives/secure-resume.directive';
 // src/app/pages/company-orders/company-orders.component.ts
 import { CommonModule } from '@angular/common';
@@ -21,7 +22,7 @@ import { CustomSelectComponent } from 'libs/shared/ui/drop-down/app-custom-selec
 // التقاط companyId من أي مستوى في السلسلة
 function getParamDeep(route: ActivatedRoute, key: string): string | null {
   let r: ActivatedRoute | null = route;
-  while (r) { const v = r.snapshot.paramMap.get(key); if (v) return v; r = r.parent!; }
+  while (r) { const v = r.snapshot.paramMap.get(key); if (v) return v; r = r.parent; }
   return null;
 }
 
@@ -49,7 +50,7 @@ interface NewOrderSubmittedPayload {
   changeDetection: ChangeDetectionStrategy.Eager,
   styleUrls: ['./company-orders.component.scss'],
 })
-export class CompanyOrdersComponent implements OnDestroy {
+export class CompanyOrdersComponent implements OnDestroy, OnInit {
   private route = inject(ActivatedRoute);
   private router = inject(Router);
   private http = inject(HttpClient);
