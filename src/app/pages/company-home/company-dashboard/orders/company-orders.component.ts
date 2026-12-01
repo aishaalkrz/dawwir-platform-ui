@@ -156,7 +156,9 @@ export class CompanyOrdersComponent implements OnDestroy, OnInit {
     this.pageIndex.set(1);
   });
 
-  async ngOnInit(): Promise<void> {
+  private readonly companyPing$ = toObservable(this.hub.lastCompanyPing);
+
+  ngOnInit(): void {
     const keys = ['id','companyId','cid'];
     let cid = 0;
     for (const k of keys) { const v = getParamDeep(this.route, k); if (v && !Number.isNaN(Number(v))) { cid = Number(v); break; } }
@@ -173,9 +175,9 @@ export class CompanyOrdersComponent implements OnDestroy, OnInit {
       }
     });
 
-    await this.hub.connect();
+    void this.hub.connect().catch(() => console.error('Notification connection failed'));
 
-    toObservable(this.hub.lastCompanyPing)
+    this.companyPing$
       .pipe(
         filter((p): p is NewOrderSubmittedPayload => !!p),
         takeUntil(this.destroy$)

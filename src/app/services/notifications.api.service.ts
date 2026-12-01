@@ -1,6 +1,6 @@
 import { HttpClient, HttpParams } from '@angular/common/http';
 import { inject, Injectable } from '@angular/core';
-import { BehaviorSubject, tap } from 'rxjs';
+import { BehaviorSubject, map, tap } from 'rxjs';
 import { environment } from 'src/environments/environment';
 
 export interface NotificationDto {
@@ -46,8 +46,13 @@ export class NotificationsApiService {
 
   // اختياري: لتحميل الشارة عند الإقلاع أو بعد اتصال الهب
   loadUnreadCount() {
-    return this.http
-      .get<number>(`${this.base}/unread-count`)
-      .pipe(tap((c) => this.unreadCount$.next(c)));
+    // Existing backend contract: an authenticated list, shared by personal/company contexts.
+    return this.getMy(true).pipe(
+      map(notifications => {
+        if (!Array.isArray(notifications)) throw new Error('Invalid notification response');
+        return notifications.length;
+      }),
+      tap(count => this.unreadCount$.next(count))
+    );
   }
 }

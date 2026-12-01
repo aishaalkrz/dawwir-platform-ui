@@ -1,6 +1,7 @@
+import { filter } from 'rxjs';
 import type { OnInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
-import { Component, computed, inject, signal, ChangeDetectionStrategy } from '@angular/core';
+import { Component, computed, inject, DestroyRef, signal, ChangeDetectionStrategy } from '@angular/core';
 import { ActivatedRoute } from '@angular/router';
 import { AuthService } from 'libs/data-access/auth/auth.service';
 import { OrdersService } from 'src/app/services/orders.service';
@@ -11,7 +12,7 @@ import { JobDetailDto } from 'src/app/models/jobs.model';
 import { EDU_LABELS, LEVEL_LABELS, STATUS_LABELS, TYPE_LABELS } from 'src/app/models/shared.model';
 import { NotificationsHubService } from 'src/app/services/notifications.hub.service'; // ⬅️ جديد
 import { NotificationsApiService, NotificationDto } from 'src/app/services/notifications.api.service'; // ⬅️ جديد
-import { toObservable } from '@angular/core/rxjs-interop'; // ⬅️ لمراقبة الإشارات
+import { takeUntilDestroyed, toObservable } from '@angular/core/rxjs-interop'; // ⬅️ لمراقبة الإشارات
 
 @Component({
   selector: 'app-user-control-panel',
@@ -83,6 +84,9 @@ export class UserControlPanelComponent implements OnInit {
   loadingDetail = signal<boolean>(false);
   detail = signal<OrderDetailDto | null>(null);
 
+  private readonly destroyRef = inject(DestroyRef);
+  private readonly userPing$ = toObservable(this.hub.lastUserPing);
+
   ngOnInit() {
     // استنتج userId
     let r: ActivatedRoute | null = this.route;
@@ -97,8 +101,7 @@ export class UserControlPanelComponent implements OnInit {
     this.refreshUnread(); // ⬅️ أول تحميل لغير المقروء
 
     // ⬅️ راقب أي Ping من الـ Hub ليُحدّث العدّاد/القائمة فورًا
-    const userPing$ = toObservable(this.hub.lastUserPing);
-    userPing$.subscribe(() => {
+    this.userPing$.pipe(filter(ping => !!ping), takeUntilDestroyed(this.destroyRef)).subscribe(() => {
       this.refreshUnread();
       // لو عندك قائمة إشعارات في نفس الشاشة، حدّثها أيضًا هنا:
       this.loadLatestNotifs();

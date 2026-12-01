@@ -1,3 +1,15 @@
+# DW-6.10 notification lifecycle/API checkpoint — 2026-12-01
+
+Confirmed frontend defects: both NotificationsComponent signal bridges were created in ngOnInit after await, company orders did the same, the user control panel created a bridge in ngOnInit without teardown, and user jobs created an effect in ngOnInit without an injector. Bridges now initialize in Angular-owned fields, subscriptions attach before asynchronous connection completion, and component teardown disposes them. The existing user-job effect uses its component injector.
+
+Read-only backend controller inspection confirms GET /api/notifications?onlyUnread=true returns an authenticated current-user list; there is no unread-count route and no separate company count endpoint. The frontend now derives a count from the actual list, propagates HTTP/malformed-response failures and never substitutes zero. The unsupported route was already present in original Dev; the earlier SignalR configuration correction exposed the dormant integration mismatch.
+
+Relevant working-tree verification passed: TypeScript, strict templates, uncached development build, unchanged 66 security assertions and isolated notification lifecycle/API tests. Asset/logging fixes and permanent expanded regression helpers are being recorded in a separate checkpoint. This checkpoint is not a production-ready or live-backend sign-off.
+
+The running backend's database cannot be confirmed as Dawwir_Test and User Secrets references platformJobs. The operator explicitly selected isolated testing only. No API request was sent to that backend, no real database was accessed and no backend file was modified. Existing DW-6 production/style/lint release gates remain unresolved.
+
+---
+
 # DW-6 — Angular 22 / Nx 24 final verification and release gates
 
 Updated: 2026-12-01. Repository: `C:/Users/aisha/Desktop/Dawwir/dawwir-platform`; branch `DW-6-angular-nx-upgrade`.

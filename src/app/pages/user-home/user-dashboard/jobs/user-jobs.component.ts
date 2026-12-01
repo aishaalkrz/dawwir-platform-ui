@@ -3,7 +3,7 @@
 /* eslint-disable @angular-eslint/use-lifecycle-interface */
  
 import { CommonModule } from '@angular/common';
-import { Component, computed, effect, inject, signal, ChangeDetectionStrategy } from '@angular/core';
+import { Component, computed, effect, Injector, inject, signal, ChangeDetectionStrategy } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { ActivatedRoute, Router, RouterLink } from '@angular/router';
 import { JobApiService } from 'src/app/services/job-api.service';
@@ -77,6 +77,8 @@ export class UserJobsComponent {
   }
 
   // ===== دورة الحياة =====
+  private readonly injector = inject(Injector);
+
   ngOnInit(): void {
     this.qpSub = this.route.queryParamMap.subscribe((qp) => {
       this.page.set(Number(qp.get('page')) || 1);
@@ -102,7 +104,7 @@ export class UserJobsComponent {
         queryParams: q,
         queryParamsHandling: 'merge',
       });
-    });
+    }, { injector: this.injector });
   }
 
   ngOnDestroy(): void {
