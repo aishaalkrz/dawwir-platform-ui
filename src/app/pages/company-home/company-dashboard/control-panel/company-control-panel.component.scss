@@ -1,6 +1,6 @@
 @use 'sass:math';
 @use 'sass:color';
-@use '../../../../../variables.scss' as *; 
+@use '../../../../../variables.scss' as *;
 
 $shadow-sm: 0 1px 3px rgba(2, 6, 23, .08), 0 1px 2px rgba(2, 6, 23, .06);
 $shadow-md: 0 4px 12px rgba(2, 6, 23, .08), 0 2px 6px rgba(2, 6, 23, .04);
@@ -843,7 +843,7 @@ $transition-smooth: .32s cubic-bezier(.25, .46, .45, .94);
 
   &:hover {
     color: color.adjust($light-blue-color, $lightness: -1 * math.min(10%, color.channel($light-blue-color, "lightness", $space: hsl)));
-    
+
     &::after {
       transform: translate(2px, -2px);
     }
@@ -954,106 +954,6 @@ $transition-smooth: .32s cubic-bezier(.25, .46, .45, .94);
   color: #111827;
 }
 
-.select2 {
-  position: relative;
-  width: 100%;
-  direction: rtl;
-
-  &__btn {
-    width: 100%;
-    height: 44px;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    padding: 0 14px;
-    padding-inline-end: 40px;
-    background: #fff;
-    color: #111827;
-    border: 1px solid rgba(0, 0, 0, .12);
-    border-radius: 12px;
-    box-shadow: 0 1px 3px rgba(0, 0, 0, .02);
-    cursor: pointer;
-    text-align: right;
-    transition: box-shadow .16s ease, border-color .16s ease;
-  }
-
-  &.is-open &__btn {
-    border-color: #3b82f6;
-    box-shadow: 0 0 0 3px rgba(59, 130, 246, .15);
-  }
-
-  &__chev {
-    position: absolute;
-    inset-inline-end: 12px;
-    top: 50%;
-    transform: translateY(-50%);
-    width: 16px;
-    height: 16px;
-    color: #6b7280;
-    pointer-events: none;
-    opacity: .85;
-    transition: transform .2s ease;
-  }
-
-  &.is-open &__chev {
-    transform: translateY(-50%) rotate(180deg);
-  }
-
-  &__menu {
-    position: absolute;
-    inset-inline: 0;
-    top: calc(100% + 8px);
-    background: #fff;
-    border: 1px solid rgba(0, 0, 0, .08);
-    border-radius: 12px;
-    box-shadow: 0 16px 40px rgba(0, 0, 0, .12);
-    max-height: 230px;
-    overflow: auto;
-    padding: 6px;
-    z-index: 4000;
-    list-style: none;
-    margin: 0;
-    animation: dropdownIn .18s ease-out;
-
-    scrollbar-width: thin;
-
-    &::-webkit-scrollbar {
-      width: 8px;
-    }
-
-    &::-webkit-scrollbar-thumb {
-      background: rgba(2, 6, 23, .14);
-      border-radius: 999px;
-    }
-  }
-
-  &__item {
-    padding: 10px 12px;
-    border-radius: 8px;
-    font-size: 14px;
-    cursor: pointer;
-    color: #111827;
-    transition: background .15s ease;
-
-    &:hover {
-      background: rgba(59, 130, 246, .10);
-      color: #1f56c5;
-    }
-
-    &.is-selected {
-      background: rgba(59, 130, 246, .10);
-      color: #1f56c5;
-      font-weight: 600;
-    }
-
-    &--placeholder {
-      font-size: 12px;
-      color: #6b7280;
-      pointer-events: none;
-    }
-  }
-}
-
 /* ===== Alert ===== */
 .alert {
   padding: 10px 12px;
@@ -1145,7 +1045,7 @@ $transition-smooth: .32s cubic-bezier(.25, .46, .45, .94);
     height: 40px;
     width: 40px;
     border-radius: 10px;
-    
+
     &:hover {
       background: rgba(2, 6, 23, .06);
       color: #0f172a;
@@ -1251,7 +1151,7 @@ $transition-smooth: .32s cubic-bezier(.25, .46, .45, .94);
 
   [dir="ltr"] .drawer {
     inset-inline-end: -100%;
-    
+
     &--open {
       inset-inline-end: 0;
     }

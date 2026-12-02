@@ -13,7 +13,7 @@
   --shadow-sm: 0 4px 12px rgba(0, 0, 0, .05), 0 1px 4px rgba(0, 0, 0, .02);
   --transition-smooth: cubic-bezier(0.4, 0, 0.2, 1);
   --transition-bounce: cubic-bezier(0.68, -0.55, 0.265, 1.55);
-  
+
   display: grid;
   gap: 20px;
   max-width: 1400px;
@@ -93,7 +93,7 @@
   &:hover {
     box-shadow: var(--shadow-xl);
     transform: translateY(-2px);
-    
+
     &::before {
       opacity: 1;
     }
@@ -125,8 +125,8 @@
   transition: all 0.25s var(--transition-bounce);
   z-index: 10;
 
-  img { 
-    width: 35px; 
+  img {
+    width: 35px;
     height: 35px;
     transition: transform 0.3s var(--transition-smooth);
   }
@@ -185,13 +185,13 @@
     }
   }
 
-  .sep { 
-    opacity: 0.4; 
+  .sep {
+    opacity: 0.4;
     font-weight: 400;
   }
 
-  .current { 
-    color: $black-color; 
+  .current {
+    color: $black-color;
     font-weight: 700;
   }
 }
@@ -475,7 +475,7 @@
         }
       }
 
-      .dot { 
+      .dot {
         opacity: 0.3;
         font-size: 10px;
       }
@@ -597,7 +597,7 @@
         left: 0;
         width: 0;
         height: 2px;
-   
+
       }
 
       &:hover::after {
@@ -606,8 +606,8 @@
     }
   }
 
-  .pre { 
-    white-space: pre-wrap; 
+  .pre {
+    white-space: pre-wrap;
     line-height: 1.6;
   }
 }
@@ -657,17 +657,17 @@
   }
 
   &--with-x {
-  
+
     padding-inline-start: 18px;
-    position: relative;     
+    position: relative;
     gap: 14px;
-      
+
 
     .chip__meta {
       font-weight: 600;
       color: color.mix($black-color, $gray-color, 60%);
       font-size: 14px;
-        
+
     }
 
     .chip__x {
@@ -718,9 +718,9 @@
     margin-bottom: 16px;
   }
 
-  .sk-rows { 
-    display: grid; 
-    gap: 12px; 
+  .sk-rows {
+    display: grid;
+    gap: 12px;
   }
 
   .sk-row {
@@ -768,9 +768,9 @@
     background-clip: text;
   }
 
-  &__actions { 
-    display: flex; 
-    gap: 10px; 
+  &__actions {
+    display: flex;
+    gap: 10px;
   }
 }
 
@@ -780,8 +780,8 @@
   gap: 16px;
   margin-bottom: 20px;
 
-  @media (max-width: 900px) { 
-    grid-template-columns: 1fr; 
+  @media (max-width: 900px) {
+    grid-template-columns: 1fr;
   }
 }
 
@@ -834,125 +834,9 @@
     line-height: 1.5;
   }
 
-  &.f--full { 
-    grid-column: 1 / -1; 
+  &.f--full {
+    grid-column: 1 / -1;
   }
-}
-.f .select2 {
-  position: relative;
-  width: 100%;
-  direction: rtl;
-
-  &__btn {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    height: 48px; 
-    width: 100%;
-    padding: 0 16px;
-    border-radius: 12px;
-    background: $white-color;
-    color: $black-color;
-    border: 2px solid rgba($secondry-color, .12);
-    box-shadow: 0 1px 3px rgba(0,0,0,.02);
-    cursor: pointer;
-    text-align: right;
-    transition: border-color .18s ease, box-shadow .18s ease, transform .1s ease;
-
-    &:hover {
-      border-color: rgba($secondry-light-color, .30);
-    }
-
-    &:focus {
-      outline: none;
-      border-color: $secondry-light-color;
-      box-shadow: 0 0 0 4px rgba($secondry-light-color, .15);
-    }
-
-    &:disabled {
-      background: #f3f4f6;
-      color: #9ca3af;
-      cursor: not-allowed;
-    }
-  }
-
-  &__chev {
-    width: 20px;
-    height: 20px;
-    color: #64748b;
-    flex-shrink: 0;
-    transition: transform .18s ease;
-  }
-
-  &.is-open &__chev {
-    transform: rotate(180deg);
-  }
-
-  /* القائمة */
-  &__menu {
-    position: absolute;
-    inset-inline: 0;
-    top: calc(100% + 8px);
-    z-index: 40; /* فوق البطاقة/النموذج مباشرة */
-    background: $white-color;
-    border: 1px solid rgba(2, 6, 23, .12);
-    border-radius: 12px;
-    box-shadow: 0 16px 40px rgba(0,0,0,.12);
-    max-height: 280px;
-    padding: 6px;
-    margin: 0;
-    list-style: none;
-    overflow: auto;
-    animation: dropdownIn .16s ease-out;
-    scrollbar-width: thin;
-
-    &::-webkit-scrollbar { width: 8px; }
-    &::-webkit-scrollbar-thumb {
-      background: rgba(2, 6, 23, .14);
-      border-radius: 999px;
-    }
-  }
-
-  &__item {
-    padding: 10px 12px;
-    border-radius: 10px;
-    font-size: 14px;
-    color: #0f172a;
-    font-weight: 500;
-    cursor: pointer;
-    transition: background .12s ease, color .12s ease;
-
-    &:hover {
-      background: #f1f5f9;
-    }
-
-    &.is-selected {
-      background: rgba($primary-color, .08);
-      color: $primary-color;
-      font-weight: 600;
-    }
-
-    &--placeholder {
-      font-size: 12px;
-      color: #00337b;
-      pointer-events: none;
-    }
-  }
-
-  &.is-open &__btn {
-    border-color: $primary-color;
-    box-shadow: 0 0 0 4px rgba($primary-color, .12);
-  }
-}
-
-.select2.select2--sm {
-  .select2__btn { height: 40px; border-radius: 10px; }
-  .select2__menu { border-radius: 10px; }
-}
-
-.select2.is-invalid .select2__btn {
-  border-color: rgba($red-color, .45);
-  box-shadow: 0 0 0 4px rgba($red-color, .12);
 }
 
 @keyframes dropdownIn {

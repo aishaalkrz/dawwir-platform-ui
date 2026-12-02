@@ -712,81 +712,6 @@ $status-hired: #10b981; // أخضر
   color: #111827;
 }
 
-.select2 {
-  position: relative;
-  width: 100%;
-  direction: rtl;
-}
-
-.select2__btn {
-  width: 100%;
-  height: 44px;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  padding: 0 14px;
-  padding-inline-end: 40px;
-  background: #fff;
-  color: #111827;
-  border: 1px solid rgba(0, 0, 0, .12);
-  border-radius: 12px;
-  box-shadow: 0 1px 3px rgba(0, 0, 0, .02);
-  cursor: pointer;
-  text-align: right;
-  transition: box-shadow .16s, border-color .16s;
-}
-
-.select2.is-open .select2__btn {
-  border-color: #3b82f6;
-  box-shadow: 0 0 0 3px rgba(59, 130, 246, .15);
-}
-
-.select2__chev {
-  position: absolute;
-  inset-inline-end: 12px;
-  top: 50%;
-  transform: translateY(-50%);
-  width: 16px;
-  height: 16px;
-  color: #6b7280;
-  pointer-events: none;
-  opacity: .85;
-}
-
-.select2__menu {
-  position: absolute;
-  inset-inline: 0;
-  top: calc(100% + 8px);
-  background: #fff;
-  border: 1px solid rgba(0, 0, 0, .08);
-  border-radius: 12px;
-  box-shadow: 0 16px 40px rgba(0, 0, 0, .12);
-  max-height: 230px;
-  overflow: auto;
-  padding: 6px;
-  z-index: 2000;
-}
-
-.select2__item {
-  padding: 10px 12px;
-  border-radius: 8px;
-  font-size: 14px;
-  cursor: pointer;
-  color: #111827;
-}
-
-.select2__item:hover,
-.select2__item.is-selected {
-  background: rgba(59, 130, 246, .10);
-  color: #1f56c5;
-}
-
-.select2__item--placeholder {
-  font-size: 12px;
-  color: #6b7280;
-  pointer-events: none;
-}
-
 .input {
   height: 40px;
   padding: 0 12px;
@@ -877,29 +802,8 @@ $status-hired: #10b981; // أخضر
   overflow: hidden;
 }
 
-.modal__panel:has(.select2.is-open) {
-  max-height: 96vh;
-  overflow: visible;
-}
-
-.modal__panel:has(.select2.is-open) .modal__body {
-  max-height: none;
-  overflow: visible;
-}
-
-.select2__menu {
-  max-height: clamp(220px, 65vh, 75vh);
-  overflow: auto;
-  z-index: 2000;
-  box-shadow: 0 18px 48px rgba(0, 0, 0, .18);
-}
-
 @media (max-width:540px) {
   .modal__panel {
     max-height: 90vh;
-  }
-
-  .modal__panel:has(.select2.is-open) {
-    max-height: 96vh;
   }
 }

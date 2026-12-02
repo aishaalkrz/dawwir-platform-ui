@@ -68,142 +68,9 @@ $transition-smooth: .32s cubic-bezier(.25, .46, .45, .94);
 }
 
 // ===== Dropdown (CSS via <details>) =====
-$dd-shadow-border: 0 0 0 1px rgba(2, 6, 23, .08), 0 1px 2px rgba(2, 6, 23, .04);
-$dd-shadow-hover: 0 0 0 1px rgba(2, 6, 23, .12), 0 2px 8px rgba(2, 6, 23, .08);
-$dd-shadow-menu: 0 12px 32px rgba(2, 6, 23, .14), 0 4px 12px rgba(2, 6, 23, .08);
 
-.dd {
-  position: relative;
-  display: inline-block;
 
-  &[open] .dd__btn::after {
-    transform: translateY(-50%) rotate(180deg);
-  }
-}
 
-.dd__btn {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  height: 44px;
-  padding-inline: 16px 38px;
-  border-radius: 12px;
-  background: #fff;
-  color: #0f172a;
-  font-weight: 500;
-  font-size: 14px;
-  cursor: pointer;
-  user-select: none;
-  list-style: none;
-  position: relative;
-  box-shadow: $dd-shadow-border;
-  border: 0;
-  outline: none;
-  transition: box-shadow $transition-base, background-color $transition-base;
-
-  &:hover {
-    box-shadow: $dd-shadow-hover;
-    background: #fafbfc;
-  }
-
-  &::after {
-    content: "";
-    position: absolute;
-    width: 0;
-    height: 0;
-    border-left: 5px solid transparent;
-    border-right: 5px solid transparent;
-    border-top: 5px solid #0d1b4c;
-    top: 50%;
-    transform: translateY(-50%);
-    pointer-events: none;
-    transition: transform $transition-base;
-  }
-
-  &::-webkit-details-marker {
-    display: none;
-  }
-}
-
-[dir="rtl"] .dd__btn::after {
-  left: 14px;
-}
-
-[dir="ltr"] .dd__btn::after {
-  right: 14px;
-}
-
-.dd__menu {
-  position: absolute;
-  z-index: 30;
-  min-width: 240px;
-  margin: 8px 0 0;
-  padding: 8px;
-  background: #fff;
-  border-radius: 14px;
-  border: 0;
-  box-shadow: $dd-shadow-menu;
-  transform-origin: top;
-  animation: dropdownIn .18s ease-out both;
-  max-height: 320px;
-  overflow: auto;
-  scrollbar-width: thin;
-
-  &::-webkit-scrollbar {
-    width: 8px;
-  }
-
-  &::-webkit-scrollbar-thumb {
-    background: rgba(2, 6, 23, .16);
-    border-radius: 999px;
-  }
-}
-
-[dir="rtl"] .dd__menu {
-  right: 0;
-  transform-origin: top right;
-}
-
-[dir="ltr"] .dd__menu {
-  left: 0;
-  transform-origin: top left;
-}
-
-.dd__item {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  width: 100%;
-  padding: 11px 14px;
-  border-radius: 10px;
-  background: transparent;
-  color: #0f172a;
-  font-size: 14px;
-  font-weight: 500;
-  cursor: pointer;
-  border: 0;
-  text-align: start;
-  transition: background-color .15s ease;
-
-  &:hover,
-  &:focus {
-    background: #f1f5f9;
-    outline: none;
-  }
-
-  &[aria-selected="true"] {
-    background: rgba($primary-color, .08);
-    color: $primary-color;
-    font-weight: 600;
-
-    &::before {
-      content: "●";
-      font-size: 18px;
-      line-height: 1;
-      margin-inline-end: 6px;
-    }
-  }
-}
 
 @keyframes dropdownIn {
   from {
@@ -294,7 +161,7 @@ $dd-shadow-menu: 0 12px 32px rgba(2, 6, 23, .14), 0 4px 12px rgba(2, 6, 23, .08)
   height: 40px;
   width: 40px;
   border-radius: 10px;
-  
+
   &:hover {
     background: rgba(2, 6, 23, .06);
     color: #0f172a;
@@ -942,7 +809,7 @@ $dd-shadow-menu: 0 12px 32px rgba(2, 6, 23, .14), 0 4px 12px rgba(2, 6, 23, .08)
 
   &:hover {
     color: color.adjust($light-blue-color, $lightness: -1 * math.min(10%, color.channel($light-blue-color, "lightness", $space: hsl)));
-    
+
     &::after {
       transform: translate(2px, -2px);
     }
@@ -1013,7 +880,7 @@ $dd-shadow-menu: 0 12px 32px rgba(2, 6, 23, .14), 0 4px 12px rgba(2, 6, 23, .08)
 
   [dir="ltr"] .drawer {
     inset-inline-end: -100%;
-    
+
     &--open {
       inset-inline-end: 0;
     }

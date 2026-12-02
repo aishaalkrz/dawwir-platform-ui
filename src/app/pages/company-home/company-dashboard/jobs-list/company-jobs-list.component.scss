@@ -211,125 +211,6 @@
     @include soft-btn($red-color);
 }
 
-// حذف
-
-/* ================= Dropdown (Chip style) ================= */
-.dd {
-    position: relative;
-    display: inline-block;
-}
-
-.dd.dd--chip .dd__btn {
-    height: 38px;
-    padding-inline: 12px 34px;
-    border-radius: 999px;
-    background: #fff;
-    border: 1px solid rgba(2, 6, 23, .08);
-    box-shadow: var(--shadow-1);
-}
-
-.dd__btn {
-    display: inline-flex;
-    align-items: center;
-    gap: 6px;
-    cursor: pointer;
-    font-size: 14px;
-    color: #0f172a;
-    position: relative;
-    border: 0;
-    list-style: none;
-    transition: box-shadow .18s, background .18s;
-
-    .dd__label {
-        color: #64748b;
-        font-weight: 500;
-    }
-
-    .dd__value {
-        color: #0d1b4c;
-        font-weight: 600;
-    }
-
-    &::-webkit-details-marker {
-        display: none;
-    }
-}
-
-.dd__btn::after {
-    content: "";
-    position: absolute;
-    width: 0;
-    height: 0;
-    border-left: 4px solid transparent;
-    border-right: 4px solid transparent;
-    border-top: 4px solid #0d1b4c;
-    top: 50%;
-    transform: translateY(-50%);
-    pointer-events: none;
-    transition: transform .18s;
-}
-
-[dir="rtl"] .dd__btn::after {
-    left: 12px;
-}
-
-[dir="ltr"] .dd__btn::after {
-    right: 12px;
-}
-
-
-.dd__menu {
-    position: absolute;
-    z-index: 40;
-    min-width: 220px;
-    margin-top: 8px;
-    padding: 6px;
-    background: #fff;
-    border-radius: 12px;
-    box-shadow: 0 16px 32px rgba(2, 6, 23, .12);
-    animation: ddIn .14s ease-out both;
-    max-height: 320px;
-    overflow: auto;
-}
-
-[dir="rtl"] .dd__menu {
-    right: 0;
-}
-
-[dir="ltr"] .dd__menu {
-    left: 0;
-}
-
-.dd__item {
-    display: flex;
-    align-items: center;
-    width: 100%;
-    gap: 8px;
-    padding: 10px 12px;
-    border-radius: 10px;
-    background: transparent;
-    color: #0f172a;
-    font-size: 14px;
-    border: 0;
-    text-align: start;
-    cursor: pointer;
-    transition: background .12s;
-
-    &:hover,
-    &:focus {
-        background: #f1f5f9;
-        outline: none;
-    }
-}
-
-.dd__item[aria-selected="true"]::before {
-    content: "●";
-    color: $secondry-color;
-    font-size: 16px;
-    line-height: 1;
-    margin-inline-end: 6px;
-}
-
 @keyframes ddIn {
     from {
         opacity: 0;
@@ -393,7 +274,7 @@
         border-bottom: 1px solid #f1f5f9;
         vertical-align: middle;
         height: 40px;
-        
+
     }
 
     tbody tr {

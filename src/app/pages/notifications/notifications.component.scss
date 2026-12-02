@@ -206,30 +206,6 @@ $notif-hired: #10b981;
     }
   }
 
-  &__filter-select {
-    height: 36px;
-    padding: 0 10px 0 30px;
-    border: 1px solid $border-light;
-    border-radius: 10px;
-    font-size: 13px;
-    font-weight: 600;
-    color: $text-primary;
-    background: #fff;
-    appearance: none;
-    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' fill='none' viewBox='0 0 24 24' stroke='%2364748b'%3E%3Cpath stroke-linecap='round' stroke-linejoin='round' stroke-width='2' d='M19 9l-7 7-7-7'%3E%3C/path%3E%3C/svg%3E");
-    background-repeat: no-repeat;
-    background-size: 14px;
-    background-position: left 8px center;
-    cursor: pointer;
-    transition: all .15s ease;
-
-    &:focus {
-      outline: none;
-      border-color: rgba($primary-blue, .5);
-      box-shadow: 0 0 0 3px rgba($primary-blue, .15);
-    }
-  }
-
   /* ===== قائمة الإشعارات ===== */
   &__list {
     overflow-y: auto;
@@ -268,7 +244,7 @@ $notif-hired: #10b981;
 
     &--unread {
       background: rgba($primary-blue, .06);
-      
+
       &::before {
         content: '';
         position: absolute;
@@ -284,23 +260,23 @@ $notif-hired: #10b981;
     &.notif__type--info::before {
       background: $notif-info;
     }
-    
+
     &.notif__type--success::before {
       background: $notif-success;
     }
-    
+
     &.notif__type--warning::before {
       background: $notif-warning;
     }
-    
+
     &.notif__type--error::before {
       background: $notif-error;
     }
-    
+
     &.notif__type--interview::before {
       background: $notif-interview;
     }
-    
+
     &.notif__type--hired::before {
       background: $notif-hired;
     }
@@ -428,7 +404,7 @@ $notif-hired: #10b981;
     font-size: 12px;
     font-weight: 600;
     color: $text-secondary;
-    
+
     &--reconnecting {
       color: $notif-warning;
     }
