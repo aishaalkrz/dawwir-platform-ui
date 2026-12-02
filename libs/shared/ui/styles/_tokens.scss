@@ -1,3 +1,4 @@
+@use 'sass:color';
 // Dawwir values extracted from src/variables.scss, global styles and existing controls/dashboards.
 // Distinct existing blues and the purple confirmation action are intentionally NOT merged.
 $dw-color-primary: #0034A7;
@@ -84,3 +85,8 @@ $secoundry-white-color: $dw-color-legacy-white;
 $primary-gradient: $dw-gradient-primary;
 $card-color: $dw-card-color;
 $card-border-gradient: $dw-card-border-gradient;
+
+// Exact neutral dimensions from the ported dropdown; compiled once per rule.
+$dw-dropdown-metrics: ('font-size-sm': 13px, 'popup-gap': 6px, 'radius-control': 8px, 'radius-md': 8px, 'size-1-5px': 1.5px, 'size-18px': 18px, 'size-19px': 19px, 'size-23px': 23px, 'size-26px': 26px, 'size-34px': 34px, 'size-36px': 36px, 'size-38px': 38px, 'size-40px': 40px, 'size-48px': 48px, 'size-6px': 6px, 'size-74px': 74px, 'size-negative-4px': -4px, 'space-9': 36px, 'space-half': 2px);
+$dw-color-selection: color.mix($dw-color-primary, $dw-color-surface, 6%);
+$dw-color-selection-border: color.mix($dw-color-primary, $dw-color-border, 12%);

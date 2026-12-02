@@ -1,0 +1,312 @@
+<div
+  class="dropdown" [class.dropdown--icon-trigger]="isIconTrigger()"
+  [attr.dir]="config().direction ?? null"
+  [class.dropdown--full-width]="config().dimensions?.fullWidth"
+  [style.width]="triggerWidth()"
+  [attr.data-type]="config().type"
+  [attr.data-appearance]="appearance()"
+  [attr.data-variant]="config().variant ?? 'default'"
+  [class.dropdown--disabled]="isDisabled()"
+  [attr.data-size]="size()"
+  [attr.data-show-arrow]="showArrow()"
+>
+  @if (config().label) {
+    <div class="dropdown__label">
+      <span>
+        {{ config().label }}
+      </span>
+
+      @if (config().required) {
+        <span
+          class="dropdown__required"
+          aria-hidden="true"
+        >
+          *
+        </span>
+      }
+    </div>
+  }
+
+  <div
+    class="dropdown__control"
+    [class.dropdown__control--has-clear]="
+      config().type === 'select' &&
+      config().clearable &&
+      selectedValues().length > 0 &&
+      !isDisabled()
+    "
+  >
+    <button
+      type="button"
+      [class.dropdown__trigger--with-icon-arrow]="isIconTrigger() && showArrow()"
+      [class.dropdown__trigger--compact]="appearance() === 'compact-select'"
+      class="dropdown__trigger" [id]="controlId + '-trigger'" [attr.aria-controls]="isOpen() ? controlId + '-list' : null"
+      [class.dropdown__trigger--open]="isOpen()"
+      [class.dropdown__trigger--icon-button]="
+        isIconButtonTrigger()
+      "
+      [class.dropdown__trigger--icon]="
+        isBareIconTrigger()
+      "
+      [style.height]="triggerHeight()"
+      [disabled]="isDisabled()"
+      [attr.aria-invalid]="config().invalid || null"
+      [attr.aria-busy]="config().loading || null"
+      [attr.aria-expanded]="isOpen()"
+      [attr.aria-haspopup]="
+        config().type === 'action'
+          ? 'menu'
+          : 'listbox'
+      "
+      [attr.aria-label]="(triggerAriaLabel() ?? (isIconTrigger() ? ('فتح القائمة') : null))"
+      (click)="toggle()" (blur)="markAsTouched()"
+      (keydown)="handleTriggerKeydown($event)"
+    >
+      @if (isIconTrigger()) {
+        @if (triggerIcon()) {
+          <app-dropdown-icon
+            class="dropdown__trigger-icon"
+            [name]="triggerIcon()!"
+            [size]="triggerIconSize()"
+            [color]="triggerIconColor()"
+          />
+        }
+      } @else {
+        <span class="dropdown__trigger-content">
+          @if (triggerIcon()) {
+            <app-dropdown-icon
+              class="dropdown__trigger-icon"
+              [name]="triggerIcon()!"
+              [size]="triggerIconSize()"
+              [color]="triggerIconColor()"
+            />
+          }
+
+          @if (config().appearance !== 'compact-select') {
+            <span
+              class="dropdown__trigger-label"
+              [class.dropdown__trigger-label--placeholder]="
+                selectedValues().length === 0
+              "
+            >
+              {{ triggerLabel() }}
+            </span>
+          }
+        </span>
+      }
+
+      @if (showArrow()) {
+        <span
+          class="dropdown__arrow" [class.dropdown__arrow--inline]="appearance() === 'compact-select' || isIconTrigger()"
+          [class.dropdown__arrow--open]="isOpen()"
+          aria-hidden="true"
+        >
+          <app-dropdown-icon
+            name="chevronDown"
+            size="lg"
+            [color]="
+              isDisabled()
+                ? 'muted'
+                : 'current'
+            "
+          />
+        </span>
+      }
+    </button>
+
+    @if (
+      config().type === 'select' &&
+      config().clearable &&
+      selectedValues().length > 0 &&
+      !isDisabled()
+    ) {
+      <button
+        type="button"
+        class="dropdown__clear"
+        [attr.aria-label]="'مسح الاختيار'"
+        (click)="
+          $event.stopPropagation();
+          clearSelection()
+        "
+      >
+        <app-dropdown-icon
+          name="close"
+          size="xs"
+        />
+      </button>
+    }
+  </div>
+</div>
+
+@if (isOpen()) {
+  <div
+    #dropdownMenu
+    class="dropdown__menu" popover="manual" (click)="$event.stopPropagation()"
+    [attr.aria-label]="config().label || config().placeholder"
+    [attr.dir]="config().direction ?? null"
+    [style.width]="menuWidth()"
+    [style.max-height]="menuMaxHeight()"
+  >
+    @if (config().search?.enabled) {
+      <div class="dropdown__search">
+        <input
+          type="text"
+          class="dropdown__search-input"
+          [value]="searchTerm()"
+          [placeholder]="
+            config().search?.placeholder ??
+            'Search...'
+          "
+          role="combobox" aria-expanded="true" aria-autocomplete="list" [attr.aria-controls]="controlId + '-list'" autocomplete="off" [attr.aria-label]="config().search?.placeholder || 'ابحث'"
+          (input)="handleSearchInput($event)"
+          (click)="$event.stopPropagation()"
+          (keydown)="handleSearchKeydown($event)"
+        />
+
+        @if (searchTerm()) {
+          <button
+            type="button"
+            class="dropdown__search-clear"
+            [attr.aria-label]="'مسح البحث'"
+            (click)="
+              $event.stopPropagation();
+              clearSearch()
+            "
+          >
+            <app-dropdown-icon
+              name="close"
+              size="xs"
+            />
+          </button>
+        }
+      </div>
+    }
+
+    <div class="dropdown__options" [id]="controlId + '-list'"
+    [attr.role]="
+      config().type === 'action'
+        ? 'menu'
+        : 'listbox'
+    "
+    [attr.aria-multiselectable]="
+      config().type === 'select' &&
+      isMultiple()
+        ? 'true'
+        : null
+    "
+ [attr.aria-label]="config().label || config().triggerAriaLabel || config().placeholder">
+      @if (hasOptions()) {
+        @for (
+          option of filteredOptions();
+          track option.value;
+          let index = $index
+        ) {
+          <button
+            type="button"
+            class="dropdown__option"
+            [class.dropdown__option--selected]="
+              config().type === 'select' &&
+              isSelected(option)
+            "
+            [class.dropdown__option--active]="
+              isActiveOption(index)
+            "
+            [disabled]="option.disabled"
+            [attr.data-dropdown-option-index]="index"
+            [attr.data-variant]="
+              option.variant ?? 'default'
+            "
+            [attr.role]="
+              config().type === 'action'
+                ? 'menuitem'
+                : 'option'
+            "
+            [attr.aria-selected]="
+              config().type === 'select'
+                ? isSelected(option)
+                : null
+            "
+            tabindex="-1"
+            (focus)="setActiveOption(index)"
+            (keydown)="
+              handleOptionKeydown(
+                $event,
+                index
+              )
+            "
+            (click)="selectOption(option)"
+          >
+            <span class="dropdown__option-content">
+              @if (
+                config().type === 'select' &&
+                isMultiple()
+              ) {
+                <span
+                  class="dropdown__checkbox"
+                  [class.dropdown__checkbox--checked]="
+                    isSelected(option)
+                  "
+                  aria-hidden="true"
+                >
+                  @if (isSelected(option)) {
+                    <app-dropdown-icon
+                      name="check"
+                      size="xs"
+                    />
+                  }
+                </span>
+              }
+
+              @if (
+                config().showOptionIcons &&
+                option.icon
+              ) {
+                <app-dropdown-icon
+                  class="dropdown__option-icon"
+                  [name]="option.icon"
+                  size="lg"
+                />
+              }
+
+              <span class="dropdown__option-label">
+                {{ option.label }}
+              </span>
+            </span>
+
+            <span class="dropdown__option-meta">
+              @if (
+                config().showOptionBadges &&
+                option.badge !== undefined &&
+                option.badge !== null
+              ) {
+                <span class="dropdown__badge">
+                  {{ option.badge }}
+                </span>
+              }
+
+              @if (
+                config().type === 'select' &&
+                !isMultiple() &&
+                isSelected(option)
+              ) {
+                <span
+                  class="dropdown__selected-indicator"
+                  aria-hidden="true"
+                >
+                  <app-dropdown-icon
+                    name="check"
+                    size="md"
+                  />
+                </span>
+              }
+            </span>
+          </button>
+        }
+      } @else {
+        <div class="dropdown__empty">
+          {{ emptyMessage() }}
+        </div>
+      }
+    </div>
+  </div>
+}

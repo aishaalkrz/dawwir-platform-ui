@@ -18,7 +18,7 @@ assert.throws(() => compile(`@use '${styles}/abstracts' as dw; @include dw.up(un
 const css = sass.compile(path.join(root, 'src/styles.scss'), { loadPaths: [root] }).css;
 assert.equal((css.match(/--dw-color-primary:/g) || []).length, 1, 'Emit the foundation theme once');
 assert.equal((css.match(/\.dw-page \{/g) || []).length, 3, 'One base container and two responsive gutter enhancements');
-const dropdown = sass.compile(path.join(root, 'libs/shared/ui/drop-down/app-custom-select.component.scss'), { loadPaths: [root] }).css;
+const dropdown = sass.compile(path.join(root, 'libs/shared/ui/drop-down/dropdown.component.scss'), { loadPaths: [root] }).css;
 assert.ok(!dropdown.includes(':root') && !dropdown.includes('.dw-page'), 'Shared control must not emit theme/layout CSS');
 assert.ok(css.includes('prefers-reduced-motion: reduce'), 'Loading/focus foundation respects reduced motion');
 for (const file of ['_tokens.scss', '_mixins.scss', '_abstracts.scss']) assert.ok(!fs.readFileSync(path.join(root, 'libs/shared/ui/styles', file), 'utf8').includes('@use \'index\''));

@@ -44,4 +44,15 @@
   --dw-control-sm: #{t.$dw-control-sm};
   --dw-control-md: #{t.$dw-control-md};
   --dw-control-lg: #{t.$dw-control-lg};
+
+  // Dropdown dimensions/proportions ported from the shared Almohtaref control.
+  --dw-color-selection: color-mix(in srgb, var(--dw-color-primary) 6%, var(--dw-color-surface));
+  --dw-color-selection-border: color-mix(in srgb, var(--dw-color-primary) 12%, var(--dw-color-border));
+  --dw-dd-popup-gap: 6px;
+  --dw-dd-button: 0 1px 2px rgb(0 0 0 / 5%), 0 3px 7px rgb(0 0 0 / 5%);
+  --dw-dd-control: 0 1px 2px rgb(0 0 0 / 4%);
+  --dw-dd-shadow: 0 3px 8px rgb(0 0 0 / 6%), 0 10px 28px rgb(0 0 0 / 8%);
+  --dw-dd-primary: 0 2px 6px color-mix(in srgb, var(--dw-color-primary) 12%, transparent);
+  --dw-dd-focus: 0 0 0 3px color-mix(in srgb, var(--dw-color-primary) 16%, transparent);
+  --dw-dd-small: 0 1px 2px rgb(0 0 0 / 5%), 0 3px 7px rgb(0 0 0 / 5%);
 }
