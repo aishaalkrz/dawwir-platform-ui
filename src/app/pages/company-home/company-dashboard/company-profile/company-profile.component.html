@@ -172,19 +172,7 @@
 
       <div class="f is-dd">
         <span>حجم الشركة (عدد الموظفين)</span>
-        <details #sizeDd class="dd">
-          <summary class="dd__btn" aria-haspopup="listbox">
-            {{ form.get('sizeRange')?.value || 'اختر الحجم' }}
-          </summary>
-          <div class="dd__menu" role="listbox">
-            <button class="dd__item" type="button"
-                    *ngFor="let s of sizeOptions"
-                    [attr.aria-selected]="form.get('sizeRange')?.value === s ? 'true' : 'false'"
-                    (click)="onSizePick(s, sizeDd)">
-              {{ s }}
-            </button>
-          </div>
-        </details>
+        <app-custom-select placeholder="اختر الحجم" [options]="sizeOptions" formControlName="sizeRange"></app-custom-select>
       </div>
 
       <label class="f"><span>سنة التأسيس</span><input type="number" formControlName="foundedYear" placeholder="مثال: 2010"></label>

@@ -1,3 +1,4 @@
+import { CustomSelectComponent } from 'libs/shared/ui/drop-down/app-custom-select.component';
 import { CommonModule } from '@angular/common';
 import { Component, OnInit, inject, ChangeDetectionStrategy } from '@angular/core';
 import {
@@ -45,7 +46,7 @@ function invert(obj: Record<string, string>): Record<string, string> {
 @Component({
   selector: 'app-company-edit-job',
   standalone: true,
-  imports: [CommonModule, ReactiveFormsModule, FormsModule],
+  imports: [CustomSelectComponent,CommonModule, ReactiveFormsModule, FormsModule],
   templateUrl: './company-edit-job.component.html',
   changeDetection: ChangeDetectionStrategy.Eager,
   styleUrls: ['./company-edit-job.component.scss'],
@@ -145,7 +146,7 @@ get isSyria(): boolean {
     }
 
     this.loadJob();
- 
+
   }
 
   // ===== UI helpers =====
@@ -352,22 +353,7 @@ const jobTypeAR = this.rev.jobType[d.jobType] ?? d.jobType;
   }
 
   // ===== Dropdown helpers =====
-  setSelect(ctrlName: string, value: string) {
-    const ctrl = this.jobForm.get(ctrlName);
-    if (!ctrl) return;
-    ctrl.setValue(value);
-    ctrl.markAsDirty();
-    ctrl.markAsTouched();
-    this.closeDropdowns();
-  }
-  closeDropdowns() {
-    const host = (document?.querySelector('.job-form-container') ?? document) as HTMLElement;
-    host.querySelectorAll('details.dd[open]').forEach((el) => el.removeAttribute('open'));
-  }
-  getValueOr(label: string, ctrlName: string) {
-    const v = (this.jobForm.get(ctrlName)?.value ?? '').toString().trim();
-    return v ? v : label;
-  }
+
 
   private toDateInput(raw: any): string {
   if (!raw) return '';
@@ -392,4 +378,10 @@ const jobTypeAR = this.rev.jobType[d.jobType] ?? d.jobType;
   return '';
 }
 
+
+  get dwLocationCountryOptions() { return [{label:'اختر من القائمة',value:''}, ...this.countries.map(value=>({label:value,value}))]; }
+  get dwLocationStateOptions() { return [{label:'اختر من القائمة',value:''}, ...this.SYRIA_GOVERNORATES.map(value=>({label:value,value}))]; }
+  get dwJobTypeOptions() { return [{label:'اختر من القائمة',value:''}, ...this.jobTypes.map(value=>({label:value,value}))]; }
+  get dwEducationLevelOptions() { return [{label:'اختر من القائمة',value:''}, ...this.educationLevels.map(value=>({label:value,value}))]; }
+  get dwLanguagesRequiredOptions() { return [{label:'اختر من القائمة',value:''}, ...this.languages.map(value=>({label:value,value}))]; }
 }

@@ -21,53 +21,10 @@
 
     <div class="toolbar__right">
       <!-- الحالة -->
-      <details class="dd dd--chip">
-        <summary class="dd__btn">
-          <span class="dd__label">الحالة:</span>
-          <span class="dd__value">{{ toArStatus(q.status || 'Open') || 'الكل' }}</span>
-        </summary>
-        <div class="dd__menu" role="listbox">
-          <button
-            type="button"
-            class="dd__item"
-            [attr.aria-selected]="q.status === '' ? 'true' : 'false'"
-            (click)="setStatusFilter('')"
-          >
-            الكل
-          </button>
-
-          <button
-            type="button"
-            class="dd__item"
-            *ngFor="let s of STATUS_OPTIONS"
-            [attr.aria-selected]="q.status === s.value ? 'true' : 'false'"
-            (click)="setStatusFilter(s.value)"
-          >
-            {{ s.label }}
-          </button>
-        </div>
-      </details>
+      <app-custom-select placeholder="الحالة" size="md" [options]="dwStatusOptions" [ngModel]="q.status" (ngModelChange)="setStatusFilter($event)"></app-custom-select>
 
       <!-- الترتيب -->
-      <details class="dd dd--chip">
-        <summary class="dd__btn">
-          <span class="dd__label">الترتيب:</span>
-          <span class="dd__value">{{ getSortLabel() }}</span>
-        </summary>
-
-        <div class="dd__menu" role="listbox">
-          <button
-            class="dd__item"
-            *ngFor="let s of SORT_OPTIONS"
-            [attr.aria-selected]="q.sort === s.value ? 'true' : 'false'"
-            (click)="setSort(s.value)"
-
-
-          >
-            {{ s.label }}
-          </button>
-        </div>
-      </details>
+      <app-custom-select placeholder="الترتيب" size="md" triggerIcon="sort" [options]="SORT_OPTIONS" [ngModel]="q.sort" (ngModelChange)="setSort($event)"></app-custom-select>
 
       <!-- توغل عن بُعد -->
       <label class="toggle">

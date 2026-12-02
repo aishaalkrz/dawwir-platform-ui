@@ -73,17 +73,7 @@
         <td class="status-cell">
   <!-- قبل التوظيف: اعرض الـselect -->
   <ng-container *ngIf="o.orderStatus !== 'Hired'; else hiredBadge">
-    <select
-      class="st-select"
-      [ngModel]="o.orderStatus"
-      (ngModelChange)="onUpdateStatus(o, $event)"
-    >
-      <option value="Submitted"  [disabled]="o.orderStatus !== 'Submitted'">تم الإرسال</option>
-      <option value="UnderReview">قيد المراجعة</option>
-      <option value="Interview">مقابلة</option>
-      <option value="Rejected">مرفوض</option>
-      <option value="Hired">تم التوظيف</option>
-    </select>
+    <app-custom-select size="sm" placeholder="حالة الطلب" [options]="dwOrderStatusOptions(o.orderStatus)" [ngModel]="o.orderStatus" (ngModelChange)="onUpdateStatus(o, $event)"></app-custom-select>
     <span class="chip" [class]="o.orderStatus">{{ toArStatus(o.orderStatus) }}</span>
   </ng-container>
 
@@ -209,7 +199,7 @@
     <div class="modal__body">
       <!-- حالة التحميل -->
       <div *ngIf="profileLoading()" class="state state--loading">جارٍ التحميل…</div>
-      
+
       <!-- حالة الخطأ -->
       <div *ngIf="!profileLoading() && profileError()" class="state state--error">
         {{ profileError() }}
@@ -220,9 +210,9 @@
         <!-- الصورة والمعلومات الأساسية -->
         <div class="profile-header">
           <div class="profile-avatar">
-            <img 
-              *ngIf="profile.profilePhoto" 
-              [src]="fileUrl(profile.profilePhoto)" 
+            <img
+              *ngIf="profile.profilePhoto"
+              [src]="fileUrl(profile.profilePhoto)"
               [alt]="profile.fullName"
             />
             <div *ngIf="!profile.profilePhoto" class="avatar-placeholder">
@@ -311,9 +301,9 @@
         <div class="profile-section" *ngIf="profile.resumePath">
           <h5 class="section-title">السيرة الذاتية</h5>
           <div class="resume-info">
-            <a 
+            <a
               [secureResume]="profile.resumePath" [resumeUserId]="profile.userId"
-              target="_blank" 
+              target="_blank"
               rel="noopener noreferrer"
               class="link">
                تحميل السيرة الذاتية
@@ -328,18 +318,18 @@
         <div class="profile-section" *ngIf="profile.linkedInUrl || profile.gitHubUrl">
           <h5 class="section-title">الروابط</h5>
           <div class="social-links">
-            <a 
-              *ngIf="profile.linkedInUrl" 
-              [href]="profile.linkedInUrl" 
-              target="_blank" 
+            <a
+              *ngIf="profile.linkedInUrl"
+              [href]="profile.linkedInUrl"
+              target="_blank"
               rel="noopener noreferrer"
               class="social-link social-link--linkedin">
               LinkedIn
             </a>
-            <a 
-              *ngIf="profile.gitHubUrl" 
-              [href]="profile.gitHubUrl" 
-              target="_blank" 
+            <a
+              *ngIf="profile.gitHubUrl"
+              [href]="profile.gitHubUrl"
+              target="_blank"
               rel="noopener noreferrer"
               class="social-link social-link--github">
               GitHub
@@ -389,7 +379,7 @@
     <!-- محتوى التفاصيل -->
     <ng-container *ngIf="!detailLoad() && !detailError()">
       <ng-container *ngIf="detail() as d; else noDetail">
-      
+
         <section class="drawer__section">
           <h3 class="section__title">ملخص</h3>
           <div class="info-grid">
@@ -397,9 +387,9 @@
               <div class="label">المتقدم</div>
               <div class="value value--with-action">
                 <span>{{ d.applicantFullName }} (ID: {{ d.userId }})</span>
-                <button 
-                  type="button" 
-                  class="btn btn--sm btn--primary" 
+                <button
+                  type="button"
+                  class="btn btn--sm btn--primary"
                   (click)="viewApplicantProfile(d.userId)">
                   عرض الملف الشخصي
                 </button>
@@ -425,7 +415,7 @@
 </div>
             <div>
               <div class="label">السيرة الذاتية</div>
-              
+
               <div class="value">
                 <a *ngIf="resumeHref(d) as href" class="link" [secureResume]="d.resumePath" [resumeOrderId]="d.orderId" target="_blank" rel="noopener noreferrer">
                   فتح السيرة

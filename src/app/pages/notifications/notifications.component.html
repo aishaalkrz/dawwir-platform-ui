@@ -45,15 +45,7 @@
             (ngModelChange)="searchQuery.set($event)" />
         </div>
 
-        <select
-          class="notif__filter-select"
-          [ngModel]="filterType()"
-          (ngModelChange)="filterType.set($event)">
-          <option *ngFor="let opt of filterOptions(); trackBy: trackByValue" [value]="opt.value">
-  {{ opt.label }}
-</option>
-
-        </select>
+        <app-custom-select size="sm" placeholder="نوع الإشعار" [options]="filterOptions()" [ngModel]="filterType()" (ngModelChange)="filterType.set($event)"></app-custom-select>
       </div>
     </header>
 

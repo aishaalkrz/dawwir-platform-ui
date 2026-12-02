@@ -1,9 +1,9 @@
+import { CustomSelectComponent } from 'libs/shared/ui/drop-down/app-custom-select.component';
 import { SecureResumeDirective } from 'src/app/directives/secure-resume.directive';
-/* eslint-disable @angular-eslint/prefer-inject */
 /* eslint-disable @typescript-eslint/no-explicit-any */
 /* eslint-disable @angular-eslint/use-lifecycle-interface */
 import { CommonModule } from '@angular/common';
-import { Component, ElementRef, HostListener, inject, signal, ChangeDetectionStrategy } from '@angular/core';
+import { Component, inject, signal, ChangeDetectionStrategy } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { ProfileApiService, UserProfileDto, UpdateUserProfileDto } from 'src/app/services/profile-api.service';
 import { NotificationService } from 'libs/shared/ui/notification';
@@ -17,7 +17,7 @@ import { ActivatedRoute, Router } from '@angular/router';
 @Component({
   selector: 'app-user-profile',
   standalone: true,
-  imports: [SecureResumeDirective, CommonModule, FormsModule],
+  imports: [CustomSelectComponent,SecureResumeDirective, CommonModule, FormsModule],
   templateUrl: './user-profile.component.html',
   changeDetection: ChangeDetectionStrategy.Eager,
   styleUrls: ['./user-profile.component.scss']
@@ -101,7 +101,7 @@ export class UserProfileComponent {
     if (!p) return;
     this.patchFormFromProfile(p);
     this.isEdit.set(true);
-    
+
   }
 
   cancelEdit() {
@@ -252,43 +252,10 @@ export class UserProfileComponent {
     });
   }
 
-   statusOpen = signal(false);
-
-  constructor(private hostEl: ElementRef<HTMLElement>) {}
-
-  toggleStatusDd() { this.statusOpen.set(!this.statusOpen()); }
-  closeStatusDd()  { this.statusOpen.set(false); }
-
-selectStatus(val: EmploymentStatus) {
-  this.form.employmentStatus = val;
-  // استخدم setTimeout لتأخير الإغلاق قليلاً
-  setTimeout(() => {
-    this.closeStatusDd();
-  }, 0);
-}
-
-  // لوحة المفاتيح داخل القائمة
-  onStatusDdKeydown(e: KeyboardEvent) {
-    if (e.key === 'Escape') this.closeStatusDd();
-  }
-
- @HostListener('document:click', ['$event'])
-onDocClick(ev: MouseEvent) {
-  const target = ev.target as Node;
-  const selectDiv = this.hostEl.nativeElement.querySelector('.select2');
-  
-  // إذا كان النقر داخل الـ select2، لا تفعل شيء
-  if (selectDiv && selectDiv.contains(target)) {
-    return;
-  }
-  
-  // إذا كان خارجها، أغلق
-  this.closeStatusDd();
-}
+  selectStatus(val: EmploymentStatus) { this.form.employmentStatus = val; }
 
   // إغلاق عند الضغط Esc على مستوى الصفحة
-  @HostListener('document:keydown.escape')
-  onEsc() { this.closeStatusDd(); }
+
 
     back() {
     this.router.navigate(['/user',this.userId ,'dashboard', 'settings']);

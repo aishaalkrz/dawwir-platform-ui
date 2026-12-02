@@ -1,5 +1,3 @@
-<!-- eslint-disable @angular-eslint/template/interactive-supports-focus -->
-<!-- eslint-disable @angular-eslint/template/click-events-have-key-events -->
 <div class="companies-page" dir="rtl">
   <!-- شريط علوي: رجوع (أيقونة) + العنوان -->
   <header class="board-toolbar">
@@ -31,37 +29,7 @@
       <span class="chip count">عدد الشركات: {{ visibleCount() }} / {{ totalCount() }}</span>
 
      <!-- فلترة مخصصة للنجوم (بديل عن <select>) -->
-<div class="stars-filter custom-select" [class.open]="starOpen()">
-  <button
-    type="button"
-    class="select-trigger"
-    (click)="toggleStarDropdown($event)"
-    [attr.aria-expanded]="starOpen()"
-    aria-haspopup="listbox"
-    aria-label="تصفية حسب التقييم"
-  >
-    <span class="icon-star" aria-hidden="true"></span>
-    <span class="trigger-label">{{ starLabel() }}</span>
-    <span class="chevron" aria-hidden="true"></span>
-  </button>
-
-  <!-- القائمة المنسدلة -->
-  @if (starOpen()) {
-    <ul class="select-menu" role="listbox">
-      @for (opt of starOptions; track opt.label) {
-        <li
-          class="select-option"
-          role="option"
-          [attr.aria-selected]="opt.value === starFilter()"
-          (click)="chooseStar(opt.value)"
-        >
-          <span class="option-check" aria-hidden="true"></span>
-          <span class="option-text">{{ opt.label }}</span>
-        </li>
-      }
-    </ul>
-  }
-</div>
+<app-custom-select size="md" placeholder="تصفية حسب التقييم" [options]="starOptions" [ngModel]="starFilter()" (ngModelChange)="chooseStar($event)"></app-custom-select>
 
     </div>
   </div>

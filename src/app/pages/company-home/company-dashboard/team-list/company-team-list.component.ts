@@ -1,7 +1,9 @@
+import { FormsModule } from '@angular/forms';
+import { CustomSelectComponent } from 'libs/shared/ui/drop-down/app-custom-select.component';
 import { setImageFallback } from 'src/environments/environment';
 import type { OnInit } from '@angular/core';
 import { SecureResumeDirective } from 'src/app/directives/secure-resume.directive';
-import { Component, inject, signal, computed, Renderer2, ElementRef, ChangeDetectionStrategy } from '@angular/core';
+import { Component, inject, signal, computed, ChangeDetectionStrategy } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { ActivatedRoute, RouterLink } from '@angular/router';
 import { CompanyService } from '../../../../services/company.service';
@@ -21,7 +23,7 @@ function getParamDeep(route: ActivatedRoute, key: string): string | null {
 @Component({
   selector: 'app-company-team-list',
   standalone: true,
-  imports: [SecureResumeDirective, CommonModule, RouterLink ],
+  imports: [FormsModule, CustomSelectComponent,SecureResumeDirective, CommonModule, RouterLink ],
   templateUrl: './company-team-list.component.html',
   changeDetection: ChangeDetectionStrategy.Eager,
   styleUrls: ['./company-team-list.component.scss'],
@@ -31,7 +33,7 @@ export class CompanyTeamListComponent implements OnInit {
   private svc    = inject(CompanyService);
   private notify = inject(NotificationService);
   private auth   = inject(AuthService);
-  
+
    fileUrl = fileUrl
 
 profileOpen     = signal(false);
@@ -41,8 +43,6 @@ profile         = signal<UserProfileDto | null>(null);
 
 selectedMember  = signal<CompanyTeamMemberDto | null>(null);
 
-  private r2   = inject(Renderer2);
-  private host = inject(ElementRef<HTMLElement>);
 
   employmentStatusToAr = employmentStatusToAr;
   companyId = signal<number>(Number(getParamDeep(this.route, 'id') ?? 0));
@@ -112,23 +112,17 @@ selectedMember  = signal<CompanyTeamMemberDto | null>(null);
     this.load();
   }
 
-  private closeDropdowns() {
-    const openDetails = this.host.nativeElement.querySelectorAll('details.dd[open]');
-    openDetails.forEach((el: Element) => this.r2.removeAttribute(el, 'open'));
-  }
 
   onSortBy(v: 'FullName' | 'JoinedAt' | 'RoleName') {
     this.sortBy.set(v);
     this.pageIndex.set(1);
     this.load();
-    this.closeDropdowns();
   }
 
   onSortDir(v: 'asc' | 'desc') {
     this.sortDir.set(v);
     this.pageIndex.set(1);
     this.load();
-    this.closeDropdowns();
   }
 
   async onDelete(m: CompanyTeamMemberDto) {

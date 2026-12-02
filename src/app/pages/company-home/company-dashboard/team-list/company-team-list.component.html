@@ -13,47 +13,10 @@
 
     <div class="toolbar__right">
       <!-- ترتيب حسب -->
-      <details class="dd">
-        <summary class="dd__btn" aria-haspopup="listbox" aria-expanded="false">
-          ترتيب حسب: {{ toArSortBy(sortBy()) || 'تاريخ الانضمام' }}
-        </summary>
-        <div class="dd__menu" role="listbox">
-          <button type="button" class="dd__item"
-                  [attr.aria-selected]="(sortBy() === 'JoinedAt') ? 'true' : 'false'"
-                  (click)="onSortBy('JoinedAt')">
-            تاريخ الانضمام
-          </button>
-          <button type="button" class="dd__item"
-                  [attr.aria-selected]="(sortBy() === 'FullName') ? 'true' : 'false'"
-                  (click)="onSortBy('FullName')">
-            الاسم
-          </button>
-          <button type="button" class="dd__item"
-                  [attr.aria-selected]="(sortBy() === 'RoleName') ? 'true' : 'false'"
-                  (click)="onSortBy('RoleName')">
-            الصلاحية
-          </button>
-        </div>
-      </details>
+      <app-custom-select size="md" triggerIcon="sort" placeholder="ترتيب حسب" [options]="[{label:'تاريخ الانضمام',value:'JoinedAt'},{label:'الاسم',value:'FullName'},{label:'الصلاحية',value:'RoleName'}]" [ngModel]="sortBy()" (ngModelChange)="onSortBy($event)"></app-custom-select>
 
       <!-- الاتجاه -->
-      <details class="dd">
-        <summary class="dd__btn" aria-haspopup="listbox" aria-expanded="false">
-          {{ sortDir() === 'desc' ? 'تنازلي' : 'تصاعدي' }}
-        </summary>
-        <div class="dd__menu" role="listbox">
-          <button type="button" class="dd__item"
-                  [attr.aria-selected]="(sortDir() === 'desc') ? 'true' : 'false'"
-                  (click)="onSortDir('desc')">
-            تنازلي
-          </button>
-          <button type="button" class="dd__item"
-                  [attr.aria-selected]="(sortDir() === 'asc') ? 'true' : 'false'"
-                  (click)="onSortDir('asc')">
-            تصاعدي
-          </button>
-        </div>
-      </details>
+      <app-custom-select size="md" placeholder="اتجاه الترتيب" [options]="[{label:'تنازلي',value:'desc'},{label:'تصاعدي',value:'asc'}]" [ngModel]="sortDir()" (ngModelChange)="onSortDir($event)"></app-custom-select>
 
       <button class="btn btn-primary" [routerLink]="['../team','add']">
         <img class="btn__icon" alt="" src="/icons/add.svg" />

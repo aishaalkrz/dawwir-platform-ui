@@ -79,7 +79,7 @@ export class CompanyOrdersComponent implements OnDestroy, OnInit {
 
   // مودالات
   interviewModalOpen = signal<boolean>(false);
-  interviewAt = signal<string>(''); 
+  interviewAt = signal<string>('');
   interviewNote = signal<string>('');
   hireModalOpen = signal<boolean>(false);
   hireJobId = signal<number | null>(null);
@@ -183,7 +183,7 @@ export class CompanyOrdersComponent implements OnDestroy, OnInit {
         takeUntil(this.destroy$)
       )
       .subscribe((p) => {
-        if (p.companyId !== this.companyId()) return; 
+        if (p.companyId !== this.companyId()) return;
         this.notify.info(`وصل طلب جديد لوظيفة "${p.jobTitle}" من ${p.applicantName}.`);
         this.loadOrders(this.companyId());
       });
@@ -280,7 +280,7 @@ export class CompanyOrdersComponent implements OnDestroy, OnInit {
     this.profileLoading.set(true);
     this.profileError.set(null);
     this.applicantProfile.set(null);
-    
+
     this.http.get<any>(`${environment.apiBase}/profiles/${userId}`).subscribe({
       next: res => {
         this.applicantProfile.set(res.data ?? res.Data ?? res);
@@ -454,4 +454,7 @@ export class CompanyOrdersComponent implements OnDestroy, OnInit {
       .subscribe();
   }
   cancelHireModal() { this.hireModalOpen.set(false); }
+
+  dwOrderStatusOptions(current:string){return this.statusOptions.filter(o=>o.value!=='ALL').map(o=>({...o,disabled:o.value==='Submitted' && current!=='Submitted'}));}
+
 }

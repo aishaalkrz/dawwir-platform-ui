@@ -23,16 +23,7 @@
         <div class="field">
           <label class="lbl">الدور في الشركة <span>*</span></label>
           <div class="control">
-            <select formControlName="roleId"
-                    [disabled]="loading() || companyRoles().length === 0">
-              <option [ngValue]="null" disabled selected>
-                {{ loading() ? 'جارِ التحميل...' : (rolesError() ? '—' : 'اختر من القائمة') }}
-              </option>
-
-              <option *ngFor="let r of companyRoles(); trackBy: trackByRoleId" [ngValue]="r.id">
-                {{ r.nameAr }}
-              </option>
-            </select>
+            <app-custom-select placeholder="اختر من القائمة" formControlName="roleId" [options]="dwRoleOptions" [disabled]="loading() || companyRoles().length === 0" [loading]="loading()"></app-custom-select>
 
             <small class="hint err" *ngIf="rolesError()">{{ rolesError() }}</small>
             <small class="hint err" *ngIf="form.get('roleId')?.touched && form.get('roleId')?.invalid">

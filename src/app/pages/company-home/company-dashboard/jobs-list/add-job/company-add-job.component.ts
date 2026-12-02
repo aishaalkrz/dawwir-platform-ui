@@ -1,6 +1,7 @@
+import { CustomSelectComponent } from 'libs/shared/ui/drop-down/app-custom-select.component';
 /* eslint-disable @typescript-eslint/no-explicit-any */
 /* eslint-disable @typescript-eslint/no-non-null-assertion */
- 
+
 import { CommonModule } from '@angular/common';
 import { Component, OnInit, inject, ChangeDetectionStrategy } from '@angular/core';
 import {
@@ -51,7 +52,7 @@ function atLeastOneSkillValidator(arr: AbstractControl): ValidationErrors | null
 @Component({
   selector: 'app-company-add-job',
   standalone: true,
-  imports: [CommonModule, ReactiveFormsModule, FormsModule],
+  imports: [CustomSelectComponent,CommonModule, ReactiveFormsModule, FormsModule],
   templateUrl: './company-add-job.component.html',
   changeDetection: ChangeDetectionStrategy.Eager,
   styleUrls: ['./company-add-job.component.scss'],
@@ -136,7 +137,7 @@ export class CompanyAddJobComponent implements OnInit {
   this.jobForm.get('locationCountry')?.valueChanges.subscribe(() => {
     this.jobForm.get('locationState')?.setValue('');
     // ممكن أيضًا غلق أي قوائم مفتوحة
-    this.closeDropdowns();
+
   });
 }
 
@@ -303,24 +304,15 @@ private navigateToJobs(): void {
   }
 
   // --- ضعها داخل CompanyAddJobComponent ---
-  setSelect(ctrlName: string, value: string) {
-    const ctrl = this.jobForm.get(ctrlName);
-    if (!ctrl) return;
-    ctrl.setValue(value);
-    ctrl.markAsDirty();
-    ctrl.markAsTouched();
-    this.closeDropdowns();
-  }
 
-  // يغلق أي <details.dd> مفتوح داخل هذا القالب
-  closeDropdowns() {
-    const host = (document?.querySelector('.job-form-container') ?? document) as HTMLElement;
-    host.querySelectorAll('details.dd[open]').forEach((el) => el.removeAttribute('open'));
-  }
 
-  // عرض قيمة مع Placeholder عربي عند الفراغ
-  getValueOr(label: string, ctrlName: string) {
-    const v = (this.jobForm.get(ctrlName)?.value ?? '').toString().trim();
-    return v ? v : label;
-  }
+
+
+
+
+  get dwLocationCountryOptions() { return [{label:'اختر من القائمة',value:''}, ...this.countries.map(value=>({label:value,value}))]; }
+  get dwLocationStateOptions() { return [{label:'اختر من القائمة',value:''}, ...this.SYRIA_GOVERNORATES.map(value=>({label:value,value}))]; }
+  get dwJobTypeOptions() { return [{label:'اختر من القائمة',value:''}, ...this.jobTypes.map(value=>({label:value,value}))]; }
+  get dwEducationLevelOptions() { return [{label:'اختر من القائمة',value:''}, ...this.educationLevels.map(value=>({label:value,value}))]; }
+  get dwLanguagesRequiredOptions() { return [{label:'اختر من القائمة',value:''}, ...this.languages.map(value=>({label:value,value}))]; }
 }

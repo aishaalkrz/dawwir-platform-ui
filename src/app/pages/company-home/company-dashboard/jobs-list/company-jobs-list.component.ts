@@ -1,5 +1,6 @@
+import { CustomSelectComponent } from 'libs/shared/ui/drop-down/app-custom-select.component';
 /* eslint-disable @typescript-eslint/no-explicit-any */
- 
+
 import { Component, OnInit, inject, signal, ChangeDetectionStrategy } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
@@ -17,7 +18,7 @@ import {
 @Component({
   selector: 'app-company-jobs-list',
   standalone: true,
-  imports: [CommonModule, FormsModule, RouterLink],
+  imports: [CustomSelectComponent,CommonModule, FormsModule, RouterLink],
   templateUrl: './company-jobs-list.component.html',
   changeDetection: ChangeDetectionStrategy.Eager,
   styleUrls: ['./company-jobs-list.component.scss']
@@ -108,9 +109,9 @@ load(page: number) {
   }
 
   // فلاتر DropDown
-  setStatusFilter(v: string) { this.q.status = v; this.load(1); this.closeDropdowns(); }
-  setTypeFilter(v: string)   { this.q.type   = v; this.load(1); this.closeDropdowns(); }
-  setLevelFilter(v: string)  { this.q.level  = v; this.load(1); this.closeDropdowns(); }
+  setStatusFilter(v: string) { this.q.status = v; this.load(1);  }
+  setTypeFilter(v: string)   { this.q.type   = v; this.load(1);  }
+  setLevelFilter(v: string)  { this.q.level  = v; this.load(1);  }
 
   // زر "تطبيق" للمدينة/البحث
   applyFilters() { this.load(1); }
@@ -136,7 +137,7 @@ load(page: number) {
       next: () => {
         this.notify.success('تم تحديث حالة الوظيفة.');
         this.load(this.page());
-        this.closeDropdowns();
+
       },
       error: () => this.notify.error('تعذر تحديث حالة الوظيفة.'),
     });
@@ -160,7 +161,7 @@ load(page: number) {
   setSort(v: string) {
   this.q.sort = (v as NonNullable<JobQuery['sort']>);
   this.load(1);
-  this.closeDropdowns();
+
 }
 
 
@@ -176,11 +177,7 @@ load(page: number) {
   }
 
   // إغلاق أي <details> مفتوح بعد الاختيار
-  private closeDropdowns() {
-    // لو عندك حاوية خاصة بالكومبوننت، استبدل '.jobs' بها (مثلاً '.company-jobs')
-    const host = document.querySelector('.jobs') ?? document;
-    host.querySelectorAll('details.dd[open]').forEach((el) => el.removeAttribute('open'));
-  }
+
 
   closeFilters(ev?: Event) {
     const el = (ev?.target as HTMLElement | undefined)?.closest('details');
@@ -252,5 +249,8 @@ nextPage() {
 goToPage(p: number) {
   if (p >= 1 && p <= this.pages().length) this.load(p);
 }
+
+
+  get dwStatusOptions(){return [{label:'الكل',value:''},...this.STATUS_OPTIONS];}
 
 }

@@ -4,7 +4,7 @@
 <!-- src/app/pages/admin-dashboard/users/admin-users-page.component.html -->
 <section class="adminUsers" dir="rtl">
   <div class="adminUsers__container">
-    
+
     <!-- Header Card -->
     <div class="headerCard">
       <div class="headerCard__content">
@@ -24,20 +24,16 @@
           <svg class="filters__icon" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
             <circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/>
           </svg>
-          <input 
-            class="filters__input" 
-            type="text" 
-            placeholder="بحث بالاسم أو البريد الإلكتروني..." 
-            [(ngModel)]="q" 
+          <input
+            class="filters__input"
+            type="text"
+            placeholder="بحث بالاسم أو البريد الإلكتروني..."
+            [(ngModel)]="q"
             name="q"
           />
         </div>
-        
-        <select class="filters__select" [(ngModel)]="isActive" name="active">
-          <option [ngValue]="null">جميع الحالات</option>
-          <option [ngValue]="true">المفعّلون فقط</option>
-          <option [ngValue]="false">المعطّلون فقط</option>
-        </select>
+
+        <app-custom-select size="md" placeholder="حالة الحساب" [options]="[{label:'جميع الحالات',value:null},{label:'المفعّلون فقط',value:true},{label:'المعطّلون فقط',value:false}]" [(ngModel)]="isActive" name="active"></app-custom-select>
 
         <button class="btn btn--primary" type="submit">
           <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
@@ -56,7 +52,7 @@
         <div class="spinner"></div>
         <p>جارٍ التحميل...</p>
       </div>
-      
+
       <div *ngIf="errorMsg()" class="state state--error">
         <svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
           <circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/>
@@ -83,7 +79,7 @@
     class="userCell__avatarImg"
     [src]="fileUrl(u.avatarUrl)"
     [alt]="u.fullName"
-    
+
     width="36" height="36"
   />
   <span class="userCell__name">{{ u.fullName }}</span>
@@ -147,10 +143,10 @@
               <polyline points="15 18 9 12 15 6"/>
             </svg>
           </button>
-          <button 
-            class="pagination__btn" 
-            *ngFor="let p of pages()" 
-            [class.pagination__btn--active]="p === pageIndex()" 
+          <button
+            class="pagination__btn"
+            *ngFor="let p of pages()"
+            [class.pagination__btn--active]="p === pageIndex()"
             (click)="goToPage(p)"
           >
             {{ p }}
@@ -201,8 +197,8 @@
       <!-- حقل السبب للتعطيل أو الحذف -->
       <div class="modal__input" *ngIf="confirmModal().type === 'deactivate' || confirmModal().type === 'delete'">
         <label class="modal__label">{{ confirmModal().type === 'deactivate' ? 'سبب التعطيل (اختياري)' : 'سبب الحذف (اختياري)' }}</label>
-        <textarea 
-          class="modal__textarea" 
+        <textarea
+          class="modal__textarea"
           [(ngModel)]="reasonText"
           [placeholder]="confirmModal().type === 'deactivate' ? 'أدخل سبب التعطيل...' : 'أدخل سبب الحذف...'"
           rows="3"
@@ -214,8 +210,8 @@
       <button class="modal__btn modal__btn--cancel" (click)="closeConfirmModal()">
         إلغاء
       </button>
-      <button 
-        class="modal__btn modal__btn--confirm" 
+      <button
+        class="modal__btn modal__btn--confirm"
         [ngClass]="{
           'modal__btn--warning': confirmModal().type === 'deactivate',
           'modal__btn--danger': confirmModal().type === 'delete',

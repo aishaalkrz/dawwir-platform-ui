@@ -1,10 +1,11 @@
+import { CustomSelectComponent } from 'libs/shared/ui/drop-down/app-custom-select.component';
 import { assetUrl, setImageFallback } from 'src/environments/environment';
 import { SecureResumeDirective } from 'src/app/directives/secure-resume.directive';
 /* eslint-disable @typescript-eslint/no-explicit-any */
 /* eslint-disable @typescript-eslint/no-non-null-assertion */
 /* eslint-disable @angular-eslint/use-lifecycle-interface */
 import { CommonModule } from '@angular/common';
-import { Component, HostListener, computed, inject, signal, ChangeDetectionStrategy } from '@angular/core';
+import { Component,  computed, inject, signal, ChangeDetectionStrategy } from '@angular/core';
 import { ActivatedRoute } from '@angular/router';
 import { FormsModule } from '@angular/forms';
 
@@ -25,7 +26,7 @@ type RoleOption = { id: number; name: string; scope: string };
 @Component({
   selector: 'app-company-control-panel',
   standalone: true,
-  imports: [SecureResumeDirective, CommonModule, FormsModule],
+  imports: [CustomSelectComponent,SecureResumeDirective, CommonModule, FormsModule],
   templateUrl: './company-control-panel.component.html',
   changeDetection: ChangeDetectionStrategy.Eager,
   styleUrls: ['./company-control-panel.component.scss'],
@@ -47,7 +48,7 @@ export class CompanyControlPanelComponent {
 
   // ===== Cards =====
   employeesCount = signal<number>(0);
-  ordersCount = signal<number>(0); 
+  ordersCount = signal<number>(0);
 
   employmentStatusToAr = employmentStatusToAr;
 
@@ -112,38 +113,14 @@ roundedAvg = computed(() => Math.round(this.averageRating() || 0));
   editRoleId = signal<number | null>(null);
 
   // ===== Custom dropdown state/actions =====
-  roleDdOpen = signal(false);
 
-  selectedRoleLabel = computed(() => {
-    const id = this.editRoleId();
-    if (!id) return '— اختر الصلاحية —';
-    const r = this.roleOptions().find(x => x.id === id);
-    return this.toArRole(r?.name ?? '');
-  });
 
-  toggleRoleDd() { this.roleDdOpen.set(!this.roleDdOpen()); }
+
   chooseRole(id: number) {
     this.editRoleId.set(id);
-    this.roleDdOpen.set(false);
+
   }
 
-  @HostListener('document:click')
-  closeRoleDdOnOutsideClick() {
-    if (this.roleDdOpen()) this.roleDdOpen.set(false);
-  }
-
-  onDdKeydown(e: KeyboardEvent) {
-    if (e.key === 'Escape') {
-      this.roleDdOpen.set(false);
-      e.preventDefault();
-    } else if (e.key === 'Enter' && this.roleDdOpen()) {
-      this.roleDdOpen.set(false);
-      e.preventDefault();
-    } else if ((e.key === ' ' || e.key === 'Spacebar') && !this.roleDdOpen()) {
-      this.roleDdOpen.set(true);
-      e.preventDefault();
-    }
-  }
 
   // ===== init =====
   ngOnInit(): void {
@@ -297,7 +274,7 @@ onProfileImgError(ev: Event) {
     this.editTarget.set(null);
     this.editRoleId.set(null);
     this.editError.set(null);
-    this.roleDdOpen.set(false);
+
   }
 getAvatar(m: any): string {
   const src = m?.profilePhoto ?? m?.avatarUrl ?? m?.photoUrl ?? null;
@@ -367,4 +344,7 @@ onImgError(ev: Event) {
     if (m < 0 || (m === 0 && t.getDate() < d.getDate())) age--;
     return age;
   }
+
+  get dwRoleOptions(){return this.roleOptions().map(role=>({label:this.toArRole(role.name),value:role.id}));}
+
 }

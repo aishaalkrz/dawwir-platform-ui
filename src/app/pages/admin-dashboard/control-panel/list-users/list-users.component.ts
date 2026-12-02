@@ -1,3 +1,4 @@
+import { CustomSelectComponent } from 'libs/shared/ui/drop-down/app-custom-select.component';
 import type { OnInit } from '@angular/core';
 /* eslint-disable @typescript-eslint/no-empty-function */
 import { CommonModule } from '@angular/common';
@@ -10,7 +11,7 @@ type SortDir = 'asc' | 'desc';
 
 @Component({
   selector: 'app-list-users.component',
-  imports: [CommonModule, FormsModule],
+  imports: [CustomSelectComponent,CommonModule, FormsModule],
   templateUrl: './list-users.component.html',
   changeDetection: ChangeDetectionStrategy.Eager,
   styleUrl: './list-users.component.scss',

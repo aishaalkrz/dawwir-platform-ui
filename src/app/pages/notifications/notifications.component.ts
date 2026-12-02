@@ -1,3 +1,4 @@
+import { CustomSelectComponent } from 'libs/shared/ui/drop-down/app-custom-select.component';
 /* eslint-disable @typescript-eslint/no-empty-function */
 import { Component, computed, inject, signal, HostListener, OnInit, OnDestroy, Input, ChangeDetectionStrategy } from '@angular/core';
 import { CommonModule } from '@angular/common';
@@ -23,7 +24,7 @@ type FilterKind =
 @Component({
   selector: 'app-notifications',
   standalone: true,
-  imports: [CommonModule, FormsModule],
+  imports: [CustomSelectComponent,CommonModule, FormsModule],
   templateUrl: './notifications.component.html',
   changeDetection: ChangeDetectionStrategy.Eager,
   styleUrl: './notifications.component.scss'

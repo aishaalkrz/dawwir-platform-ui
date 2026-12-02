@@ -59,59 +59,18 @@
 
   <div class="form-group" [class.invalid]="isInvalid('locationCountry')">
   <label>الدولة *</label>
-  <details class="dd dd--field">
-    <summary class="dd__btn dd__btn--block">
-      {{ getValueOr('اختر الدولة', 'locationCountry') }}
-    </summary>
-    <div class="dd__menu" role="listbox">
-      <button type="button"
-              class="dd__item"
-              [attr.aria-selected]="(jobForm.get('locationCountry')?.value === '') ? 'true' : 'false'"
-              (click)="setSelect('locationCountry','')">
-        اختر من القائمة
-      </button>
-      <button type="button"
-              class="dd__item"
-              *ngFor="let c of countries"
-              [attr.aria-selected]="(jobForm.get('locationCountry')?.value === c) ? 'true' : 'false'"
-              (click)="setSelect('locationCountry', c)">
-        {{ c }}
-      </button>
-    </div>
-  </details>
+  <app-custom-select formControlName="locationCountry" [options]="dwLocationCountryOptions" [searchable]="true" [invalid]="isInvalid('locationCountry')" placeholder="اختر من القائمة"></app-custom-select>
   <small *ngIf="isInvalid('locationCountry')" class="error">هذا الحقل مطلوب.</small>
 </div>
 
-    
+
 
   <div class="form-group" [class.invalid]="isInvalid('locationState')">
   <label>المحافظة *</label>
 
   <!-- عندما الدولة = سوريا، استخدم drop-down بمحافظات سوريا -->
   <ng-container *ngIf="isSyria; else stateTextInput">
-    <details class="dd dd--field">
-      <summary class="dd__btn dd__btn--block">
-        {{ getValueOr('اختر المحافظة', 'locationState') }}
-      </summary>
-      <div class="dd__menu" role="listbox">
-        <button
-          type="button"
-          class="dd__item"
-          [attr.aria-selected]="(jobForm.get('locationState')?.value === '') ? 'true' : 'false'"
-          (click)="setSelect('locationState','')">
-          اختر من القائمة
-        </button>
-
-        <button
-          type="button"
-          class="dd__item"
-          *ngFor="let g of SYRIA_GOVERNORATES"
-          [attr.aria-selected]="(jobForm.get('locationState')?.value === g) ? 'true' : 'false'"
-          (click)="setSelect('locationState', g)">
-          {{ g }}
-        </button>
-      </div>
-    </details>
+    <app-custom-select formControlName="locationState" [options]="dwLocationStateOptions" [searchable]="true" [invalid]="isInvalid('locationState')" placeholder="اختر من القائمة"></app-custom-select>
   </ng-container>
 
   <ng-template #stateTextInput>
@@ -129,46 +88,14 @@
 
         <div class="form-group" [class.invalid]="isInvalid('jobType')">
   <label>نوع الوظيفة *</label>
-  <details class="dd dd--field">
-    <summary class="dd__btn dd__btn--block">
-      {{ getValueOr('اختر نوع الوظيفة', 'jobType') }}
-    </summary>
-    <div class="dd__menu" role="listbox">
-      <button type="button"
-              class="dd__item"
-              [attr.aria-selected]="(jobForm.get('jobType')?.value === '') ? 'true' : 'false'"
-              (click)="setSelect('jobType','')">
-        اختر من القائمة
-      </button>
-      <button type="button"
-              class="dd__item"
-              *ngFor="let jt of jobTypes"
-              [attr.aria-selected]="(jobForm.get('jobType')?.value === jt) ? 'true' : 'false'"
-              (click)="setSelect('jobType', jt)">
-        {{ jt }}
-      </button>
-    </div>
-  </details>
+  <app-custom-select formControlName="jobType" [options]="dwJobTypeOptions" [searchable]="false" [invalid]="isInvalid('jobType')" placeholder="اختر من القائمة"></app-custom-select>
   <small *ngIf="isInvalid('jobType')" class="error">هذا الحقل مطلوب.</small>
 </div>
 
 
      <div class="form-group" [class.invalid]="isInvalid('jobStatus')">
   <label>حالة الوظيفة *</label>
-  <details class="dd dd--field">
-    <summary class="dd__btn dd__btn--block">
-      {{ getValueOr('اختر الحالة', 'jobStatus') }}
-    </summary>
-    <div class="dd__menu" role="listbox">
-      <button type="button"
-              class="dd__item"
-              *ngFor="let st of jobStatuses"
-              [attr.aria-selected]="(jobForm.get('jobStatus')?.value === st) ? 'true' : 'false'"
-              (click)="setSelect('jobStatus', st)">
-        {{ st }}
-      </button>
-    </div>
-  </details>
+  <app-custom-select formControlName="jobStatus" [options]="jobStatuses" [searchable]="false" [invalid]="isInvalid('jobStatus')" placeholder="اختر من القائمة"></app-custom-select>
   <small *ngIf="isInvalid('jobStatus')" class="error">هذا الحقل مطلوب.</small>
 </div>
 
@@ -206,70 +133,19 @@
       <div class="form-grid">
       <div class="form-group" [class.invalid]="isInvalid('educationLevel')">
   <label>المستوى التعليمي *</label>
-  <details class="dd dd--field">
-    <summary class="dd__btn dd__btn--block">
-      {{ getValueOr('اختر المستوى', 'educationLevel') }}
-    </summary>
-    <div class="dd__menu" role="listbox">
-      <button type="button"
-              class="dd__item"
-              [attr.aria-selected]="(jobForm.get('educationLevel')?.value === '') ? 'true' : 'false'"
-              (click)="setSelect('educationLevel','')">
-        اختر المستوى
-      </button>
-      <button type="button"
-              class="dd__item"
-              *ngFor="let e of educationLevels"
-              [attr.aria-selected]="(jobForm.get('educationLevel')?.value === e) ? 'true' : 'false'"
-              (click)="setSelect('educationLevel', e)">
-        {{ e }}
-      </button>
-    </div>
-  </details>
+  <app-custom-select formControlName="educationLevel" [options]="dwEducationLevelOptions" [searchable]="false" [invalid]="isInvalid('educationLevel')" placeholder="اختر من القائمة"></app-custom-select>
   <small *ngIf="isInvalid('educationLevel')" class="error">هذا الحقل مطلوب.</small>
 </div>
 
 <div class="form-group" [class.invalid]="isInvalid('experienceLevel')">
   <label>سنوات الخبرة *</label>
-  <details class="dd dd--field">
-    <summary class="dd__btn dd__btn--block">
-      {{ getValueOr('اختر الخبرة', 'experienceLevel') }}
-    </summary>
-    <div class="dd__menu" role="listbox">
-      <button type="button"
-              class="dd__item"
-              *ngFor="let exp of experienceLevels"
-              [attr.aria-selected]="(jobForm.get('experienceLevel')?.value === exp) ? 'true' : 'false'"
-              (click)="setSelect('experienceLevel', exp)">
-        {{ exp }}
-      </button>
-    </div>
-  </details>
+  <app-custom-select formControlName="experienceLevel" [options]="experienceLevels" [searchable]="false" [invalid]="isInvalid('experienceLevel')" placeholder="اختر من القائمة"></app-custom-select>
   <small *ngIf="isInvalid('experienceLevel')" class="error">هذا الحقل مطلوب.</small>
 </div>
 
 <div class="form-group" [class.invalid]="isInvalid('languagesRequired')">
   <label>اللغات المطلوبة *</label>
-  <details class="dd dd--field">
-    <summary class="dd__btn dd__btn--block">
-      {{ getValueOr('اختر اللغة', 'languagesRequired') }}
-    </summary>
-    <div class="dd__menu" role="listbox">
-      <button type="button"
-              class="dd__item"
-              [attr.aria-selected]="(jobForm.get('languagesRequired')?.value === '') ? 'true' : 'false'"
-              (click)="setSelect('languagesRequired','')">
-        اختر اللغة
-      </button>
-      <button type="button"
-              class="dd__item"
-              *ngFor="let lang of languages"
-              [attr.aria-selected]="(jobForm.get('languagesRequired')?.value === lang) ? 'true' : 'false'"
-              (click)="setSelect('languagesRequired', lang)">
-        {{ lang }}
-      </button>
-    </div>
-  </details>
+  <app-custom-select formControlName="languagesRequired" [options]="dwLanguagesRequiredOptions" [searchable]="false" [invalid]="isInvalid('languagesRequired')" placeholder="اختر من القائمة"></app-custom-select>
   <small *ngIf="isInvalid('languagesRequired')" class="error">هذا الحقل مطلوب.</small>
 </div>
 

@@ -1,6 +1,8 @@
+import { FormsModule } from '@angular/forms';
+import { CustomSelectComponent } from 'libs/shared/ui/drop-down/app-custom-select.component';
 /* eslint-disable @angular-eslint/prefer-inject */
 import { CommonModule, Location } from '@angular/common';
-import { Component, OnInit, signal, computed, ElementRef, HostListener, ChangeDetectionStrategy } from '@angular/core';
+import { Component, OnInit, signal, computed, ElementRef,  ChangeDetectionStrategy } from '@angular/core';
 import { Router } from '@angular/router';
 import { CompanyListDto, CompanySearchParams } from 'src/app/models/company.models';
 import { CompanyService } from 'src/app/services/company.service';
@@ -8,7 +10,7 @@ import { fileUrl } from 'src/environments/environment';
 
 @Component({
   selector: 'app-list-copmany.component',
-  imports: [CommonModule],
+  imports: [FormsModule, CustomSelectComponent,CommonModule],
   templateUrl: './list-copmany.component.html',
   changeDetection: ChangeDetectionStrategy.Eager,
   styleUrl: './list-copmany.component.scss',
@@ -30,7 +32,6 @@ export class ListCompanyComponent implements OnInit {
 
   // فلترة النجوم (قائمة مخصّصة)
   starFilter = signal<number | null>(null);
-  starOpen   = signal<boolean>(false);
   starOptions = [
     { label: 'الكل', value: null },
     { label: '5+',  value: 5 },
@@ -39,10 +40,7 @@ export class ListCompanyComponent implements OnInit {
     { label: '2+',  value: 2 },
     { label: '1+',  value: 1 },
   ];
-  starLabel = computed(() => {
-    const v = this.starFilter();
-    return v == null ? 'الكل' : `+${v}`;
-  });
+
 
   // الناتج بعد الفلترة المحلية
   filteredCompanies = computed(() => {
@@ -135,27 +133,16 @@ export class ListCompanyComponent implements OnInit {
   }
 
   /** فتح/إغلاق قائمة النجوم */
-  toggleStarDropdown(ev?: Event): void {
-    if (ev) ev.stopPropagation();
-    this.starOpen.update(v => !v);
-  }
+
 
   /** اختيار قيمة نجوم */
   chooseStar(v: number | null): void {
     this.starFilter.set(v);
-    this.starOpen.set(false);
+
     // فلترة محلية فقط
   }
 
   /** أغلق القائمة عند النقر خارجها */
-  @HostListener('document:click', ['$event'])
-  _onDocClick(ev: MouseEvent): void {
-    if (!this.starOpen()) return;
-    const target = ev.target as HTMLElement | null;
-    if (!target) return;
-    const inside = !!target.closest('.stars-filter.custom-select');
-    if (!inside) this.starOpen.set(false);
-  }
 
 onDetailsClick(companyId: number, ev: MouseEvent): void {
   ev.stopPropagation();

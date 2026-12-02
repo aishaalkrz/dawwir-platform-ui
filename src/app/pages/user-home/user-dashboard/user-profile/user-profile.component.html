@@ -1,7 +1,5 @@
-<!-- eslint-disable @angular-eslint/template/role-has-required-aria -->
-<!-- eslint-disable @angular-eslint/template/interactive-supports-focus -->
 <!-- eslint-disable @angular-eslint/template/label-has-associated-control -->
- 
+
 <section class="uprofe" dir="rtl" aria-label="بروفايل المستخدم">
   <!-- Skeleton أثناء التحميل -->
   <div *ngIf="loading()" class="skeleton">
@@ -91,7 +89,7 @@
 
     <summary class="pillFold__btn" *ngIf="(p.skills?.length || 0) > 12">
       <span class="txt-more">عرض الكل ({{ p.skills.length }})</span>
-      
+
     </summary>
 
     <div class="chips">
@@ -169,36 +167,7 @@
 <label class="f">
   <span>الحالة الوظيفية</span>
 
-  <div class="select2"
-       [class.is-open]="statusOpen()"
-       (keydown)="onStatusDdKeydown($event)"
-       (click)="$event.stopPropagation()"
-       dir="rtl">
-    <button type="button"
-            class="select2__btn"
-            (click)="toggleStatusDd(); $event.stopPropagation()"
-            aria-haspopup="listbox"
-            [attr.aria-expanded]="statusOpen()">
-      <span>{{ toArEmploymentStatus(form.employmentStatus) }}</span>
-      <svg class="select2__chev" viewBox="0 0 20 20" aria-hidden="true">
-        <path d="M5 7l5 6 5-6" fill="currentColor" />
-      </svg>
-    </button>
-
-    <ul class="select2__menu" *ngIf="statusOpen()" role="listbox">
-
-      <li class="select2__item"
-          *ngFor="let o of employmentStatusOptions; let i = index"
-          [class.is-selected]="o.value === form.employmentStatus"
-          role="option"
-          tabindex="0"
-          (click)="selectStatus(o.value); $event.stopPropagation()"
-          (keydown.enter)="selectStatus(o.value); $event.preventDefault()"
-          (keydown.space)="selectStatus(o.value); $event.preventDefault()">
-        {{ o.label }}
-      </li>
-    </ul>
-  </div>
+  <app-custom-select placeholder="الحالة الوظيفية" [options]="employmentStatusOptions" [ngModel]="form.employmentStatus" name="employmentStatus" (ngModelChange)="selectStatus($event)"></app-custom-select>
 </label>
       <label class="f"><span>المؤهل</span><input type="text" [(ngModel)]="form.educationLevel" name="educationLevel"></label>
       <label class="f"><span>التخصص</span><input type="text" [(ngModel)]="form.educationField" name="educationField"></label>

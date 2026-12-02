@@ -1,3 +1,4 @@
+import { CustomSelectComponent } from 'libs/shared/ui/drop-down/app-custom-select.component';
 /* eslint-disable @typescript-eslint/no-non-null-assertion */
 /* eslint-disable @typescript-eslint/no-explicit-any */
 /* eslint-disable @angular-eslint/use-lifecycle-interface */
@@ -19,7 +20,7 @@ import { NotificationService } from 'libs/shared/ui/notification/notification.se
 @Component({
   selector: 'app-company-profile',
   standalone: true,
-  imports: [CommonModule, ReactiveFormsModule],
+  imports: [CustomSelectComponent,CommonModule, ReactiveFormsModule],
   templateUrl: './company-profile.component.html',
   changeDetection: ChangeDetectionStrategy.Eager,
   styleUrls: ['./company-profile.component.scss']
@@ -302,10 +303,6 @@ export class CompanyProfileComponent {
     this.form.get('phone')?.setValue(digits, { emitEvent: false });
   }
 
-  onSizePick(s: string, dd?: HTMLDetailsElement) {
-    this.form.get('sizeRange')?.setValue(s);
-    if (dd) dd.open = false;
-  }
 
   back() {
     this.router.navigate(['/company', this.companyId, 'dashboard', 'settings']);
