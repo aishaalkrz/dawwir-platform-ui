@@ -1,148 +1,84 @@
-@use 'sass:color';
-@use '../styles/abstracts' as *;
+@use '../styles/abstracts' as dw;
 
-.csel {
-  position: relative;
-  font-family: inherit;
-  direction: rtl; // تأكيد RTL للمكوّن
-
-  /* عند الفتح: دوّر السهم */
-  &.csel--open .csel__chev {
-    transform: translateY(-50%) rotate(-180deg);
-  }
-
-  /* ===== زر الاختيار ===== */
-  &__btn {
-    position: relative;
-    display: block;                 // يمنع مزاحمة السهم للنص
-    width: 100%;
-    height: $dw-control-lg;
-    border-radius: 12px;
-    border: 1px solid $gray-color;
-    background: $white-color;
-    color: $black-color;
-    font-size: 15px;
-    text-align: right;              // النص أقصى اليمين
-    /* احجز مساحة للسهم يساراً */
-    padding-inline-start: 12px;     // يمين في RTL
-    padding-inline-end: 44px;       // يسار للسهم
-    // fallbacks:
-    padding-right: 12px;
-    padding-left: 44px;
-
-    cursor: pointer;
-    transition: border-color .2s, box-shadow .2s;
-
-    &:hover { border-color: color.mix($primary-color, $gray-color, 35%); }
-    &:focus-visible { outline: none; box-shadow: 0 0 0 1px rgba($primary-color, .35); }
-    &:disabled {
-      background: rgba($gray-color, .12);
-      color: rgba($black-color, .55);
-      cursor: not-allowed;
-    }
-  }
-
-  /* النص يمتد بالكامل ويقص الزائد */
-  &__label {
-    display: block;
-    line-height: $dw-control-lg;              // محاذاة عمودية لطيفة
-    white-space: nowrap;
-    overflow: hidden;
-    text-overflow: ellipsis;
-  }
-
-  /* السهم: يثبت يساراً ولا يحجز مساحة */
-  &__chev {
-    position: absolute;
-    inset-inline-end: 12px;         // يسار في RTL
-    // fallback فيزيائي:
-    left: 12px; right: auto;
-
-    top: 50%;
-    width: 16px; height: 16px;
-    opacity: .85; pointer-events: none;
-    transform: translateY(-50%) rotate(0deg); // مغلق
-    transition: transform .18s ease;
-  }
-
-  /* دعم aria-expanded للفتح */
-  &__btn[aria-expanded="true"] .csel__chev {
-    transform: translateY(-50%) rotate(-180deg);
-  }
-
-  /* ===== القائمة ===== */
-  &__menu {
-    position: absolute;
-    inset-inline-start: 0;
-    inset-inline-end: 0;
-    // fallbacks:
-    left: 0; right: 0;
-
-    margin-top: 6px;
-    background: $white-color;
-    border: 1px solid rgba($black-color, .08);
-    border-radius: 12px;
-    box-shadow:
-      0 24px 40px rgba(17, 24, 39, .06),
-      0 8px 20px rgba(17, 24, 39, .06);
-    z-index: 30;
-    padding: 8px;
-  }
-
-  &__search {
-    padding: 6px 6px 2px;
-
-    input {
-      width: 100%;
-      height: 40px;
-      border-radius: 10px;
-      border: 1px solid $gray-color;
-      padding: 0 12px;
-      text-align: right;
-      font-size: 14px;
-
-      &:focus { outline: none; box-shadow: 0 0 0 1px rgba($primary-color, .3); }
-    }
-  }
-
-  &__list {
-    max-height: 220px;
-    overflow: auto;
-    margin: 4px 0 2px;
-    padding: 0;
-    list-style: none;
-
-    scrollbar-width: thin;
-    scrollbar-color: rgba($black-color, .25) transparent;
-    &::-webkit-scrollbar { width: 8px; height: 8px; }
-    &::-webkit-scrollbar-thumb { background: rgba($black-color, .25); border-radius: 8px; }
-  }
-
-  &__item {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 8px;
-    padding: 10px 12px;
-    border-radius: 10px;
-    font-size: 14px;
-    color: $black-color;
-    cursor: pointer;
-    transition: background-color .15s ease;
-
-    &.is-active   { background: rgba($primary-color, .07); }
-    &:hover       { background: rgba($primary-color, .10); }
-    &.is-selected { background: rgba($primary-color, .12); font-weight: 700; }
-
-    .chk { width: 16px; height: 16px; opacity: .9; }
-  }
-
-  &__empty {
-    color: $gray-color;
-    text-align: center;
-    padding: 12px;
-    font-size: 13px;
-  }
-
-  &--disabled { pointer-events: none; opacity: .7; }
+:host { display: block; min-inline-size: 0; max-inline-size: 100%; }
+.csel { position: relative; font-family: var(--dw-font-family); }
+.csel__btn {
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  gap: var(--dw-space-3);
+  inline-size: 100%;
+  min-inline-size: 0;
+  min-block-size: var(--dw-control-lg);
+  padding: var(--dw-space-2) var(--dw-space-3);
+  border: 1px solid var(--dw-color-border);
+  border-radius: var(--dw-radius-control);
+  background: var(--dw-color-surface);
+  color: var(--dw-color-text);
+  font: inherit;
+  font-size: var(--dw-font-md);
+  line-height: var(--dw-leading-normal);
+  text-align: start;
+  cursor: pointer;
+  transition: border-color var(--dw-transition-normal), background-color var(--dw-transition-normal);
+  &:hover:not(:disabled), &[aria-expanded='true'] { border-color: var(--dw-color-primary); }
+  &:focus-visible { @include dw.focus-ring; }
+  &:disabled { background: var(--dw-color-surface-muted); color: var(--dw-color-muted); cursor: not-allowed; }
 }
+:host.ng-invalid.ng-touched .csel__btn { border-color: var(--dw-color-error); }
+.csel__label { flex: 1; min-inline-size: 0; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+.is-placeholder { color: var(--dw-color-muted); }
+.csel__chev { inline-size: var(--dw-space-4); block-size: var(--dw-space-4); flex-shrink: 0; transition: transform var(--dw-transition-fast); }
+.csel--open .csel__chev { transform: rotate(180deg); }
+// The native popover top layer escapes clipping/transform ancestors, including modal dialogs.
+// Keep the semantic dropdown layer for non-top-layer stacking contexts; no global overlay CSS.
+.csel__menu {
+  box-sizing: border-box;
+  position: fixed;
+  inset: auto;
+  margin: 0;
+  padding: 0;
+  max-inline-size: calc(100vw - var(--dw-space-4));
+  border: 1px solid var(--dw-color-divider);
+  border-radius: var(--dw-radius-control);
+  background: var(--dw-color-surface);
+  color: var(--dw-color-text);
+  font-family: var(--dw-font-family);
+  box-shadow: var(--dw-shadow-floating);
+  z-index: var(--dw-layer-dropdown);
+  overflow: hidden;
+  &:popover-open, &.csel__menu--fallback { display: flex; flex-direction: column; }
+}
+.csel__search { flex-shrink: 0; padding: var(--dw-space-2); border-block-end: 1px solid var(--dw-color-divider); }
+.csel__list {
+  min-block-size: 0;
+  max-block-size: calc(var(--dw-control-md) * 6);
+  overflow: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+  margin: 0;
+  padding: var(--dw-space-2);
+  list-style: none;
+  outline: none;
+}
+.csel__item {
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--dw-space-3);
+  min-block-size: var(--dw-control-md);
+  padding: var(--dw-space-2) var(--dw-space-3);
+  border: 1px solid transparent;
+  border-radius: var(--dw-radius-action);
+  font-size: var(--dw-font-md);
+  line-height: var(--dw-leading-normal);
+  cursor: pointer;
+  .txt { min-inline-size: 0; overflow-wrap: anywhere; }
+  &:hover, &.is-selected, &.is-active { background: var(--dw-color-surface-muted); }
+  &.is-selected { font-weight: var(--dw-weight-medium); border-color: var(--dw-color-divider); }
+  &.is-active { border-color: var(--dw-color-primary); }
+}
+.csel__selected { flex-shrink: 0; color: var(--dw-color-primary); }
+.csel__empty { padding: var(--dw-space-4); margin: 0; color: var(--dw-color-muted); text-align: center; font-size: var(--dw-font-sm); }
+@media (prefers-reduced-motion: reduce) { .csel__btn, .csel__chev { transition: none; } }
