@@ -8,6 +8,6 @@ module.exports = defineConfig({
   e2e: {
     baseUrl: 'http://127.0.0.1:4306',
     supportFile: false,
-    specPattern: ['e2e/src/e2e/dw6-compatibility.cy.ts', 'e2e/src/e2e/dw67-quality.cy.ts', 'e2e/src/e2e/app.cy.ts', 'e2e/src/e2e/dw610-notifications.cy.ts', 'e2e/src/e2e/dw71-design-system.cy.ts', 'e2e/src/e2e/dw72-dropdown.cy.ts'],
+    specPattern: ['e2e/src/e2e/dw6-compatibility.cy.ts', 'e2e/src/e2e/dw67-quality.cy.ts', 'e2e/src/e2e/app.cy.ts', 'e2e/src/e2e/dw610-notifications.cy.ts', 'e2e/src/e2e/dw71-design-system.cy.ts', 'e2e/src/e2e/dw72-dropdown.cy.ts', 'e2e/src/e2e/dw721-consumers.cy.ts'],
   },
 });
