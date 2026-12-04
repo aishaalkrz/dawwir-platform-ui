@@ -1,3 +1,4 @@
+import { IconComponent } from 'libs/shared/ui/icons/icon.component';
 import { assetUrl } from 'src/environments/environment';
 /* eslint-disable @angular-eslint/prefer-inject */
 /* eslint-disable @typescript-eslint/no-explicit-any */
@@ -33,7 +34,7 @@ type CompanyRef = { id: number; name: string; logoUrl?: string | null };
 @Component({
   selector: 'app-user-home',
   standalone: true,
-  imports: [CommonModule, RouterModule, HeaderComponent, AccountSwitcherComponent],
+  imports: [IconComponent, CommonModule, RouterModule, HeaderComponent, AccountSwitcherComponent],
   templateUrl: './user-home.component.html',
   changeDetection: ChangeDetectionStrategy.Eager,
   styleUrls: ['./user-home.component.scss'],

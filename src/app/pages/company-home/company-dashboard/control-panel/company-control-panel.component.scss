@@ -154,7 +154,7 @@ $transition-smooth: .32s cubic-bezier(.25, .46, .45, .94);
     place-items: center;
     margin-bottom: 4px;
 
-    img {
+    :is(img, app-icon) {
       width: 26px;
       height: 26px;
       display: block;
@@ -403,7 +403,7 @@ $transition-smooth: .32s cubic-bezier(.25, .46, .45, .94);
     cursor: pointer;
     transition: background .18s ease, box-shadow .18s ease, transform .1s ease;
 
-    img {
+    :is(img, app-icon) {
       width: 14px;
       height: 14px;
     }
@@ -447,7 +447,7 @@ $transition-smooth: .32s cubic-bezier(.25, .46, .45, .94);
     content: "";
     position: absolute;
     inset: 0;
-    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 400 400' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence baseFrequency='0.9' numOctaves='3'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");
+    background-image: url("data:image/app-icon+xml,%3Csvg viewBox='0 0 400 400' xmlns='http://www.w3.org/2000/app-icon'%3E%3Cfilter id='n'%3E%3CfeTurbulence baseFrequency='0.9' numOctaves='3'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.04'/%3E%3C/app-icon%3E");
     pointer-events: none;
   }
 

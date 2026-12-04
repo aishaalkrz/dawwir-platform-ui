@@ -1,3 +1,4 @@
+import { IconComponent } from 'libs/shared/ui/icons/icon.component';
 import { CustomSelectComponent } from 'libs/shared/ui/drop-down/app-custom-select.component';
 /* eslint-disable @typescript-eslint/no-explicit-any */
 
@@ -18,7 +19,7 @@ import {
 @Component({
   selector: 'app-company-jobs-list',
   standalone: true,
-  imports: [CustomSelectComponent,CommonModule, FormsModule, RouterLink],
+  imports: [IconComponent, CustomSelectComponent,CommonModule, FormsModule, RouterLink],
   templateUrl: './company-jobs-list.component.html',
   changeDetection: ChangeDetectionStrategy.Eager,
   styleUrls: ['./company-jobs-list.component.scss']

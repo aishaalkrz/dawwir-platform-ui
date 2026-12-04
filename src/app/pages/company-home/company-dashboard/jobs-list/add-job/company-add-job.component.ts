@@ -1,3 +1,4 @@
+import { IconComponent } from 'libs/shared/ui/icons/icon.component';
 import { CustomSelectComponent } from 'libs/shared/ui/drop-down/app-custom-select.component';
 /* eslint-disable @typescript-eslint/no-explicit-any */
 /* eslint-disable @typescript-eslint/no-non-null-assertion */
@@ -52,7 +53,7 @@ function atLeastOneSkillValidator(arr: AbstractControl): ValidationErrors | null
 @Component({
   selector: 'app-company-add-job',
   standalone: true,
-  imports: [CustomSelectComponent,CommonModule, ReactiveFormsModule, FormsModule],
+  imports: [IconComponent, CustomSelectComponent,CommonModule, ReactiveFormsModule, FormsModule],
   templateUrl: './company-add-job.component.html',
   changeDetection: ChangeDetectionStrategy.Eager,
   styleUrls: ['./company-add-job.component.scss'],

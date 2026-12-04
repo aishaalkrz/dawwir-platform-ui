@@ -2,9 +2,7 @@
 <section class="jobs-section" dir="rtl" aria-label="وظائف الشركة">
   <!-- العنوان -->
  <div class="list-head">
-  <button class="btn-back"  [routerLink]="['/company/home']" aria-label="رجوع">
-    <img src="/icons/arrow-right.svg" alt="">
-  </button>
+  <button class="btn-back"  [routerLink]="['/company/home']" aria-label="رجوع"><app-icon name="chevronLeft"></app-icon></button>
 
   <h2 class="section-title">وظائف الشركة</h2>
   <span class="muted" *ngIf="result().totalCount as c">{{ c }} وظيفة</span>
@@ -69,7 +67,7 @@
           <span>{{ j.locationCity || 'غير محددة' }}</span>
         </div>
         <div class="job-companyName">
-          <img src="/icons/Group.svg" alt="" class="company" />
+          <app-icon name="building"></app-icon>
           <span>{{ j.companyName }}</span>
         </div>
       </div>

@@ -73,7 +73,7 @@
   z-index: 0;
 }
 
-.quote-section .background-image img {
+.quote-section .background-image :is(img, app-icon) {
   width: 160px;
   height: auto;
   margin-right: 120px;
@@ -117,7 +117,7 @@
 }
 
 /* الأيقونة */
-.feature-box img {
+.feature-box :is(img, app-icon) {
   position: absolute;
   top: -25px; /* تطفو خارج الكارد */
   left: 50%;
@@ -339,7 +339,7 @@ input::placeholder {
               color: #8ab4ff;
             }
           }
-          img{
+          :is(img, app-icon){
             width: 15px;
           }
         }

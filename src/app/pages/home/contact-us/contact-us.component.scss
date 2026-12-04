@@ -105,7 +105,7 @@
       transition: background 0.3s ease;
       margin-right: 20px;
 
-      img {
+      :is(img, app-icon) {
         width: 18px;
         height: 18px;
       }
@@ -165,7 +165,7 @@
         }
       }
 
-      img {
+      :is(img, app-icon) {
         width: 20px;
         height: 20px;
         vertical-align: middle;
@@ -316,7 +316,7 @@ input::placeholder {
               color: #8ab4ff;
             }
           }
-          img{
+          :is(img, app-icon){
             width: 15px;
           }
         }

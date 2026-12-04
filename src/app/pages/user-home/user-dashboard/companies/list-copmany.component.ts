@@ -1,3 +1,4 @@
+import { IconComponent } from 'libs/shared/ui/icons/icon.component';
 import { FormsModule } from '@angular/forms';
 import { CustomSelectComponent } from 'libs/shared/ui/drop-down/app-custom-select.component';
 /* eslint-disable @angular-eslint/prefer-inject */
@@ -10,7 +11,7 @@ import { fileUrl } from 'src/environments/environment';
 
 @Component({
   selector: 'app-list-copmany.component',
-  imports: [FormsModule, CustomSelectComponent,CommonModule],
+  imports: [IconComponent, FormsModule, CustomSelectComponent,CommonModule],
   templateUrl: './list-copmany.component.html',
   changeDetection: ChangeDetectionStrategy.Eager,
   styleUrl: './list-copmany.component.scss',

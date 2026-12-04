@@ -37,7 +37,7 @@
   place-items: center;
   margin-right: 10px;
 
-  img {
+  :is(img, app-icon) {
     width: 28px;
     height: 28px;
     display: block;

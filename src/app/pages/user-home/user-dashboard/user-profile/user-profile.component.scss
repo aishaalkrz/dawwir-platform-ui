@@ -125,7 +125,7 @@
   transition: all 0.25s var(--transition-bounce);
   z-index: 10;
 
-  img {
+  :is(img, app-icon) {
     width: 35px;
     height: 35px;
     transition: transform 0.3s var(--transition-smooth);

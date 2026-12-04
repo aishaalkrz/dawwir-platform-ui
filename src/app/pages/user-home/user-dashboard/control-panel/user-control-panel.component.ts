@@ -1,3 +1,4 @@
+import { IconComponent } from 'libs/shared/ui/icons/icon.component';
 import { filter } from 'rxjs';
 import type { OnInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
@@ -17,7 +18,7 @@ import { takeUntilDestroyed, toObservable } from '@angular/core/rxjs-interop'; /
 @Component({
   selector: 'app-user-control-panel',
   standalone: true,
-  imports: [CommonModule],
+  imports: [IconComponent, CommonModule],
   templateUrl: './user-control-panel.component.html',
   changeDetection: ChangeDetectionStrategy.Eager,
   styleUrls: ['./user-control-panel.component.scss'],

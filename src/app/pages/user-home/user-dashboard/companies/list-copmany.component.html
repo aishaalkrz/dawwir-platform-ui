@@ -2,9 +2,7 @@
   <!-- شريط علوي: رجوع (أيقونة) + العنوان -->
   <header class="board-toolbar">
     <div class="__left-section">
-      <button class="icon-btn back" type="button" (click)="goBack()" aria-label="رجوع">
-        <img src="/icons/arrow-right.svg" alt="رجوع" />
-      </button>
+      <button class="icon-btn back" type="button" (click)="goBack()" aria-label="رجوع"><app-icon name="chevronLeft"></app-icon></button>
       <h1 class="__board-name">الشركات</h1>
     </div>
   </header>
@@ -21,7 +19,7 @@
           placeholder="ابحث عن شركة..."
           aria-label="ابحث عن شركة"
         />
-        <img class="search__icon" src="/icons/search.svg" alt="بحث" />
+        <app-icon name="search" class="search__icon"></app-icon>
       </div>
     </div>
 
@@ -66,13 +64,13 @@
             <div class="company-card__info">
               <h3 class="company-card__name">{{ company.companyName }}</h3>
               <p class="company-card__subtitle">
-                <img src="/icons/location.svg" alt="موقع" style="width: 14px; height: 14px;" />
+                <app-icon name="location" style="width: 14px; height: 14px;"></app-icon>
                 {{ getLocationDisplay(company) }}
               </p>
 
               <!-- الصناعة (وسم نصّي خفيف) -->
               <div class="industry-inline">
-                <img src="/icons/industry.svg" alt="صناعة" style="width: 14px;" />
+                <app-icon name="building" style="width: 14px;"></app-icon>
                 <span class="text">{{ company.industry }}</span>
               </div>
             </div>
@@ -81,16 +79,9 @@
           <!-- التقييم -->
           <div class="company-card__rating">
             @for (i of [1,2,3,4,5]; track i) {
-              <svg
-                width="18"
-                height="18"
-                viewBox="0 0 18 18"
+              <app-icon name="star" [size]="18"
                 [class.is-filled]="i <= company.averageRating"
-                [class.is-empty]="i > company.averageRating"
-                aria-hidden="true"
-              >
-                <path d="M9 1.5L11.163 6.405L16.5 7.185L12.75 10.845L13.635 16.5L9 13.905L4.365 16.5L5.25 10.845L1.5 7.185L6.837 6.405L9 1.5Z" fill="currentColor"/>
-              </svg>
+                [class.is-empty]="i > company.averageRating" aria-hidden="true"></app-icon>
             }
             <span class="rating-text">{{ formatRating(company.averageRating) }}</span>
             <span class="reviews-count">({{ company.totalReviews }} تقييم)</span>
@@ -104,9 +95,7 @@
     aria-label="تفاصيل الشركة"
   >
     <span>تفاصيل الشركة</span>
-    <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
-      <path d="M10 12L6 8L10 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
-    </svg>
+    <app-icon name="chevronRight" [size]="16" aria-hidden="true"></app-icon>
   </button>
         </article>
       }
@@ -115,7 +104,7 @@
     <!-- Empty State -->
     @if (filteredCompanies().length === 0) {
       <div class="empty-state">
-        <img src="/icons/search.svg" alt="لا توجد نتائج" />
+        <app-icon name="search"></app-icon>
         <h3>لا توجد شركات</h3>
         <p>جرّب تغيير معايير الفلترة</p>
       </div>

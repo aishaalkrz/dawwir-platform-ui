@@ -21,9 +21,7 @@
       <!-- Filters -->
       <form class="filters" (submit)="submitSearch($event)">
         <div class="filters__search">
-          <svg class="filters__icon" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-            <circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/>
-          </svg>
+          <app-icon name="search" [size]="20" class="filters__icon"></app-icon>
           <input
             class="filters__input"
             type="text"
@@ -36,9 +34,7 @@
         <app-custom-select size="md" placeholder="حالة الحساب" [options]="[{label:'جميع الحالات',value:null},{label:'المفعّلون فقط',value:true},{label:'المعطّلون فقط',value:false}]" [(ngModel)]="isActive" name="active"></app-custom-select>
 
         <button class="btn btn--primary" type="submit">
-          <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-            <polygon points="22 3 2 3 10 12.46 10 19 14 21 14 12.46 22 3"/>
-          </svg>
+          <app-icon name="filter" [size]="18"></app-icon>
           بحث
         </button>
 
@@ -54,9 +50,7 @@
       </div>
 
       <div *ngIf="errorMsg()" class="state state--error">
-        <svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-          <circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/>
-        </svg>
+        <app-icon name="warning" [size]="48"></app-icon>
         <p>{{ errorMsg() }}</p>
       </div>
 
@@ -91,12 +85,8 @@
               </td>
               <td class="text-center">
                 <span class="badge" [class.badge--active]="u.isActive" [class.badge--inactive]="!u.isActive">
-                  <svg *ngIf="u.isActive" xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                    <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/>
-                  </svg>
-                  <svg *ngIf="!u.isActive" xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                    <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><line x1="17" y1="8" x2="22" y2="13"/><line x1="22" y1="8" x2="17" y2="13"/>
-                  </svg>
+                  <app-icon name="users" [size]="14" *ngIf="u.isActive"></app-icon>
+                  <app-icon name="ban" [size]="14" *ngIf="!u.isActive"></app-icon>
                   {{ statusLabel(u) }}
                 </span>
               </td>
@@ -112,9 +102,7 @@
                     تفعيل
                   </button>
                   <button class="actionBtn actionBtn--danger" (click)="hardDelete(u)">
-                    <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                      <polyline points="3 6 5 6 21 6"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/>
-                    </svg>
+                    <app-icon name="trash" [size]="14"></app-icon>
                     حذف
                   </button>
                 </div>
@@ -122,9 +110,7 @@
             </tr>
             <tr *ngIf="!items().length">
               <td colspan="5" class="empty">
-                <svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
-                  <circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/>
-                </svg>
+                <app-icon name="search" [size]="48"></app-icon>
                 <p>لا توجد نتائج</p>
               </td>
             </tr>
@@ -138,11 +124,7 @@
           عرض <strong>{{ ((pageIndex() - 1) * pageSize()) + 1 }}-{{ Math.min(pageIndex() * pageSize(), totalCount()) }}</strong> من <strong>{{ totalCount() }}</strong> مستخدمين
         </div>
         <div class="pagination__controls">
-          <button class="pagination__btn" (click)="prevPage()" [disabled]="pageIndex() === 1">
-            <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-              <polyline points="15 18 9 12 15 6"/>
-            </svg>
-          </button>
+          <button class="pagination__btn" (click)="prevPage()" [disabled]="pageIndex() === 1" aria-label="رجوع"><app-icon name="chevronLeft" [size]="18"></app-icon></button>
           <button
             class="pagination__btn"
             *ngFor="let p of pages()"
@@ -151,11 +133,7 @@
           >
             {{ p }}
           </button>
-          <button class="pagination__btn" (click)="nextPage()" [disabled]="pageIndex() === pages().length">
-            <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-              <polyline points="9 18 15 12 9 6"/>
-            </svg>
-          </button>
+          <button class="pagination__btn" (click)="nextPage()" [disabled]="pageIndex() === pages().length" aria-label="التالي"><app-icon name="chevronRight" [size]="18"></app-icon></button>
         </div>
       </footer>
     </div>
@@ -172,15 +150,9 @@
       'modal__icon--danger': confirmModal().type === 'delete',
       'modal__icon--success': confirmModal().type === 'activate'
     }">
-      <svg *ngIf="confirmModal().type === 'deactivate'" xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-        <path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/>
-      </svg>
-      <svg *ngIf="confirmModal().type === 'delete'" xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-        <polyline points="3 6 5 6 21 6"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/><line x1="10" y1="11" x2="10" y2="17"/><line x1="14" y1="11" x2="14" y2="17"/>
-      </svg>
-      <svg *ngIf="confirmModal().type === 'activate'" xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-        <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/>
-      </svg>
+      <app-icon name="warning" [size]="32" *ngIf="confirmModal().type === 'deactivate'"></app-icon>
+      <app-icon name="trash" [size]="32" *ngIf="confirmModal().type === 'delete'"></app-icon>
+      <app-icon name="check" [size]="32" *ngIf="confirmModal().type === 'activate'"></app-icon>
     </div>
 
     <div class="modal__content">

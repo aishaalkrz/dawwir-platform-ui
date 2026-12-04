@@ -6,7 +6,7 @@
   <div class="login-card">
     <div class="card-header">
       <button type="button" (click)="goBack()" class="back-btn" aria-label="رجوع">
-        <img src="/icons/back.svg" alt="رجوع" />
+        <app-icon name="chevronLeft"></app-icon>
       </button>
 
       <h2>مرحبًا بك في منصة دوّر</h2>
@@ -42,7 +42,7 @@
               <label for="email">البريد الإلكتروني</label>
               <div class="input-wrapper">
                 <input id="email" type="email" formControlName="email" />
-                <img src="/icons/sms.svg" class="input-icon" alt="Email" />
+                <app-icon name="email" class="input-icon"></app-icon>
               </div>
               <div class="field-error" *ngIf="emailCtrl.touched && emailCtrl.hasError('required')">
                 يرجى إدخال البريد الإلكتروني.
@@ -74,12 +74,7 @@
               <label for="password">كلمة المرور</label>
               <div class="input-wrapper">
                 <input id="password" [type]="showPassword ? 'text' : 'password'" formControlName="password" />
-                <img
-                  [src]="showPassword ? '/icons/eye.svg' : '/icons/eye-slash.svg'"
-                  class="input-icon password-toggle"
-                  alt="إظهار/إخفاء"
-                  (click)="togglePasswordVisibility()"
-                />
+                <button type="button" class="dw-icon-button input-icon password-toggle" (click)="togglePasswordVisibility()" [attr.aria-pressed]="showPassword" [attr.aria-label]="showPassword ? 'إخفاء كلمة المرور' : 'إظهار كلمة المرور'"><app-icon [name]="showPassword ? 'eye' : 'eyeOff'"></app-icon></button>
               </div>
               <div class="field-error" *ngIf="passwordCtrl.touched && passwordCtrl.hasError('required')">
                 يرجى إدخال كلمة المرور.
@@ -93,12 +88,7 @@
               <label for="confirmPassword">تأكيد كلمة المرور</label>
               <div class="input-wrapper">
                 <input id="confirmPassword" [type]="showConfirmPassword ? 'text' : 'password'" formControlName="confirmPassword" />
-                <img
-                  [src]="showConfirmPassword ? '/icons/eye.svg' : '/icons/eye-slash.svg'"
-                  class="input-icon password-toggle"
-                  alt="إظهار/إخفاء"
-                  (click)="toggleConfirmPasswordVisibility()"
-                />
+                <button type="button" class="dw-icon-button input-icon password-toggle" (click)="toggleConfirmPasswordVisibility()" [attr.aria-pressed]="showConfirmPassword" [attr.aria-label]="showConfirmPassword ? 'إخفاء كلمة المرور' : 'إظهار كلمة المرور'"><app-icon [name]="showConfirmPassword ? 'eye' : 'eyeOff'"></app-icon></button>
               </div>
               <div class="field-error" *ngIf="confirmCtrl.touched && confirmCtrl.hasError('required')">
                 يرجى إدخال تأكيد كلمة المرور.

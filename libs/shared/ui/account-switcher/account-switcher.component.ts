@@ -1,3 +1,4 @@
+import { IconComponent } from 'libs/shared/ui/icons/icon.component';
 import { assetUrl, setImageFallback } from 'src/environments/environment';
 /* eslint-disable @typescript-eslint/no-explicit-any */
 import { CommonModule } from '@angular/common';
@@ -9,7 +10,7 @@ export type CompanyRef = { id: number; name: string; logoUrl?: string | null };
 @Component({
   selector: 'app-account-switcher',
   standalone: true,
-  imports: [CommonModule],
+  imports: [IconComponent, CommonModule],
   templateUrl: './account-switcher.component.html',
   changeDetection: ChangeDetectionStrategy.Eager,
   styleUrls: ['./account-switcher.component.scss'],

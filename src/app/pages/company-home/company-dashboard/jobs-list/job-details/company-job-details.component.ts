@@ -1,3 +1,4 @@
+import { IconComponent } from 'libs/shared/ui/icons/icon.component';
 import type { OnInit } from '@angular/core';
 import { Component, inject, signal, computed, ChangeDetectionStrategy } from '@angular/core';
 import { CommonModule } from '@angular/common';
@@ -16,7 +17,7 @@ function getParamDeep(route: ActivatedRoute, key: string): string | null {
 @Component({
   selector: 'app-company-job-details',
   standalone: true,
-  imports: [CommonModule],
+  imports: [IconComponent, CommonModule],
   templateUrl: './company-job-details.component.html',
   changeDetection: ChangeDetectionStrategy.Eager,
   styleUrls: ['./company-job-details.component.scss'],

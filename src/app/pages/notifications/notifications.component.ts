@@ -1,3 +1,5 @@
+import { IconName } from 'libs/shared/ui/icons/icons';
+import { IconComponent } from 'libs/shared/ui/icons/icon.component';
 import { CustomSelectComponent } from 'libs/shared/ui/drop-down/app-custom-select.component';
 /* eslint-disable @typescript-eslint/no-empty-function */
 import { Component, computed, inject, signal, HostListener, OnInit, OnDestroy, Input, ChangeDetectionStrategy } from '@angular/core';
@@ -24,7 +26,7 @@ type FilterKind =
 @Component({
   selector: 'app-notifications',
   standalone: true,
-  imports: [CustomSelectComponent,CommonModule, FormsModule],
+  imports: [IconComponent, CustomSelectComponent,CommonModule, FormsModule],
   templateUrl: './notifications.component.html',
   changeDetection: ChangeDetectionStrategy.Eager,
   styleUrl: './notifications.component.scss'
@@ -49,15 +51,15 @@ export class NotificationsComponent implements OnInit, OnDestroy {
   searchQuery = signal('');
   filterType = signal<FilterKind>('all');
 
-  private readonly iconMap: Record<string, string> = {
-    JobApplied:            '/icons/request.svg',
-    OrderSubmitted:        '/icons/bell.svg',
-    OrderStatusChanged:    '/icons/sync.svg',
-    InterviewScheduled:    '/icons/schedule.svg',
-    Hired:                 '/icons/employee-approved.svg',
-    Rejected:              '/icons/rejected.svg',
-    UnderReview:           '/icons/inspection.svg',
-    default:               '/icons/bell.svg',
+  private readonly iconMap: Record<string, IconName> = {
+    JobApplied:            'note',
+    OrderSubmitted:        'bell',
+    OrderStatusChanged:    'refresh',
+    InterviewScheduled:    'calendar',
+    Hired:                 'documentCheck',
+    Rejected:              'ban',
+    UnderReview:           'search',
+    default:               'bell',
   };
 
   // عناصر مفلترة بحسب الوضع
@@ -208,7 +210,7 @@ private applyModeFilter(list: NotificationDto[]): NotificationDto[] {
   }
 
   // أيقونة SVG لمسار مناسب
-  getNotificationIcon(type: string): string {
+  getNotificationIcon(type: string): IconName {
     return this.iconMap[type] || this.iconMap['default'];
   }
 

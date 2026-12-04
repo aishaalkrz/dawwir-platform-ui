@@ -1,9 +1,10 @@
+import { IconComponent } from 'libs/shared/ui/icons/icon.component';
 import { Component, ChangeDetectionStrategy } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 
 @Component({
   selector: 'app-contact-us',
-  imports:[FormsModule],
+  imports: [IconComponent, FormsModule],
   templateUrl: './contact-us.component.html',
   changeDetection: ChangeDetectionStrategy.Eager,
   styleUrls: ['./contact-us.component.scss']

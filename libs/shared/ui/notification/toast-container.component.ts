@@ -1,3 +1,4 @@
+import { IconComponent } from '../icons/icon.component';
 import { ChangeDetectionStrategy, Component, Input, Signal, ViewEncapsulation } from '@angular/core';
 
 export interface NotificationToast {
@@ -22,6 +23,7 @@ export interface NotificationToast {
 @Component({
   selector: 'app-notification-toasts',
   standalone: true,
+  imports: [IconComponent],
   encapsulation: ViewEncapsulation.None,
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
@@ -38,9 +40,10 @@ export interface NotificationToast {
               (keydown.space)="$event.preventDefault(); toast.tapToDismiss && dismiss(toast.id)"
               (click)="toast.tapToDismiss && dismiss(toast.id)"
               (mouseenter)="pause(toast.id)" (mouseleave)="resume(toast.id)">
+              <app-icon class="toast-status-icon" [name]="toast.kind === 'success' ? 'check' : toast.kind === 'error' ? 'close' : toast.kind === 'warning' ? 'warning' : 'info'"></app-icon>
               @if (toast.closeButton) {
                 <button type="button" class="toast-close-button" aria-label="Close"
-                  (click)="$event.stopPropagation(); dismiss(toast.id)"><span aria-hidden="true">×</span></button>
+                  (click)="$event.stopPropagation(); dismiss(toast.id)"><app-icon name="close" size="md"></app-icon></button>
               }
               @if (toast.title) {
                 @if (toast.enableHtml) { <div class="toast-title" [innerHTML]="toast.title"></div> }
@@ -61,6 +64,8 @@ export interface NotificationToast {
     }
   `,
   styles: [`
+    .toast-container .ngx-toastr {background-image:none}
+    .toast-status-icon {position:absolute;left:var(--dw-space-4);top:50%;transform:translateY(-50%)}
     @keyframes dw-toast-enter { from { opacity: 0; } to { opacity: 1; } }
     @keyframes dw-toast-progress { from { width: 100%; } to { width: 0; } }
     @keyframes dw-toast-progress-up { from { width: 0; } to { width: 100%; } }

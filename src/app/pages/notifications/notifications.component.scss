@@ -150,7 +150,7 @@ $notif-hired: #10b981;
     place-items: center;
     transition: all .15s ease;
 
-    img {
+    :is(img, app-icon) {
       width: 16px;
       height: 16px;
     }

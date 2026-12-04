@@ -1,3 +1,4 @@
+import { IconComponent } from 'libs/shared/ui/icons/icon.component';
 /* eslint-disable @angular-eslint/prefer-inject */
 import { Component, ChangeDetectionStrategy } from '@angular/core';
 import { Router, ActivatedRoute } from '@angular/router';
@@ -12,7 +13,7 @@ import { LoginRequest } from 'libs/data-access/auth/auth.models';
   templateUrl: './login-form.component.html',
   styleUrls: ['./login-form.component.scss'],
   changeDetection: ChangeDetectionStrategy.Eager,
-  imports: [CommonModule, ReactiveFormsModule, FormsModule],
+  imports: [IconComponent, CommonModule, ReactiveFormsModule, FormsModule],
 })
 export class LoginFormComponent {
   loginForm: FormGroup;

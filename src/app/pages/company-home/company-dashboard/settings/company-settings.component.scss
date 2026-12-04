@@ -110,7 +110,7 @@
   display: grid;
   margin-right: 30px;
 
-  img {
+  :is(img, app-icon) {
     width: 30px;
     height: 30px;
     display: block;            // الأيقونات نفسها (SVG/PNG) من عندك

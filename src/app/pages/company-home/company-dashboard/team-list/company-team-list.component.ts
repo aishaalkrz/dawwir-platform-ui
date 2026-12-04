@@ -1,3 +1,4 @@
+import { IconComponent } from 'libs/shared/ui/icons/icon.component';
 import { FormsModule } from '@angular/forms';
 import { CustomSelectComponent } from 'libs/shared/ui/drop-down/app-custom-select.component';
 import { setImageFallback } from 'src/environments/environment';
@@ -23,7 +24,7 @@ function getParamDeep(route: ActivatedRoute, key: string): string | null {
 @Component({
   selector: 'app-company-team-list',
   standalone: true,
-  imports: [FormsModule, CustomSelectComponent,SecureResumeDirective, CommonModule, RouterLink ],
+  imports: [IconComponent, FormsModule, CustomSelectComponent,SecureResumeDirective, CommonModule, RouterLink ],
   templateUrl: './company-team-list.component.html',
   changeDetection: ChangeDetectionStrategy.Eager,
   styleUrls: ['./company-team-list.component.scss'],

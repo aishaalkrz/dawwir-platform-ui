@@ -1,3 +1,4 @@
+import { IconComponent } from 'libs/shared/ui/icons/icon.component';
 import type { OnInit } from '@angular/core';
 /* eslint-disable @typescript-eslint/no-empty-function */
 import { CommonModule } from '@angular/common';
@@ -13,7 +14,7 @@ type SortDir = 'asc' | 'desc';
 @Component({
   selector: 'app-list-companies',
   standalone: true,
-  imports: [CommonModule, FormsModule],
+  imports: [IconComponent, CommonModule, FormsModule],
   templateUrl: './list-companies.component.html',
   changeDetection: ChangeDetectionStrategy.Eager,
   styleUrl: './list-companies.component.scss',

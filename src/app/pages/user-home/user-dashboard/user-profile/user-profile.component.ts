@@ -1,3 +1,4 @@
+import { IconComponent } from 'libs/shared/ui/icons/icon.component';
 import { CustomSelectComponent } from 'libs/shared/ui/drop-down/app-custom-select.component';
 import { SecureResumeDirective } from 'src/app/directives/secure-resume.directive';
 /* eslint-disable @typescript-eslint/no-explicit-any */
@@ -17,7 +18,7 @@ import { ActivatedRoute, Router } from '@angular/router';
 @Component({
   selector: 'app-user-profile',
   standalone: true,
-  imports: [CustomSelectComponent,SecureResumeDirective, CommonModule, FormsModule],
+  imports: [IconComponent, CustomSelectComponent,SecureResumeDirective, CommonModule, FormsModule],
   templateUrl: './user-profile.component.html',
   changeDetection: ChangeDetectionStrategy.Eager,
   styleUrls: ['./user-profile.component.scss']

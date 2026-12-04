@@ -1,3 +1,4 @@
+import { IconComponent } from 'libs/shared/ui/icons/icon.component';
 import type { OnInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { Component, inject, signal, computed, ChangeDetectionStrategy } from '@angular/core';
@@ -9,7 +10,7 @@ import { fileUrl } from 'src/environments/environment';
 @Component({
   selector: 'app-admin-company-detail',
   standalone: true,
-  imports: [CommonModule],
+  imports: [IconComponent, CommonModule],
   templateUrl: './admin-company-detail-page.component.html',
   changeDetection: ChangeDetectionStrategy.Eager,
   styleUrls: ['./admin-company-detail-page.component.scss'],

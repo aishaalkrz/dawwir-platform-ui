@@ -34,7 +34,7 @@
   gap: 10px;
   margin-bottom: 6px;
 
-  img { width: 22px; height: 22px; opacity: .9; }
+  :is(img, app-icon) { width: 22px; height: 22px; opacity: .9; }
 }
 
 .micro__title { font-weight: 700; font-size: 14px; color: #111827; }

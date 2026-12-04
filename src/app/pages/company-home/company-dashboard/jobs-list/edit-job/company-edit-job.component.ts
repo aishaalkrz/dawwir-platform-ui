@@ -1,3 +1,4 @@
+import { IconComponent } from 'libs/shared/ui/icons/icon.component';
 import { CustomSelectComponent } from 'libs/shared/ui/drop-down/app-custom-select.component';
 import { CommonModule } from '@angular/common';
 import { Component, OnInit, inject, ChangeDetectionStrategy } from '@angular/core';
@@ -46,7 +47,7 @@ function invert(obj: Record<string, string>): Record<string, string> {
 @Component({
   selector: 'app-company-edit-job',
   standalone: true,
-  imports: [CustomSelectComponent,CommonModule, ReactiveFormsModule, FormsModule],
+  imports: [IconComponent, CustomSelectComponent,CommonModule, ReactiveFormsModule, FormsModule],
   templateUrl: './company-edit-job.component.html',
   changeDetection: ChangeDetectionStrategy.Eager,
   styleUrls: ['./company-edit-job.component.scss'],

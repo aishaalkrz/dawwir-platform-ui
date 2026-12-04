@@ -40,7 +40,7 @@
       </label>
 
 <button class="btn btn-primary" [routerLink]="['../jobs', 'add']">
-  <img src="/icons/add.svg" alt="">
+  <app-icon name="add"></app-icon>
   إضافة وظيفة
 </button>
 
@@ -130,11 +130,7 @@
   </div>
 
   <div class="pagination__controls">
-    <button class="pagination__btn" (click)="prevPage()" [disabled]="pageIndex() === 1">
-      <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-        <polyline points="15 18 9 12 15 6"></polyline>
-      </svg>
-    </button>
+    <button class="pagination__btn" (click)="prevPage()" [disabled]="pageIndex() === 1" aria-label="رجوع"><app-icon name="chevronLeft" [size]="18"></app-icon></button>
 
     <button
       class="pagination__btn"
@@ -145,11 +141,7 @@
       {{ p }}
     </button>
 
-    <button class="pagination__btn" (click)="nextPage()" [disabled]="pageIndex() === pages().length">
-      <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-        <polyline points="9 18 15 12 9 6"></polyline>
-      </svg>
-    </button>
+    <button class="pagination__btn" (click)="nextPage()" [disabled]="pageIndex() === pages().length" aria-label="التالي"><app-icon name="chevronRight" [size]="18"></app-icon></button>
   </div>
 </footer>
 

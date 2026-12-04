@@ -1,3 +1,4 @@
+import { IconComponent } from 'libs/shared/ui/icons/icon.component';
 import type { OnInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { Component, inject, signal, computed, ChangeDetectionStrategy } from '@angular/core';
@@ -30,7 +31,7 @@ type CompanyDetailsView = CompanyDetailDto & {
 @Component({
   selector: 'app-user-company-detail',
   standalone: true,
-  imports: [CommonModule, FormsModule],
+  imports: [IconComponent, CommonModule, FormsModule],
   templateUrl: './user-company-detail.component.html',
   changeDetection: ChangeDetectionStrategy.Eager,
   styleUrls: ['./user-company-detail.component.scss'],

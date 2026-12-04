@@ -1,3 +1,4 @@
+import { IconComponent } from 'libs/shared/ui/icons/icon.component';
 /* eslint-disable @angular-eslint/prefer-inject */
 /* eslint-disable @typescript-eslint/no-inferrable-types */
 import { CommonModule } from '@angular/common';
@@ -10,7 +11,7 @@ import { LEVEL_LABELS, STATUS_LABELS, TYPE_LABELS } from 'src/app/models/shared.
 @Component({
   selector: 'app-latest-jobs',
   standalone: true,
-  imports: [CommonModule, RouterModule],
+  imports: [IconComponent, CommonModule, RouterModule],
   templateUrl: './latest-jobs.component.html',
   changeDetection: ChangeDetectionStrategy.Eager,
   styleUrls: ['./latest-jobs.component.scss'],

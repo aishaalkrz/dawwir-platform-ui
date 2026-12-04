@@ -1,3 +1,4 @@
+import { IconComponent } from 'libs/shared/ui/icons/icon.component';
 /* eslint-disable @typescript-eslint/no-non-null-assertion */
 /* eslint-disable no-useless-escape */
  
@@ -11,7 +12,7 @@ import { NotificationService } from '../../../../shared/ui/notification';
 @Component({
   selector: 'app-user-register-form',
   standalone: true,
-  imports: [CommonModule, ReactiveFormsModule],
+  imports: [IconComponent, CommonModule, ReactiveFormsModule],
   templateUrl: './user-register-form.component.html',
   changeDetection: ChangeDetectionStrategy.Eager,
   styleUrl: './user-register-form.component.scss',

@@ -1,3 +1,4 @@
+import { IconComponent } from 'libs/shared/ui/icons/icon.component';
 import type { OnInit } from '@angular/core';
 import { SecureResumeDirective } from 'src/app/directives/secure-resume.directive';
 // src/app/pages/company-orders/company-orders.component.ts
@@ -45,7 +46,7 @@ interface NewOrderSubmittedPayload {
 
 @Component({
   selector: 'app-company-orders.component',
-  imports: [SecureResumeDirective, CommonModule, FormsModule, ReactiveFormsModule, CustomSelectComponent],
+  imports: [IconComponent, SecureResumeDirective, CommonModule, FormsModule, ReactiveFormsModule, CustomSelectComponent],
   templateUrl: './company-orders.component.html',
   changeDetection: ChangeDetectionStrategy.Eager,
   styleUrls: ['./company-orders.component.scss'],

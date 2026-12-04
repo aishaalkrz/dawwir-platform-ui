@@ -21,14 +21,12 @@
       <header class="card__head">
         <nav class="crumbs crumbs--in-card" aria-label="مسار التنقّل">
           <button class="linkLike" type="button" (click)="back()">الإعدادات</button>
-          <span class="sep" aria-hidden="true">›</span>
+          <span class="sep" aria-hidden="true"><app-icon name="chevronRight" size="xs"></app-icon></span>
           <span class="current" aria-current="page">بروفايل الشركة</span>
         </nav>
 
         <!-- زر القلم (تعديل) -->
-        <button class="editBtn--plain" type="button" aria-label="تعديل" (click)="toggleEdit()">
-          <img src="/icons/edit.svg" alt="" />
-        </button>
+        <button class="editBtn--plain" type="button" aria-label="تعديل" (click)="toggleEdit()"><app-icon name="edit"></app-icon></button>
       </header>
 
       <div class="sumRow">

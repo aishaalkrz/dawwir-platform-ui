@@ -47,9 +47,7 @@
                     [attr.aria-pressed]="j.isSaved"
                     (click)="toggleSave(j, $event)"
                     [attr.aria-label]="j.isSaved ? 'إزالة من المحفوظة' : 'حفظ الوظيفة'"
-                    [attr.title]="j.isSaved ? 'إزالة من المحفوظة' : 'حفظ الوظيفة'">
-              <img [src]="j.isSaved ? '/icons/fill-saved.svg' : '/icons/saved.svg'" alt="" />
-            </button>
+                    [attr.title]="j.isSaved ? 'إزالة من المحفوظة' : 'حفظ الوظيفة'"><app-icon [name]="j.isSaved ? 'bookmarkFilled' : 'bookmark'" size="xl"></app-icon></button>
           </td>
 
           <td class="col-title" (click)="openDetail(j)" style="cursor:pointer">
@@ -101,7 +99,7 @@
         <h3 class="drawer__title">تفاصيل الوظيفة</h3>
         <p class="drawer__subtitle" *ngIf="jobDetail() as d">{{ d.companyName || '—' }}</p>
       </div>
-      <button class="btn-plain" (click)="closeDetail()" aria-label="إغلاق">✕</button>
+      <button class="btn-plain" (click)="closeDetail()" aria-label="إغلاق"><app-icon name="close" size="md"></app-icon></button>
     </div>
 
     <div class="drawer__body" *ngIf="!loadingDetail(); else loadingDetailTpl">

@@ -1,3 +1,4 @@
+import { IconComponent } from 'libs/shared/ui/icons/icon.component';
 /* admin-micro-charts.component.ts */
 import { CommonModule } from '@angular/common';
 import { Component, ElementRef, OnDestroy, AfterViewInit, ViewChild, inject, signal, ChangeDetectionStrategy } from '@angular/core';
@@ -9,12 +10,12 @@ type DayPoint = { date: Date; value: number };
 @Component({
   selector: 'app-admin-micro-charts',
   standalone: true,
-  imports: [CommonModule],
+  imports: [IconComponent, CommonModule],
   template: `
   <section class="micro" dir="rtl" aria-label="مخططات مصغّرة (30 يوم)">
     <article class="micro__card">
       <header class="micro__head">
-        <img src="/icons/employee.svg" alt="" />
+        <app-icon name="user"></app-icon>
         <div>
           <div class="micro__title">مستخدمون جدد</div>
           <div class="micro__meta">آخر 30 يوم</div>
@@ -26,7 +27,7 @@ type DayPoint = { date: Date; value: number };
 
     <article class="micro__card">
       <header class="micro__head">
-        <img src="/icons/jobs.svg" alt="" />
+        <app-icon name="briefcase"></app-icon>
         <div>
           <div class="micro__title">وظائف منشورة</div>
           <div class="micro__meta">آخر 30 يوم</div>
@@ -38,7 +39,7 @@ type DayPoint = { date: Date; value: number };
 
     <article class="micro__card">
       <header class="micro__head">
-        <img src="/icons/invoice.svg" alt="" />
+        <app-icon name="invoice"></app-icon>
         <div>
           <div class="micro__title">طلبات واردة</div>
           <div class="micro__meta">آخر 30 يوم</div>

@@ -1,3 +1,4 @@
+import { IconComponent } from 'libs/shared/ui/icons/icon.component';
 import { CustomSelectComponent } from 'libs/shared/ui/drop-down/app-custom-select.component';
 import { assetUrl, setImageFallback } from 'src/environments/environment';
 import { SecureResumeDirective } from 'src/app/directives/secure-resume.directive';
@@ -26,7 +27,7 @@ type RoleOption = { id: number; name: string; scope: string };
 @Component({
   selector: 'app-company-control-panel',
   standalone: true,
-  imports: [CustomSelectComponent,SecureResumeDirective, CommonModule, FormsModule],
+  imports: [IconComponent, CustomSelectComponent,SecureResumeDirective, CommonModule, FormsModule],
   templateUrl: './company-control-panel.component.html',
   changeDetection: ChangeDetectionStrategy.Eager,
   styleUrls: ['./company-control-panel.component.scss'],

@@ -24,16 +24,16 @@ $status-rejected: #ef4444; // أحمر
 $status-hired: #10b981; // أخضر
 
 
-.sumCard__icon svg {
+.sumCard__icon app-icon {
   color: white;
   stroke: white;
 }
 
 /* أو بشكل أكثر تحديداً لكل لون */
-.sumCard__icon--sky svg,
-.sumCard__icon--gold svg,
-.sumCard__icon--mint svg,
-.sumCard__icon--pink svg {
+.sumCard__icon--sky app-icon,
+.sumCard__icon--gold app-icon,
+.sumCard__icon--mint app-icon,
+.sumCard__icon--pink app-icon {
   color: white;
   stroke: white;
 }
@@ -220,7 +220,7 @@ $status-hired: #10b981; // أخضر
     place-items: center;
     margin-bottom: 4px;
 
-    img {
+    :is(img, app-icon) {
       width: 26px;
       height: 26px;
       display: block;
@@ -470,7 +470,7 @@ $status-hired: #10b981; // أخضر
   cursor: pointer;
   transition: background .18s, box-shadow .18s, transform .1s;
 
-  img {
+  :is(img, app-icon) {
     width: 14px;
     height: 14px;
   }

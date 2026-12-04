@@ -3,9 +3,7 @@
 
   <!-- العنوان مع العداد -->
   <div class="list-head">
-      <button class="btn-back"  [routerLink]="['/user/home']" aria-label="رجوع">
-    <img src="/icons/arrow-right.svg" alt="">
-  </button>
+      <button class="btn-back"  [routerLink]="['/user/home']" aria-label="رجوع"><app-icon name="chevronLeft"></app-icon></button>
 
     <h2 class="section-title">كل الوظائف</h2>
     <span class="jobs-count" *ngIf="result().totalCount as c">
@@ -28,10 +26,7 @@
     aria-label="ابحث بعنوان الوظيفة"
   />
   <button type="submit" class="search-btn">
-    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor">
-      <circle cx="11" cy="11" r="8"></circle>
-      <path d="m21 21-4.35-4.35"></path>
-    </svg>
+    <app-icon name="search" [size]="20"></app-icon>
     بحث
   </button>
 
@@ -41,9 +36,7 @@
     class="clear-btn"
     (click)="clearSearch()"
     title="مسح البحث"
-  >
-    ✕
-  </button>
+  ><app-icon name="close" size="md"></app-icon></button>
 </form>
 
     <!-- التصنيفات -->
@@ -106,14 +99,9 @@
     (click)="toggleSave(j, $event)"
     [attr.aria-pressed]="j.isSaved"
     title="{{ j.isSaved ? 'إزالة من المحفوظة' : 'حفظ الوظيفة' }}"
-  >
-    <img [src]="j.isSaved ? '/icons/fill-saved.svg' : '/icons/saved.svg'" alt="" />
-  </button>
+  ><app-icon [name]="j.isSaved ? 'bookmarkFilled' : 'bookmark'" size="xl"></app-icon></button>
         <span class="salary">
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor">
-            <rect x="2" y="5" width="20" height="14" rx="2"/>
-            <path d="M2 10h20"/>
-          </svg>
+          <app-icon name="finance" [size]="16"></app-icon>
           <ng-container *ngIf="j.salaryMin || j.salaryMax;">
             {{ formatSalary(j.salaryMin, j.salaryMax) }} USD
           </ng-container>
@@ -144,7 +132,7 @@
         </div>
 
         <div class="meta-item company">
-          <img src="/icons/Group.svg" alt="">
+          <app-icon name="building"></app-icon>
           <span>{{ j.companyName }}</span>
         </div>
       </div>
@@ -173,10 +161,7 @@
         [class.open]="statusKey(j.jobStatus)==='open'"
         [class.closed]="statusKey(j.jobStatus)!=='open'"
       >
-        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor">
-          <circle cx="12" cy="12" r="10"/>
-          <polyline points="12 6 12 12 16 14"/>
-        </svg>
+        <app-icon name="workHour" [size]="14"></app-icon>
         {{ deadlineText(j) || (statusKey(j.jobStatus) === 'open' ? 
            ('نُشرت: ' + (j.postedAt | date:'yyyy/MM/dd')) : 
            'انتهى وقت التقديم') }}
@@ -197,9 +182,7 @@
       (click)="page.set(page()-1); fetch()"
       aria-label="الصفحة السابقة"
     >
-      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor">
-        <polyline points="15 18 9 12 15 6"/>
-      </svg>
+      <app-icon name="chevronLeft" [size]="20"></app-icon>
       السابق
     </button>
 
@@ -216,9 +199,7 @@
       aria-label="الصفحة التالية"
     >
       التالي
-      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor">
-        <polyline points="9 18 15 12 9 6"/>
-      </svg>
+      <app-icon name="chevronRight" [size]="20"></app-icon>
     </button>
   </nav>
 </section>

@@ -52,7 +52,7 @@ $transition-bounce: 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
     cursor: pointer;
     transition: all $transition-fast;
 
-    img {
+    :is(img, app-icon) {
       width: 20px;
       height: 20px;
     }
@@ -173,7 +173,7 @@ $transition-bounce: 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
     background: linear-gradient(135deg, #f8fafc, #e2e8f0);
     flex-shrink: 0;
 
-    img {
+    :is(img, app-icon) {
       width: 100%;
       height: 100%;
       object-fit: cover;
@@ -210,7 +210,7 @@ $transition-bounce: 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
         font-weight: 700;
         color: $secondry-color;
 
-        img {
+        :is(img, app-icon) {
           flex-shrink: 0;
         }
       }
@@ -282,7 +282,7 @@ $transition-bounce: 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
       font-weight: 700;
       color: $primary-color;
 
-      img {
+      :is(img, app-icon) {
         flex-shrink: 0;
       }
     }
@@ -498,14 +498,14 @@ $transition-bounce: 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
         cursor: pointer;
         transition: all $transition-smooth;
 
-        img {
+        :is(img, app-icon) {
           width: 18px;
           height: 18px;
           transform: rotate(0deg);
           transition: transform $transition-smooth;
         }
 
-        &.expanded img {
+        &.expanded :is(img, app-icon) {
           transform: rotate(-90deg);
         }
 
@@ -637,7 +637,7 @@ $transition-bounce: 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
       background: rgba($gray-color, 0.05);
       border-radius: 8px;
 
-      img {
+      :is(img, app-icon) {
         width: 15px;
         height: 15px;
       }

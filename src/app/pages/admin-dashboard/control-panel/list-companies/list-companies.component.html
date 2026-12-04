@@ -20,9 +20,7 @@
       <!-- Filters -->
       <form class="filters" (submit)="submitSearch($event)">
         <div class="filters__search">
-          <svg class="filters__icon" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-            <circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/>
-          </svg>
+          <app-icon name="search" [size]="20" class="filters__icon"></app-icon>
           <input 
             class="filters__input" 
             type="text" 
@@ -33,9 +31,7 @@
         </div>
 
         <button class="btn btn--primary" type="submit">
-          <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-            <polygon points="22 3 2 3 10 12.46 10 19 14 21 14 12.46 22 3"/>
-          </svg>
+          <app-icon name="filter" [size]="18"></app-icon>
           بحث
         </button>
 
@@ -51,9 +47,7 @@
       </div>
       
       <div *ngIf="errorMsg()" class="state state--error">
-        <svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-          <circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/>
-        </svg>
+        <app-icon name="warning" [size]="48"></app-icon>
         <p>{{ errorMsg() }}</p>
       </div>
 
@@ -97,9 +91,7 @@
               </td>
               <td class="text-center">
                 <div class="rating">
-                  <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" stroke="none">
-                    <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/>
-                  </svg>
+                  <app-icon name="star" [size]="16"></app-icon>
                   <span>{{ c.averageRating > 0 ? (c.averageRating | number:'1.1-1') : '—' }}</span>
                 </div>
               </td>
@@ -116,9 +108,7 @@
             </tr>
             <tr *ngIf="!items().length">
               <td colspan="7" class="empty">
-                <svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
-                  <circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/>
-                </svg>
+                <app-icon name="search" [size]="48"></app-icon>
                 <p>لا توجد شركات</p>
               </td>
             </tr>
@@ -132,11 +122,7 @@
           عرض <strong>{{ displayRange().start }}-{{ displayRange().end }}</strong> من <strong>{{ totalCount() }}</strong> شركة
         </div>
         <div class="pagination__controls">
-          <button class="pagination__btn" (click)="prevPage()" [disabled]="pageIndex() === 1">
-            <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-              <polyline points="15 18 9 12 15 6"/>
-            </svg>
-          </button>
+          <button class="pagination__btn" (click)="prevPage()" [disabled]="pageIndex() === 1" aria-label="رجوع"><app-icon name="chevronLeft" [size]="18"></app-icon></button>
           <button 
             class="pagination__btn" 
             *ngFor="let p of pages()" 
@@ -145,11 +131,7 @@
           >
             {{ p }}
           </button>
-          <button class="pagination__btn" (click)="nextPage()" [disabled]="pageIndex() === pages().length">
-            <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-              <polyline points="9 18 15 12 9 6"/>
-            </svg>
-          </button>
+          <button class="pagination__btn" (click)="nextPage()" [disabled]="pageIndex() === pages().length" aria-label="التالي"><app-icon name="chevronRight" [size]="18"></app-icon></button>
         </div>
       </footer>
     </div>
@@ -164,12 +146,8 @@
       'modal__icon--warning': confirmModal().type === 'suspend',
       'modal__icon--success': confirmModal().type === 'activate'
     }">
-      <svg *ngIf="confirmModal().type === 'suspend'" xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-        <path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/>
-      </svg>
-      <svg *ngIf="confirmModal().type === 'activate'" xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-        <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/>
-      </svg>
+      <app-icon name="warning" [size]="32" *ngIf="confirmModal().type === 'suspend'"></app-icon>
+      <app-icon name="check" [size]="32" *ngIf="confirmModal().type === 'activate'"></app-icon>
     </div>
 
     <div class="modal__content">

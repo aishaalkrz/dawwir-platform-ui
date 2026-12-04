@@ -13,7 +13,7 @@
       <input type="email" name="email" placeholder="البريد الإلكتروني" [(ngModel)]="formData.email" required />
       <input type="text" name="subject" placeholder="الموضوع" [(ngModel)]="formData.subject" required />
       <textarea name="message" placeholder="رسالتك" [(ngModel)]="formData.message" required></textarea>
-      <button type="submit">إرسال<img src="/icons/submit.svg" alt="submit-form"></button>
+      <button type="submit">إرسال<app-icon name="send"></app-icon></button>
     </form>
 
     <div class="contact-info">
@@ -23,15 +23,15 @@
         <h3>لديك أي استفسار؟<span>تواصل </span>  معنا</h3>
         <p>سنتواصل معك في أقرب وقت ممكن عبر البريد الإلكتروني.</p>
         <div class="social">
-          <a href="#"><i class="fab fa-world"><img src="icons/world.svg" alt=""></i></a>
-          <a href="#"><i class="fab fa-instagram"></i><img src="/icons/instagram.svg" alt=""></a>
-          <a href="#"><i class="fab fa-facebook"></i><img src="/icons/facebook.svg" alt=""></a>
-          <a href="#"><i class="fab fa-x"></i><img src="/icons/x.svg" alt=""></a>
+          <a href="#"><app-icon name="globe"></app-icon></a>
+          <a href="#"><img src="/icons/instagram.svg" alt=""></a>
+          <a href="#"><img src="/icons/facebook.svg" alt=""></a>
+          <a href="#"><img src="/icons/x.svg" alt=""></a>
         </div>
       </div>
       <div class="info">
       <div class="info-box">
-    <img src="/icons/email.svg" alt="email-phone">
+    <app-icon name="email"></app-icon>
     <div class="info-email">
       <h3>تواصل عبر</h3>
       <p><span>الهاتف:</span> +963 999 999 999</p>
@@ -40,7 +40,7 @@
   </div>
 
         <div class="info-box">
-    <img src="/icons/hours.svg" alt="">
+    <app-icon name="workHour"></app-icon>
     <div class="info-hours">
       <h3>ساعات العمل</h3>
       <p>Mon-Sat : 7:00 am - 8:00 pm</p>
@@ -58,10 +58,10 @@
             منصة تربط أصحاب العمل بالباحثين عن فرص العمل لتسهيل عملية التوظيف في مختلف المجالات
         </p>
         <div class="social-footer">
-          <a href="#"><i class="fab fa-world"><img src="icons/world.svg" alt=""></i></a>
-          <a href="#"><i class="fab fa-instagram"></i><img src="/icons/instagram.svg" alt=""></a>
-          <a href="#"><i class="fab fa-facebook"></i><img src="/icons/facebook.svg" alt=""></a>
-          <a href="#"><i class="fab fa-x"></i><img src="/icons/x.svg" alt=""></a>
+          <a href="#"><app-icon name="globe"></app-icon></a>
+          <a href="#"><img src="/icons/instagram.svg" alt=""></a>
+          <a href="#"><img src="/icons/facebook.svg" alt=""></a>
+          <a href="#"><img src="/icons/x.svg" alt=""></a>
         </div>
       </div>
 

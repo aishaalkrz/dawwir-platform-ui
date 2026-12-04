@@ -167,8 +167,6 @@
       border-radius: 8px;
       font-weight: 800;
       font-size: .85rem;
-
-      svg { stroke-width: 2.2; }
     }
 
     .status-badge {
@@ -243,7 +241,7 @@
       font-weight: 800;
       color: $black-color;
 
-      img { width: 16px; height: 16px; display: block; }
+      :is(img, app-icon) { width: 16px; height: 16px; display: block; }
       span {
         max-width: 100%;
         overflow: hidden;
@@ -294,8 +292,6 @@
     margin: 0 0 1rem;
     font-size: .82rem;
     font-weight: 800;
-
-    svg { stroke-width: 2.2; }
 
     &.open { color: $green-color; }
     &.closed { color: $error-color; }

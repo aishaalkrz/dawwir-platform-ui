@@ -1,3 +1,4 @@
+import { IconComponent } from 'libs/shared/ui/icons/icon.component';
 import { CustomSelectComponent } from 'libs/shared/ui/drop-down/app-custom-select.component';
 import type { OnInit } from '@angular/core';
 /* eslint-disable @typescript-eslint/no-empty-function */
@@ -11,7 +12,7 @@ type SortDir = 'asc' | 'desc';
 
 @Component({
   selector: 'app-list-users.component',
-  imports: [CustomSelectComponent,CommonModule, FormsModule],
+  imports: [IconComponent, CustomSelectComponent,CommonModule, FormsModule],
   templateUrl: './list-users.component.html',
   changeDetection: ChangeDetectionStrategy.Eager,
   styleUrl: './list-users.component.scss',

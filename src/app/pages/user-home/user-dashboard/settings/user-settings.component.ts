@@ -1,3 +1,4 @@
+import { IconComponent } from 'libs/shared/ui/icons/icon.component';
 import type { OnInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { Component, inject, signal, ChangeDetectionStrategy } from '@angular/core';
@@ -8,7 +9,7 @@ import { NotificationService } from 'libs/shared/ui/notification';
 
 @Component({
   selector: 'app-user-settings',
-  imports: [RouterLink, FormsModule, CommonModule],
+  imports: [IconComponent, RouterLink, FormsModule, CommonModule],
   templateUrl: './user-settings.component.html',
   changeDetection: ChangeDetectionStrategy.Eager,
   styleUrls: ['./user-settings.component.scss'],       

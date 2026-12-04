@@ -5,19 +5,19 @@
   <header class="settings__head">
     <label class="search" aria-label="بحث في الإعدادات">
       <input class="search__input" type="search" placeholder="بحث في الإعدادات" />
-      <img class="search__icon" src="/icons/search.svg" alt="" />
+      <app-icon name="search" class="search__icon"></app-icon>
     </label>
   </header>
 
   <div class="settings__grid">
     <!-- إعدادات الحساب (Profile) -->
     <a class="tile" [routerLink]="['/user', userId(), 'dashboard', 'profile']">
-      <span class="tile__icon"><img src="/icons/profile.svg" alt="" /></span>
+      <span class="tile__icon"><app-icon name="user"></app-icon></span>
       <span class="tile__title">إعدادات الحساب</span>
     </a>
 <!-- بطاقة تحذيرية بدل الرابط -->
 <a type="button" class="tile tile--danger"   (click)="onDangerClick($event)">
-  <span class="tile__icon"><img src="/icons/warn.svg"  alt="" /></span>
+  <span class="tile__icon"><app-icon name="warning"></app-icon></span>
   <span class="tile__title">إجراءات خطيرة</span>
 </a>
 
@@ -27,9 +27,7 @@
   <div class="modal__panel" role="dialog" aria-modal="true" aria-labelledby="dangerTitle">
     <header class="modal__header">
       <h3 id="dangerTitle" class="modal__title">إدارة الحساب</h3>
-      <button class="icon-btn" type="button" (click)="closeDangerDialog()" aria-label="إغلاق">
-        ✕
-      </button>
+      <button class="icon-btn" type="button" (click)="closeDangerDialog()" aria-label="إغلاق"><app-icon name="close" size="md"></app-icon></button>
     </header>
 
     <section class="modal__body">

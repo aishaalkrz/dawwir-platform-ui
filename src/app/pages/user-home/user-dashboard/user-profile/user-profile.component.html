@@ -22,14 +22,12 @@
         <!-- مسار تنقّل (اختياري) -->
         <nav class="crumbs crumbs--in-card" aria-label="مسار التنقّل">
           <button class="linkLike" type="button" (click)="back()" >الإعدادات</button>
-          <span class="sep" aria-hidden="true">›</span>
+          <span class="sep" aria-hidden="true"><app-icon name="chevronRight" size="xs"></app-icon></span>
           <span class="current" aria-current="page">ملفي الشخصي</span>
         </nav>
 
         <!-- زر القلم (تعديل) -->
-        <button class="editBtn--plain" type="button" aria-label="تعديل" (click)="enableEdit()">
-          <img src="/icons/edit.svg" alt="" />
-        </button>
+        <button class="editBtn--plain" type="button" aria-label="تعديل" (click)="enableEdit()"><app-icon name="edit"></app-icon></button>
       </header>
 
       <div class="sumRow">
@@ -207,7 +205,7 @@
         <div class="chips">
           <span class="chip chip--with-x" *ngFor="let l of profile()?.languages">
             {{ l }}
-            <button type="button" class="chip__x" (click)="removeLanguage(l)" aria-label="حذف اللغة">×</button>
+            <button type="button" class="chip__x" (click)="removeLanguage(l)" aria-label="حذف اللغة"><app-icon name="close" size="md"></app-icon></button>
           </span>
           <span class="chip chip--empty" *ngIf="!(profile()?.languages?.length)">لا توجد لغات بعد</span>
         </div>
@@ -227,7 +225,7 @@
         <div class="chips">
           <span class="chip chip--with-x" *ngFor="let s of profile()?.skills">
             {{ s.skillName }}
-            <button type="button" class="chip__x" (click)="removeSkill(s.skillId)" aria-label="حذف المهارة">×</button>
+            <button type="button" class="chip__x" (click)="removeSkill(s.skillId)" aria-label="حذف المهارة"><app-icon name="close" size="md"></app-icon></button>
           </span>
           <span class="chip chip--empty" *ngIf="!(profile()?.skills?.length)">لا توجد مهارات بعد</span>
         </div>

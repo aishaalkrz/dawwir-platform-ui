@@ -7,7 +7,7 @@
     <form [formGroup]="loginForm" (ngSubmit)="submit()">
       <div class="card-header">
         <button (click)="goToHome()" class="back-btn" aria-label="رجوع">
-          <img src="/icons/back.svg" alt="رجوع" />
+          <app-icon name="chevronLeft"></app-icon>
         </button>
         <h2>مرحباً بك في منصة دوّر</h2>
         <p>تسجيل الدخول </p>
@@ -24,7 +24,7 @@
             <label for="email">البريد الإلكتروني</label>
             <div class="input-wrapper">
               <input id="email" type="email" formControlName="email" />
-              <img src="/icons/sms.svg" alt="SMS icon" class="input-icon" style="fill: black;" />
+              <app-icon name="email" class="input-icon"></app-icon>
             </div>
             <div class="error"
                  *ngIf="loginForm.get('email')?.touched && loginForm.get('email')?.invalid">
@@ -40,10 +40,7 @@
               <input id="password"
                      [type]="showPassword ? 'text' : 'password'"
                      formControlName="password" />
-              <img [src]="showPassword ? '/icons/eye.svg' : '/icons/eye-slash.svg'"
-                   alt="Show/Hide password"
-                   class="input-icon eye-icon"
-                   (click)="togglePasswordVisibility()" />
+              <button type="button" class="dw-icon-button input-icon eye-icon" (click)="togglePasswordVisibility()" [attr.aria-pressed]="showPassword" [attr.aria-label]="showPassword ? 'إخفاء كلمة المرور' : 'إظهار كلمة المرور'"><app-icon [name]="showPassword ? 'eye' : 'eyeOff'"></app-icon></button>
             </div>
             <div class="error"
                  *ngIf="loginForm.get('password')?.touched && loginForm.get('password')?.invalid">

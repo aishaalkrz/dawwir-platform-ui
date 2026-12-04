@@ -4,9 +4,7 @@
   <!-- Toolbar -->
   <header class="board-toolbar">
     <div class="__left-section">
-      <button class="icon-btn back" type="button" (click)="goBack()" aria-label="رجوع">
-        <img src="/icons/arrow-right.svg" alt="رجوع" />
-      </button>
+      <button class="icon-btn back" type="button" (click)="goBack()" aria-label="رجوع"><app-icon name="chevronLeft"></app-icon></button>
       <h1 class="__board-name">تفاصيل الشركة</h1>
     </div>
   </header>
@@ -37,12 +35,12 @@
 
             <div class="tags-row">
               <span class="chip industry" *ngIf="detail()?.industry">
-                <img src="/icons/industry.svg" width="14" height="14" alt="">
+                <app-icon name="building"></app-icon>
                 {{ detail()?.industry }}
               </span>
 
               <span class="chip location" *ngIf="locationText()">
-                <img src="/icons/location.svg" width="14" height="14" alt="">
+                <app-icon name="location"></app-icon>
                 {{ locationText() }}
               </span>
             </div>
@@ -62,11 +60,11 @@
 
               <div class="counts">
                 <span class="count-chip">
-                  <img src="/icons/jobs-black.svg" width="14" height="14" alt="">
+                  <app-icon name="briefcase"></app-icon>
                   وظائف: {{ (detail()?.jobsCount ?? jobs().length) || 0 }}
                 </span>
                 <span class="count-chip">
-                  <img src="/icons/users.svg" width="14" height="14" alt="">
+                  <app-icon name="users"></app-icon>
                   الفريق: {{ getTeamCount() }}
                 </span>
               </div>
@@ -151,9 +149,7 @@
             </h3>
           </div>
           <div class="header-right">
-            <button class="toggle-btn" type="button" [class.expanded]="jobsExpanded()">
-              <img src="/icons/arrow-right.svg" alt="toggle" />
-            </button>
+            <button class="toggle-btn" type="button" [class.expanded]="jobsExpanded()" aria-label="رجوع"><app-icon name="chevronLeft"></app-icon></button>
           </div>
         </div>
 
@@ -185,7 +181,7 @@
                 </span>
 
                 <span class="meta-item">
-                  <img src="/icons/Group.svg" alt="" />
+                  <app-icon name="building"></app-icon>
                   <span>{{ detail()?.companyName }}</span>
                 </span>
               </div>
@@ -224,9 +220,7 @@
             </h3>
           </div>
           <div class="header-right">
-            <button class="toggle-btn" type="button" [class.expanded]="reviewsExpanded()">
-              <img src="/icons/arrow-right.svg" alt="toggle" />
-            </button>
+            <button class="toggle-btn" type="button" [class.expanded]="reviewsExpanded()" aria-label="رجوع"><app-icon name="chevronLeft"></app-icon></button>
           </div>
         </div>
 
@@ -289,9 +283,7 @@
                 class="icon-close"
                 type="button"
                 (click)="cancelEdit()"
-                aria-label="إغلاق">
-                ✕
-              </button>
+                aria-label="إغلاق"><app-icon name="close" size="md"></app-icon></button>
             </div>
           </header>
 

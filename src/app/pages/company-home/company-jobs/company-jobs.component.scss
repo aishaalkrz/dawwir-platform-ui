@@ -48,7 +48,7 @@ $transition-normal: 0.25s ease;
     box-shadow: inset 0 0 0 1px rgba(0,0,0,.04);
     transition: transform $transition-fast, background $transition-fast, box-shadow $transition-fast;
 
-    img { width: 18px; height: 18px; }
+    :is(img, app-icon) { width: 18px; height: 18px; }
 
     &:hover {
       background: rgba($secondry-light-color, .08);
@@ -224,8 +224,8 @@ $transition-normal: 0.25s ease;
       background: $light-gray; border: 1px solid rgba(0,0,0,.06);
       border-radius: 12px; font-size: .85rem; font-weight: 700; color: $dark;
 
-      img.flag { width: 16px; height: 16px; }
-      img.company { width: 16px; height: 16px; }
+      :is(img, app-icon).flag { width: 16px; height: 16px; }
+      :is(img, app-icon).company { width: 16px; height: 16px; }
       span { max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
     }
   }

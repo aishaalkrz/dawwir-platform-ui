@@ -1,23 +1,16 @@
-<!-- eslint-disable @angular-eslint/template/interactive-supports-focus -->
-<!-- eslint-disable @angular-eslint/template/click-events-have-key-events -->
 <!-- ===== Header ===== -->
 <header class="dashHeader" role="banner">
   <div class="dashHeader__right">
-    <button class="dashHeader__accountBtn" type="button" aria-haspopup="menu">
-      <img
-        src="/icons/arrow-right.svg"
-        alt=""
-        class="dashHeader__arrow"
-        (click)="goCompanyHome($event)" />
+    <button class="dashHeader__accountBtn" type="button" (click)="goCompanyHome($event)" aria-haspopup="menu">
+      <app-icon name="chevronLeft"
+        class="dashHeader__arrow"></app-icon>
       حساب المالك
     </button>
   </div>
 
   <div class="dashHeader__left">
     <span class="dashHeader__langLabel">العربية</span>
-    <button class="dashHeader__langBtn" type="button" aria-label="تغيير اللغة">
-      <img src="/icons/lang.svg" alt="اللغة" />
-    </button>
+    <button class="dashHeader__langBtn" type="button" aria-label="تغيير اللغة"><app-icon name="globe"></app-icon></button>
 <app-notifications [mode]="'company'" [companyId]="companyId()"></app-notifications>
   </div>
 </header>
@@ -37,9 +30,7 @@
       type="button"
       [attr.aria-label]="toggleAriaLabel()"
       (click)="toggleSide()"
-    >
-      <img src="/icons/arrow-right.svg" alt="" />
-    </button>
+    ><app-icon name="chevronLeft"></app-icon></button>
 
     <!-- البطاقة (expanded) -->
     <section class="dashSide__card" [attr.hidden]="state() === 'compact' ? true : null">
@@ -63,35 +54,35 @@
            routerLink="control-panel"
            routerLinkActive="dashSide__menuItem--active"
            [routerLinkActiveOptions]="{ exact: true }">
-          <img class="dashSide__ico" src="/icons/control-g.svg" alt="" />
+          <app-icon name="barChart" class="dashSide__ico"></app-icon>
           لوحة التحكم
         </a>
 
         <a class="dashSide__menuItem"
            routerLink="team"
            routerLinkActive="dashSide__menuItem--active">
-          <img class="dashSide__ico" src="/icons/employee.svg" alt="" />
+          <app-icon name="user" class="dashSide__ico"></app-icon>
           الموظفون
         </a>
 
         <a class="dashSide__menuItem"
            routerLink="jobs"
            routerLinkActive="dashSide__menuItem--active">
-          <img class="dashSide__ico" src="/icons/jobs.svg" alt="" />
+          <app-icon name="briefcase" class="dashSide__ico"></app-icon>
           قائمة الوظائف
         </a>
 
         <a class="dashSide__menuItem"
            routerLink="orders"
            routerLinkActive="dashSide__menuItem--active">
-          <img class="dashSide__ico" src="/icons/task.svg" alt="" />
+          <app-icon name="note" class="dashSide__ico"></app-icon>
           الطلبات
         </a>
 
         <a class="dashSide__menuItem"
            routerLink="settings"
            routerLinkActive="dashSide__menuItem--active">
-          <img class="dashSide__ico" src="/icons/setting.svg" alt="" />
+          <app-icon name="settings" class="dashSide__ico"></app-icon>
           الإعدادات
         </a>
       </nav>
@@ -104,21 +95,11 @@
       </a>
 
       <nav class="dashSide__railMenu" aria-label="اختصارات">
-        <a class="dashSide__railItem" routerLink="control-panel" routerLinkActive="dashSide__railItem--active">
-          <img src="/icons/control-g.svg" alt="" />
-        </a>
-        <a class="dashSide__railItem" routerLink="team" routerLinkActive="dashSide__railItem--active">
-          <img src="/icons/employee.svg" alt="" />
-        </a>
-        <a class="dashSide__railItem" routerLink="jobs" routerLinkActive="dashSide__railItem--active">
-          <img src="/icons/jobs.svg" alt="" />
-        </a>
-        <a class="dashSide__railItem" routerLink="orders" routerLinkActive="dashSide__railItem--active">
-          <img src="/icons/task.svg" alt="" />
-        </a>
-        <a class="dashSide__railItem" routerLink="settings" routerLinkActive="dashSide__railItem--active">
-          <img src="/icons/setting.svg" alt="" />
-        </a>
+        <a class="dashSide__railItem" routerLink="control-panel" routerLinkActive="dashSide__railItem--active" aria-label="لوحة التحكم"><app-icon name="barChart"></app-icon></a>
+        <a class="dashSide__railItem" routerLink="team" routerLinkActive="dashSide__railItem--active" aria-label="الموظفون"><app-icon name="user"></app-icon></a>
+        <a class="dashSide__railItem" routerLink="jobs" routerLinkActive="dashSide__railItem--active" aria-label="الوظائف"><app-icon name="briefcase"></app-icon></a>
+        <a class="dashSide__railItem" routerLink="orders" routerLinkActive="dashSide__railItem--active" aria-label="الطلبات"><app-icon name="note"></app-icon></a>
+        <a class="dashSide__railItem" routerLink="settings" routerLinkActive="dashSide__railItem--active" aria-label="الإعدادات"><app-icon name="settings"></app-icon></a>
       </nav>
     </div>
   </aside>

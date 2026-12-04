@@ -1,19 +1,15 @@
-<!-- eslint-disable @angular-eslint/template/interactive-supports-focus -->
-<!-- eslint-disable @angular-eslint/template/click-events-have-key-events -->
 <!-- user-dashboard.component.html -->
 <header class="dashHeader" role="banner" dir="rtl">
   <div class="dashHeader__right">
-    <button class="dashHeader__accountBtn" type="button" aria-haspopup="menu">
-      <img src="/icons/arrow-right.svg" alt="" class="dashHeader__arrow" (click)="goUserHome($event)" />
+    <button class="dashHeader__accountBtn" type="button" (click)="goUserHome($event)" aria-haspopup="menu">
+      <app-icon name="chevronLeft" class="dashHeader__arrow"></app-icon>
       حساب باحث عن عمل
     </button>
   </div>
 
   <div class="dashHeader__left">
     <span class="dashHeader__langLabel">العربية</span>
-    <button class="dashHeader__langBtn" type="button" aria-label="تغيير اللغة">
-      <img src="/icons/lang.svg" alt="اللغة" />
-    </button>
+    <button class="dashHeader__langBtn" type="button" aria-label="تغيير اللغة"><app-icon name="globe"></app-icon></button>
     
     <!-- مكون الإشعارات مباشرة بدون div wrapper -->
     <app-notifications [mode]="'user'"></app-notifications>
@@ -25,9 +21,7 @@
   <aside class="dashSide" [attr.data-state]="sideState()"
          aria-label="لوحة التحكم" role="complementary">
 
-    <button class="dashSide__pinBtn" type="button" (click)="toggleSide()">
-      <img src="/icons/arrow-right.svg" alt="" />
-    </button>
+    <button class="dashSide__pinBtn" type="button" (click)="toggleSide()" aria-label="تبديل القائمة الجانبية"><app-icon name="chevronLeft"></app-icon></button>
 
     <!-- Expanded card -->
     <section class="dashSide__card">
@@ -50,21 +44,21 @@
            routerLink="control-panel"
            routerLinkActive="dashSide__menuItem--active"
            [routerLinkActiveOptions]="{ exact: true }">
-          <img class="dashSide__ico" src="/icons/control-g.svg" alt="" />
+          <app-icon name="barChart" class="dashSide__ico"></app-icon>
           لوحة التحكم
         </a>
 
         <a class="dashSide__menuItem"
            [routerLink]="['/user', userId(), 'dashboard', 'jobs-saved']"
            routerLinkActive="dashSide__menuItem--active">
-          <img class="dashSide__ico" src="/icons/task.svg" alt="" />
+          <app-icon name="note" class="dashSide__ico"></app-icon>
           الوظائف المحفوظة
         </a>
 
         <a class="dashSide__menuItem"
            [routerLink]="['/user', userId(), 'dashboard', 'settings']"
            routerLinkActive="dashSide__menuItem--active">
-          <img class="dashSide__ico" src="/icons/setting.svg" alt="" />
+          <app-icon name="settings" class="dashSide__ico"></app-icon>
           الإعدادات
         </a>
       </nav>
@@ -78,20 +72,14 @@
       </a>
 
       <nav class="dashSide__railMenu" aria-label="اختصارات">
-        <a class="dashSide__railItem" routerLink="control-panel" routerLinkActive="dashSide__railItem--active">
-          <img src="/icons/control-g.svg" alt="" />
-        </a>
+        <a class="dashSide__railItem" routerLink="control-panel" routerLinkActive="dashSide__railItem--active" aria-label="لوحة التحكم"><app-icon name="barChart"></app-icon></a>
         <a class="dashSide__railItem"
            [routerLink]="['/user', userId(), 'dashboard', 'jobs-saved']"
-           routerLinkActive="dashSide__railItem--active">
-          <img src="/icons/task.svg" alt="" />
-        </a>
+           routerLinkActive="dashSide__railItem--active" aria-label="الوظائف المحفوظة"><app-icon name="note"></app-icon></a>
 
         <a class="dashSide__railItem"
            [routerLink]="['/user', userId(), 'dashboard', 'settings']"
-           routerLinkActive="dashSide__railItem--active">
-          <img src="/icons/setting.svg" alt="" />
-        </a>
+           routerLinkActive="dashSide__railItem--active" aria-label="الإعدادات"><app-icon name="settings"></app-icon></a>
       </nav>
     </div>
   </aside>

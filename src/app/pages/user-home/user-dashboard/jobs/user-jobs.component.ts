@@ -1,3 +1,4 @@
+import { IconComponent } from 'libs/shared/ui/icons/icon.component';
 /* eslint-disable @typescript-eslint/no-non-null-assertion */
 /* eslint-disable @typescript-eslint/no-explicit-any */
 /* eslint-disable @angular-eslint/use-lifecycle-interface */
@@ -15,7 +16,7 @@ import { JobQuery, JobSummaryDto} from 'src/app/models/jobs.model';
 @Component({
   selector: 'app-user-jobs',
   standalone: true,
-  imports: [CommonModule, FormsModule, RouterLink],
+  imports: [IconComponent, CommonModule, FormsModule, RouterLink],
   templateUrl: './user-jobs.component.html',
   changeDetection: ChangeDetectionStrategy.Eager,
   styleUrls: ['./user-jobs.component.scss'],

@@ -188,10 +188,6 @@ $transition-normal: 0.25s ease;
     transition: all $transition-normal;
     box-shadow: $shadow-sm;
 
-    svg {
-      stroke-width: 2.5;
-    }
-
     &:hover {
       transform: translateY(-2px);
       box-shadow: $shadow-lg;
@@ -395,8 +391,8 @@ $transition-normal: 0.25s ease;
     box-shadow 160ms ease,
     transform 120ms ease;
 
-  /* أيقونة داخل الزر (سواء img أو svg) */
-  img, svg {
+  /* أيقونة داخل الزر (سواء :is(img, app-icon) أو app-icon) */
+  :is(img, app-icon), app-icon {
     width: 16px;
     height: 16px;
     display: block;
@@ -434,7 +430,7 @@ $transition-normal: 0.25s ease;
   width: 28px;
   height: 28px;
 
-  img, svg { width: 14px; height: 14px; }
+  :is(img, app-icon), app-icon { width: 14px; height: 14px; }
 }
 
 
@@ -470,11 +466,11 @@ $transition-normal: 0.25s ease;
       font-size: .7rem; font-weight: 800; color: $black-color;
       min-height: 34px;
 
-      svg { stroke-width: 2; flex-shrink: 0; }
+      app-icon { stroke-width: 2; flex-shrink: 0; }
       span { max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 
-      &.location svg { stroke: $secondry-light-color; }
-      &.company  svg { stroke: $secondry-color; }
+      &.location app-icon { stroke: $secondry-light-color; }
+      &.company  app-icon { stroke: $secondry-color; }
     }
   }
   /* ========== الأنواع والتصنيفات ========== */

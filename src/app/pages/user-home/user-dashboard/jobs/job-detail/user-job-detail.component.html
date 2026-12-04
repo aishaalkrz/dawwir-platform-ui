@@ -10,9 +10,7 @@
   class="btn-back"
   (click)="$event.preventDefault(); goBack()"
   aria-label="رجوع"
->
-  <img src="/icons/arrow-right.svg" alt="" width="18" height="18" />
-</a>
+><app-icon name="chevronLeft"></app-icon></a>
 
       <div class="titleBox">
         <h1 class="title">{{ job()?.title || '—' }}</h1>
@@ -172,7 +170,7 @@
       <div class="dialog" role="dialog" aria-modal="true" aria-labelledby="applyTitle" (click)="$event.stopPropagation()">
         <header class="dialog__head">
           <h3 id="applyTitle">التقديم على الوظيفة</h3>
-          <button class="closeBtn" type="button" (click)="closeApply()" aria-label="إغلاق">✕</button>
+          <button class="closeBtn" type="button" (click)="closeApply()" aria-label="إغلاق"><app-icon name="close" size="md"></app-icon></button>
         </header>
 
         <form class="applyForm" (ngSubmit)="submitApplication()" novalidate>

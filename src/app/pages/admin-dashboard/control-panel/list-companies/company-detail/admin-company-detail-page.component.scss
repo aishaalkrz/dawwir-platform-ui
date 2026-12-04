@@ -185,7 +185,7 @@ $transition-bounce: .4s cubic-bezier(.68, -.55, .265, 1.55);
     }
   }
 
-  img {
+  :is(img, app-icon) {
     width: 100%;
     height: 100%;
     object-fit: cover;

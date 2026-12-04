@@ -19,7 +19,7 @@
       <app-custom-select size="md" placeholder="اتجاه الترتيب" [options]="[{label:'تنازلي',value:'desc'},{label:'تصاعدي',value:'asc'}]" [ngModel]="sortDir()" (ngModelChange)="onSortDir($event)"></app-custom-select>
 
       <button class="btn btn-primary" [routerLink]="['../team','add']">
-        <img class="btn__icon" alt="" src="/icons/add.svg" />
+        <app-icon name="add" class="btn__icon"></app-icon>
         إضافة موظف
       </button>
     </div>
@@ -98,14 +98,14 @@
 
   <!-- ترقيم -->
   <nav class="pager" *ngIf="pages().length > 1">
-    <button class="pager__btn" (click)="goToPage(pageIndex() - 1)" aria-label="السابق">‹</button>
+    <button class="pager__btn" (click)="goToPage(pageIndex() - 1)" aria-label="السابق"><app-icon name="chevronLeft" size="md"></app-icon></button>
     <button class="pager__page"
             *ngFor="let p of pages()"
             [class.pager__page--current]="p === pageIndex()"
             (click)="goToPage(p)">
       {{ p }}
     </button>
-    <button class="pager__btn" (click)="goToPage(pageIndex() + 1)" aria-label="التالي">›</button>
+    <button class="pager__btn" (click)="goToPage(pageIndex() + 1)" aria-label="التالي"><app-icon name="chevronRight" size="md"></app-icon></button>
   </nav>
 
  <!-- Backdrop -->
@@ -122,9 +122,7 @@
       <h3 id="drawerTitle" class="drawer__title">بروفايل الموظف</h3>
       <p class="drawer__subtitle" *ngIf="profile() as u">{{ u?.fullName || '—' }}</p>
     </div>
-    <button class="btn btn-icon btn-plain" type="button" (click)="closeProfile()" aria-label="إغلاق">
-      ✕
-    </button>
+    <button class="btn btn-icon btn-plain" type="button" (click)="closeProfile()" aria-label="إغلاق"><app-icon name="close" size="md"></app-icon></button>
   </div>
 
   <!-- Body -->

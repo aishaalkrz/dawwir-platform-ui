@@ -73,7 +73,7 @@ $danger: #ef4444;
     transition: background .2s, box-shadow .2s, border-color .2s;
     margin-inline-start: auto;
 
-    img {
+    :is(img, app-icon) {
       width: 16px;
       height: 16px;
     }
@@ -134,7 +134,7 @@ $danger: #ef4444;
     transition: transform .2s, box-shadow .2s;
     z-index: 5;
 
-    img {
+    :is(img, app-icon) {
       width: 18px;
       height: 18px;
       transition: transform .2s;
@@ -151,7 +151,7 @@ $danger: #ef4444;
     right: calc(62px + 12px);
   }
 
-  &[data-state="compact"] &__pinBtn img {
+  &[data-state="compact"] &__pinBtn :is(img, app-icon) {
     transform: rotate(180deg);
   }
 
@@ -296,12 +296,6 @@ $danger: #ef4444;
     border: 1px solid rgba(0, 0, 0, .04);
   }
 
-  &__menuItem--active .dashSide__ico,
-  &__menuItem[aria-current="page"] .dashSide__ico {
-    /* لو الأيقونات ليست currentColor */
-    filter: brightness(0) saturate(100%) invert(18%) sepia(92%) saturate(3127%) hue-rotate(207deg) brightness(93%) contrast(96%);
-  }
-
   /* ===== Rail (الوضع المضغوط) ===== */
   &__rail {
     flex-direction: column;
@@ -324,6 +318,7 @@ $danger: #ef4444;
   }
 
   &__railItem {
+    color:var(--dw-color-surface);
     cursor: pointer;
     width: 44px;
     height: 44px;
@@ -334,12 +329,11 @@ $danger: #ef4444;
     border: 1px solid rgba(255, 255, 255, .18);
     transition: background .12s, transform .08s, opacity .12s, box-shadow .12s;
 
-    img {
+    :is(img, app-icon) {
       width: 20px;
       height: 20px;
       display: block;
       object-fit: contain;
-      filter: brightness(0) invert(1);
     }
 
     &:active {
@@ -358,13 +352,10 @@ $danger: #ef4444;
   /* نشطة دائمة للريل */
   &__railItem--active,
   &__railItem[aria-current="page"] {
+    color:var(--dw-color-primary);
     background: #fff !important;
     border-color: #fff !important;
     box-shadow: 0 4px 12px rgba(0, 0, 0, .15);
-
-    img {
-      filter: brightness(0) saturate(100%) invert(18%) sepia(92%) saturate(3127%) hue-rotate(207deg) brightness(93%) contrast(96%);
-    }
   }
 }
 

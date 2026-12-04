@@ -1,3 +1,4 @@
+import { IconComponent } from 'libs/shared/ui/icons/icon.component';
 /* eslint-disable @angular-eslint/prefer-inject */
 import { Component, DOCUMENT, Inject, ChangeDetectionStrategy } from '@angular/core';
 import { CommonModule } from '@angular/common';
@@ -10,7 +11,7 @@ import { JobSearchDto } from 'src/app/models/jobs.model';
 
 @Component({
   selector: 'app-home-page',
-  imports: [CommonModule, HomeHeroComponent, HeaderComponent, SearchJobComponent, LatestJobsComponent, RouterLink],
+  imports: [IconComponent, CommonModule, HomeHeroComponent, HeaderComponent, SearchJobComponent, LatestJobsComponent, RouterLink],
   templateUrl: './home-page.component.html',
   changeDetection: ChangeDetectionStrategy.Eager,
   styleUrl: './home-page.component.scss',

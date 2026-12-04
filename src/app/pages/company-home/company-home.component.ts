@@ -1,3 +1,4 @@
+import { IconComponent } from 'libs/shared/ui/icons/icon.component';
 import { assetUrl } from 'src/environments/environment';
 /* eslint-disable @angular-eslint/prefer-inject */
 import { Component, DOCUMENT, Inject, signal, OnInit, computed, ChangeDetectionStrategy } from '@angular/core';
@@ -18,7 +19,7 @@ type CompanyRef = { id: number; name: string; logoUrl?: string | null };
 @Component({
   selector: 'app-company-home',
   standalone: true,
-  imports: [CommonModule, HeaderComponent, AccountSwitcherComponent],
+  imports: [IconComponent, CommonModule, HeaderComponent, AccountSwitcherComponent],
   templateUrl: './company-home.component.html',
   changeDetection: ChangeDetectionStrategy.Eager,
   styleUrls: ['./company-home.component.scss'],

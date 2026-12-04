@@ -10,7 +10,7 @@
 
   <div class="dashHeader__left">
     <button class="dashHeader__logoutBtn" type="button" (click)="logout()" aria-label="تسجيل الخروج">
-      <img src="/icons/logout.svg" alt="" />
+      <app-icon name="logoutAr"></app-icon>
       <span>تسجيل الخروج</span>
     </button>
   </div>
@@ -25,9 +25,7 @@
       class="dashSide__pinBtn"
       type="button"
       [attr.aria-label]="toggleAriaLabel()"
-      (click)="toggleSide()">
-      <img src="/icons/arrow-right.svg" alt="" />
-    </button>
+      (click)="toggleSide()" aria-label="رجوع"><app-icon name="chevronLeft"></app-icon></button>
 
     <!-- Expanded -->
     <section class="dashSide__card" [attr.hidden]="state() === 'compact' ? true : null">
@@ -52,7 +50,7 @@
           class="dashSide__menuItem"
           #rlaCp="routerLinkActive"
           [attr.aria-current]="rlaCp.isActive ? 'page' : null">
-          <img src="/icons/control-g.svg" class="dashSide__ico" alt="" />
+          <app-icon name="barChart" class="dashSide__ico"></app-icon>
           لوحة التحكم
         </a>
 
@@ -63,7 +61,7 @@
           class="dashSide__menuItem"
           #rlaUsers="routerLinkActive"
           [attr.aria-current]="rlaUsers.isActive ? 'page' : null">
-          <img src="/icons/employee.svg" class="dashSide__ico" alt="" />
+          <app-icon name="user" class="dashSide__ico"></app-icon>
           المستخدمون
         </a>
 
@@ -74,7 +72,7 @@
           class="dashSide__menuItem"
           #rlaCo="routerLinkActive"
           [attr.aria-current]="rlaCo.isActive ? 'page' : null">
-          <img src="/icons/task.svg" class="dashSide__ico" alt="" />
+          <app-icon name="note" class="dashSide__ico"></app-icon>
           الشركات
         </a>
 
@@ -95,9 +93,7 @@
           [routerLinkActiveOptions]="{ exact: true }"
           class="dashSide__railItem"
           #rlrCp="routerLinkActive"
-          [attr.aria-current]="rlrCp.isActive ? 'page' : null">
-          <img src="/icons/control-g.svg" alt="" />
-        </a>
+          [attr.aria-current]="rlrCp.isActive ? 'page' : null" aria-label="لوحة التحكم"><app-icon name="barChart"></app-icon></a>
 
         <a
           [routerLink]="['/admin','users']"
@@ -105,9 +101,7 @@
           [routerLinkActiveOptions]="{ exact: true }"
           class="dashSide__railItem"
           #rlrUsers="routerLinkActive"
-          [attr.aria-current]="rlrUsers.isActive ? 'page' : null">
-          <img src="/icons/employee.svg" alt="" />
-        </a>
+          [attr.aria-current]="rlrUsers.isActive ? 'page' : null" aria-label="الموظفون"><app-icon name="user"></app-icon></a>
 
         <a
           [routerLink]="['/admin','companies']"
@@ -115,9 +109,7 @@
           [routerLinkActiveOptions]="{ exact: true }"
           class="dashSide__railItem"
           #rlrCompanies="routerLinkActive"
-          [attr.aria-current]="rlrCompanies.isActive ? 'page' : null">
-          <img src="/icons/task.svg" alt="" />
-        </a>
+          [attr.aria-current]="rlrCompanies.isActive ? 'page' : null" aria-label="الطلبات"><app-icon name="note"></app-icon></a>
         <!-- إعدادات النظام مسار مستقل -->
      
       </nav>

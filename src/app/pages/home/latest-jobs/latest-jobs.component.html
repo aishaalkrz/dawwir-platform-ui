@@ -32,10 +32,7 @@
       <!-- رأس الكارد -->
       <div class="job-header">
         <span class="salary">
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor">
-            <rect x="2" y="5" width="20" height="14" rx="2"></rect>
-            <path d="M2 10h20"></path>
-          </svg>
+          <app-icon name="finance" [size]="16"></app-icon>
           <ng-container *ngIf="j.salaryMin || j.salaryMax; else noSalary">
             {{ formatSalary(j.salaryMin, j.salaryMax) }} USD
           </ng-container>
@@ -64,7 +61,7 @@
         </div>
 
         <div class="meta-item company">
-          <img src="/icons/Group.svg" alt="">
+          <app-icon name="building"></app-icon>
           <span>{{ j.companyName }}</span>
         </div>
       </div>
@@ -94,10 +91,7 @@
         [class.open]="statusKey(j.jobStatus)==='open'"
         [class.closed]="statusKey(j.jobStatus)!=='open'"
       >
-        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor">
-          <circle cx="12" cy="12" r="10"></circle>
-          <polyline points="12 6 12 12 16 14"></polyline>
-        </svg>
+        <app-icon name="workHour" [size]="14"></app-icon>
 
         <ng-container *ngIf="statusKey(j.jobStatus)==='open'; else closedTpl">
           نُشرت: {{ j.postedAt | date:'yyyy/MM/dd' }}

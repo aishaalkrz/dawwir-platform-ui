@@ -1,3 +1,4 @@
+import { IconComponent } from 'libs/shared/ui/icons/icon.component';
 import { assetUrl } from 'src/environments/environment';
 import type { OnInit, OnDestroy } from '@angular/core';
 /* eslint-disable @typescript-eslint/no-empty-function */
@@ -17,7 +18,7 @@ type SideState = 'expanded' | 'compact';
 @Component({
   selector: 'app-company-dashboard',
   standalone: true,
-  imports: [CommonModule, RouterLink, RouterLinkActive, RouterOutlet, NotificationsComponent],
+  imports: [IconComponent, CommonModule, RouterLink, RouterLinkActive, RouterOutlet, NotificationsComponent],
   templateUrl: './company-dashboard.component.html',
   changeDetection: ChangeDetectionStrategy.Eager,
   styleUrls: ['./company-dashboard.component.scss'],

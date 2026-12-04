@@ -2,7 +2,7 @@
   <header class="head">
     <nav class="crumbs" aria-label="مسار التنقّل">
       <button class="linkLike" type="button" (click)="back()">الوظائف</button>
-      <span aria-hidden="true">›</span>
+      <span aria-hidden="true"><app-icon name="chevronRight" size="xs"></app-icon></span>
       <span class="current">تفاصيل</span>
     </nav>
 
@@ -21,9 +21,7 @@
       </div>
 
     <div class="headActions">
-  <button class="iconBtn" type="button" (click)="edit()" aria-label="تعديل">
-    <img src="/icons/edit.svg" alt="" />
-  </button>
+  <button class="iconBtn" type="button" (click)="edit()" aria-label="تعديل"><app-icon name="edit"></app-icon></button>
 </div>
 
     </div>
@@ -194,7 +192,7 @@
       <h3 class="card__title">المهارات</h3>
       <ul class="skills">
         <li *ngFor="let s of j.skills">
-          <img src="/icons/skill.svg" alt=" " style="width: 18px; height: 18px;">
+          <app-icon name="technical" style="width: 18px; height: 18px;"></app-icon>
           <span>{{ s }}</span>
         </li>
       </ul>

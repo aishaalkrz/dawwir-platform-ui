@@ -1,3 +1,4 @@
+import { IconComponent } from 'libs/shared/ui/icons/icon.component';
 import { assetUrl } from 'src/environments/environment';
 /* eslint-disable @angular-eslint/use-lifecycle-interface */
 /* eslint-disable @typescript-eslint/no-explicit-any */
@@ -10,7 +11,7 @@ import { NotificationsHubService } from 'src/app/services/notifications.hub.serv
 
 @Component({
   selector: 'app-user-dashboard',
-  imports: [RouterModule, RouterLinkActive, NotificationsComponent],
+  imports: [IconComponent, RouterModule, RouterLinkActive, NotificationsComponent],
   templateUrl: './user-dashboard.component.html',
   changeDetection: ChangeDetectionStrategy.Eager,
   styleUrl: './user-dashboard.component.scss',

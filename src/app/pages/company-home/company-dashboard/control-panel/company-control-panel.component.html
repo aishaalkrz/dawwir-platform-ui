@@ -8,7 +8,7 @@
   <div class="sumGrid">
   <article class="sumCard">
   <div class="sumCard__icon sumCard__icon--pink">
-    <img src="/icons/rating.svg" alt="" />
+    <app-icon name="star"></app-icon>
   </div>
 
   <div class="sumCard__body">
@@ -29,7 +29,7 @@
 
     <article class="sumCard">
       <div class="sumCard__icon sumCard__icon--gold">
-        <img src="/icons/task.svg" alt="" />
+        <app-icon name="note"></app-icon>
       </div>
       <div class="sumCard__body">
         <div class="sumCard__title">عدد الطلبات</div>
@@ -40,7 +40,7 @@
 
     <article class="sumCard">
       <div class="sumCard__icon sumCard__icon--mint">
-        <img src="/icons/jobs.svg" alt="" />
+        <app-icon name="briefcase"></app-icon>
       </div>
    <div class="sumCard__body">
     <div class="sumCard__title">عدد الوظائف</div>
@@ -51,7 +51,7 @@
 
     <article class="sumCard">
       <div class="sumCard__icon sumCard__icon--sky">
-        <img src="/icons/employees.svg" alt="" />
+        <app-icon name="users"></app-icon>
       </div>
       <div class="sumCard__body">
         <div class="sumCard__title">عدد الموظفين</div>
@@ -170,9 +170,7 @@
         class="empPager__page empPager__page--nav"
         aria-label="السابق"
         (click)="prevPage()"
-      >
-        <img src="/icons/arrow-right.svg" alt="" />
-      </button>
+      ><app-icon name="chevronLeft"></app-icon></button>
 
       <button
         class="empPager__page"
@@ -187,9 +185,7 @@
         class="empPager__page empPager__page--nav"
         aria-label="التالي"
         (click)="nextPage()"
-      >
-        <img style="width: 5px" src="/icons/arrow-left.svg" alt="" />
-      </button>
+      ><app-icon name="chevronRight" style="width: 5px"></app-icon></button>
     </nav>
   </div>
 </section>
@@ -207,9 +203,7 @@
       <h3 id="drawerTitle" class="drawer__title">بروفايل الموظف</h3>
       <p class="drawer__subtitle" *ngIf="profile() as u">{{ u?.fullName || '—' }}</p>
     </div>
-    <button class="btn btn-icon btn-plain" type="button" (click)="closeProfile()" aria-label="إغلاق">
-      ✕
-    </button>
+    <button class="btn btn-icon btn-plain" type="button" (click)="closeProfile()" aria-label="إغلاق"><app-icon name="close" size="md"></app-icon></button>
   </div>
 
   <!-- Body -->
