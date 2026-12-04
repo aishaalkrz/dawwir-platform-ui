@@ -1,6 +1,7 @@
 @use 'tokens' as t;
 
 :root {
+  @each $name, $size in t.$dw-icon-sizes { --dw-icon-size-#{$name}: #{$size}; }
   --dw-color-primary: #{t.$dw-color-primary};
   --dw-color-primary-hover: #{t.$dw-color-deep-blue};
   --dw-color-secondary: #{t.$dw-color-secondary};

@@ -67,7 +67,7 @@
           <app-dropdown-icon
             class="dropdown__trigger-icon"
             [name]="triggerIcon()!"
-            [size]="triggerIconSize()"
+            [size]="triggerIconSize() === 'xs' ? 12 : triggerIconSize() === 'sm' ? 16 : triggerIconSize() === 'md' ? 18 : triggerIconSize() === 'lg' ? 20 : triggerIconSize()"
             [color]="triggerIconColor()"
           />
         }
@@ -77,7 +77,7 @@
             <app-dropdown-icon
               class="dropdown__trigger-icon"
               [name]="triggerIcon()!"
-              [size]="triggerIconSize()"
+              [size]="triggerIconSize() === 'xs' ? 12 : triggerIconSize() === 'sm' ? 16 : triggerIconSize() === 'md' ? 18 : triggerIconSize() === 'lg' ? 20 : triggerIconSize()"
               [color]="triggerIconColor()"
             />
           }
@@ -103,7 +103,7 @@
         >
           <app-dropdown-icon
             name="chevronDown"
-            size="lg"
+            [size]="20"
             [color]="
               isDisabled()
                 ? 'muted'
@@ -131,7 +131,7 @@
       >
         <app-dropdown-icon
           name="close"
-          size="xs"
+          [size]="12"
         />
       </button>
     }
@@ -175,7 +175,7 @@
           >
             <app-dropdown-icon
               name="close"
-              size="xs"
+              [size]="12"
             />
           </button>
         }
@@ -251,7 +251,7 @@
                   @if (isSelected(option)) {
                     <app-dropdown-icon
                       name="check"
-                      size="xs"
+                      [size]="12"
                     />
                   }
                 </span>
@@ -264,7 +264,7 @@
                 <app-dropdown-icon
                   class="dropdown__option-icon"
                   [name]="option.icon"
-                  size="lg"
+                  [size]="20"
                 />
               }
 
@@ -296,7 +296,7 @@
                 >
                   <app-dropdown-icon
                     name="check"
-                    size="md"
+                    [size]="18"
                   />
                 </span>
               }

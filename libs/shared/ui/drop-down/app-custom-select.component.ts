@@ -2,7 +2,7 @@ import { ChangeDetectionStrategy, Component, AfterViewInit, inject, Injector, El
 import { FormsModule, ControlValueAccessor, NG_VALUE_ACCESSOR, NgControl } from '@angular/forms';
 import { DropdownComponent } from './dropdown.component';
 import { DropdownConfig, DropdownOption } from './dropdown.models';
-import { IconName } from './dropdown-icon.component';
+import { IconName } from '../icons/icons';
 type Opt = string | DropdownOption<unknown>;
 @Component({selector:'app-custom-select',standalone:true,imports:[DropdownComponent,FormsModule],
  template:`<app-dropdown [config]="resolvedConfig" [ngModel]="value" [ngModelOptions]="{standalone:true}"

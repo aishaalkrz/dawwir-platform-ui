@@ -6,9 +6,9 @@ import { ControlValueAccessor, NG_VALUE_ACCESSOR } from '@angular/forms';
 
 
 import { DropdownAppearance, DropdownConfig, DropdownDimension, DropdownOption,DropdownSize, DropdownValue } from './dropdown.models';
-import { IconComponent } from './dropdown-icon.component';
-import { IconName } from './dropdown-icon.component';
-import { IconColor } from './dropdown-icon.component';
+import { IconComponent } from '../icons/icon.component';
+import { IconName } from '../icons/icons';
+import { IconColor } from '../icons/icon-colors';
 
 let nextDropdownId = 0;
 

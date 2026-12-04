@@ -97,3 +97,7 @@
   .dw-button, .dw-input, .dw-select, .dw-textarea { transition: none; }
   .dw-button[aria-busy='true']::after { animation: none; }
 }
+
+// Native icon-only controls retain their existing page geometry.
+.dw-icon-button {display:inline-flex;align-items:center;justify-content:center;padding:0;border:0;background:transparent;color:inherit;line-height:0;cursor:pointer}
+.dw-icon-button:focus-visible {outline:dw.$dw-focus-width solid var(--dw-color-primary);outline-offset:dw.$dw-focus-offset}

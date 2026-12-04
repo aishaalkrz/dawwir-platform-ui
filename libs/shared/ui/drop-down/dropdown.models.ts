@@ -1,7 +1,7 @@
 export interface ActionControl<T = unknown> { actionName: string; model?: string; data?: T; }
-import { IconColor } from './dropdown-icon.component';
-import { IconName } from './dropdown-icon.component';
-import { IconDimension } from './dropdown-icon.component';
+import { IconColor } from '../icons/icon-colors';
+import { IconName } from '../icons/icons';
+import { IconDimension } from '../icons/icon.models';
 
 export type DropdownValue =
   | string

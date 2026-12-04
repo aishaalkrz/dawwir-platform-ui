@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 682.667 682.667" width="100%" height="100%" fill="none" stroke="currentColor">
+  <g clip-path="url(#a)" transform="matrix(1.33333 0 0 -1.33333 0 682.667)">
+    <defs>
+      <clipPath id="a" clipPathUnits="userSpaceOnUse">
+        <path d="M0 512h512V0H0Z" fill="currentColor" />
+      </clipPath>
+    </defs>
+    <path d="M0 0h20.694c26.748 0 37.854-34.238 16.2-49.939l-106.078-76.914 40.723-124.13c8.347-25.442-20.788-46.668-42.447-30.926l-105.675 76.807-106.049-77.265c-21.632-15.761-50.782 5.407-42.49 30.855l40.653 124.755-106.354 76.785C-412.532-34.298-401.445 0-374.669 0h131.094l40.003 124.408c8.199 25.5 44.263 25.544 52.524.063L-110.694 0H-90" stroke="currentColor" stroke-width="20" stroke-linecap="round" stroke-linejoin="round" stroke-miterlimit="10" transform="translate(432.987 358.443)" />
+    <path d="M0 0v-80.877" stroke="currentColor" stroke-width="20" stroke-linecap="round" stroke-linejoin="round" stroke-miterlimit="10" transform="translate(256 90.877)" />
+    <path d="m0 0 76.918-24.992" stroke="currentColor" stroke-width="20" stroke-linecap="round" stroke-linejoin="round" stroke-miterlimit="10" transform="translate(423.012 212.218)" />
+    <path d="m0 0 47.538 65.431" stroke="currentColor" stroke-width="20" stroke-linecap="round" stroke-linejoin="round" stroke-miterlimit="10" transform="translate(359.22 408.553)" />
+    <path d="m0 0-47.538 65.431" stroke="currentColor" stroke-width="20" stroke-linecap="round" stroke-linejoin="round" stroke-miterlimit="10" transform="translate(152.78 408.553)" />
+    <path d="m0 0-76.918-24.992" stroke="currentColor" stroke-width="20" stroke-linecap="round" stroke-linejoin="round" stroke-miterlimit="10" transform="translate(88.987 212.218)" />
+  </g>
+</svg>
