@@ -376,11 +376,12 @@ export class DropdownComponent<
   setSearchTerm(value: string): void {
     this.searchTerm.set(value);
     this.setInitialActiveOption();
+    this.detector.detectChanges();
+    this.positionMenu();
   }
 
   clearSearch(): void {
-    this.searchTerm.set('');
-    this.setInitialActiveOption();
+    this.setSearchTerm('');
   }
 
   selectOption( option: DropdownOption<TValue, TActionData >): void {
@@ -1116,14 +1117,17 @@ export class DropdownComponent<
     const rect=trigger.getBoundingClientRect(), viewport=document.documentElement.clientWidth;
     if (rect.bottom<=0 || rect.top>=innerHeight || rect.right<=0 || rect.left>=viewport) {this.close();return;}
     const gap=parseFloat(getComputedStyle(menu).getPropertyValue('--dw-dd-popup-gap'));
-    menu.style.width=this.toCssDimension(this.config().dimensions?.menuWidth) || rect.width+'px';
+    menu.style.width=this.toCssDimension(this.config().dimensions?.menuWidth) || 'max-content';
+    menu.style.minWidth=Math.min(rect.width,Math.max(0,viewport-gap*2))+'px';
     menu.style.maxWidth=Math.max(0,viewport-gap*2)+'px';
     menu.style.maxHeight=this.menuMaxHeight() || 'calc(var(--dw-control-md) * 7)';
     const below=innerHeight-rect.bottom-gap*2,above=rect.top-gap*2;
-    const down=below>=menu.offsetHeight || below>=above;
-    menu.style.maxHeight=Math.max(0,Math.min(menu.offsetHeight,down?below:above))+'px';
-    menu.style.left=Math.max(gap,Math.min(rect.left,viewport-menu.offsetWidth-gap))+'px';
-    menu.style.top=(down?rect.bottom+gap:Math.max(gap,rect.top-gap-menu.offsetHeight))+'px';
+    const down=below>=menu.getBoundingClientRect().height || below>=above;
+    menu.style.maxHeight=`min(${menu.style.maxHeight}, ${Math.max(0,down?below:above)}px)`;
+    const size=menu.getBoundingClientRect();
+    const left=getComputedStyle(menu).direction==='rtl'?rect.right-size.width:rect.left;
+    menu.style.left=Math.max(gap,Math.min(left,viewport-size.width-gap))+'px';
+    menu.style.top=(down?rect.bottom+gap:Math.max(gap,rect.top-gap-size.height))+'px';
   }
   private restorePortal(): void {
     const menu=this.menu()?.nativeElement;

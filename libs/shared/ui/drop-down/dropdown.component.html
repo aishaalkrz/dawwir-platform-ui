@@ -273,6 +273,7 @@
               </span>
             </span>
 
+            @if ((config().showOptionBadges && option.badge !== undefined && option.badge !== null) || (config().type === 'select' && !isMultiple() && isSelected(option))) {
             <span class="dropdown__option-meta">
               @if (
                 config().showOptionBadges &&
@@ -300,6 +301,7 @@
                 </span>
               }
             </span>
+            }
           </button>
         }
       } @else {
