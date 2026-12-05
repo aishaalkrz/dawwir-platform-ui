@@ -31,3 +31,5 @@
 .dw-text-start { text-align: start; }
 .dw-text-center { text-align: center; }
 .dw-text-end { text-align: end; }
+
+.dw-visually-hidden {@include dw.visually-hidden}

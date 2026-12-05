@@ -62,10 +62,7 @@
   content: '';
   inline-size: var(--dw-space-3);
   block-size: var(--dw-space-3);
-  border: 2px solid currentColor;
-  border-inline-end-color: transparent;
-  border-radius: var(--dw-radius-pill);
-  animation: dw-control-spin .8s linear infinite;
+  @include dw.spinner;
 }
 .dw-field { display: grid; gap: var(--dw-space-2); min-inline-size: 0; }
 .dw-label { font-weight: var(--dw-weight-semibold); color: var(--dw-color-text); }

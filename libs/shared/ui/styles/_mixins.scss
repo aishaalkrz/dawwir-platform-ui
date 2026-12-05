@@ -28,3 +28,9 @@
   outline: t.$dw-focus-width solid var(--dw-color-primary);
   outline-offset: t.$dw-focus-offset;
 }
+
+// Almohtaref _buttons.scss button__spinner, shared by standalone and button loading.
+@mixin spinner {border:2px solid currentColor;border-inline-end-color:transparent;border-radius:var(--dw-radius-pill);animation:dw-control-spin 700ms linear infinite}
+
+// Almohtaref accessibility utility.
+@mixin visually-hidden {position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap;border:0}

@@ -1,0 +1,152 @@
+// Actual PublicState geometry + compact page-retry message row, using Dawwir tokens.
+.dw-feedback {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-inline-size: 0;
+  inline-size: 100%;
+  max-inline-size: 100%;
+  gap: var(--dw-space-4);
+  padding: var(--dw-space-8) var(--dw-space-4);
+  box-sizing: border-box;
+  text-align: center;
+  color: var(--dw-color-text);
+  font-family: var(--dw-font-family);
+}
+.dw-feedback__message {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--dw-space-4);
+  min-inline-size: 0;
+  max-inline-size: 100%;
+}
+.dw-feedback__copy {
+  max-inline-size: var(--dw-feedback-copy-width);
+  min-inline-size: 0;
+  line-height: var(--dw-leading-relaxed);
+  overflow-wrap: anywhere;
+}
+.dw-feedback__copy p,
+.dw-feedback__copy h3 {
+  margin: 0;
+}
+.dw-feedback__copy h3 {
+  font-size: var(--dw-font-lg);
+  font-weight: var(--dw-weight-bold);
+  margin-block-end: var(--dw-space-2);
+}
+.dw-feedback__icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: var(--dw-space-3);
+  background: var(--dw-color-selection);
+  border-radius: var(--dw-radius-large);
+  color: var(--dw-color-primary);
+}
+.dw-feedback[data-kind='error'] .dw-feedback__icon {
+  color: var(--dw-color-danger);
+  background: var(--dw-color-danger-surface);
+}
+.dw-feedback[data-kind='success'] .dw-feedback__icon {
+  color: var(--dw-color-success-text);
+  background: var(--dw-color-success-surface);
+}
+.dw-feedback[data-kind='warning'] .dw-feedback__icon {
+  color: var(--dw-color-warning-text);
+  background: var(--dw-color-warning-surface);
+}
+.dw-feedback__actions:empty {
+  display: none;
+}
+.dw-feedback__actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: var(--dw-space-2);
+  max-inline-size: 100%;
+}
+.dw-feedback--compact {
+  gap: var(--dw-space-3);
+  padding: var(--dw-space-3) 0;
+}
+.dw-feedback--inline {
+  padding: var(--dw-space-3) var(--dw-space-4);
+  border: 1px solid var(--dw-color-border);
+  border-radius: var(--dw-radius-control);
+  text-align: start;
+}
+.dw-feedback--inline .dw-feedback__message {
+  flex-direction: row;
+  align-items: center;
+  inline-size: 100%;
+  justify-content: flex-start;
+}
+.dw-feedback--inline .dw-feedback__icon {
+  padding: var(--dw-space-2);
+}
+.dw-feedback__skeletons {
+  inline-size: 100%;
+  display: grid;
+  gap: var(--dw-space-4);
+}
+.dw-feedback__placeholder {
+  min-inline-size: 0;
+  display: flex;
+  align-items: center;
+  gap: var(--dw-space-3);
+}
+.dw-feedback__skeleton-copy {
+  display: grid;
+  gap: var(--dw-space-3);
+  flex: 1;
+  min-inline-size: 0;
+  inline-size: 100%;
+}
+.dw-feedback__skeletons[data-layout='cards'] {
+  grid-template-columns: repeat(
+    auto-fit,
+    minmax(min(100%, var(--dw-feedback-card-width)), 1fr)
+  );
+}
+.dw-feedback__skeletons[data-layout='cards'] .dw-feedback__placeholder {
+  flex-direction: column;
+  align-items: stretch;
+  padding: var(--dw-space-6);
+  border: 1px solid var(--dw-color-divider);
+  border-radius: var(--dw-radius-card);
+  min-block-size: var(--dw-feedback-card-height);
+  justify-content: space-between;
+  box-sizing: border-box;
+}
+.dw-feedback__skeleton-actions {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.dw-feedback__skeletons[data-layout='table'] .dw-feedback__placeholder {
+  display: grid;
+  grid-template-columns: repeat(var(--dw-skeleton-columns), minmax(0, 1fr));
+  min-block-size: var(--dw-control-md);
+}
+@media (max-width: 639.98px) {
+  .dw-feedback {
+    padding: var(--dw-space-6) var(--dw-space-3);
+  }
+  .dw-feedback--compact {
+    padding: var(--dw-space-3) 0;
+  }
+}
+
+@each $kind,
+  $color in (error: danger, success: success, warning: warning, info: info)
+{
+  .dw-feedback--inline[data-kind='#{$kind}'] {
+    background: var(--dw-color-#{$color}-surface);
+    color: var(--dw-color-#{$color}-text);
+    border-color: var(--dw-color-#{$color});
+  }
+}

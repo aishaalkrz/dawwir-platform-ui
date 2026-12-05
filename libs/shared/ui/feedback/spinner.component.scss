@@ -1,0 +1,15 @@
+@use '../styles/abstracts' as dw;
+.dw-spinner {
+  @include dw.spinner;
+  display: inline-block;
+  box-sizing: border-box;
+  vertical-align: middle;
+  flex: 0 0 auto;
+  inline-size: var(--dw-spinner-size);
+  block-size: var(--dw-spinner-size);
+}
+@media (prefers-reduced-motion: reduce) {
+  .dw-spinner {
+    animation: none;
+  }
+}

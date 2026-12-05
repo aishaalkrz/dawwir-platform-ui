@@ -1,0 +1,61 @@
+@if(kind()==='loading' && layout()!=='none') {
+<div
+  class="dw-feedback__skeletons"
+  [attr.data-layout]="layout()"
+  aria-hidden="true"
+  [style.--dw-skeleton-columns]="cells().length"
+>
+  @for(row of placeholders();track row){
+  <div class="dw-feedback__placeholder">
+    @if(layout()==='list'){<app-skeleton
+      shape="circle"
+      size="var(--dw-icon-size-4xl)"
+    />} @if(layout()==='table'){@for(cell of cells();track cell){<app-skeleton
+      width="100%"
+    />}} @else {
+    <div class="dw-feedback__skeleton-copy">
+      <app-skeleton width="40%" /><app-skeleton width="85%" /><app-skeleton
+        width="55%"
+      /><app-skeleton width="50%" />
+    </div>
+    @if(layout()==='cards'){
+    <div class="dw-feedback__skeleton-actions">
+      <app-skeleton width="35%" /><app-skeleton
+        shape="rect"
+        width="var(--dw-space-8)"
+        size="var(--dw-space-8)"
+      />
+    </div>
+    } }
+  </div>
+  }
+</div>
+}
+<div class="dw-feedback__message">
+  @if(kind()==='loading'){<app-spinner />} @else if(!compact()) {<span
+    class="dw-feedback__icon"
+    ><app-icon [name]="symbol()" size="3xl" color="current" /></span
+  >}
+  <div
+    class="dw-feedback__copy"
+    [attr.role]="kind() === 'error' ? 'alert' : 'status'"
+    aria-atomic="true"
+  >
+    @if(title()){
+    <h3>{{ title() }}</h3>
+    } @if(message()){
+    <p>{{ message() }}</p>
+    }
+    <ng-content />
+  </div>
+</div>
+<div class="dw-feedback__actions">
+  @if(showRetry()){<button
+    type="button"
+    class="dw-button dw-button--outline dw-button--sm"
+    (click)="retry.emit()"
+  >
+    {{ retryLabel() }}</button
+  >}
+  <ng-content select="[feedbackAction]" />
+</div>

@@ -1,0 +1,76 @@
+// Ported reference shimmer without delayed visibility.
+// the highlight follows the reading direction, and reduced motion keeps a static placeholder.
+:host {
+  display: block;
+  flex-shrink: 0;
+  inline-size: var(--skeleton-width, 100%);
+  max-inline-size: 100%;
+  background-color: var(--dw-color-surface-muted);
+  background-image: linear-gradient(
+    90deg,
+    transparent 0%,
+    color-mix(in srgb, var(--dw-color-surface) 70%, transparent) 50%,
+    transparent 100%
+  );
+  background-repeat: no-repeat;
+  background-size: 200% 100%;
+  animation: skeleton-appear 200ms ease-out both,
+    skeleton-shimmer 1400ms ease-in-out infinite;
+}
+
+:host-context([dir='rtl']) {
+  animation: skeleton-appear 200ms ease-out both,
+    skeleton-shimmer-rtl 1400ms ease-in-out infinite;
+}
+
+:host(:where(.dw-skeleton--text)) {
+  block-size: var(--skeleton-size, var(--dw-font-sm));
+  border-radius: var(--dw-radius-sm);
+}
+
+:host(:where(.dw-skeleton--rect)) {
+  block-size: var(--skeleton-size, auto);
+  aspect-ratio: var(--skeleton-ratio, auto);
+  border-radius: var(--dw-radius-control);
+}
+
+:host(:where(.dw-skeleton--circle)) {
+  inline-size: var(--skeleton-size, var(--dw-icon-size-4xl));
+  block-size: var(--skeleton-size, var(--dw-icon-size-4xl));
+  border-radius: 50%;
+}
+
+@keyframes skeleton-appear {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes skeleton-shimmer {
+  from {
+    background-position: 150% 0;
+  }
+  to {
+    background-position: -50% 0;
+  }
+}
+
+@keyframes skeleton-shimmer-rtl {
+  from {
+    background-position: -50% 0;
+  }
+  to {
+    background-position: 150% 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :host,
+  :host-context([dir='rtl']) {
+    background-image: none;
+    animation: skeleton-appear 1ms linear both;
+  }
+}
