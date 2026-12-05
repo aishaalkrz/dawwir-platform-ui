@@ -29,6 +29,16 @@
   outline-offset: t.$dw-focus-offset;
 }
 
+// Text controls share the soft focus treatment; invalid borders remain semantic.
+@mixin control-focus {
+  border-color: var(--dw-control-focus-border);
+  box-shadow: var(--dw-control-focus-shadow);
+  outline: 2px solid transparent;
+  outline-offset: 2px;
+  &[aria-invalid='true'] { border-color: var(--dw-color-error); }
+  @media (forced-colors: active) { outline-color: Highlight; }
+}
+
 // Almohtaref _buttons.scss button__spinner, shared by standalone and button loading.
 @mixin spinner {border:2px solid currentColor;border-inline-end-color:transparent;border-radius:var(--dw-radius-pill);animation:dw-control-spin 700ms linear infinite}
 
