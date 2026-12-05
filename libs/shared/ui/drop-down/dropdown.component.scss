@@ -13,8 +13,9 @@
 .dropdown__required {color:#{shared.$dw-color-danger}}
 .dropdown__control {position:relative;width:100%}
 .dropdown__trigger {box-sizing:border-box;display:flex;align-items:center;width:100%;min-width:0;min-height:var(--h);padding-block:var(--p);padding-inline:var(--start) var(--end);border:1px solid var(--bd);border-radius:#{map.get(shared.$dw-dropdown-metrics, 'radius-control')};background:var(--bg);color:var(--fg);box-shadow:var(--dw-dd-control);font:inherit;font-size:var(--font);font-weight:#{map.get(shared.$dw-font-weights, regular)};text-align:start;cursor:pointer;transition:border-color #{shared.$dw-transition-fast},box-shadow #{shared.$dw-transition-fast},background-color #{shared.$dw-transition-fast}}
-.dropdown__trigger:hover:not(:disabled),.dropdown__trigger--open {border-color:#{shared.$dw-color-primary}}
-.dropdown__trigger--open,.dropdown__trigger:focus-visible {outline:none;box-shadow:var(--dw-dd-focus),var(--dw-dd-small)}
+.dropdown__trigger:hover:not(:disabled) {border-color:var(--dw-control-focus-border)}
+.dropdown__trigger--open,.dropdown__trigger:focus-visible {@include shared.control-focus}
+.dropdown__trigger:focus-visible:not(.dropdown__trigger--open) {outline-color:var(--dw-color-primary)}
 .dropdown__trigger:disabled {color:#{shared.$dw-color-muted};background:#{shared.$dw-color-surface-muted};border-color:#{shared.$dw-color-divider};box-shadow:none;cursor:not-allowed;opacity:.75}
 .dropdown__trigger[aria-invalid='true'] {border-color:#{shared.$dw-color-error}}
 .dropdown__trigger-content {display:inline-flex;align-items:center;flex:1 1 auto;gap:#{map.get(shared.$dw-spacing, 2)};min-width:0}
@@ -25,7 +26,7 @@
 .dropdown__clear {inset-inline-end:#{map.get(shared.$dw-dropdown-metrics, 'size-36px')};width:#{map.get(shared.$dw-dropdown-metrics, 'size-26px')};height:#{map.get(shared.$dw-dropdown-metrics, 'size-26px')}}
 .dropdown__clear:hover {color:#{shared.$dw-color-primary};background:#{shared.$dw-color-selection}}
 .dropdown__clear:active {transform:translateY(-50%) scale(.92)}
-.dropdown__clear:focus-visible {outline:none;box-shadow:var(--dw-dd-focus)}
+.dropdown__clear:focus-visible {@include shared.focus-ring}
 .dropdown__control--has-clear .dropdown__trigger-content {margin-inline-end:#{map.get(shared.$dw-dropdown-metrics, 'size-26px')}}
 .dropdown__arrow {position:absolute;inset-block-start:50%;inset-inline-end:#{map.get(shared.$dw-spacing, 3)};width:#{map.get(shared.$dw-spacing, 5)};height:#{map.get(shared.$dw-spacing, 5)};color:#{shared.$dw-color-muted};pointer-events:none;transform:translateY(-50%);transition:transform #{shared.$dw-transition-normal},color #{shared.$dw-transition-fast}}
 .dropdown__arrow--open {color:#{shared.$dw-color-accent};transform:translateY(-50%) rotate(180deg)}
@@ -37,7 +38,7 @@
 .dropdown__search-input {box-sizing:border-box;width:100%;height:#{map.get(shared.$dw-dropdown-metrics, 'size-38px')};padding-block:#{map.get(shared.$dw-spacing, 2)};padding-inline:#{map.get(shared.$dw-spacing, 3)} #{map.get(shared.$dw-dropdown-metrics, 'space-9')};color:#{shared.$dw-color-text};background:#{shared.$dw-color-surface-muted};border:1px solid #{shared.$dw-color-divider};border-radius:#{map.get(shared.$dw-dropdown-metrics, 'radius-md')};font:inherit;font-size:#{map.get(shared.$dw-dropdown-metrics, 'font-size-sm')};outline:none;transition:border-color #{shared.$dw-transition-fast},box-shadow #{shared.$dw-transition-fast}}
 .dropdown__search-input::placeholder {color:#{shared.$dw-color-muted}}
 .dropdown__search-input:hover {border-color:#{shared.$dw-color-border}}
-.dropdown__search-input:focus {background:#{shared.$dw-color-surface};border-color:#{shared.$dw-color-primary};box-shadow:var(--dw-dd-focus)}
+.dropdown__search-input:focus {background:#{shared.$dw-color-surface};@include shared.control-focus}
 .dropdown__search-clear {inset-inline-end:#{map.get(shared.$dw-dropdown-metrics, 'size-18px')};width:#{map.get(shared.$dw-spacing, 6)};height:#{map.get(shared.$dw-spacing, 6)}}
 .dropdown__search-clear:hover {color:#{shared.$dw-color-primary}}
 .dropdown__options {display:flex;flex-direction:column;flex:1 1 auto;min-height:0;gap:#{map.get(shared.$dw-spacing, 1)};padding:#{map.get(shared.$dw-spacing, 2)} #{map.get(shared.$dw-spacing, 3)} #{map.get(shared.$dw-spacing, 3)};overflow-x:hidden;overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:#{shared.$dw-color-border} transparent}
