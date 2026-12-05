@@ -9,7 +9,7 @@
 
   <div class="dashHeader__left">
     <span class="dashHeader__langLabel">العربية</span>
-    <button class="dashHeader__langBtn" type="button" aria-label="تغيير اللغة"><app-icon name="globe"></app-icon></button>
+    <button class="dashHeader__langBtn" type="button" aria-label="تغيير اللغة"><app-icon color="primary" name="globe"></app-icon></button>
     
     <!-- مكون الإشعارات مباشرة بدون div wrapper -->
     <app-notifications [mode]="'user'"></app-notifications>
@@ -21,7 +21,7 @@
   <aside class="dashSide" [attr.data-state]="sideState()"
          aria-label="لوحة التحكم" role="complementary">
 
-    <button class="dashSide__pinBtn" type="button" (click)="toggleSide()" aria-label="تبديل القائمة الجانبية"><app-icon name="chevronLeft"></app-icon></button>
+    <button class="dashSide__pinBtn" type="button" (click)="toggleSide()" aria-label="تبديل القائمة الجانبية"><app-icon [name]="sideState() === 'compact' ? 'chevronRight' : 'chevronLeft'"></app-icon></button>
 
     <!-- Expanded card -->
     <section class="dashSide__card">

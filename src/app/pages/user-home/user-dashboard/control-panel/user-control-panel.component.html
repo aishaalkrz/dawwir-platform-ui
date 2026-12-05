@@ -7,7 +7,7 @@
   <div class="sumGrid">
     <article class="sumCard">
       <div class="sumCard__icon sumCard__icon--sky">
-        <app-icon name="note" [size]="24"></app-icon>
+        <app-icon color="secondary" name="note" [size]="24"></app-icon>
       </div>
       <div class="sumCard__body">
         <div class="sumCard__title">إجمالي الطلبات</div>
@@ -18,7 +18,7 @@
 
     <article class="sumCard">
       <div class="sumCard__icon sumCard__icon--gold">
-        <app-icon name="workHour" [size]="24"></app-icon>
+        <app-icon color="warning" name="workHour" [size]="24"></app-icon>
       </div>
       <div class="sumCard__body">
         <div class="sumCard__title">قيد المراجعة</div>
@@ -29,7 +29,7 @@
 
     <article class="sumCard">
       <div class="sumCard__icon sumCard__icon--mint">
-        <app-icon name="check" [size]="24"></app-icon>
+        <app-icon color="success" name="check" [size]="24"></app-icon>
       </div>
       <div class="sumCard__body">
         <div class="sumCard__title">تم التوظيف</div>
@@ -40,7 +40,7 @@
 
     <article class="sumCard">
       <div class="sumCard__icon sumCard__icon--pink">
-        <app-icon name="briefcase" [size]="24"></app-icon>
+        <app-icon color="secondary" name="briefcase" [size]="24"></app-icon>
       </div>
       <div class="sumCard__body">
         <div class="sumCard__title">المرفوضة</div>
@@ -108,7 +108,7 @@
         {{ p }}
       </button>
 
-      <button class="empPager__page empPager__page--nav" aria-label="التالي" (click)="nextPage()"><app-icon name="chevronRight" style="width: 5px"></app-icon></button>
+      <button class="empPager__page empPager__page--nav" aria-label="التالي" (click)="nextPage()"><app-icon name="chevronRight" size="md"></app-icon></button>
     </nav>
   </div>
 </section>

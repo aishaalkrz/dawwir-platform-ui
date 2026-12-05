@@ -3,24 +3,24 @@
   <header class="settings__head">
     <label class="search" aria-label="بحث في الإعدادات">
       <input class="search__input" type="search" placeholder="بحث في الإعدادات" />
-      <app-icon name="search" class="search__icon"></app-icon>
+      <app-icon color="muted" name="search" class="search__icon"></app-icon>
     </label>
   </header>
 
   <div class="settings__grid">
      <a class="tile" [routerLink]="['/company', companyId(), 'dashboard', 'profile']">
-      <span class="tile__icon"><app-icon name="user"></app-icon></span>
+      <span class="tile__icon"><app-icon color="primary" name="user"></app-icon></span>
       <span class="tile__title">إعدادات الحساب</span>
     </a>
 
     <a class="tile" [routerLink]="['/company', companyId(), 'dashboard', 'team']">
-      <span class="tile__icon"><app-icon name="users"></app-icon></span>
+      <span class="tile__icon"><app-icon color="primary" name="users"></app-icon></span>
       <span class="tile__title">إدارة المستخدمين</span>
     </a>
 
 <!-- 
     <a class="tile" [routerLink]="['backup']">
-      <span class="tile__icon"><app-icon name="upload"></app-icon></span>
+      <span class="tile__icon"><app-icon color="primary" name="upload"></app-icon></span>
       <span class="tile__title">النسخ الاحتياطي</span>
     </a> -->
   </div>

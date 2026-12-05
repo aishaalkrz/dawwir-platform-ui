@@ -185,8 +185,8 @@
             /* يمين في RTL */
             top: 50%;
             transform: translateY(-50%);
-            width: 20px;
-            height: 20px;
+            width:var(--dw-icon-size-xl);
+            height:var(--dw-icon-size-xl);
             opacity: .8;
             pointer-events: auto;
             cursor: pointer;

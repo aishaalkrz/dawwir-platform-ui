@@ -110,7 +110,7 @@
   </div>
 
   <div class="pagination__controls">
-    <button class="pagination__btn" (click)="prevPage()" [disabled]="pageIndex() === 1" aria-label="رجوع"><app-icon name="chevronLeft" [size]="18"></app-icon></button>
+    <button class="pagination__btn" (click)="prevPage()" [disabled]="pageIndex() === 1" aria-label="رجوع"><app-icon color="primary" name="chevronLeft" [size]="18"></app-icon></button>
 
     <button
       class="pagination__btn"
@@ -213,7 +213,7 @@
           </div>
           <div class="profile-info">
             <h4>{{ profile.fullName }}</h4>
-            <p class="profile-email" *ngIf="profile.email">✉ {{ profile.email }}</p>
+            <p class="profile-email" *ngIf="profile.email"><app-icon name="email" color="muted" size="md"></app-icon> {{ profile.email }}</p>
             <p class="profile-status" *ngIf="profile.employmentStatus">
               {{ getEmploymentStatusArabic(profile.employmentStatus) }}
             </p>

@@ -136,10 +136,6 @@
         right: calc(62px + 12px);
     }
 
-    &[data-state="compact"] &__pinBtn :is(img, app-icon) {
-        transform: rotate(180deg);
-    }
-
     /* toggle */
     &[data-state="expanded"] &__card {
         display: block;

@@ -5,19 +5,19 @@
   <header class="settings__head">
     <label class="search" aria-label="بحث في الإعدادات">
       <input class="search__input" type="search" placeholder="بحث في الإعدادات" />
-      <app-icon name="search" class="search__icon"></app-icon>
+      <app-icon color="muted" name="search" class="search__icon"></app-icon>
     </label>
   </header>
 
   <div class="settings__grid">
     <!-- إعدادات الحساب (Profile) -->
     <a class="tile" [routerLink]="['/user', userId(), 'dashboard', 'profile']">
-      <span class="tile__icon"><app-icon name="user"></app-icon></span>
+      <span class="tile__icon"><app-icon color="primary" name="user"></app-icon></span>
       <span class="tile__title">إعدادات الحساب</span>
     </a>
 <!-- بطاقة تحذيرية بدل الرابط -->
 <a type="button" class="tile tile--danger"   (click)="onDangerClick($event)">
-  <span class="tile__icon"><app-icon name="warning"></app-icon></span>
+  <span class="tile__icon"><app-icon color="danger" name="warning"></app-icon></span>
   <span class="tile__title">إجراءات خطيرة</span>
 </a>
 

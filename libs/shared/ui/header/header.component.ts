@@ -1,3 +1,4 @@
+import { IconComponent } from 'libs/shared/ui/icons/icon.component';
 import { CommonModule } from '@angular/common';
 import { Component, Input, TemplateRef, ChangeDetectionStrategy } from '@angular/core';
 
@@ -7,7 +8,7 @@ import { Component, Input, TemplateRef, ChangeDetectionStrategy } from '@angular
   templateUrl: './header.component.html',
   styleUrls: ['./header.component.scss'],
   changeDetection: ChangeDetectionStrategy.Eager,
-  imports : [CommonModule]
+  imports: [IconComponent, CommonModule]
 })
 export class HeaderComponent {
   @Input() logoTemplate!: TemplateRef<any>;

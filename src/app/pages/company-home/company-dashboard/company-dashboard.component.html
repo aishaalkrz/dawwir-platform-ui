@@ -10,7 +10,7 @@
 
   <div class="dashHeader__left">
     <span class="dashHeader__langLabel">العربية</span>
-    <button class="dashHeader__langBtn" type="button" aria-label="تغيير اللغة"><app-icon name="globe"></app-icon></button>
+    <button class="dashHeader__langBtn" type="button" aria-label="تغيير اللغة"><app-icon color="primary" name="globe"></app-icon></button>
 <app-notifications [mode]="'company'" [companyId]="companyId()"></app-notifications>
   </div>
 </header>
@@ -30,7 +30,7 @@
       type="button"
       [attr.aria-label]="toggleAriaLabel()"
       (click)="toggleSide()"
-    ><app-icon name="chevronLeft"></app-icon></button>
+    ><app-icon [name]="state() === 'compact' ? 'chevronRight' : 'chevronLeft'"></app-icon></button>
 
     <!-- البطاقة (expanded) -->
     <section class="dashSide__card" [attr.hidden]="state() === 'compact' ? true : null">

@@ -2,7 +2,7 @@
   <!-- شريط علوي: رجوع (أيقونة) + العنوان -->
   <header class="board-toolbar">
     <div class="__left-section">
-      <button class="icon-btn back" type="button" (click)="goBack()" aria-label="رجوع"><app-icon name="chevronLeft"></app-icon></button>
+      <button class="icon-btn back" type="button" (click)="goBack()" aria-label="رجوع"><app-icon color="primary" name="chevronLeft"></app-icon></button>
       <h1 class="__board-name">الشركات</h1>
     </div>
   </header>
@@ -19,7 +19,7 @@
           placeholder="ابحث عن شركة..."
           aria-label="ابحث عن شركة"
         />
-        <app-icon name="search" class="search__icon"></app-icon>
+        <app-icon color="muted" name="search" class="search__icon"></app-icon>
       </div>
     </div>
 
@@ -64,13 +64,13 @@
             <div class="company-card__info">
               <h3 class="company-card__name">{{ company.companyName }}</h3>
               <p class="company-card__subtitle">
-                <app-icon name="location" style="width: 14px; height: 14px;"></app-icon>
+                <app-icon color="secondary" name="location" style="width: 14px; height: 14px;"></app-icon>
                 {{ getLocationDisplay(company) }}
               </p>
 
               <!-- الصناعة (وسم نصّي خفيف) -->
               <div class="industry-inline">
-                <app-icon name="building" style="width: 14px;"></app-icon>
+                <app-icon color="secondary" name="building" style="width: 14px;"></app-icon>
                 <span class="text">{{ company.industry }}</span>
               </div>
             </div>

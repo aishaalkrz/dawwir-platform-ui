@@ -1,5 +1,3 @@
-<!-- eslint-disable @angular-eslint/template/interactive-supports-focus -->
-<!-- eslint-disable @angular-eslint/template/click-events-have-key-events -->
 <header class="site-header">
   <!-- Logo -->
   <div class="logo-container">
@@ -17,7 +15,7 @@
   </div>
 
   <!-- زر الهامبرغر للموبايل -->
-  <div class="hamburger mobile" (click)="toggleMenu()">☰</div>
+  <button class="hamburger mobile dw-icon-button" type="button" (click)="toggleMenu()" aria-label="القائمة"><app-icon name="menu" color="primary"></app-icon></button>
 
   <!-- القائمة المنسدلة للموبايل -->
   <div class="mobile-menu" [class.open]="menuOpen">

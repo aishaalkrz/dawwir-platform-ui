@@ -3,7 +3,7 @@
 
   <!-- العنوان مع العداد -->
   <div class="list-head">
-      <button class="btn-back"  [routerLink]="['/user/home']" aria-label="رجوع"><app-icon name="chevronLeft"></app-icon></button>
+      <button class="btn-back"  [routerLink]="['/user/home']" aria-label="رجوع"><app-icon color="primary" name="chevronLeft"></app-icon></button>
 
     <h2 class="section-title">كل الوظائف</h2>
     <span class="jobs-count" *ngIf="result().totalCount as c">
@@ -70,12 +70,12 @@
   </div>
   
   <div *ngIf="!loading() && error()" class="state-message error">
-    <span class="error-icon">⚠️</span>
+    <span class="error-icon"><app-icon name="warning" color="danger" size="md"></app-icon></span>
     {{ error() }}
   </div>
   
   <div *ngIf="!loading() && !error() && !result().items.length" class="state-message empty">
-    <span class="empty-icon">📭</span>
+    <span class="empty-icon"><app-icon name="search" color="muted" size="4xl"></app-icon></span>
     <p>لا توجد وظائف متاحة حاليًا</p>
     <button class="retry-btn" (click)="clearSearch(); selectCategory(null)">
       إعادة تعيين الفلاتر
@@ -101,7 +101,7 @@
     title="{{ j.isSaved ? 'إزالة من المحفوظة' : 'حفظ الوظيفة' }}"
   ><app-icon [name]="j.isSaved ? 'bookmarkFilled' : 'bookmark'" size="xl"></app-icon></button>
         <span class="salary">
-          <app-icon name="finance" [size]="16"></app-icon>
+          <app-icon name="finance" color="secondary" size="md"></app-icon>
           <ng-container *ngIf="j.salaryMin || j.salaryMax;">
             {{ formatSalary(j.salaryMin, j.salaryMax) }} USD
           </ng-container>
@@ -127,19 +127,19 @@
       <!-- تفاصيل الموقع والشركة -->
       <div class="job-meta">
         <div class="meta-item location">
-          <img src="/icons/Asia.svg" alt="" style="width: 16px; height: 16px;">
+          <app-icon name="location" color="secondary" size="md"></app-icon><img src="/icons/Asia.svg" alt="" style="width: 16px; height: 16px;">
           <span>{{ j.locationCity }}</span>
         </div>
 
         <div class="meta-item company">
-          <app-icon name="building"></app-icon>
+          <app-icon name="building" color="secondary" size="md"></app-icon>
           <span>{{ j.companyName }}</span>
         </div>
       </div>
 
       <!-- معلومات إضافية -->
       <div class="job-tags">
-   <span class="tag tag-type">
+   <span class="tag tag-type"><app-icon name="briefcase" color="secondary" size="md"></app-icon>
   {{ toArType(j.jobType) || j.jobType }}
 </span>
 
@@ -148,7 +148,7 @@
           [class.remote]="j.isRemote"
           [class.onsite]="!j.isRemote"
         >
-          {{ j.isRemote ? '🏠 عن بُعد' : '🏢 مكتبي' }}
+          <app-icon [name]="j.isRemote ? 'home' : 'building'" color="secondary" size="md"></app-icon>{{ j.isRemote ? 'عن بُعد' : 'مكتبي' }}
         </span>
      <span class="tag tag-level">
   {{ toArLevel(j.experienceLevel) || j.experienceLevel }}
@@ -161,7 +161,7 @@
         [class.open]="statusKey(j.jobStatus)==='open'"
         [class.closed]="statusKey(j.jobStatus)!=='open'"
       >
-        <app-icon name="workHour" [size]="14"></app-icon>
+        <app-icon name="workHour" [color]="statusKey(j.jobStatus)==='open' ? 'success' : 'danger'" size="md"></app-icon>
         {{ deadlineText(j) || (statusKey(j.jobStatus) === 'open' ? 
            ('نُشرت: ' + (j.postedAt | date:'yyyy/MM/dd')) : 
            'انتهى وقت التقديم') }}

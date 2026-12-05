@@ -4,7 +4,7 @@
   <!-- Toolbar -->
   <header class="board-toolbar">
     <div class="__left-section">
-      <button class="icon-btn back" type="button" (click)="goBack()" aria-label="رجوع"><app-icon name="chevronLeft"></app-icon></button>
+      <button class="icon-btn back" type="button" (click)="goBack()" aria-label="رجوع"><app-icon color="primary" name="chevronLeft"></app-icon></button>
       <h1 class="__board-name">تفاصيل الشركة</h1>
     </div>
   </header>
@@ -35,12 +35,12 @@
 
             <div class="tags-row">
               <span class="chip industry" *ngIf="detail()?.industry">
-                <app-icon name="building"></app-icon>
+                <app-icon color="secondary" name="building"></app-icon>
                 {{ detail()?.industry }}
               </span>
 
               <span class="chip location" *ngIf="locationText()">
-                <app-icon name="location"></app-icon>
+                <app-icon color="secondary" name="location"></app-icon>
                 {{ locationText() }}
               </span>
             </div>
@@ -49,7 +49,7 @@
               <div class="rating">
                 <div class="stars">
                   @for (i of [1,2,3,4,5]; track i) {
-                    <span class="star" [class.filled]="i <= (stats()?.average || 0)">★</span>
+                    <span class="star" [class.filled]="i <= (stats()?.average || 0)"><app-icon name="star" size="md"></app-icon></span>
                   }
                 </div>
                 <div class="rating-text">
@@ -149,7 +149,7 @@
             </h3>
           </div>
           <div class="header-right">
-            <button class="toggle-btn" type="button" [class.expanded]="jobsExpanded()" aria-label="رجوع"><app-icon name="chevronLeft"></app-icon></button>
+            <button class="toggle-btn" type="button" [class.expanded]="jobsExpanded()" [attr.aria-expanded]="jobsExpanded()" aria-label="طي أو توسيع الوظائف"><app-icon color="primary" name="chevronDown"></app-icon></button>
           </div>
         </div>
 
@@ -181,7 +181,7 @@
                 </span>
 
                 <span class="meta-item">
-                  <app-icon name="building"></app-icon>
+                  <app-icon color="secondary" name="building"></app-icon>
                   <span>{{ detail()?.companyName }}</span>
                 </span>
               </div>
@@ -220,7 +220,7 @@
             </h3>
           </div>
           <div class="header-right">
-            <button class="toggle-btn" type="button" [class.expanded]="reviewsExpanded()" aria-label="رجوع"><app-icon name="chevronLeft"></app-icon></button>
+            <button class="toggle-btn" type="button" [class.expanded]="reviewsExpanded()" [attr.aria-expanded]="reviewsExpanded()" aria-label="طي أو توسيع التقييمات"><app-icon color="primary" name="chevronDown"></app-icon></button>
           </div>
         </div>
 
@@ -232,7 +232,7 @@
                   <div class="author">{{ authorLabel(r) }}</div>
                   <div class="stars">
                     @for (i of [1,2,3,4,5]; track i) {
-                      <span class="star" [class.filled]="i <= r.rating">★</span>
+                      <span class="star" [class.filled]="i <= r.rating"><app-icon name="star" size="md"></app-icon></span>
                     }
                   </div>
                 </div>
@@ -296,7 +296,7 @@
                   (click)="setStar(i)"
                   [class.filled]="i <= myRating()"
                   [attr.aria-pressed]="i <= myRating()"
-                  [attr.aria-label]="i + ' نجوم'">★</button>
+                  [attr.aria-label]="i + ' نجوم'"><app-icon name="star" size="md"></app-icon></button>
               }
               <span class="star-hint" *ngIf="myRating() > 0">
                 {{ myRating() }} / 5

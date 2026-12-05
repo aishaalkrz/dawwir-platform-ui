@@ -4,9 +4,9 @@
   <img src="/images/ff.png" class="bg-bacground" alt="bg" />
 
   <div class="login-card">
-    <div class="card-header">
+    <div class="card-header" dir="rtl">
       <button (click)="goToHome()" class="back-btn" aria-label="رجوع">
-        <app-icon name="chevronLeft"></app-icon>
+        <app-icon color="primary" name="chevronLeft"></app-icon>
       </button>
       <h2>ربط المواهب بالفرص</h2>
       <p>.انضم إلى آلاف المتخصصين والشركات الذين يبنون مستقبلهم معاً</p>
@@ -18,7 +18,7 @@
       <!-- كارد 1 -->
       <div class="option-card" (click)="goToUserRegister()">
         <div class="icon">
-          <app-icon name="user"></app-icon>
+          <app-icon color="primary" name="user" size="6xl"></app-icon>
         </div>
         <h4>باحث عن عمل</h4>
         <ul>
@@ -30,7 +30,7 @@
       <!-- كارد 2 -->
       <div class="option-card" (click)="goToCompanyRegister()">
         <div class="icon">
-          <app-icon name="building"></app-icon>
+          <app-icon color="primary" name="building" size="6xl"></app-icon>
         </div>
         <h4>شركة / مسؤؤل توظيف</h4>
         <ul>

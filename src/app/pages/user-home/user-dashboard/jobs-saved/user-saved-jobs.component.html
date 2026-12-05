@@ -15,7 +15,7 @@
   </div>
 
   <div *ngIf="!loading() && error()" class="state-message error" role="alert">
-    <span class="error-icon">⚠️</span>
+    <span class="error-icon"><app-icon name="warning" color="danger" size="md"></app-icon></span>
     {{ error() }}
   </div>
 

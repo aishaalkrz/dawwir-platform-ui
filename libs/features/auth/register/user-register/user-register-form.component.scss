@@ -134,8 +134,8 @@
               inset-inline-start: 12px;
               top: 50%;
               transform: translateY(-50%);
-              width: 22px;
-              height: 22px;
+              width:var(--dw-icon-size-xl);
+              height:var(--dw-icon-size-xl);
               opacity: 0.7;
               cursor: pointer;
             }

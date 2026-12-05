@@ -6,7 +6,7 @@
     (click)="toggleDropdown()"
     [attr.aria-expanded]="isOpen()"
     aria-label="الإشعارات">
-    <app-icon name="bell" class="notif__icon"></app-icon>
+    <app-icon color="primary" name="bell" class="notif__icon"></app-icon>
     <span class="notif__badge" *ngIf="unreadCount() > 0">
       {{ unreadCount() > 99 ? '99+' : unreadCount() }}
     </span>
@@ -33,7 +33,7 @@
       <div class="notif__filters">
         <div class="notif__search">
           <span class="notif__search-icon">
-            <app-icon name="search" class="search__icon"></app-icon>
+            <app-icon color="muted" name="search" class="search__icon"></app-icon>
           </span>
           <input
             type="search"
@@ -57,7 +57,7 @@
        >
 
           <div class="notif__item-icon">
-            <app-icon class="notif__svg" [name]="getNotificationIcon(notif.notificationType)" size="2xl"></app-icon>
+            <app-icon class="notif__svg" [name]="getNotificationIcon(notif.notificationType)" [color]="notif.notificationType === 'Hired' ? 'success' : notif.notificationType === 'Rejected' ? 'danger' : 'secondary'" size="xl"></app-icon>
           </div>
 
           <div class="notif__item-content">
@@ -75,7 +75,7 @@
 
       <ng-template #emptyState>
         <div class="notif__empty">
-          <span class="notif__empty-icon">📭</span>
+          <span class="notif__empty-icon"><app-icon name="search" color="muted" size="4xl"></app-icon></span>
           <p class="notif__empty-text">
             {{ (searchQuery() || filterType() !== 'all') ? 'لا توجد نتائج مطابقة' : 'لا توجد إشعارات حالياً' }}
           </p>

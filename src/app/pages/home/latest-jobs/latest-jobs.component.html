@@ -15,11 +15,11 @@
   </div>
 
   <div *ngIf="!loading && error" class="state-message error">
-    ⚠️ {{ error }}
+    <app-icon name="warning" color="danger" size="md"></app-icon> {{ error }}
   </div>
 
   <div *ngIf="!loading && !error && !jobs.length" class="state-message empty">
-    <span class="empty-icon">📭</span>
+    <span class="empty-icon"><app-icon name="search" color="muted" size="4xl"></app-icon></span>
     <p>لا توجد وظائف الآن.</p>
   </div>
 
@@ -32,7 +32,7 @@
       <!-- رأس الكارد -->
       <div class="job-header">
         <span class="salary">
-          <app-icon name="finance" [size]="16"></app-icon>
+          <app-icon name="finance" color="secondary" size="md"></app-icon>
           <ng-container *ngIf="j.salaryMin || j.salaryMax; else noSalary">
             {{ formatSalary(j.salaryMin, j.salaryMax) }} USD
           </ng-container>
@@ -56,19 +56,19 @@
       <!-- الموقع + الشركة -->
       <div class="job-meta">
         <div class="meta-item location">
-          <img src="/icons/Asia.svg" alt="" style="width:16px;height:16px">
+          <app-icon name="location" color="secondary" size="md"></app-icon><img src="/icons/Asia.svg" alt="" style="width:16px;height:16px">
           <span>{{ j.locationCity || 'غير محددة' }}</span>
         </div>
 
         <div class="meta-item company">
-          <app-icon name="building"></app-icon>
+          <app-icon name="building" color="secondary" size="md"></app-icon>
           <span>{{ j.companyName }}</span>
         </div>
       </div>
 
       <!-- الوسوم -->
       <div class="job-tags">
-        <span class="tag tag-type">
+        <span class="tag tag-type"><app-icon name="briefcase" color="secondary" size="md"></app-icon>
           {{ toArType(j.jobType) || j.jobType }}
         </span>
 
@@ -77,7 +77,7 @@
           [class.remote]="j.isRemote"
           [class.onsite]="!j.isRemote"
         >
-          {{ j.isRemote ? '🏠 عن بُعد' : '🏢 مكتبي' }}
+          <app-icon [name]="j.isRemote ? 'home' : 'building'" color="secondary" size="md"></app-icon>{{ j.isRemote ? 'عن بُعد' : 'مكتبي' }}
         </span>
 
         <span class="tag tag-level">
@@ -91,7 +91,7 @@
         [class.open]="statusKey(j.jobStatus)==='open'"
         [class.closed]="statusKey(j.jobStatus)!=='open'"
       >
-        <app-icon name="workHour" [size]="14"></app-icon>
+        <app-icon name="workHour" [color]="statusKey(j.jobStatus)==='open' ? 'success' : 'danger'" size="md"></app-icon>
 
         <ng-container *ngIf="statusKey(j.jobStatus)==='open'; else closedTpl">
           نُشرت: {{ j.postedAt | date:'yyyy/MM/dd' }}

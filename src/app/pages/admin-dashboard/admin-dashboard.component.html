@@ -10,7 +10,7 @@
 
   <div class="dashHeader__left">
     <button class="dashHeader__logoutBtn" type="button" (click)="logout()" aria-label="تسجيل الخروج">
-      <app-icon name="logoutAr"></app-icon>
+      <app-icon color="danger" name="logoutAr"></app-icon>
       <span>تسجيل الخروج</span>
     </button>
   </div>
@@ -25,7 +25,7 @@
       class="dashSide__pinBtn"
       type="button"
       [attr.aria-label]="toggleAriaLabel()"
-      (click)="toggleSide()" aria-label="رجوع"><app-icon name="chevronLeft"></app-icon></button>
+      (click)="toggleSide()"><app-icon [name]="state() === 'compact' ? 'chevronRight' : 'chevronLeft'"></app-icon></button>
 
     <!-- Expanded -->
     <section class="dashSide__card" [attr.hidden]="state() === 'compact' ? true : null">

@@ -10,7 +10,7 @@
   class="btn-back"
   (click)="$event.preventDefault(); goBack()"
   aria-label="رجوع"
-><app-icon name="chevronLeft"></app-icon></a>
+><app-icon color="primary" name="chevronLeft"></app-icon></a>
 
       <div class="titleBox">
         <h1 class="title">{{ job()?.title || '—' }}</h1>
@@ -198,7 +198,7 @@
             <button class="btnGhost" type="button" (click)="closeApply()" [disabled]="applyBusy()">إلغاء</button>
           </div>
 
-          <p class="applyMsg ok" *ngIf="applySuccess()">تم إرسال طلبك بنجاح ✅</p>
+          <p class="applyMsg ok" *ngIf="applySuccess()">تم إرسال طلبك بنجاح <app-icon name="check" color="success" size="md"></app-icon></p>
           <p class="applyMsg err" *ngIf="applyError()">{{ applyError() }}</p>
         </form>
       </div>

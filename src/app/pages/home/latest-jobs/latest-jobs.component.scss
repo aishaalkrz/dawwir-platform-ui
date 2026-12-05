@@ -347,3 +347,5 @@
   .job-card { padding: 1rem; }
   .more-button { display: block; }
 }
+
+.job-tags .tag {display:inline-flex;align-items:center;gap:var(--dw-space-1)}

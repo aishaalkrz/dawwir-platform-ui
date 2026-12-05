@@ -683,3 +683,5 @@ $transition-normal: 0.25s ease;
   0%, 100% { transform: translateY(0); }
   50%      { transform: translateY(-6px); }
 }
+
+.job-tags .tag {display:inline-flex;align-items:center;gap:var(--dw-space-1)}

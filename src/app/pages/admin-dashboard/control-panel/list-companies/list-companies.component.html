@@ -20,7 +20,7 @@
       <!-- Filters -->
       <form class="filters" (submit)="submitSearch($event)">
         <div class="filters__search">
-          <app-icon name="search" [size]="20" class="filters__icon"></app-icon>
+          <app-icon color="muted" name="search" [size]="20" class="filters__icon"></app-icon>
           <input 
             class="filters__input" 
             type="text" 
@@ -122,7 +122,7 @@
           عرض <strong>{{ displayRange().start }}-{{ displayRange().end }}</strong> من <strong>{{ totalCount() }}</strong> شركة
         </div>
         <div class="pagination__controls">
-          <button class="pagination__btn" (click)="prevPage()" [disabled]="pageIndex() === 1" aria-label="رجوع"><app-icon name="chevronLeft" [size]="18"></app-icon></button>
+          <button class="pagination__btn" (click)="prevPage()" [disabled]="pageIndex() === 1" aria-label="رجوع"><app-icon color="primary" name="chevronLeft" [size]="18"></app-icon></button>
           <button 
             class="pagination__btn" 
             *ngFor="let p of pages()" 

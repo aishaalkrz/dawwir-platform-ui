@@ -15,7 +15,7 @@ type DayPoint = { date: Date; value: number };
   <section class="micro" dir="rtl" aria-label="مخططات مصغّرة (30 يوم)">
     <article class="micro__card">
       <header class="micro__head">
-        <app-icon name="user"></app-icon>
+        <app-icon color="secondary" name="user"></app-icon>
         <div>
           <div class="micro__title">مستخدمون جدد</div>
           <div class="micro__meta">آخر 30 يوم</div>
@@ -27,7 +27,7 @@ type DayPoint = { date: Date; value: number };
 
     <article class="micro__card">
       <header class="micro__head">
-        <app-icon name="briefcase"></app-icon>
+        <app-icon color="secondary" name="briefcase"></app-icon>
         <div>
           <div class="micro__title">وظائف منشورة</div>
           <div class="micro__meta">آخر 30 يوم</div>
@@ -39,7 +39,7 @@ type DayPoint = { date: Date; value: number };
 
     <article class="micro__card">
       <header class="micro__head">
-        <app-icon name="invoice"></app-icon>
+        <app-icon color="secondary" name="invoice"></app-icon>
         <div>
           <div class="micro__title">طلبات واردة</div>
           <div class="micro__meta">آخر 30 يوم</div>
