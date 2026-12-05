@@ -32,8 +32,13 @@ describe('DW-6 Angular compatibility smoke (synthetic network only)', () => {
       api.success('Synthetic success', 'Duplicate', { timeOut: 0, disableTimeOut: true });
     });
     cy.get('.ngx-toastr').should('have.length', 4);
-    cy.get('.toast-top-center').should('have.css', 'top', '30px');
-    cy.get('.toast-success').should('have.css', 'width', '300px').and('have.css', 'background-color', 'rgb(81, 163, 81)');
+    cy.get('.toast-top-center').should('have.css', 'top', '24px');
+    cy.get('.toast-success').should('have.css', 'width', '360px').then(element => {
+      const canvas = element[0].ownerDocument.createElement('canvas');
+      const context = canvas.getContext('2d')!;
+      context.fillStyle = getComputedStyle(element[0]).backgroundColor; context.fillRect(0, 0, 1, 1);
+      expect(Array.from(context.getImageData(0, 0, 1, 1).data)).to.deep.equal([232, 247, 238, 255]);
+    });
     cy.get('.toast-info .toast-message b').should('have.text', 'Formatted');
     cy.get('.toast-info .toast-message img').should('not.have.attr', 'onerror');
     for (let remaining = 3; remaining >= 0; remaining--) {

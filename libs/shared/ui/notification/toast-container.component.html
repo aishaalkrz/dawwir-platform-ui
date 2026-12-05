@@ -1,0 +1,71 @@
+@for(position of positions;track position){ @if(at(position).length){
+<div
+  class="dw-toast-container toast-container"
+  [class]="'dw-toast-container toast-container ' + position"
+>
+  @for(toast of at(position);track toast.id){
+  <div
+    class="dw-toast ngx-toastr"
+    [class]="
+      'dw-toast ngx-toastr toast-' + toast.kind + ' dw-toast--' + toast.kind
+    "
+    dir="auto"
+    [attr.role]="toast.kind === 'error' ? 'alert' : 'status'"
+    aria-atomic="true"
+    [attr.aria-hidden]="toast.removing ? 'true' : null"
+    [style.opacity]="toast.removing ? 0 : 1"
+    [style.transition]="'opacity ' + toast.easeTime + 'ms ' + toast.easing"
+    [style.animation-name]="toast.removing ? 'none' : null"
+    [style.animation-duration.ms]="toast.easeTime"
+    [style.animation-timing-function]="toast.easing"
+    [attr.tabindex]="toast.tapToDismiss ? 0 : null"
+    (keydown.enter)="toast.tapToDismiss && dismiss(toast.id)"
+    (keydown.space)="
+      $event.preventDefault(); toast.tapToDismiss && dismiss(toast.id)
+    "
+    (click)="toast.tapToDismiss && dismiss(toast.id)"
+    (mouseenter)="pause(toast.id)"
+    (mouseleave)="resume(toast.id)"
+  >
+    <span class="dw-toast__icon"
+      ><app-icon
+        class="toast-status-icon"
+        [name]="toastIcons[toast.kind]"
+        size="xs"
+        color="current"
+    /></span>
+    <div class="dw-toast__content">
+      @if(toast.title){@if(toast.enableHtml){
+      <div class="dw-toast__title toast-title" [innerHTML]="toast.title"></div>
+      }@else{
+      <p class="dw-toast__title toast-title">{{ toast.title }}</p>
+      }} @if(toast.enableHtml){
+      <div
+        class="dw-toast__message toast-message"
+        [innerHTML]="toast.message"
+      ></div>
+      }@else{
+      <p class="dw-toast__message toast-message">{{ toast.message }}</p>
+      }
+    </div>
+    @if(toast.closeButton){<button
+      type="button"
+      class="dw-toast__close toast-close-button"
+      aria-label="Close"
+      (click)="$event.stopPropagation(); dismiss(toast.id)"
+    >
+      <app-icon name="close" size="xs" color="current" /></button
+    >} @if(toast.progressBar){
+    <div
+      class="toast-progress"
+      aria-hidden="true"
+      [style.width.%]="0"
+      [class.dw-toast-progress--active]="toast.progressActive"
+      [class.dw-toast-progress--increasing]="toast.increasing"
+      [style.animation-duration.ms]="toast.duration"
+    ></div>
+    }
+  </div>
+  }
+</div>
+} }

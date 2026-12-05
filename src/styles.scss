@@ -1,14 +1,6 @@
 @use '../libs/shared/ui/styles';
 @use 'variables' as *;
-@use "node_modules/ngx-toastr/toastr.css";
 
-#toast-container {
-  &.toast-top-center,
-  &.toast-top-right,
-  &.toast-top-left {
-    top: 30px; // المسافة من أعلى الشاشة
-  }
-}
 
 /* تحميل جميع أوزان خط Tajawal */
 @font-face {
@@ -67,7 +59,7 @@ body {
   padding: 0;
   font-family: $dw-font-family;
   font-weight: 400; // Regular افتراضي
-  user-select: none; 
+  user-select: none;
 }
 
 
@@ -268,7 +260,7 @@ ul.menu-header {
     z-index: 99;
   }
   .mobile-menu.open {
-    display: flex; 
+    display: flex;
   }
 
   .mobile-menu ul.menu-header {
