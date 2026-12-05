@@ -1,6 +1,5 @@
 @use '../styles/abstracts' as shared;
 :host {display:inline-flex;align-items:center;justify-content:center;flex-shrink:0;line-height:0;pointer-events:none;inline-size:var(--icon-size);block-size:var(--icon-size);background-color:currentColor;mask: no-repeat center / contain;-webkit-mask:no-repeat center / contain}
-:host(.icon--directional):dir(rtl) {transform:scaleX(-1)}
 @include shared.down(compact) {
  :host {inline-size:var(--icon-mobile-size);block-size:var(--icon-mobile-size)}
 }

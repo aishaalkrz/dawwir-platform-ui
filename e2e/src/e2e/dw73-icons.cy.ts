@@ -55,9 +55,9 @@ describe('DW-7.3 shared icon rendering (mocked HTTP only)',()=>{
  it('mirrors only directional geometry in RTL and rejects unknown icon paths',()=>{
   registration();config({triggerIcon:'chevronLeft'});
   const selector='app-custom-select[formcontrolname=industry]';
-  cy.get(selector).invoke('attr','dir','rtl');cy.get(selector+' .dropdown__trigger-icon').should(icon=>expect(icon[0].ownerDocument.defaultView!.getComputedStyle(icon[0]).transform).to.equal('matrix(-1, 0, 0, 1, 0, 0)'));
-  cy.get(selector).invoke('attr','dir','ltr');cy.get(selector+' .dropdown__trigger-icon').should(icon=>expect(icon[0].ownerDocument.defaultView!.getComputedStyle(icon[0]).transform).to.equal('none'));
-  config({triggerIcon:'search'});cy.get(selector).invoke('attr','dir','rtl');cy.get(selector+' .dropdown__trigger-icon').should(icon=>expect(icon[0].ownerDocument.defaultView!.getComputedStyle(icon[0]).transform).to.equal('none'));
+  cy.get(selector).invoke('attr','dir','rtl');cy.get(selector+' .dropdown__trigger-icon').should(icon=>expect(icon[0].ownerDocument.defaultView!.getComputedStyle(icon[0]).scale).to.equal('-1 1'));
+  cy.get(selector).invoke('attr','dir','ltr');cy.get(selector+' .dropdown__trigger-icon').should(icon=>expect(icon[0].ownerDocument.defaultView!.getComputedStyle(icon[0]).scale).to.equal('none'));
+  config({triggerIcon:'search'});cy.get(selector).invoke('attr','dir','rtl');cy.get(selector+' .dropdown__trigger-icon').should(icon=>expect(icon[0].ownerDocument.defaultView!.getComputedStyle(icon[0]).scale).to.equal('none'));
   config({triggerIcon:'../../untrusted.svg'});cy.get(selector+' .dropdown__trigger-icon').should(icon=>expect(icon[0].ownerDocument.defaultView!.getComputedStyle(icon[0]).maskImage).to.equal('none'));
  });
 

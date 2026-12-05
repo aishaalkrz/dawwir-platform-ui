@@ -12,7 +12,7 @@ function load(file) {
  const source = fs.readFileSync(absolute, 'utf8');
  const exports = {}; cache.set(absolute, exports);
  const requireLocal = name => name === '@angular/core' ? {
-  Component: () => value => value, ChangeDetectionStrategy: {OnPush: 'OnPush'},
+  Component: () => value => value, Injectable: () => value => value, afterRenderEffect: () => undefined, signal: value => {const result=()=>value;result.set=next=>value=next;return result;}, ChangeDetectionStrategy: {OnPush: 'OnPush'},
   input, computed: value => value, inject: () => ({baseURI: 'https://example.invalid/dawwir/'}),
  } : name === '@angular/common' ? {DOCUMENT: {}} : load(name);
  new Function('exports', 'require', ts.transpileModule(source, {compilerOptions: {module: ts.ModuleKind.CommonJS, experimentalDecorators:true}}).outputText)(exports, requireLocal);

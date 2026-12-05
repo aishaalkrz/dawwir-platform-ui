@@ -1,4 +1,5 @@
-import { ChangeDetectionStrategy, Component, computed, inject, input } from '@angular/core';
+import { IconDirectionService } from './icon-direction.service';
+import { ChangeDetectionStrategy, Component, computed, inject, input, signal, ElementRef, afterRenderEffect } from '@angular/core';
 import { DOCUMENT } from '@angular/common';
 import { ICON_COLORS, IconColor } from './icon-colors';
 import { ICONS, IconName } from './icons';
@@ -13,10 +14,14 @@ import { ICON_SIZES, IconDimension, IconSize } from './icon.models';
   '[style.--icon-size]': 'resolvedSize()', '[style.--icon-mobile-size]': 'resolvedMobileSize()',
   '[style.color]': "color() === 'current' ? null : resolvedColor()", '[style.mask-image]': 'mask()', '[style.-webkit-mask-image]': 'mask()',
   '[attr.role]': "ariaLabel() ? 'img' : null", '[attr.aria-label]': 'ariaLabel()',
-  '[attr.aria-hidden]': "ariaLabel() ? null : 'true'", '[class.icon--directional]': 'directional()',
+  '[attr.aria-hidden]': "ariaLabel() ? null : 'true'", '[class.icon--directional]': 'directional()', '[style.scale]': "directional() && rtl() ? '-1 1' : null",
  },
 })
 export class IconComponent {
+ private readonly direction=inject(IconDirectionService);
+ private readonly element=inject<ElementRef<HTMLElement>>(ElementRef);
+ readonly rtl=signal(false);
+ constructor(){afterRenderEffect(onCleanup=>{if(this.directional()) onCleanup(this.direction.watch(this.element.nativeElement,value=>this.rtl.set(value)));});}
  readonly name = input.required<IconName>();
  readonly size = input<IconDimension>('2xl');
  readonly mobileSize = input<IconSize | null>(null);
@@ -27,5 +32,5 @@ export class IconComponent {
  readonly resolvedColor = computed(() => ICON_COLORS[this.color()]);
  private readonly document = inject(DOCUMENT);
  readonly mask = computed(() => Object.hasOwn(ICONS, this.name()) ? `url("${new URL(ICONS[this.name()], this.document.baseURI).href}")` : 'none');
- readonly directional = computed(() => ['chevronLeft', 'chevronRight', 'logoutAr', 'send'].includes(this.name()));
+ readonly directional = computed(() => ['chevronLeft', 'chevronRight', 'send'].includes(this.name()));
 }
