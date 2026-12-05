@@ -1,3 +1,4 @@
+import { FeedbackComponent } from 'libs/shared/ui/feedback/feedback.component';
 import { IconComponent } from 'libs/shared/ui/icons/icon.component';
 import { FormsModule } from '@angular/forms';
 import { CustomSelectComponent } from 'libs/shared/ui/drop-down/app-custom-select.component';
@@ -24,7 +25,7 @@ function getParamDeep(route: ActivatedRoute, key: string): string | null {
 @Component({
   selector: 'app-company-team-list',
   standalone: true,
-  imports: [IconComponent, FormsModule, CustomSelectComponent,SecureResumeDirective, CommonModule, RouterLink ],
+  imports: [FeedbackComponent, IconComponent, FormsModule, CustomSelectComponent,SecureResumeDirective, CommonModule, RouterLink ],
   templateUrl: './company-team-list.component.html',
   changeDetection: ChangeDetectionStrategy.Eager,
   styleUrls: ['./company-team-list.component.scss'],

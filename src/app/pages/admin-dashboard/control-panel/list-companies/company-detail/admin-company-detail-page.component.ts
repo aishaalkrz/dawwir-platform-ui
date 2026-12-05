@@ -1,3 +1,4 @@
+import { FeedbackComponent } from 'libs/shared/ui/feedback/feedback.component';
 import { IconComponent } from 'libs/shared/ui/icons/icon.component';
 import type { OnInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
@@ -10,7 +11,7 @@ import { fileUrl } from 'src/environments/environment';
 @Component({
   selector: 'app-admin-company-detail',
   standalone: true,
-  imports: [IconComponent, CommonModule],
+  imports: [FeedbackComponent, IconComponent, CommonModule],
   templateUrl: './admin-company-detail-page.component.html',
   changeDetection: ChangeDetectionStrategy.Eager,
   styleUrls: ['./admin-company-detail-page.component.scss'],
@@ -100,10 +101,10 @@ export class AdminCompanyDetailPageComponent implements OnInit {
 
   formatPhoneSyria(phone: string): string {
     if (!phone) return '';
-    
+
     // إزالة أي رموز غير رقمية
     const cleaned = phone.replace(/\D/g, '');
-    
+
     // تنسيق الرقم السوري: +963 XX XXX XXXX
     if (cleaned.startsWith('963')) {
       return `+963 ${cleaned.slice(3, 5)} ${cleaned.slice(5, 8)} ${cleaned.slice(8)}`;
@@ -112,7 +113,7 @@ export class AdminCompanyDetailPageComponent implements OnInit {
     else if (cleaned.startsWith('0')) {
       return `+963 ${cleaned.slice(1, 3)} ${cleaned.slice(3, 6)} ${cleaned.slice(6)}`;
     }
-    
+
     return phone; // إرجاع الرقم كما هو إذا لم يتطابق مع الصيغة
   }
 
@@ -123,7 +124,7 @@ export class AdminCompanyDetailPageComponent implements OnInit {
    */
   translateRole(roleName?: string | null): string {
     if (!roleName) return 'غير محدد';
-    
+
     const roleMap: { [key: string]: string } = {
       'Company': 'شركة',
       'User': 'مستخدم',
@@ -144,7 +145,7 @@ export class AdminCompanyDetailPageComponent implements OnInit {
    */
   getRoleType(roleType?: string | null): string {
     if (!roleType) return '';
-    
+
     const typeMap: { [key: string]: string } = {
       'System': 'نظام',
       'Company': 'شركة'
@@ -160,7 +161,7 @@ export class AdminCompanyDetailPageComponent implements OnInit {
    */
   getRoleBadgeClass(roleName?: string | null): string {
     if (!roleName) return '';
-    
+
     const roleClasses: { [key: string]: string } = {
       'Owner': 'role-badge--owner',
       'Admin': 'role-badge--admin',

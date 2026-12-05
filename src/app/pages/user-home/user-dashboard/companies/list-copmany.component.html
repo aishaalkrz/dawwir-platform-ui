@@ -34,18 +34,18 @@
 
   <!-- Loading State -->
   @if (loading()) {
-    <div class="loading-state">
-      <div class="spinner"></div>
+    <app-feedback kind="loading">
+
       <p>جاري التحميل...</p>
-    </div>
+    </app-feedback>
   }
 
   <!-- Error State -->
   @if (error()) {
-    <div class="error-state">
+    <app-feedback kind="error">
       <p>{{ error() }}</p>
-      <button (click)="loadCompanies()" class="retry-btn">إعادة المحاولة</button>
-    </div>
+      <button type="button" (click)="loadCompanies()" feedbackAction class="dw-button dw-button--outline dw-button--sm">إعادة المحاولة</button>
+    </app-feedback>
   }
 
   <!-- شبكة الكروت -->
@@ -103,11 +103,11 @@
 
     <!-- Empty State -->
     @if (filteredCompanies().length === 0) {
-      <div class="empty-state">
-        <app-icon name="search"></app-icon>
+      <app-feedback kind="empty">
+
         <h3>لا توجد شركات</h3>
         <p>جرّب تغيير معايير الفلترة</p>
-      </div>
+      </app-feedback>
     }
 
     <!-- Pagination -->

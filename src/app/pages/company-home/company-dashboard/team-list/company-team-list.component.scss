@@ -169,23 +169,7 @@ $transition-smooth: .32s cubic-bezier(.25, .46, .45, .94);
 }
 
 // ===== States =====
-.state {
-  padding: 16px 20px;
-  border-radius: 12px;
-  text-align: center;
-  font-weight: 500;
 
-  &--loading {
-    background: #f1f5f9;
-    color: #475569;
-  }
-
-  &--error {
-    background: #fef2f2;
-    color: #dc2626;
-    border: 1px solid #fecaca;
-  }
-}
 
 // ===== Hero Section =====
 .hero {

@@ -37,25 +37,25 @@
     <!-- Content -->
     <div class="cpp-body" id="cpp-desc">
       <!-- Loading -->
-      <div *ngIf="loading" class="cpp-loading" aria-live="polite">
-        <div class="cpp-spinner" role="status" aria-label="جاري التحديث"></div>
-      </div>
+      <app-feedback *ngIf="loading" kind="loading" [compact]="true">
+        جاري التحديث
+      </app-feedback>
 
       <!-- Error -->
-      <div *ngIf="!loading && error" class="cpp-error" role="alert">
+      <app-feedback *ngIf="!loading && error" kind="error" [compact]="true">
         <p>{{ error }}</p>
-        <button class="cpp-btn" (click)="refresh.emit()">إعادة المحاولة</button>
-      </div>
+        <button type="button" feedbackAction class="dw-button dw-button--outline dw-button--sm" (click)="refresh.emit()">إعادة المحاولة</button>
+      </app-feedback>
 
       <!-- Content -->
       <ng-container *ngIf="!loading && !error">
         <!-- Progress -->
         <div class="cpp-progress">
-          <div class="cpp-progress-bar" 
-               aria-label="نسبة الاكتمال" 
-               [attr.aria-valuenow]="percent" 
-               aria-valuemin="0" 
-               aria-valuemax="100" 
+          <div class="cpp-progress-bar"
+               aria-label="نسبة الاكتمال"
+               [attr.aria-valuenow]="percent"
+               aria-valuemin="0"
+               aria-valuemax="100"
                role="progressbar">
             <div class="cpp-progress-fill" [style.width.%]="percent"></div>
           </div>

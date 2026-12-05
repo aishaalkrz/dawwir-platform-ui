@@ -1,19 +1,19 @@
 <section class="companyView" dir="rtl">
 <header class="cv__head">
-  
+
   <button class="btn btn--ghost" (click)="back()" aria-label="رجوع"><app-icon color="primary" name="chevronLeft"></app-icon></button>
   <h1>تفاصيل الشركة</h1>
 </header>
 
-  <div *ngIf="loading()" class="state state--loading">
-    <div class="spinner"></div>
-    <p>جارٍ التحميل...</p>
-  </div>
+  <app-feedback *ngIf="loading()" kind="loading">
 
-  <div *ngIf="errorMsg()" class="state state--error">
+    <p>جارٍ التحميل...</p>
+  </app-feedback>
+
+  <app-feedback *ngIf="errorMsg()" kind="error">
     <p>{{ errorMsg() }}</p>
-    <button class="btn btn--ghost" (click)="load()">إعادة المحاولة</button>
-  </div>
+    <button type="button" (click)="load()" feedbackAction class="dw-button dw-button--outline dw-button--sm">إعادة المحاولة</button>
+  </app-feedback>
 
   <ng-container *ngIf="!loading() && !errorMsg() && data() as d">
     <article class="cv__card">
@@ -38,27 +38,27 @@
 
          <div class="cv__meta2">
   <!-- الموقع الإلكتروني -->
-  <a *ngIf="d.website" 
-     [href]="d.website.startsWith('http') ? d.website : 'https://' + d.website" 
-     target="_blank" 
+  <a *ngIf="d.website"
+     [href]="d.website.startsWith('http') ? d.website : 'https://' + d.website"
+     target="_blank"
      rel="noopener noreferrer"
-     class="muted" 
+     class="muted"
      dir="ltr">
     {{ d.website }}
   </a>
 
   <!-- البريد الإلكتروني -->
-  <a *ngIf="d.email" 
-     [href]="'mailto:' + d.email" 
-     class="muted" 
+  <a *ngIf="d.email"
+     [href]="'mailto:' + d.email"
+     class="muted"
      dir="ltr">
     {{ d.email }}
   </a>
 
   <!-- رقم الهاتف بصيغة سورية -->
-  <a *ngIf="d.phone" 
-     [href]="'tel:' + d.phone" 
-     class="muted phone" 
+  <a *ngIf="d.phone"
+     [href]="'tel:' + d.phone"
+     class="muted phone"
      dir="ltr">
     {{ formatPhoneSyria(d.phone) }}
   </a>
@@ -70,7 +70,7 @@
       <div class="cv__grid">
         <section class="cv__section">
           <h3>الوصف</h3>
-          <p class="muted" *ngIf="!d.description">لا يوجد وصف.</p>
+          <app-feedback *ngIf="!d.description" kind="empty" [compact]="true">لا يوجد وصف.</app-feedback>
           <p *ngIf="d.description">{{ d.description }}</p>
         </section>
 
@@ -117,7 +117,7 @@
         </table>
       </div>
       <ng-template #noMembers>
-        <p class="muted">لا يوجد أعضاء مسجلون.</p>
+        <app-feedback kind="empty" [compact]="true">لا يوجد أعضاء مسجلون.</app-feedback>
       </ng-template>
     </article>
   </ng-container>

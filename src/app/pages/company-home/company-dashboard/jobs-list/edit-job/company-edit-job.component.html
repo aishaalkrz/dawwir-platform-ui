@@ -296,7 +296,7 @@
 
     <!-- ===== الأزرار ===== -->
     <div class="buttons">
-      <button type="submit" class="publish" [disabled]="submitting">
+      <button type="submit" class="publish" [disabled]="submitting" [attr.aria-busy]="submitting">@if (submitting) {<app-spinner size="md" color="current"></app-spinner>}
         {{ submitting ? '...جاري الحفظ' : 'حفظ التعديلات' }}
       </button>
       <button

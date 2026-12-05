@@ -15,9 +15,9 @@
 
       <div class="card-body">
         <div class="form-area">
-          <div class="form-error" *ngIf="errorMessage">
+          <app-feedback *ngIf="errorMessage" kind="error" [compact]="true" [inline]="true">
             {{ errorMessage }}
-          </div>
+          </app-feedback>
 
           <!-- البريد -->
           <div class="form-group">

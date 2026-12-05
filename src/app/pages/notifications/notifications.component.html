@@ -74,12 +74,12 @@
       </ng-container>
 
       <ng-template #emptyState>
-        <div class="notif__empty">
-          <span class="notif__empty-icon"><app-icon name="search" color="muted" size="4xl"></app-icon></span>
-          <p class="notif__empty-text">
+        <app-feedback kind="empty" [compact]="true">
+
+          <p>
             {{ (searchQuery() || filterType() !== 'all') ? 'لا توجد نتائج مطابقة' : 'لا توجد إشعارات حالياً' }}
           </p>
-        </div>
+        </app-feedback>
       </ng-template>
     </div>
 

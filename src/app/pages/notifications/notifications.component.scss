@@ -351,25 +351,6 @@ $notif-hired: #10b981;
   }
 
   /* ===== حالة فارغة ===== */
-  &__empty {
-    display: grid;
-    place-items: center;
-    gap: 12px;
-    padding: 48px 24px;
-    text-align: center;
-  }
-
-  &__empty-icon {
-    font-size: 64px;
-    opacity: .3;
-  }
-
-  &__empty-text {
-    margin: 0;
-    font-size: 14px;
-    font-weight: 600;
-    color: $text-muted;
-  }
 
   /* ===== Meta info ===== */
   &__item-meta {

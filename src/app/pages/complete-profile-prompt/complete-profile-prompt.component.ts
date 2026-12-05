@@ -1,3 +1,4 @@
+import { FeedbackComponent } from 'libs/shared/ui/feedback/feedback.component';
 /* eslint-disable @angular-eslint/no-output-native */
 import { CommonModule } from '@angular/common';
 import { Component, EventEmitter, Input, Output, inject, ChangeDetectionStrategy } from '@angular/core';
@@ -10,7 +11,7 @@ export type PromptMode = 'blocking' | 'inline' | 'floating';
 @Component({
   selector: 'app-complete-profile-prompt',
   standalone: true,
-  imports: [CommonModule],
+  imports: [FeedbackComponent, CommonModule],
   templateUrl: './complete-profile-prompt.component.html',
   styleUrls: ['./complete-profile-prompt.component.scss'],
   changeDetection: ChangeDetectionStrategy.Eager,

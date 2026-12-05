@@ -225,7 +225,7 @@
 
           <div class="wizard-controls">
             <button type="button" class="btn secondary" (click)="prev()">رجوع</button>
-            <button class="btn primary" type="submit" [disabled]="loading() || form.invalid">
+            <button class="btn primary" type="submit" [disabled]="loading() || form.invalid" [attr.aria-busy]="loading()">@if (loading()) {<app-spinner size="md" color="current"></app-spinner>}
               {{ loading() ? 'جارٍ إنشاء الحساب…' : 'إنشاء حساب' }}
             </button>
           </div>

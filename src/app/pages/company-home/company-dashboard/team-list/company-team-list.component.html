@@ -26,8 +26,8 @@
   </header>
 
   <!-- حالات -->
-  <div *ngIf="loading()" class="state state--loading">جارٍ التحميل…</div>
-  <div *ngIf="!loading() && errorMsg()" class="state state--error">{{ errorMsg() }}</div>
+  <app-feedback *ngIf="loading()" kind="loading" layout="list">جارٍ التحميل…</app-feedback>
+  <app-feedback *ngIf="!loading() && errorMsg()" kind="error">{{ errorMsg() }}</app-feedback>
 
   <!-- Hero: المالك/أنت -->
   <ng-container *ngIf="!loading() && hero() as me">
@@ -91,9 +91,9 @@
       </footer>
     </article>
 
-    <div class="empty" *ngIf="others().length === 0">
+    <app-feedback *ngIf="!loading() && !errorMsg() && others().length === 0" kind="empty">
       لا يوجد موظفون حاليًا.
-    </div>
+    </app-feedback>
   </div>
 
   <!-- ترقيم -->
@@ -224,11 +224,11 @@
 
 
   <ng-template #loadingProfileTpl>
-  <div class="state state--loading" style="padding: 16px;">جارٍ تحميل البروفايل…</div>
+  <app-feedback style="padding: 16px;" kind="loading" [compact]="true">جارٍ تحميل البروفايل…</app-feedback>
 </ng-template>
 
 <ng-template #emptyProfileTpl>
-  <div style="padding: 16px;">لا توجد بيانات للعرض.</div>
+  <app-feedback style="padding: 16px;" kind="empty" [compact]="true">لا توجد بيانات للعرض.</app-feedback>
 </ng-template>
 
 </aside>

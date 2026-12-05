@@ -456,21 +456,7 @@
 }
 
 /* ===== حالات واجهة / Skeleton ===== */
-.state {
-  padding: 12px 14px;
-  border-radius: 10px;
-  font-weight: 700;
 
-  &--loading {
-    background: #f8fafc;
-    color: #0f172a;
-  }
-
-  &--error {
-    background: #fee2e2;
-    color: #991b1b;
-  }
-}
 
 .skeleton {
   width: 100%;

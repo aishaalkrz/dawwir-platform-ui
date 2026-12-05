@@ -31,7 +31,7 @@
     isExpired() ||
     ((job()?.jobStatus || '').toLowerCase() !== 'open') ||
     appliedAlready() ||
-    !store.isCompleteStrict() 
+    !store.isCompleteStrict()
   "
   [attr.aria-disabled]="
     isExpired() ||
@@ -62,13 +62,13 @@
     </div>
 
     <!-- حالة: سبق التقديم -->
-    <div class="state state--info" *ngIf="appliedAlready()" aria-live="polite">
-      لقد قدّمت لهذه الوظيفة سابقًا 
-    </div>
+    <app-feedback *ngIf="appliedAlready()" kind="info" [compact]="true" [inline]="true">
+      لقد قدّمت لهذه الوظيفة سابقًا
+    </app-feedback>
 
     <!-- حالات التحميل / الخطأ داخل الكارد -->
-    <div *ngIf="loading()" class="state state--loading">… جاري التحميل</div>
-    <div *ngIf="!loading() && error()" class="state state--error">{{ error() }}</div>
+    <app-feedback *ngIf="loading()" kind="loading">… جاري التحميل</app-feedback>
+    <app-feedback *ngIf="!loading() && error()" kind="error">{{ error() }}</app-feedback>
 
     <!-- الأقسام داخل كارد واحد -->
     <div class="sections" *ngIf="!loading() && !error() && job() as j">

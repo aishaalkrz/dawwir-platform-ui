@@ -1,8 +1,9 @@
+import { FeedbackComponent } from 'libs/shared/ui/feedback/feedback.component';
 import { IconComponent } from 'libs/shared/ui/icons/icon.component';
 /* eslint-disable @typescript-eslint/no-non-null-assertion */
 /* eslint-disable @typescript-eslint/no-explicit-any */
 /* eslint-disable @angular-eslint/use-lifecycle-interface */
- 
+
 import { CommonModule } from '@angular/common';
 import { Component, computed, effect, Injector, inject, signal, ChangeDetectionStrategy } from '@angular/core';
 import { FormsModule } from '@angular/forms';
@@ -16,7 +17,7 @@ import { JobQuery, JobSummaryDto} from 'src/app/models/jobs.model';
 @Component({
   selector: 'app-user-jobs',
   standalone: true,
-  imports: [IconComponent, CommonModule, FormsModule, RouterLink],
+  imports: [FeedbackComponent, IconComponent, CommonModule, FormsModule, RouterLink],
   templateUrl: './user-jobs.component.html',
   changeDetection: ChangeDetectionStrategy.Eager,
   styleUrls: ['./user-jobs.component.scss'],
@@ -144,7 +145,7 @@ export class UserJobsComponent {
     };
 
     forkJoin({
-      jobs: this.api.searchJobs(q),  
+      jobs: this.api.searchJobs(q),
       saved: this.api.getSavedIds(),  // /users/me/saved-ids
     }).subscribe({
       next: ({ jobs, saved }) => {

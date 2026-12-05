@@ -27,26 +27,12 @@
   min-height: 100vh;
 
   /* ========= حالات ========= */
-  .state {
-    padding: 14px 16px;
-    border-radius: var(--r-md);
-    font-weight: 800;
-    text-align: center;
-    font-size: 14px;
-    animation: fadeIn .25s ease;
 
-    &--error {
-      background: linear-gradient(135deg, $red-light 0%, color.mix($red-light, $white-color, 85%) 100%);
-      color: $error-color;
-      border: 2px solid color.mix($red-color, $red-light, 40%);
-      box-shadow: 0 4px 16px rgba($error-color, .15);
-    }
-  }
 }
 
 /* ========= Keyframes ========= */
 @keyframes fadeIn { from {opacity:0; transform: translateY(-8px)} to {opacity:1; transform:none} }
-@keyframes shimmer { 0% {background-position: -200% 0} 100% {background-position: 200% 0} }
+
 
 /* ========= Skeleton ========= */
 .cprof .skeleton {
@@ -59,17 +45,17 @@
 
   .sk-head {
     height: 72px; border-radius: var(--r-md);
-    background: linear-gradient(90deg, #f5f7fb, #eef3ff, #f5f7fb);
-    background-size: 200% 100%;
-    animation: shimmer 1.2s infinite;
+
+
+
     margin-bottom: 12px;
   }
   .sk-rows { display: grid; gap: 10px; }
   .sk-row {
     height: 16px; border-radius: var(--r-xs);
-    background: linear-gradient(90deg, #f7f9fc, #eff4ff, #f7f9fc);
-    background-size: 200% 100%;
-    animation: shimmer 1.2s infinite;
+
+
+
   }
 }
 

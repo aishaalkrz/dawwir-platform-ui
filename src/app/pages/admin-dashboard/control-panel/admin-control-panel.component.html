@@ -67,13 +67,13 @@
   </div>
 
   <!-- رسالة خطأ عند فشل الملخص -->
-  <div class="alert alert--error" *ngIf="loadCardsError()">{{ loadCardsError() }}</div>
+  <app-feedback *ngIf="loadCardsError()" kind="error" [compact]="true" [inline]="true">{{ loadCardsError() }}</app-feedback>
 
   <!-- Skeletons للقيم -->
-  <ng-template #skUsers><span class="sk sk--val"></span></ng-template>
-  <ng-template #skCompanies><span class="sk sk--val"></span></ng-template>
-  <ng-template #skJobs><span class="sk sk--val"></span></ng-template>
-  <ng-template #skOrders><span class="sk sk--val"></span></ng-template>
+  <ng-template #skUsers><app-skeleton class="sk sk--val"></app-skeleton></ng-template>
+  <ng-template #skCompanies><app-skeleton class="sk sk--val"></app-skeleton></ng-template>
+  <ng-template #skJobs><app-skeleton class="sk sk--val"></app-skeleton></ng-template>
+  <ng-template #skOrders><app-skeleton class="sk sk--val"></app-skeleton></ng-template>
 </section>
 
 

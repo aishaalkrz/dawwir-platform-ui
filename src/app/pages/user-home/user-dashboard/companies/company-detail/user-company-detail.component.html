@@ -10,18 +10,18 @@
   </header>
 
   @if (loading()) {
-    <div class="loading">
-      <div class="spinner"></div>
+    <app-feedback kind="loading">
+
       <p>جاري التحميل...</p>
-    </div>
+    </app-feedback>
   } @else if (error()) {
-    <div class="error">
+    <app-feedback kind="error">
       <p>{{ error() }}</p>
-      <button class="retry-btn" (click)="reload()">إعادة المحاولة</button>
-    </div>
+      <button type="button" (click)="reload()" feedbackAction class="dw-button dw-button--outline dw-button--sm">إعادة المحاولة</button>
+    </app-feedback>
   } @else {
     <div class="content-wrapper">
-      
+
       <!-- ======= كارد معلومات الشركة الرئيسي ======= -->
       <section class="main-card">
         <!-- Hero Section -->
@@ -154,11 +154,11 @@
         </div>
 
         <div class="card-body" [class.expanded]="jobsExpanded()">
-          <div *ngIf="jobsLoading()" class="muted">جارٍ تحميل الوظائف…</div>
-          <div *ngIf="!jobsLoading() && jobsError()" class="error-msg">{{ jobsError() }}</div>
-          <div *ngIf="!jobsLoading() && !jobsError() && !jobs().length" class="muted">
+          <app-feedback *ngIf="jobsLoading()" kind="loading" [compact]="true">جارٍ تحميل الوظائف…</app-feedback>
+          <app-feedback *ngIf="!jobsLoading() && jobsError()" kind="error" [compact]="true">{{ jobsError() }}</app-feedback>
+          <app-feedback *ngIf="!jobsLoading() && !jobsError() && !jobs().length" kind="empty" [compact]="true">
             لا توجد وظائف نشطة حاليًا.
-          </div>
+          </app-feedback>
 
           <div class="jobs-grid" *ngIf="!jobsLoading() && !jobsError() && jobs().length">
             <article
@@ -169,7 +169,7 @@
               <header class="job-head">
                 <h4 class="job-title">{{ j.title }}</h4>
                 <span class="job-salary" *ngIf="j.salaryMin || j.salaryMax">
-                  {{ (j.salaryMin || 0) | number }} - {{ (j.salaryMax || j.salaryMin || 0) | number }} 
+                  {{ (j.salaryMin || 0) | number }} - {{ (j.salaryMax || j.salaryMin || 0) | number }}
                   <span class="currency">USD</span>
                 </span>
               </header>
@@ -242,7 +242,7 @@
             }
           </ul>
           <ng-template #noReviews>
-            <p class="muted">لا توجد مراجعات بعد. كن أول من يقيّم هذه الشركة!</p>
+            <app-feedback kind="empty" [compact]="true">لا توجد مراجعات بعد. كن أول من يقيّم هذه الشركة!</app-feedback>
           </ng-template>
 
           <div class="load-more" *ngIf="hasMoreReviews()">
@@ -315,8 +315,8 @@
               {{ (myComment?.length || 0) }} / 500
             </div>
 
-            @if (saveError()) { <p class="alert alert--error">{{ saveError() }}</p> }
-            @if (savingReview()) { <p class="alert alert--info">جارٍ الحفظ…</p> }
+            @if (saveError()) { <app-feedback kind="error" [compact]="true" [inline]="true">{{ saveError() }}</app-feedback> }
+            @if (savingReview()) { <app-feedback kind="loading" [compact]="true" [inline]="true">جارٍ الحفظ…</app-feedback> }
           </section>
 
           <footer class="rate-modal__footer">
@@ -324,7 +324,7 @@
               class="btn btn--primary"
               type="button"
               (click)="saveReview()"
-              [disabled]="savingReview() || myRating() === 0">
+              [disabled]="savingReview() || myRating() === 0" [attr.aria-busy]="savingReview()">@if (savingReview()) {<app-spinner size="md" color="current"></app-spinner>}
               {{ savingReview() ? 'جارٍ الحفظ…' : (myReview() ? 'تحديث التقييم' : 'حفظ التقييم') }}
             </button>
             <button class="btn ghost" type="button" (click)="cancelEdit()">إلغاء</button>

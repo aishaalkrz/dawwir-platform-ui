@@ -2,17 +2,17 @@
 
 <section class="uprofe" dir="rtl" aria-label="بروفايل المستخدم">
   <!-- Skeleton أثناء التحميل -->
-  <div *ngIf="loading()" class="skeleton">
-    <div class="sk-head"></div>
+  <div *ngIf="loading()" class="skeleton" role="status"><span class="dw-visually-hidden">جارٍ التحميل…</span>
+    <app-skeleton class="sk-head" shape="rect"></app-skeleton>
     <div class="sk-rows">
-      <div class="sk-row"></div>
-      <div class="sk-row"></div>
-      <div class="sk-row"></div>
+      <app-skeleton class="sk-row" shape="rect"></app-skeleton>
+      <app-skeleton class="sk-row" shape="rect"></app-skeleton>
+      <app-skeleton class="sk-row" shape="rect"></app-skeleton>
     </div>
   </div>
 
   <!-- حالة خطأ -->
-  <div *ngIf="!loading() && error()" class="state state--error">{{ error() }}</div>
+  <app-feedback *ngIf="!loading() && error()" kind="error">{{ error() }}</app-feedback>
 
   <!-- ===== عرض (بطاقتان) ===== -->
   <ng-container *ngIf="!loading() && profile() as p">
@@ -154,7 +154,7 @@
       <h3 class="form__title">تعديل ملفي</h3>
       <div class="form__actions">
         <button type="button" class="btn" (click)="cancelEdit()" [disabled]="saving()">إلغاء</button>
-        <button type="submit" class="btn primary" [disabled]="saving()">حفظ</button>
+        <button type="submit" class="btn primary" [disabled]="saving()" [attr.aria-busy]="saving()">@if (saving()) {<app-spinner size="md" color="current"></app-spinner>} حفظ</button>
       </div>
     </header>
 

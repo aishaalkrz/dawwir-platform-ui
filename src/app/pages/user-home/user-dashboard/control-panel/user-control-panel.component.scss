@@ -23,7 +23,6 @@ $status-interview: #06b6d4; // تركوازي
 $status-rejected: #ef4444; // أحمر
 $status-hired: #10b981; // أخضر
 
-
 .sumCard__icon app-icon {
   color: white;
   stroke: white;
@@ -731,18 +730,6 @@ $status-hired: #10b981; // أخضر
     color: #9ca3af;
     cursor: not-allowed;
   }
-}
-
-.alert {
-  padding: 10px 12px;
-  border-radius: 10px;
-  font-size: 13px;
-}
-
-.alert--error {
-  background: rgba($red-color, .1);
-  color: $red-color;
-  border: 1px solid rgba($red-color, .25);
 }
 
 .btn {

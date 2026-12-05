@@ -9,19 +9,19 @@
   </div>
 
   <!-- الحالات -->
-  <div *ngIf="loading" class="state-message loading">
-    <div class="spinner"></div>
+  <app-feedback *ngIf="loading" kind="loading" layout="cards">
+
     جاري تحميل الوظائف...
-  </div>
+  </app-feedback>
 
-  <div *ngIf="!loading && error" class="state-message error">
-    <app-icon name="warning" color="danger" size="md"></app-icon> {{ error }}
-  </div>
+  <app-feedback *ngIf="!loading && error" kind="error">
+     {{ error }}
+  </app-feedback>
 
-  <div *ngIf="!loading && !error && !jobs.length" class="state-message empty">
-    <span class="empty-icon"><app-icon name="search" color="muted" size="4xl"></app-icon></span>
+  <app-feedback *ngIf="!loading && !error && !jobs.length" kind="empty">
+
     <p>لا توجد وظائف الآن.</p>
-  </div>
+  </app-feedback>
 
   <!-- شبكة الوظائف -->
   <div class="jobs-grid" *ngIf="!loading && !error && jobs.length">

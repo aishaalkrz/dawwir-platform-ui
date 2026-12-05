@@ -48,10 +48,10 @@
   </header>
 
   <!-- حالات -->
-  <div *ngIf="loading()" class="state state--loading">جارٍ التحميل…</div>
-  <div *ngIf="!loading() && error()" class="state state--error">
+  <app-feedback *ngIf="loading()" kind="loading" layout="table">جارٍ التحميل…</app-feedback>
+  <app-feedback *ngIf="!loading() && error()" kind="error">
     {{ error() }}
-  </div>
+  </app-feedback>
 
   <!-- الجدول -->
   <div class="tableWrap" *ngIf="!loading()">
@@ -115,7 +115,7 @@
 
     </table>
 
-    <div *ngIf="jobs().length === 0" class="state">لا توجد وظائف.</div>
+    <app-feedback *ngIf="!loading() && !error() && jobs().length === 0" kind="empty">لا توجد وظائف.</app-feedback>
   </div>
 
   <!-- Pager -->

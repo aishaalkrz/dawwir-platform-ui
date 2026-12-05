@@ -65,10 +65,10 @@
 <!-- ===== Employees Table ===== -->
 <section class="empTableSection" dir="rtl" aria-label="سجلّ الموظفين">
   <div class="empCard">
-    <div *ngIf="loading()" class="empTable__loading">جارٍ التحميل…</div>
-    <div *ngIf="!loading() && errorMsg()" class="empTable__error">
+    <app-feedback *ngIf="loading()" kind="loading" [compact]="true" layout="table">جارٍ التحميل…</app-feedback>
+    <app-feedback *ngIf="!loading() && errorMsg()" kind="error" [compact]="true">
       {{ errorMsg() }}
-    </div>
+    </app-feedback>
 
     <div class="empTable__scroll" *ngIf="!loading()">
       <table class="empTable" role="table">
@@ -152,7 +152,7 @@
   </tr>
 
   <tr *ngIf="teamItems().length === 0">
-    <td colspan="4" class="empTable__empty">لا يوجد موظفون حاليًا.</td>
+    <td colspan="4"><app-feedback kind="empty" [compact]="true">لا يوجد موظفون حاليًا.</app-feedback></td>
   </tr>
 </tbody>
 
@@ -306,11 +306,11 @@
 
 
   <ng-template #loadingProfileTpl>
-  <div class="state state--loading" style="padding: 16px;">جارٍ تحميل البروفايل…</div>
+  <app-feedback style="padding: 16px;" kind="loading" [compact]="true">جارٍ تحميل البروفايل…</app-feedback>
 </ng-template>
 
 <ng-template #emptyProfileTpl>
-  <div style="padding: 16px;">لا توجد بيانات للعرض.</div>
+  <app-feedback style="padding: 16px;" kind="empty" [compact]="true">لا توجد بيانات للعرض.</app-feedback>
 </ng-template>
 
 </aside>
@@ -330,9 +330,9 @@
     </div>
 
     <div class="modal__body">
-      <div *ngIf="editLoading()" class="state state--loading">
+      <app-feedback *ngIf="editLoading()" kind="loading">
         جارٍ تحميل الأدوار…
-      </div>
+      </app-feedback>
       <div *ngIf="!editLoading()">
         <div class="formRow">
           <label for="roleId" class="formLabel">الصلاحية</label>
@@ -340,9 +340,9 @@
 <app-custom-select placeholder="اختر الصلاحية" [options]="dwRoleOptions" [ngModel]="editRoleId()" (ngModelChange)="chooseRole($event)"></app-custom-select>
         </div>
 
-        <div class="alert alert--error" *ngIf="editError()">
+        <app-feedback *ngIf="editError()" kind="error" [compact]="true" [inline]="true">
           {{ editError() }}
-        </div>
+        </app-feedback>
       </div>
     </div>
 

@@ -100,7 +100,6 @@ $status-hired: #10b981;
     flex: 1 1 220px;
   }
 
-
   .btn {
     height: 52px;
     padding: 0 14px;
@@ -233,24 +232,6 @@ $status-hired: #10b981;
 /* ==========================================================================
    حالات التحميل/الخطأ
    ========================================================================== */
-.state {
-  padding: 14px 16px;
-  border-radius: 12px;
-  text-align: center;
-  font-weight: 600;
-  margin: 8px 0;
-
-  &--loading {
-    background: #f1f5f9;
-    color: #475569;
-  }
-
-  &--error {
-    background: #fef2f2;
-    color: #b91c1c;
-    border: 1px solid #fecaca;
-  }
-}
 
 /* ==========================================================================
    الجدول — بسيط ويحترم الارتفاع
@@ -902,18 +883,6 @@ $modal-backdrop-z: 9998;
 }
 
 /* تنبيه بسيط */
-.alert {
-  padding: 10px 12px;
-  border-radius: 10px;
-  font-size: 13px;
-  margin-top: 12px;
-
-  &--info {
-    background: #eff6ff;
-    color: $primary-blue;
-    border: 1px solid #bfdbfe;
-  }
-}
 
 /* تجاوب المودال */
 @media (max-width: 560px) {
@@ -960,7 +929,6 @@ $modal-backdrop-z: 9998;
   }
 }
 
-
 /* ==========================================================================
    تجاوبية إضافية بسيطة
    ========================================================================== */
@@ -1000,7 +968,6 @@ $modal-backdrop-z: 9998;
   padding: 24px;
   font-weight: 600;
 }
-
 
 // إضافة هذه التنسيقات إلى نهاية ملف company-orders.component.scss الموجود
 /* ==========================================================================
@@ -1299,7 +1266,6 @@ $blue-800: #1e40af;
     color: $blue-800;
     border-bottom-color: $primary-blue;
   }
-
 
 }
 

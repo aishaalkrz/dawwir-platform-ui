@@ -1,3 +1,6 @@
+import { SpinnerComponent } from 'libs/shared/ui/feedback/spinner.component';
+import { SkeletonComponent } from 'libs/shared/ui/feedback/skeleton.component';
+import { FeedbackComponent } from 'libs/shared/ui/feedback/feedback.component';
 import { IconComponent } from 'libs/shared/ui/icons/icon.component';
 import { CustomSelectComponent } from 'libs/shared/ui/drop-down/app-custom-select.component';
 import { SecureResumeDirective } from 'src/app/directives/secure-resume.directive';
@@ -18,7 +21,7 @@ import { ActivatedRoute, Router } from '@angular/router';
 @Component({
   selector: 'app-user-profile',
   standalone: true,
-  imports: [IconComponent, CustomSelectComponent,SecureResumeDirective, CommonModule, FormsModule],
+  imports: [SpinnerComponent, SkeletonComponent, FeedbackComponent, IconComponent, CustomSelectComponent,SecureResumeDirective, CommonModule, FormsModule],
   templateUrl: './user-profile.component.html',
   changeDetection: ChangeDetectionStrategy.Eager,
   styleUrls: ['./user-profile.component.scss']

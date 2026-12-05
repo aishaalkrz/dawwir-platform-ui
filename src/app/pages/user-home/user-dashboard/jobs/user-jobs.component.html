@@ -18,7 +18,7 @@
 <form class="search-box" (ngSubmit)="onSearch($event)">
   <input
     type="text"
-    name="q"                      
+    name="q"
     class="search-input"
     placeholder="ابحث بعنوان الوظيفة"
     [ngModel]="search()"
@@ -64,28 +64,28 @@
   </div>
 
   <!-- الحالات -->
-  <div *ngIf="loading()" class="state-message loading">
-    <div class="spinner"></div>
+  <app-feedback *ngIf="loading()" kind="loading" layout="cards">
+
     جاري تحميل الوظائف...
-  </div>
-  
-  <div *ngIf="!loading() && error()" class="state-message error">
-    <span class="error-icon"><app-icon name="warning" color="danger" size="md"></app-icon></span>
+  </app-feedback>
+
+  <app-feedback *ngIf="!loading() && error()" kind="error">
+
     {{ error() }}
-  </div>
-  
-  <div *ngIf="!loading() && !error() && !result().items.length" class="state-message empty">
-    <span class="empty-icon"><app-icon name="search" color="muted" size="4xl"></app-icon></span>
+  </app-feedback>
+
+  <app-feedback *ngIf="!loading() && !error() && !result().items.length" kind="empty">
+
     <p>لا توجد وظائف متاحة حاليًا</p>
-    <button class="retry-btn" (click)="clearSearch(); selectCategory(null)">
+    <button type="button" (click)="clearSearch(); selectCategory(null)" feedbackAction class="dw-button dw-button--outline dw-button--sm">
       إعادة تعيين الفلاتر
     </button>
-  </div>
+  </app-feedback>
 
   <!-- شبكة الوظائف -->
   <div class="jobs-grid" *ngIf="!loading() && !error() && result().items.length">
-    <article 
-      class="job-card" 
+    <article
+      class="job-card"
       *ngFor="let j of result().items; trackBy: trackByJobId"
     >
 
@@ -105,7 +105,7 @@
           <ng-container *ngIf="j.salaryMin || j.salaryMax;">
             {{ formatSalary(j.salaryMin, j.salaryMax) }} USD
           </ng-container>
-         
+
         </span>
 
         <span
@@ -143,8 +143,8 @@
   {{ toArType(j.jobType) || j.jobType }}
 </span>
 
-        <span 
-          class="tag tag-remote" 
+        <span
+          class="tag tag-remote"
           [class.remote]="j.isRemote"
           [class.onsite]="!j.isRemote"
         >
@@ -156,14 +156,14 @@
       </div>
 
       <!-- التاريخ -->
-      <p 
+      <p
         class="job-deadline"
         [class.open]="statusKey(j.jobStatus)==='open'"
         [class.closed]="statusKey(j.jobStatus)!=='open'"
       >
         <app-icon name="workHour" [color]="statusKey(j.jobStatus)==='open' ? 'success' : 'danger'" size="md"></app-icon>
-        {{ deadlineText(j) || (statusKey(j.jobStatus) === 'open' ? 
-           ('نُشرت: ' + (j.postedAt | date:'yyyy/MM/dd')) : 
+        {{ deadlineText(j) || (statusKey(j.jobStatus) === 'open' ?
+           ('نُشرت: ' + (j.postedAt | date:'yyyy/MM/dd')) :
            'انتهى وقت التقديم') }}
       </p>
 
@@ -176,9 +176,9 @@
   </div>
   <!-- الترقيم -->
   <nav class="pagination" *ngIf="totalPages() > 1" aria-label="ترقيم الصفحات">
-    <button 
-      class="pagination-btn prev" 
-      [disabled]="page()===1" 
+    <button
+      class="pagination-btn prev"
+      [disabled]="page()===1"
       (click)="page.set(page()-1); fetch()"
       aria-label="الصفحة السابقة"
     >
@@ -192,9 +192,9 @@
       <span class="total-pages">{{ totalPages() }}</span>
     </div>
 
-    <button 
-      class="pagination-btn next" 
-      [disabled]="page()===totalPages()" 
+    <button
+      class="pagination-btn next"
+      [disabled]="page()===totalPages()"
       (click)="page.set(page()+1); fetch()"
       aria-label="الصفحة التالية"
     >

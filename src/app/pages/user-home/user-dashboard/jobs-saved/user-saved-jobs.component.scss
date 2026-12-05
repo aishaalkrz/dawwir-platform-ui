@@ -43,75 +43,9 @@ $info: #3b82f6;
     }
   }
 
-  .state-message {
-    background: #fff;
-    border: 1px solid $border;
-    border-radius: 16px;
-    padding: 1rem;
-    text-align: center;
-    color: $muted;
-    box-shadow: $shadow;
 
-    &.loading {
-      display: grid;
-      justify-items: center;
-      gap: .5rem;
 
-      .spinner {
-        inline-size: 28px;
-        block-size: 28px;
-        border: 3px solid #e5e7eb;
-        border-top-color: $primary;
-        border-radius: 50%;
-        animation: spin .9s linear infinite;
-      }
-    }
 
-    &.error {
-      color: #991b1b;
-      background: #fef2f2;
-      border-color: #fecaca;
-    }
-
-    &.empty {
-      .empty-illustration {
-        inline-size: 80px;
-        block-size: 80px;
-        opacity: .6;
-        margin-bottom: 6px;
-      }
-
-      .retry-btn {
-        margin-top: 6px;
-        display: inline-flex;
-        align-items: center;
-        gap: 6px;
-        padding: .55rem .9rem;
-        border: 1px solid $border;
-        border-radius: 10px;
-        color: $text;
-        background: #fff;
-        text-decoration: none;
-        transition: box-shadow .2s, transform .15s;
-
-        &:hover {
-          box-shadow: $shadow;
-          transform: translateY(-2px);
-        }
-
-        &:focus-visible {
-          outline: none;
-          box-shadow: 0 0 0 4px rgba($info, .25);
-        }
-      }
-    }
-  }
-
-  @keyframes spin {
-    to {
-      transform: rotate(360deg);
-    }
-  }
 
   .table-wrapper {
     background: $card-bg;

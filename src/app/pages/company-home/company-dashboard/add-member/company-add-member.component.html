@@ -36,7 +36,7 @@
       <div class="actions">
         <button class="btn btn-primary btn-lg"
                 type="submit"
-                [disabled]="loading() || form.invalid || companyRoles().length === 0">
+                [disabled]="loading() || form.invalid || companyRoles().length === 0" [attr.aria-busy]="loading()">@if (loading()) {<app-spinner size="md" color="current"></app-spinner>}
           {{ loading() ? '...جاري الإضافة' : 'إضافة' }}
         </button>
         <button class="btn btn-ghost btn-sm" type="button" (click)="cancel()" [disabled]="loading()">إلغاء</button>

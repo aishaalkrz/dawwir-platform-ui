@@ -1,3 +1,4 @@
+import { FeedbackComponent } from 'libs/shared/ui/feedback/feedback.component';
 import { IconComponent } from 'libs/shared/ui/icons/icon.component';
 import type { OnInit } from '@angular/core';
 import { SecureResumeDirective } from 'src/app/directives/secure-resume.directive';
@@ -46,7 +47,7 @@ interface NewOrderSubmittedPayload {
 
 @Component({
   selector: 'app-company-orders.component',
-  imports: [IconComponent, SecureResumeDirective, CommonModule, FormsModule, ReactiveFormsModule, CustomSelectComponent],
+  imports: [FeedbackComponent, IconComponent, SecureResumeDirective, CommonModule, FormsModule, ReactiveFormsModule, CustomSelectComponent],
   templateUrl: './company-orders.component.html',
   changeDetection: ChangeDetectionStrategy.Eager,
   styleUrls: ['./company-orders.component.scss'],

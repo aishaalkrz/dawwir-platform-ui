@@ -1,3 +1,4 @@
+import { FeedbackComponent } from 'libs/shared/ui/feedback/feedback.component';
 import { IconName } from 'libs/shared/ui/icons/icons';
 import { IconComponent } from 'libs/shared/ui/icons/icon.component';
 import { CustomSelectComponent } from 'libs/shared/ui/drop-down/app-custom-select.component';
@@ -26,7 +27,7 @@ type FilterKind =
 @Component({
   selector: 'app-notifications',
   standalone: true,
-  imports: [IconComponent, CustomSelectComponent,CommonModule, FormsModule],
+  imports: [FeedbackComponent, IconComponent, CustomSelectComponent,CommonModule, FormsModule],
   templateUrl: './notifications.component.html',
   changeDetection: ChangeDetectionStrategy.Eager,
   styleUrl: './notifications.component.scss'

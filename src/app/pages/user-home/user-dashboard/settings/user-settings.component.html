@@ -82,12 +82,12 @@
           <span>أفهم أن الحذف لا يمكن التراجع عنه.</span>
         </label>
 
-        <div class="alert alert--error" *ngIf="dangerError">{{ dangerError }}</div>
+        <app-feedback *ngIf="dangerError" kind="error" [compact]="true" [inline]="true">{{ dangerError }}</app-feedback>
       </div>
     </section>
 
     <footer class="modal__footer">
-     
+
 
       <button class="btn"
               type="button"

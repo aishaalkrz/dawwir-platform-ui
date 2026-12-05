@@ -1,7 +1,8 @@
+import { SpinnerComponent } from 'libs/shared/ui/feedback/spinner.component';
 import { IconComponent } from 'libs/shared/ui/icons/icon.component';
 /* eslint-disable @typescript-eslint/no-non-null-assertion */
 /* eslint-disable no-useless-escape */
- 
+
 import { Component, inject, signal, ChangeDetectionStrategy } from '@angular/core';
 import { Router } from '@angular/router';
 import { FormBuilder, Validators, AbstractControl, ValidationErrors, ReactiveFormsModule } from '@angular/forms';
@@ -12,7 +13,7 @@ import { NotificationService } from '../../../../shared/ui/notification';
 @Component({
   selector: 'app-user-register-form',
   standalone: true,
-  imports: [IconComponent, CommonModule, ReactiveFormsModule],
+  imports: [SpinnerComponent, IconComponent, CommonModule, ReactiveFormsModule],
   templateUrl: './user-register-form.component.html',
   changeDetection: ChangeDetectionStrategy.Eager,
   styleUrl: './user-register-form.component.scss',
@@ -83,7 +84,7 @@ export class UserRegisterFormComponent {
         const status = err?.status as number | undefined;
         const serverMsg = (err?.error?.message || '').toString();
 
-        
+
         if (/Invalid email format/i.test(serverMsg)) {
           this.emailCtrl.setErrors({ ...(this.emailCtrl.errors || {}), email: true });
           this.emailCtrl.markAsTouched();

@@ -345,63 +345,11 @@ $transition-normal: 0.25s ease;
 }
 
 /* ===== states ===== */
-.loading-state {
-  display: grid;
-  place-items: center;
-  gap: 10px;
-  padding: 36px 0;
 
-  .spinner {
-    width: 26px;
-    height: 26px;
-    border-radius: 50%;
-    border: 3px solid #e5e7eb;
-    border-top-color: #2f65d6;
-    animation: spin .9s linear infinite;
-  }
-}
 
-.error-state {
-  display: grid;
-  gap: 10px;
-  padding: 18px;
-  background: #fef2f2;
-  border: 1px solid #fee2e2;
-  border-radius: 12px;
-  color: #991b1b;
 
-  .retry-btn {
-    justify-self: start;
-    appearance: none;
-    border: 0;
-    background: #ef4444;
-    color: #fff;
-    padding: 8px 12px;
-    border-radius: 8px;
-    cursor: pointer;
 
-    &:hover {
-      background: #dc2626;
-    }
-  }
-}
 
-.empty-state {
-  text-align: center;
-  color: #6b7280;
-  padding: 36px 0;
-
-  :is(img, app-icon) {
-    width: 28px;
-    opacity: .6;
-    margin-bottom: 8px;
-  }
-
-  h3 {
-    margin: 0 0 4px;
-    color: #111827;
-  }
-}
 
 /* ===== pagination ===== */
 .pagination {
@@ -437,11 +385,7 @@ $transition-normal: 0.25s ease;
   }
 }
 
-@keyframes spin {
-  to {
-    transform: rotate(-360deg);
-  }
-}
+
 
 /* responsive */
 @media (max-width: 720px) {

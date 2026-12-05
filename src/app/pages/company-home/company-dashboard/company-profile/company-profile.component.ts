@@ -1,3 +1,6 @@
+import { SpinnerComponent } from 'libs/shared/ui/feedback/spinner.component';
+import { SkeletonComponent } from 'libs/shared/ui/feedback/skeleton.component';
+import { FeedbackComponent } from 'libs/shared/ui/feedback/feedback.component';
 import { IconComponent } from 'libs/shared/ui/icons/icon.component';
 import { CustomSelectComponent } from 'libs/shared/ui/drop-down/app-custom-select.component';
 /* eslint-disable @typescript-eslint/no-non-null-assertion */
@@ -21,7 +24,7 @@ import { NotificationService } from 'libs/shared/ui/notification/notification.se
 @Component({
   selector: 'app-company-profile',
   standalone: true,
-  imports: [IconComponent, CustomSelectComponent,CommonModule, ReactiveFormsModule],
+  imports: [SpinnerComponent, SkeletonComponent, FeedbackComponent, IconComponent, CustomSelectComponent,CommonModule, ReactiveFormsModule],
   templateUrl: './company-profile.component.html',
   changeDetection: ChangeDetectionStrategy.Eager,
   styleUrls: ['./company-profile.component.scss']

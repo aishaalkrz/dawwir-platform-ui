@@ -1,3 +1,4 @@
+import { SpinnerComponent } from 'libs/shared/ui/feedback/spinner.component';
 import { IconComponent } from 'libs/shared/ui/icons/icon.component';
 /* eslint-disable @angular-eslint/prefer-inject */
 import { Component, inject, signal, OnInit, OnDestroy, ElementRef, ViewChild, ChangeDetectionStrategy } from '@angular/core';
@@ -11,7 +12,7 @@ import { Subscription } from 'rxjs';
 @Component({
   selector: 'app-forgot-password',
   standalone: true,
-  imports: [IconComponent, CommonModule, ReactiveFormsModule],
+  imports: [SpinnerComponent, IconComponent, CommonModule, ReactiveFormsModule],
   templateUrl: './forgot-password.component.html',
   changeDetection: ChangeDetectionStrategy.Eager,
   styleUrl: './forgot-password.component.scss',
@@ -63,7 +64,7 @@ export class ForgotPasswordComponent implements OnInit, OnDestroy {
     if (this.form.invalid) {
       this.form.markAllAsTouched();
       this.focusEmail();
-      return; 
+      return;
     }
 
     this.loading.set(true);

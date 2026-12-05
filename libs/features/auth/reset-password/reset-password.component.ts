@@ -1,3 +1,4 @@
+import { SpinnerComponent } from 'libs/shared/ui/feedback/spinner.component';
 import { IconComponent } from 'libs/shared/ui/icons/icon.component';
 /* eslint-disable no-useless-escape */
 /* eslint-disable @angular-eslint/prefer-inject */
@@ -14,7 +15,7 @@ import { NotificationService } from '../../../shared/ui/notification/notificatio
   templateUrl: './reset-password.component.html',
   styleUrls: ['./reset-password.component.scss'],
   changeDetection: ChangeDetectionStrategy.Eager,
-  imports: [IconComponent, CommonModule, ReactiveFormsModule],
+  imports: [SpinnerComponent, IconComponent, CommonModule, ReactiveFormsModule],
 })
 export class ResetPasswordComponent implements OnInit {
   private fb = inject(FormBuilder);

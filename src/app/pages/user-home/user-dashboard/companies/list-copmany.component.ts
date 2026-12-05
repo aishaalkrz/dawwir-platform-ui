@@ -1,3 +1,4 @@
+import { FeedbackComponent } from 'libs/shared/ui/feedback/feedback.component';
 import { IconComponent } from 'libs/shared/ui/icons/icon.component';
 import { FormsModule } from '@angular/forms';
 import { CustomSelectComponent } from 'libs/shared/ui/drop-down/app-custom-select.component';
@@ -11,7 +12,7 @@ import { fileUrl } from 'src/environments/environment';
 
 @Component({
   selector: 'app-list-copmany.component',
-  imports: [IconComponent, FormsModule, CustomSelectComponent,CommonModule],
+  imports: [FeedbackComponent, IconComponent, FormsModule, CustomSelectComponent,CommonModule],
   templateUrl: './list-copmany.component.html',
   changeDetection: ChangeDetectionStrategy.Eager,
   styleUrl: './list-copmany.component.scss',

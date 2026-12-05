@@ -101,44 +101,12 @@ $transition-bounce: 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
   border-radius: 16px;
   box-shadow: $shadow-md;
 
-  .spinner {
-    width: 48px;
-    height: 48px;
-    margin: 0 auto 20px;
-    border: 4px solid rgba($secondry-light-color, 0.2);
-    border-top-color: $secondry-light-color;
-    border-radius: 50%;
-    animation: spin 0.8s linear infinite;
-  }
-
-  @keyframes spin {
-    to {
-      transform: rotate(360deg);
-    }
-  }
-
   p {
     font-size: 16px;
     font-weight: 700;
     color: $secondry-color;
   }
 
-  .retry-btn {
-    margin-top: 16px;
-    padding: 12px 28px;
-    border: none;
-    border-radius: 10px;
-    background: linear-gradient(135deg, $primary-color, $secondry-light-color);
-    color: $white-color;
-    font-weight: 800;
-    cursor: pointer;
-    transition: all $transition-fast;
-
-    &:hover {
-      transform: translateY(-2px);
-      box-shadow: 0 8px 20px rgba($secondry-light-color, 0.3);
-    }
-  }
 }
 
 // =======================================
@@ -541,16 +509,6 @@ $transition-bounce: 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
       border-radius: 12px;
     }
 
-    .error-msg {
-      padding: 16px;
-      background: rgba($red-color, 0.08);
-      border: 1px solid rgba($red-color, 0.2);
-      border-radius: 10px;
-      color: $error-color;
-      font-size: 14px;
-      font-weight: 700;
-      text-align: center;
-    }
   }
 }
 
@@ -1100,24 +1058,6 @@ textarea {
 // =======================================
 // Alerts
 // =======================================
-.alert {
-  padding: 12px 16px;
-  border-radius: 12px;
-  font-size: 13px;
-  font-weight: 700;
-
-  &--error {
-    background: rgba($red-color, 0.12);
-    color: $error-color;
-    border: 1px solid rgba($red-color, 0.25);
-  }
-
-  &--info {
-    background: rgba($secondry-light-color, 0.12);
-    color: $secondry-color;
-    border: 1px solid rgba($secondry-light-color, 0.25);
-  }
-}
 
 // =======================================
 // Buttons
@@ -1221,7 +1161,7 @@ textarea {
 
     &__header {
       flex-wrap: wrap;
-      
+
       .__actions {
         width: 100%;
         justify-content: space-between;

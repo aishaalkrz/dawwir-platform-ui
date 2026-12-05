@@ -44,15 +44,15 @@
 
     <!-- Table Card -->
     <div class="tableCard">
-      <div *ngIf="loading()" class="state state--loading">
-        <div class="spinner"></div>
-        <p>جارٍ التحميل...</p>
-      </div>
+      <app-feedback *ngIf="loading()" kind="loading" layout="table">
 
-      <div *ngIf="errorMsg()" class="state state--error">
-        <app-icon name="warning" [size]="48"></app-icon>
+        <p>جارٍ التحميل...</p>
+      </app-feedback>
+
+      <app-feedback *ngIf="errorMsg()" kind="error">
+
         <p>{{ errorMsg() }}</p>
-      </div>
+      </app-feedback>
 
       <div class="tableWrap" *ngIf="!loading() && !errorMsg()">
         <table class="usersTable">
@@ -109,10 +109,10 @@
               </td>
             </tr>
             <tr *ngIf="!items().length">
-              <td colspan="5" class="empty">
-                <app-icon name="search" [size]="48"></app-icon>
+              <td colspan="5"><app-feedback kind="empty" [compact]="true">
+
                 <p>لا توجد نتائج</p>
-              </td>
+              </app-feedback></td>
             </tr>
           </tbody>
         </table>

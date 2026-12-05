@@ -102,18 +102,7 @@
         gap: 14px;
 
         /* رسالة خطأ عامة */
-        .form-error {
-          width: 100%;
-          background: $red-light;
-          border: 1px solid $red-light;
-          color: $error-color;
-          font-weight: 700;
-          font-size: 14px;
-          padding: 10px 12px;
-          border-radius: 12px;
-          text-align: center;
-          box-sizing: border-box;
-        }
+
 
         /* مجموعة حقل */
         .form-group {

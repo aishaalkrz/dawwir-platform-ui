@@ -1,3 +1,5 @@
+import { SkeletonComponent } from 'libs/shared/ui/feedback/skeleton.component';
+import { FeedbackComponent } from 'libs/shared/ui/feedback/feedback.component';
 import { IconComponent } from 'libs/shared/ui/icons/icon.component';
 import type { OnInit } from '@angular/core';
 import { Component, inject, signal, computed, ChangeDetectionStrategy } from '@angular/core';
@@ -17,7 +19,7 @@ function getParamDeep(route: ActivatedRoute, key: string): string | null {
 @Component({
   selector: 'app-company-job-details',
   standalone: true,
-  imports: [IconComponent, CommonModule],
+  imports: [SkeletonComponent, FeedbackComponent, IconComponent, CommonModule],
   templateUrl: './company-job-details.component.html',
   changeDetection: ChangeDetectionStrategy.Eager,
   styleUrls: ['./company-job-details.component.scss'],

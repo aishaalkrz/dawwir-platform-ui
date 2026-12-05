@@ -1,3 +1,4 @@
+import { SpinnerComponent } from 'libs/shared/ui/feedback/spinner.component';
 import { CustomSelectComponent } from 'libs/shared/ui/drop-down/app-custom-select.component';
 import type { OnInit } from '@angular/core';
 import { Component, inject, signal, ChangeDetectionStrategy } from '@angular/core';
@@ -20,7 +21,7 @@ type RoleOption = { id: number; nameEn: string; nameAr: string };
 @Component({
   selector: 'app-company-add-member',
   standalone: true,
-  imports: [CustomSelectComponent,CommonModule, ReactiveFormsModule],
+  imports: [SpinnerComponent, CustomSelectComponent,CommonModule, ReactiveFormsModule],
   templateUrl: './company-add-member.component.html',
   changeDetection: ChangeDetectionStrategy.Eager,
   styleUrls: ['./company-add-member.component.scss'],

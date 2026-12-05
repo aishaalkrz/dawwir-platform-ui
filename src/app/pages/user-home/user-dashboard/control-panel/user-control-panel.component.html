@@ -60,8 +60,8 @@
   </header>
 
   <div class="empCard">
-    <div *ngIf="loading()" class="empTable__loading">جارٍ التحميل…</div>
-    <div *ngIf="!loading() && errorMsg()" class="empTable__error">{{ errorMsg() }}</div>
+    <app-feedback *ngIf="loading()" kind="loading" [compact]="true" layout="table">جارٍ التحميل…</app-feedback>
+    <app-feedback *ngIf="!loading() && errorMsg()" kind="error" [compact]="true">{{ errorMsg() }}</app-feedback>
 
     <div class="empTable__scroll" *ngIf="!loading()">
       <table class="empTable" role="table">
@@ -89,8 +89,8 @@
             </td>
           </tr>
 
-          <tr *ngIf="items().length === 0">
-            <td colspan="4" class="empTable__empty">لا توجد طلبات حاليًا.</td>
+          <tr *ngIf="!errorMsg() && items().length === 0">
+            <td colspan="4"><app-feedback kind="empty" [compact]="true">لا توجد طلبات حاليًا.</app-feedback></td>
           </tr>
         </tbody>
       </table>
@@ -169,9 +169,9 @@
   </div>
 
   <ng-template #loadingDetailTpl>
-    <div class="state state--loading" style="padding:16px">جارٍ التحميل…</div>
+    <app-feedback style="padding:16px" kind="loading" [compact]="true">جارٍ التحميل…</app-feedback>
   </ng-template>
   <ng-template #noDetail>
-    <div style="padding:16px">لا توجد بيانات.</div>
+    <app-feedback style="padding:16px" kind="empty" [compact]="true">لا توجد بيانات.</app-feedback>
   </ng-template>
 </aside>

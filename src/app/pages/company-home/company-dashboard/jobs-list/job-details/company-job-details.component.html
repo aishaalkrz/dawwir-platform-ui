@@ -43,11 +43,11 @@
   </header>
 
   <!-- حالات -->
-  <div *ngIf="loading()" class="state state--loading">
-    <div class="skeleton headSkel"></div>
-    <div class="skeleton gridSkel"></div>
+  <div *ngIf="loading()" class="dw-feedback-skeleton-region" role="status"><span class="dw-visually-hidden">جارٍ تحميل التفاصيل…</span>
+    <app-skeleton class="headSkel" shape="rect"></app-skeleton>
+    <app-skeleton class="gridSkel" shape="rect"></app-skeleton>
   </div>
-  <div *ngIf="!loading() && error()" class="state state--error">{{ error() }}</div>
+  <app-feedback *ngIf="!loading() && error()" kind="error">{{ error() }}</app-feedback>
 
   <!-- المحتوى -->
   <div *ngIf="!loading() && job() as j" class="grid">
@@ -62,7 +62,7 @@
         <button class="callout__link" type="button" (click)="edit()">تعديل التاريخ</button>
       </div>
 
-     
+
   <div class="actionsRow">
     <button class="btn ok"
             type="button"

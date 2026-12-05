@@ -1,3 +1,5 @@
+import { FeedbackComponent } from 'libs/shared/ui/feedback/feedback.component';
+import { SkeletonComponent } from 'libs/shared/ui/feedback/skeleton.component';
 import { IconComponent } from 'libs/shared/ui/icons/icon.component';
 import type { OnInit } from '@angular/core';
 /* src/app/pages/admin-dashboard/control-panel/admin-control-panel.component.ts */
@@ -22,7 +24,7 @@ type SortDir = 'asc' | 'desc';
 @Component({
   selector: 'app-admin-control-panel',
   standalone: true,
-  imports: [IconComponent, CommonModule, FormsModule, AdminMicroChartsComponent, TopCompaniesWidgetComponent],
+  imports: [FeedbackComponent, SkeletonComponent, IconComponent, CommonModule, FormsModule, AdminMicroChartsComponent, TopCompaniesWidgetComponent],
   templateUrl: './admin-control-panel.component.html',
   changeDetection: ChangeDetectionStrategy.Eager,
   styleUrls: ['./admin-control-panel.component.scss'],
@@ -72,7 +74,7 @@ export class AdminControlPanelComponent implements OnInit {
     this.loadCards();
     this.loadUsers();
   }
-  
+
 
   // ===== API calls =====
   loadCards() {
@@ -84,7 +86,7 @@ export class AdminControlPanelComponent implements OnInit {
     this.loadingCards.set(false);
   },
 
-  
+
   error: () => { this.loadingCards.set(false); this.loadCardsError.set('تعذر تحميل الإحصاءات.'); }
 });
 

@@ -143,16 +143,7 @@ $transition-normal: 0.25s ease;
 }
 
 /* ============== الحالات ============== */
-.state {
-  &.loading, &.error, &.empty {
-    display: flex; align-items: center; justify-content: center;
-    text-align: center; border-radius: 16px;
-    padding: 1.25rem; margin: 1rem 0; font-weight: 700;
-  }
-  &.loading { background: #EFF6FF; color: $primary; }
-  &.error { background: #FEE2E2; color: $error; }
-  &.empty { background: #F3F4F6; color: $gray; }
-}
+
 
 /* ============== الشبكة ============== */
 .jobs-grid {

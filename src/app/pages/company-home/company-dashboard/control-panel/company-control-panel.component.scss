@@ -233,29 +233,6 @@ $transition-smooth: .32s cubic-bezier(.25, .46, .45, .94);
   border-spacing: 0;
   background: $white-color;
 
-  &__loading,
-  &__error {
-    padding: 32px 20px;
-    text-align: center;
-    font-weight: 500;
-  }
-
-  &__loading {
-    color: #64748b;
-  }
-
-  &__error {
-    color: #dc2626;
-    background: #fef2f2;
-  }
-
-  &__empty {
-    padding: 48px 20px !important;
-    text-align: center;
-    color: #94a3b8;
-    font-size: 15px;
-  }
-
   &__colActions {
     text-align: center;
   }
@@ -858,23 +835,6 @@ $transition-smooth: .32s cubic-bezier(.25, .46, .45, .94);
 }
 
 /* ===== State ===== */
-.state {
-  padding: 16px 20px;
-  border-radius: 12px;
-  text-align: center;
-  font-weight: 500;
-
-  &--loading {
-    background: #f1f5f9;
-    color: #475569;
-  }
-
-  &--error {
-    background: #fef2f2;
-    color: #dc2626;
-    border: 1px solid #fecaca;
-  }
-}
 
 /* ===== Modal ===== */
 .modal {
@@ -955,36 +915,6 @@ $transition-smooth: .32s cubic-bezier(.25, .46, .45, .94);
 }
 
 /* ===== Alert ===== */
-.alert {
-  padding: 10px 12px;
-  border-radius: 10px;
-  font-size: 13px;
-  margin-top: 12px;
-
-  &--error {
-    background: rgba($red-color, .1);
-    color: $red-color;
-    border: 1px solid rgba($red-color, .25);
-  }
-
-  &--success {
-    background: #f0fdf4;
-    color: #16a34a;
-    border: 1px solid #bbf7d0;
-  }
-
-  &--warning {
-    background: #fffbeb;
-    color: #d97706;
-    border: 1px solid #fde68a;
-  }
-
-  &--info {
-    background: #eff6ff;
-    color: #2563eb;
-    border: 1px solid #bfdbfe;
-  }
-}
 
 /* ===== Buttons ===== */
 .btn {

@@ -36,8 +36,8 @@
   </header>
 
   <!-- حالات تحميل/خطأ -->
-  <div *ngIf="loading()" class="state state--loading">جارٍ التحميل…</div>
-  <div *ngIf="!loading() && errorMsg()" class="state state--error">{{ errorMsg() }}</div>
+  <app-feedback *ngIf="loading()" kind="loading" layout="table">جارٍ التحميل…</app-feedback>
+  <app-feedback *ngIf="!loading() && errorMsg()" kind="error">{{ errorMsg() }}</app-feedback>
 
   <!-- الجدول -->
   <div class="tbl-wrap" *ngIf="!loading()">
@@ -90,8 +90,8 @@
           </td>
         </tr>
 
-        <tr *ngIf="view().length === 0">
-          <td colspan="6" class="empty">لا توجد طلبات مطابقة.</td>
+        <tr *ngIf="!errorMsg() && view().length === 0">
+          <td colspan="6"><app-feedback kind="empty" [compact]="true">لا توجد طلبات مطابقة.</app-feedback></td>
         </tr>
       </tbody>
     </table>
@@ -169,9 +169,9 @@
         <label class="formLabel">ملاحظة (اختياري)</label>
         <textarea class="f-input" rows="3" [(ngModel)]="hireNote"></textarea>
       </div>
-      <div class="alert alert--info">
+      <app-feedback kind="info" [compact]="true" [inline]="true">
         عند التوظيف، يقوم الخادم بتحديث صلاحيات اليوزر وضمّه لشركتكم.
-      </div>
+      </app-feedback>
     </div>
     <div class="modal__footer">
       <button class="btn" (click)="cancelHireModal()">إلغاء</button>
@@ -190,12 +190,12 @@
     </div>
     <div class="modal__body">
       <!-- حالة التحميل -->
-      <div *ngIf="profileLoading()" class="state state--loading">جارٍ التحميل…</div>
+      <app-feedback *ngIf="profileLoading()" kind="loading" layout="table">جارٍ التحميل…</app-feedback>
 
       <!-- حالة الخطأ -->
-      <div *ngIf="!profileLoading() && profileError()" class="state state--error">
+      <app-feedback *ngIf="!profileLoading() && profileError()" kind="error">
         {{ profileError() }}
-      </div>
+      </app-feedback>
 
       <!-- محتوى الملف الشخصي -->
       <ng-container *ngIf="!profileLoading() && !profileError() && applicantProfile() as profile">
@@ -365,8 +365,8 @@
   <!-- جسم -->
   <div class="drawer__body">
     <!-- تحميل / خطأ -->
-    <div *ngIf="detailLoad()" class="state state--loading">جارٍ تحميل التفاصيل…</div>
-    <div *ngIf="!detailLoad() && detailError()" class="state state--error">{{ detailError() }}</div>
+    <app-feedback *ngIf="detailLoad()" kind="loading" layout="table">جارٍ تحميل التفاصيل…</app-feedback>
+    <app-feedback *ngIf="!detailLoad() && detailError()" kind="error">{{ detailError() }}</app-feedback>
 
     <!-- محتوى التفاصيل -->
     <ng-container *ngIf="!detailLoad() && !detailError()">
@@ -433,7 +433,7 @@
       </ng-container>
 
       <ng-template #noDetail>
-        <div class="state">لا توجد تفاصيل متاحة.</div>
+        <app-feedback kind="empty">لا توجد تفاصيل متاحة.</app-feedback>
       </ng-template>
     </ng-container>
   </div>

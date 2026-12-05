@@ -29,9 +29,9 @@
   </div>
 
   <!-- حالات -->
-  <div *ngIf="loading()" class="state loading">جاري التحميل...</div>
-  <div *ngIf="!loading() && error()" class="state error">{{ error() }}</div>
-  <div *ngIf="!loading() && !error() && !result().items.length" class="state empty">لا توجد وظائف الآن.</div>
+  <app-feedback *ngIf="loading()" kind="loading">جاري التحميل...</app-feedback>
+  <app-feedback *ngIf="!loading() && error()" kind="error">{{ error() }}</app-feedback>
+  <app-feedback *ngIf="!loading() && !error() && !result().items.length" kind="empty">لا توجد وظائف الآن.</app-feedback>
 
   <!-- شبكة الكروت -->
   <div class="jobs-grid" *ngIf="!loading() && !error() && result().items.length">

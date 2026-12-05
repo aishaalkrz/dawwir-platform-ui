@@ -1,3 +1,4 @@
+import { FeedbackComponent } from 'libs/shared/ui/feedback/feedback.component';
 import { IconComponent } from 'libs/shared/ui/icons/icon.component';
 import type { OnInit } from '@angular/core';
 import { CommonModule, Location as NgLocation } from '@angular/common';
@@ -18,7 +19,7 @@ import { ProfileGateService } from 'src/app/services/profile-gate.service';
 @Component({
   selector: 'app-user-job-detail',
   standalone: true,
-  imports: [IconComponent, CommonModule, FormsModule],
+  imports: [FeedbackComponent, IconComponent, CommonModule, FormsModule],
   templateUrl: './user-job-detail.component.html',
   changeDetection: ChangeDetectionStrategy.Eager,
   styleUrls: ['./user-job-detail.component.scss'],

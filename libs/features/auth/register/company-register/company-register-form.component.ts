@@ -1,3 +1,4 @@
+import { SpinnerComponent } from 'libs/shared/ui/feedback/spinner.component';
 import { IconComponent } from 'libs/shared/ui/icons/icon.component';
 /* eslint-disable @typescript-eslint/no-unused-expressions */
 import { Component, computed, inject, signal, OnInit, OnDestroy, ChangeDetectionStrategy } from '@angular/core';
@@ -15,7 +16,7 @@ import { Subscription } from 'rxjs';
 @Component({
   selector: 'app-company-register-form',
   standalone: true,
-  imports: [IconComponent, CommonModule, ReactiveFormsModule, CustomSelectComponent],
+  imports: [SpinnerComponent, IconComponent, CommonModule, ReactiveFormsModule, CustomSelectComponent],
   templateUrl: './company-register-form.component.html',
   changeDetection: ChangeDetectionStrategy.Eager,
   styleUrls: ['./company-register-form.component.scss'],

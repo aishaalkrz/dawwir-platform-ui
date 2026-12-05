@@ -1,3 +1,4 @@
+import { FeedbackComponent } from 'libs/shared/ui/feedback/feedback.component';
 import { IconComponent } from 'libs/shared/ui/icons/icon.component';
 import type { OnInit } from '@angular/core';
 /* eslint-disable @typescript-eslint/no-empty-function */
@@ -14,7 +15,7 @@ type SortDir = 'asc' | 'desc';
 @Component({
   selector: 'app-list-companies',
   standalone: true,
-  imports: [IconComponent, CommonModule, FormsModule],
+  imports: [FeedbackComponent, IconComponent, CommonModule, FormsModule],
   templateUrl: './list-companies.component.html',
   changeDetection: ChangeDetectionStrategy.Eager,
   styleUrl: './list-companies.component.scss',

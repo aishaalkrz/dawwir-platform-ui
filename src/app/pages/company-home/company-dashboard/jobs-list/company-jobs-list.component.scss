@@ -224,21 +224,7 @@
 }
 
 /* ================= States ================= */
-.state {
-    padding: 12px 14px;
-    border-radius: var(--radius-md);
-    font-weight: 700;
 
-    &--loading {
-        background: #f8fafc;
-        color: var(--ink);
-    }
-
-    &--error {
-        background: #fee2e2;
-        color: #991b1b;
-    }
-}
 
 /* ================= Table ================= */
 .tableWrap {

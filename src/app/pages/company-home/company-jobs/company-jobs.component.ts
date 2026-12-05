@@ -1,3 +1,4 @@
+import { FeedbackComponent } from 'libs/shared/ui/feedback/feedback.component';
 import { IconComponent } from 'libs/shared/ui/icons/icon.component';
 // company-jobs.component.ts
 import { Component, OnDestroy, OnInit, computed, effect, Injector, inject, signal, ChangeDetectionStrategy } from '@angular/core';
@@ -14,7 +15,7 @@ import { LEVEL_LABELS, PagedResult, STATUS_LABELS, TYPE_LABELS } from 'src/app/m
 @Component({
   selector: 'app-company-jobs',
   standalone: true,
-  imports: [IconComponent, CommonModule, FormsModule, RouterModule],
+  imports: [FeedbackComponent, IconComponent, CommonModule, FormsModule, RouterModule],
   templateUrl: './company-jobs.component.html',
   changeDetection: ChangeDetectionStrategy.Eager,
   styleUrls: ['./company-jobs.component.scss'],
