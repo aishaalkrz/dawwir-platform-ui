@@ -235,14 +235,28 @@
   outline-offset: 2px;
   opacity: 1;
 }
-.toast-progress {
+// Keep the timer inside the rounded toast and independent of legacy vendor colors.
+.dw-toast {
+  overflow: hidden;
+  --dw-toast-progress-color: var(--dw-color-primary);
+}
+
+.dw-toast--success { --dw-toast-progress-color: var(--dw-color-success); }
+.dw-toast--error { --dw-toast-progress-color: var(--dw-color-danger); }
+.dw-toast--warning { --dw-toast-progress-color: var(--dw-color-warning); }
+
+.dw-toast .toast-progress {
   position: absolute;
+  left: auto;
+  right: auto;
   inset-inline-start: 0;
-  bottom: 0;
-  height: var(--dw-space-1);
-  background: currentColor;
-  opacity: 0.2;
+  inset-inline-end: auto;
+  inset-block-end: 0;
+  height: 3px;
+  background: var(--dw-toast-progress-color);
+  opacity: 1;
   border-radius: var(--dw-radius-pill);
+  pointer-events: none;
 }
 @keyframes dw-toast-progress {
   from {
