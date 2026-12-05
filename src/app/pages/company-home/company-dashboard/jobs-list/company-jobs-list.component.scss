@@ -1,4 +1,5 @@
 @use '../../../../../variables.scss' as *;
+@use '../../../../../../libs/shared/ui/styles/abstracts' as shared;
 
 /* ==== design tokens ==== */
 :host {
@@ -53,12 +54,12 @@
     border-radius: var(--radius-md);
     background: #fff;
     outline: none;
-    transition: box-shadow .18s, border-color .18s;
+    transition: box-shadow var(--dw-transition-fast), border-color var(--dw-transition-fast);
 
     &:focus {
-        border-color: $secondry-color;
-        box-shadow: 0 0 0 4px rgba($secondry-color, .18);
+        @include shared.control-focus;
     }
+    @media (prefers-reduced-motion: reduce) { transition: none; }
 
     &.city {
         min-width: 180px;
