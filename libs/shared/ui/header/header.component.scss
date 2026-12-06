@@ -3,7 +3,6 @@ app-header.public-header {
   .site-header {
     position: relative;
     background: linear-gradient(to right, #e6f2ff, #e6f0fa);
-    border-block-end: var(--dw-border-thin) solid var(--dw-color-divider);
     color: var(--dw-color-text);
     font-family: var(--dw-font-family);
   }
@@ -20,7 +19,7 @@ app-header.public-header {
     align-items: center;
     gap: var(--dw-space-2);
     color: var(--dw-color-primary);
-    font-size: var(--dw-font-xl);
+    font-size: var(--dw-font-2xl);
     font-weight: var(--dw-weight-bold);
     white-space: nowrap;
     text-decoration: none;
