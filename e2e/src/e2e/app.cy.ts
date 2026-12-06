@@ -24,7 +24,7 @@ describe('Dawwir Arabic public homepage', () => {
   });
 
   it('supports primary navigation and anonymous login access', () => {
-    cy.contains('app-header .desktop li', 'عن منصة دوّر').click();
+    cy.contains('app-header .desktop a', 'عن منصة دوّر').click();
     cy.location('pathname').should('equal', '/about-platform');
     cy.visit('/');
     cy.contains('app-header .desktop button', 'تسجيل دخول').click();

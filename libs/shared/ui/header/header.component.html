@@ -1,11 +1,12 @@
-<header class="site-header">
+<header class="site-header" (keydown)="keyboardDown = true" (keydown.escape)="onEscape($event, menuToggle)">
+  <div class="header-inner" [class.dw-page]="publicHeader" [class.dw-page--fluid]="publicHeader">
   <!-- Logo -->
   <div class="logo-container">
     <ng-container *ngTemplateOutlet="logoTemplate"></ng-container>
   </div>
 
   <!-- Navigation desktop -->
-  <div class="menu-container desktop">
+  <div class="menu-container desktop" role="navigation" aria-label="التنقل الرئيسي">
     <ng-container *ngTemplateOutlet="menuTemplate"></ng-container>
   </div>
 
@@ -15,11 +16,12 @@
   </div>
 
   <!-- زر الهامبرغر للموبايل -->
-  <button class="hamburger mobile dw-icon-button" type="button" (click)="toggleMenu()" aria-label="القائمة"><app-icon name="menu" color="primary"></app-icon></button>
+  <button #menuToggle [attr.aria-expanded]="menuOpen" aria-controls="site-header-menu" class="hamburger mobile dw-icon-button" type="button" (click)="toggleMenu()" aria-label="القائمة"><app-icon name="menu" color="primary"></app-icon></button>
 
   <!-- القائمة المنسدلة للموبايل -->
-  <div class="mobile-menu" [class.open]="menuOpen">
+  <div id="site-header-menu" class="mobile-menu" [class.open]="menuOpen" (click)="onMenuClick($event, menuToggle)">
     <ng-container *ngTemplateOutlet="menuTemplate"></ng-container>
     <ng-container *ngTemplateOutlet="authTemplate"></ng-container>
+  </div>
   </div>
 </header>

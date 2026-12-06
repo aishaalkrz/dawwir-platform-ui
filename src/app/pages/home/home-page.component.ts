@@ -4,14 +4,14 @@ import { Component, DOCUMENT, Inject, ChangeDetectionStrategy } from '@angular/c
 import { CommonModule } from '@angular/common';
 import { HomeHeroComponent } from './home-hero/home-hero.component';
 import { HeaderComponent } from '../../../../libs/shared/ui/header/header.component';
-import { Router, RouterLink } from '@angular/router';
+import { Router, RouterLink, RouterLinkActive } from '@angular/router';
 import { SearchJobComponent } from './search-job/search-job.component';
 import { LatestJobsComponent } from './latest-jobs/latest-jobs.component';
 import { JobSearchDto } from 'src/app/models/jobs.model';
 
 @Component({
   selector: 'app-home-page',
-  imports: [IconComponent, CommonModule, HomeHeroComponent, HeaderComponent, SearchJobComponent, LatestJobsComponent, RouterLink],
+  imports: [IconComponent, CommonModule, HomeHeroComponent, HeaderComponent, SearchJobComponent, LatestJobsComponent, RouterLink, RouterLinkActive],
   templateUrl: './home-page.component.html',
   changeDetection: ChangeDetectionStrategy.Eager,
   styleUrl: './home-page.component.scss',
@@ -19,6 +19,7 @@ import { JobSearchDto } from 'src/app/models/jobs.model';
 export class HomePageComponent {
 
 
+    activeHeaderSection = 'search-job-sec';
     private headerOffset = 80; 
 
   constructor(private router: Router , @Inject(DOCUMENT) private document: Document) {}
@@ -45,6 +46,7 @@ export class HomePageComponent {
    scrollTo(id: string) {
     const el = this.document.getElementById(id);
     if (!el) return;
+    this.activeHeaderSection = id;
 
     // نحسب موضع القسم مع تعويض الهيدر
     const y = el.getBoundingClientRect().top + window.pageYOffset - this.headerOffset;
