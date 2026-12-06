@@ -9,6 +9,7 @@ describe('DW-7.3.1 semantic icons on actual layouts (mocked HTTP only)',()=>{
   cy.intercept('https://localhost:7160/**',{statusCode:503,body:{}});
   cy.intercept('**/api/**',{data:[],items:[],totalCount:0});cy.intercept('**/hubs/**',{statusCode:503,body:{}});
   cy.intercept('GET','**/api/notifications*',[]);
+  cy.intercept('GET','**/api/orders/me/summaries',[]);
   cy.intercept('GET','**/api/profiles/me',{data:{userId:987654,fullName:'Synthetic profile',skills:[],languages:[],employmentStatus:'Not Set'}});
   cy.intercept('GET','**/api/companie/987654',{data:{companyId:987654,companyName:'Synthetic company',sizeRange:'1-10'}});
   cy.intercept('GET','**/api/companie/987654/roles',{data:[{id:987655,name:'HR',scope:'Company'}]});

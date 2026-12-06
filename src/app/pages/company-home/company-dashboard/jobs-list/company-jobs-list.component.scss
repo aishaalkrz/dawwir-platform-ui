@@ -228,67 +228,28 @@
 
 
 /* ================= Table ================= */
-.tableWrap {
-    background: #fff;
-    border: 1px solid var(--border);
-    border-radius: var(--radius-lg);
-    box-shadow: var(--shadow-3);
-    overflow: hidden;
-}
+
 
 .jobsTable {
     width: 100%;
-    border-collapse: separate;
-    border-spacing: 0;
-    font-size: 14px;
 
     thead th {
         position: sticky;
         top: 0;
         z-index: 1;
-        text-align: right;
-        background: var(--bg-soft);
-        color: var(--ink-strong);
-        font-weight: 800;
-        padding: 14px 12px;
-        border-bottom: 1px solid var(--border);
-        box-shadow: inset 0 -1px 0 var(--border);
         white-space: nowrap;
     }
 
-    tbody td {
-        padding: 16px;
-        border-bottom: 1px solid #f1f5f9;
-        vertical-align: middle;
-        height: 40px;
 
-    }
 
-    tbody tr {
-        transition: background-color .12s;
 
-        &:nth-child(odd) {
-            background: #fff;
-        }
-
-        &:nth-child(even) {
-            background: var(--bg-soft-2);
-        }
-
-        &:hover {
-            background: #f5f9ff;
-        }
-    }
 
     td.titleCell {
         max-width: 360px;
         white-space: nowrap;
-        overflow: hidden;
         text-overflow: ellipsis;
 
         a {
-            color: $secondry-color;
-            font-weight: 800;
             text-decoration: none;
 
             &:hover {
@@ -297,30 +258,26 @@
         }
 
         .sub {
-            font-size: 12px;
-            color: var(--muted);
             margin-top: 2px;
         }
     }
 
-    td.center {
-        text-align: center;
-    }
+
 }
-.jobsTable tbody tr[data-status="open"] td.titleCell::before      { background: #10b981; } /* أخضر */
-.jobsTable tbody tr[data-status="paused"] td.titleCell::before    { background: #eab308; } /* أصفر */
-.jobsTable tbody tr[data-status="closed"] td.titleCell::before    { background: #94a3b8; } /* رمادي */
-.jobsTable tbody tr[data-status="filled"] td.titleCell::before    { background: #3b82f6; } /* أزرق */
-.jobsTable tbody tr[data-status="cancelled"] td.titleCell::before { background: #ef4444; } /* أحمر */
-.jobsTable tbody tr[data-status="default"] td.titleCell::before   { background: #cbd5e1; }
+ /* أخضر */
+ /* أصفر */
+ /* رمادي */
+ /* أزرق */
+ /* أحمر */
+
 
 /* هَوَر ملوّن خفيف لكل حالة (يتفوّق على الهفر الافتراضي) */
-.jobsTable tbody tr[data-status="open"]:hover      { background: rgba(16,185,129,.08); }
-.jobsTable tbody tr[data-status="paused"]:hover    { background: rgba(234,179,8,.10); }
-.jobsTable tbody tr[data-status="closed"]:hover    { background: rgba(148,163,184,.12); }
-.jobsTable tbody tr[data-status="filled"]:hover    { background: rgba(59,130,246,.10); }
-.jobsTable tbody tr[data-status="cancelled"]:hover { background: rgba(239,68,68,.10); }
-.jobsTable tbody tr[data-status="default"]:hover   { background: #f5f7fb; }
+
+
+
+
+
+
 
 /* ================= Badges ================= */
 .badge {
@@ -380,9 +337,7 @@
 
 /* ================= Responsive ================= */
 @media (max-width: 992px) {
-    .jobsTable {
-        font-size: 13px;
-    }
+
 
     .jobsTable td.titleCell {
         max-width: 300px;
@@ -400,14 +355,9 @@
         height: 40px;
     }
 
-    .jobsTable thead th {
-        font-size: 13px;
-        padding: 10px;
-    }
 
-    .jobsTable tbody td {
-        padding: 10px;
-    }
+
+
 
     .actions {
         gap: 6px;
@@ -434,57 +384,3 @@
     }
 }
 /* ===== Pagination ===== */
-.pagination {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  padding: 16px 24px;
-  border-top: 1px solid #e2e8f0;
-  gap: 16px;
-  flex-wrap: wrap;
-}
-
-.pagination__info {
-  color: #64748b;
-  font-weight: 500;
-  font-size: 14px;
-
-  strong {
-    color: #0f172a;
-    font-weight: 700;
-  }
-}
-
-.pagination__controls {
-  display: flex;
-  gap: 8px;
-}
-
-.pagination__btn {
-  min-width: 40px;
-  height: 40px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  border: 1px solid #e2e8f0;
-  border-radius: 10px;
-  background: #fff;
-  font-weight: 700;
-  cursor: pointer;
-  transition: all 0.2s;
-
-  &:hover:not(:disabled):not(.pagination__btn--active) {
-    background: #f8fafc;
-  }
-
-  &:disabled {
-    opacity: 0.4;
-    cursor: not-allowed;
-  }
-
-  &--active {
-    background: #0ea5e9;
-    color: #fff;
-    border-color: #0ea5e9;
-  }
-}

@@ -240,76 +240,40 @@ $status-hired: #10b981;
   --top-offset: 280px;
   /* عدّلها بحسب ارتفاع ما فوق الجدول */
   --tbl-max-h: max(360px, calc(100vh - var(--top-offset)));
-
-  background: $bg-card;
-  border: 1px solid $border-light;
-  border-radius: 16px;
-  box-shadow: $shadow-sm;
-  overflow: auto;
   max-height: var(--tbl-max-h);
 
   scrollbar-width: thin;
   scrollbar-color: rgba(2, 6, 23, .18) transparent;
 
   &::-webkit-scrollbar {
-    height: 10px;
     width: 10px;
   }
 
-  &::-webkit-scrollbar-thumb {
-    background: rgba(2, 6, 23, .18);
-    border-radius: 999px;
-  }
+
 }
 
 .tbl {
   width: 100%;
-  border-collapse: separate;
-  border-spacing: 0;
-  font-size: $tbl-font;
-  background: #fff;
 
   thead th {
     position: sticky;
     top: 0;
     z-index: 1;
-    height: $tbl-head-h;
-    padding: 0 $tbl-pad-x;
-    text-align: right;
-    font-weight: 800;
-    font-size: 13px;
-    color: $text-secondary;
-    background: #fff;
-    border-bottom: 1px solid $border-mid;
     white-space: nowrap;
   }
 
-  tbody tr {
-    transition: background .12s ease;
-  }
 
-  tbody tr:nth-child(even) {
-    background: rgba(2, 6, 23, .02);
-  }
 
-  tbody tr:hover {
-    background: rgba($primary-blue, .06);
-  }
+
+
+
 
   tbody td {
-    height: $tbl-row-h;
-    padding: 0 $tbl-pad-x;
-    border-bottom: 1px solid $border-light;
-    vertical-align: middle;
-    color: $text-primary;
     white-space: nowrap;
-    overflow: hidden;
     text-overflow: ellipsis;
   }
 
-  tbody tr:last-child td {
-    border-bottom: 0;
-  }
+
 }
 
 /* عرض الأعمدة */
@@ -350,7 +314,6 @@ $col6: 120px;
   thead th:nth-child(6),
   tbody td:nth-child(6) {
     min-width: $col6;
-    text-align: center;
   }
 }
 
@@ -453,65 +416,16 @@ $col6: 120px;
   height: auto;
 }
 
-.empTable__colActions .btn {
-  color: $primary-blue;
-}
+
 
 /* ===== Pagination ===== */
-.pagination {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  padding: 16px 24px;
-  border-top: 1px solid #e2e8f0;
-  gap: 16px;
-  flex-wrap: wrap;
-}
 
-.pagination__info {
-  color: #64748b;
-  font-weight: 500;
-  font-size: 14px;
 
-  strong {
-    color: #0f172a;
-    font-weight: 700;
-  }
-}
 
-.pagination__controls {
-  display: flex;
-  gap: 8px;
-}
 
-.pagination__btn {
-  min-width: 40px;
-  height: 40px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  border: 1px solid #e2e8f0;
-  border-radius: 10px;
-  background: white;
-  font-weight: 700;
-  cursor: pointer;
-  transition: all 0.2s;
 
-  &:hover:not(:disabled):not(.pagination__btn--active) {
-    background: #f8fafc;
-  }
 
-  &:disabled {
-    opacity: 0.4;
-    cursor: not-allowed;
-  }
 
-  &--active {
-    background: #0ea5e9;
-    color: white;
-    border-color: #0ea5e9;
-  }
-}
 
 /* ==========================================================================
    الدُّرَاور + الخلفية
@@ -520,25 +434,7 @@ $drawer-width: min(520px, 94vw);
 $drawer-z: 1000;
 $backdrop-z: 999;
 
-.drawer-backdrop {
-  position: fixed;
-  inset: 0;
-  background: rgba(2, 6, 23, .48);
-  backdrop-filter: blur(6px);
-  -webkit-backdrop-filter: blur(6px);
-  z-index: $backdrop-z;
-  opacity: 0;
-  visibility: hidden;
-  pointer-events: none;
-  transition: opacity .22s ease, visibility 0s linear .22s;
 
-  &.drawer-backdrop--visible {
-    opacity: 1;
-    visibility: visible;
-    pointer-events: auto;
-    transition: opacity .22s ease;
-  }
-}
 
 .drawer {
   position: fixed;
@@ -554,84 +450,20 @@ $backdrop-z: 999;
   inset-inline-start: calc(-1 * $drawer-width);
   transition: inset-inline-start .28s ease;
 
-  &.drawer--open {
-    inset-inline-start: 0;
-  }
+
 
   [dir="ltr"] & {
     inset-inline-end: calc(-1 * $drawer-width);
     inset-inline-start: auto;
 
-    &.drawer--open {
-      inset-inline-end: 0;
-    }
+
   }
 
-  .drawer__grip {
-    display: none;
-    height: 24px;
-  }
 
-  .drawer__header {
-    position: sticky;
-    top: 0;
-    z-index: 2;
-    background: #fff;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 12px;
-    padding: 16px 18px;
-    border-bottom: 1px solid $border-light;
 
-    .drawer__titlewrap {
-      display: grid;
-      gap: 2px;
-      min-width: 0;
-    }
 
-    .drawer__title {
-      margin: 0;
-      font-size: 18px;
-      font-weight: 900;
-      color: $primary-dark;
-      overflow: hidden;
-      text-overflow: ellipsis;
-      white-space: nowrap;
-    }
 
-    .drawer__subtitle {
-      margin: 0;
-      font-size: 13px;
-      color: $text-secondary;
-      overflow: hidden;
-      text-overflow: ellipsis;
-      white-space: nowrap;
-    }
 
-    .btn-plain {
-      width: 40px;
-      height: 40px;
-      border: 1px solid $border-light;
-      border-radius: 10px;
-      background: #fff;
-      color: $text-secondary;
-      cursor: pointer;
-
-      &:hover {
-        background: #f3f4f6;
-      }
-
-      &:focus-visible {
-        outline: 2px solid $primary-blue;
-        outline-offset: 2px;
-      }
-    }
-  }
-
-  .drawer__body {
-    padding: 16px;
-  }
 }
 
 .drawer__section {
@@ -691,104 +523,7 @@ $backdrop-z: 999;
 $modal-z: 9999;
 $modal-backdrop-z: 9998;
 
-.modal {
-  position: fixed;
-  inset: 0;
-  z-index: $modal-z;
-  display: grid;
-  place-items: center;
-  padding: 16px;
-  animation: modalFadeIn .18s ease-out;
 
-  &__backdrop {
-    position: absolute;
-    inset: 0;
-    background: rgba(2, 6, 23, .45);
-    backdrop-filter: blur(3px);
-    -webkit-backdrop-filter: blur(3px);
-    z-index: $modal-backdrop-z;
-  }
-
-  &__panel {
-    position: relative;
-    width: min(520px, calc(100% - 24px));
-    max-height: 86vh;
-    background: #fff;
-    /* أبيض ثابت */
-    color: $text-primary;
-    border: 1px solid rgba(2, 6, 23, .08);
-    border-radius: 14px;
-    box-shadow: 0 24px 60px rgba(2, 6, 23, .20), 0 12px 24px rgba(2, 6, 23, .12);
-    overflow: hidden;
-    display: grid;
-    grid-template-rows: auto 1fr auto;
-    animation: modalSlideIn .2s ease-out;
-    z-index: calc($modal-z + 1);
-  }
-
-  &__header {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 12px;
-    padding: 14px 16px;
-    border-bottom: 1px solid rgba(2, 6, 23, .06);
-    background: #fff;
-
-    h3 {
-      margin: 0;
-      font-size: 16px;
-      font-weight: 900;
-      color: $primary-dark;
-      letter-spacing: -.01em;
-    }
-
-    .btn-plain {
-      width: 36px;
-      height: 36px;
-      border-radius: 10px;
-      border: 1px solid rgba(2, 6, 23, .08);
-      background: #fff;
-      color: #64748b;
-      cursor: pointer;
-
-      &:hover {
-        background: #f3f4f6;
-      }
-
-      &:focus-visible {
-        outline: 2px solid $primary-blue;
-        outline-offset: 2px;
-      }
-    }
-  }
-
-  &__body {
-    padding: 14px 16px;
-    overflow: auto;
-    scrollbar-width: thin;
-    scrollbar-color: rgba(2, 6, 23, .18) transparent;
-
-    &::-webkit-scrollbar {
-      width: 10px;
-    }
-
-    &::-webkit-scrollbar-thumb {
-      background: rgba(2, 6, 23, .18);
-      border-radius: 999px;
-    }
-  }
-
-  &__footer {
-    display: flex;
-    align-items: center;
-    justify-content: flex-end;
-    gap: 8px;
-    padding: 12px 16px;
-    border-top: 1px solid rgba(2, 6, 23, .06);
-    background: #fff;
-  }
-}
 
 /* عناصر النموذج داخل المودال */
 .formRow {
@@ -885,26 +620,7 @@ $modal-backdrop-z: 9998;
 /* تنبيه بسيط */
 
 /* تجاوب المودال */
-@media (max-width: 560px) {
-  .modal {
-    padding: 12px;
-  }
 
-  .modal__panel {
-    width: 100%;
-    max-height: 88vh;
-    border-radius: 12px;
-  }
-
-  .modal__header,
-  .modal__footer {
-    padding: 12px;
-  }
-
-  .modal__body {
-    padding: 12px;
-  }
-}
 
 /* حركات */
 @keyframes modalFadeIn {
@@ -938,13 +654,9 @@ $modal-backdrop-z: 9998;
     flex: 1 1 100%;
   }
 
-  .tbl thead th {
-    font-size: 12px;
-  }
 
-  .tbl tbody td {
-    font-size: 13px;
-  }
+
+
 }
 
 @media (max-width: 480px) {
@@ -984,31 +696,9 @@ $blue-700: #1d4ed8;
 $blue-800: #1e40af;
 
 /* ===== مودال كبير ===== */
-.modal--large .modal__panel {
-  max-width: 850px;
-  max-height: 90vh;
-}
 
-.modal--large .modal__body {
-  padding: 2rem;
 
-  &::-webkit-scrollbar {
-    width: 6px;
-  }
 
-  &::-webkit-scrollbar-track {
-    background: $blue-50;
-  }
-
-  &::-webkit-scrollbar-thumb {
-    background: $blue-200;
-    border-radius: 3px;
-
-    &:hover {
-      background: $primary-blue;
-    }
-  }
-}
 
 /* ===== رأس الملف الشخصي ===== */
 .profile-header {
@@ -1306,9 +996,7 @@ $blue-800: #1e40af;
 
 /* ===== Responsive ===== */
 @media (max-width: 768px) {
-  .modal--large .modal__body {
-    padding: 1.25rem;
-  }
+
 
   .profile-header {
     flex-direction: column;
@@ -1350,10 +1038,7 @@ $blue-800: #1e40af;
 }
 
 @media (max-width: 480px) {
-  .modal--large .modal__panel {
-    max-width: 100%;
-    margin: 0.5rem;
-  }
+
 
   .profile-section {
     padding: 1rem;

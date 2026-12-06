@@ -1,5 +1,3 @@
-<!-- eslint-disable @angular-eslint/template/click-events-have-key-events -->
-<!-- eslint-disable @angular-eslint/template/interactive-supports-focus -->
 <!-- eslint-disable @angular-eslint/template/eqeqeq -->
 <!-- ===== Summary / Stats ===== -->
 <section class="sumSection" dir="rtl" aria-label="احصائيات سريعة">
@@ -70,7 +68,7 @@
       {{ errorMsg() }}
     </app-feedback>
 
-    <div class="empTable__scroll" *ngIf="!loading()">
+    <app-table class="empTable__scroll" *ngIf="!loading()" label="جدول البيانات">
       <table class="empTable" role="table">
         <thead>
           <tr>
@@ -157,57 +155,31 @@
 </tbody>
 
       </table>
-    </div>
+    </app-table>
 
     <!-- Pager -->
-    <nav
-      class="empPager"
-      role="navigation"
-      aria-label="ترقيم الصفحات"
-      *ngIf="pages().length > 1"
-    >
-      <button
-        class="empPager__page empPager__page--nav"
-        aria-label="السابق"
-        (click)="prevPage()"
-      ><app-icon name="chevronLeft"></app-icon></button>
-
-      <button
-        class="empPager__page"
-        *ngFor="let p of pages()"
-        [class.empPager__page--current]="p === pageIndex()"
-        (click)="goToPage(p)"
-      >
-        {{ p }}
-      </button>
-
-      <button
-        class="empPager__page empPager__page--nav"
-        aria-label="التالي"
-        (click)="nextPage()"
-      ><app-icon name="chevronRight" size="md"></app-icon></button>
-    </nav>
+    <app-pagination *ngIf="pages().length > 1" [page]="pageIndex()" [pageCount]="pages().length" [total]="totalCount()" [pageSize]="pageSize()" (pageChange)="goToPage($event)"/>
   </div>
 </section>
 
-<div class="drawer-backdrop" [class.drawer-backdrop--visible]="profileOpen()" (click)="closeProfile()"></div>
+
 
 <!-- Drawer -->
-<aside class="drawer" [class.drawer--open]="profileOpen()" role="dialog" aria-modal="true" aria-labelledby="drawerTitle">
+<app-dialog [open]="profileOpen()" [drawer]="true" [wide]="true" label="تفاصيل" (dismissed)="closeProfile()">
   <!-- شريط السحب للأجهزة اللمسية (جمالي) -->
   <div class="drawer__grip" aria-hidden="true"></div>
 
   <!-- Header -->
-  <div class="drawer__header">
+  <div class="dw-dialog__header">
     <div class="drawer__titlewrap">
-      <h3 id="drawerTitle" class="drawer__title">بروفايل الموظف</h3>
+      <h3 id="drawerTitle" class="dw-dialog__title">بروفايل الموظف</h3>
       <p class="drawer__subtitle" *ngIf="profile() as u">{{ u?.fullName || '—' }}</p>
     </div>
     <button class="btn btn-icon btn-plain" type="button" (click)="closeProfile()" aria-label="إغلاق"><app-icon name="close" size="md"></app-icon></button>
   </div>
 
   <!-- Body -->
-  <div class="drawer__body" *ngIf="!loadingProfile(); else loadingProfileTpl">
+  <div class="dw-dialog__body" *ngIf="!loadingProfile(); else loadingProfileTpl">
     <ng-container *ngIf="profile() as u; else emptyProfileTpl">
       <header class="profile-head profile-head--rich">
         <img class="avatar avatar--xl" [src]="fileUrl(u.profilePhoto)" [alt]="u.fullName" (error)="onImgError($event)" />
@@ -313,23 +285,15 @@
   <app-feedback style="padding: 16px;" kind="empty" [compact]="true">لا توجد بيانات للعرض.</app-feedback>
 </ng-template>
 
-</aside>
+</app-dialog>
 
 <!-- ===== Edit Role Modal ===== -->
-<div class="modal" *ngIf="editOpen()"       role="dialog">
-  <div class="modal__backdrop" (click)="!editSaving() && closeEdit()"></div>
-  <div
-    class="modal__panel"
-
-    role="dialog"
-    aria-modal="true"
-    aria-labelledby="editRoleTitle"
-  >
-    <div class="modal__header">
+<app-dialog *ngIf="editOpen()" labelledBy="editRoleTitle" [busy]="editSaving()" (dismissed)="!editSaving() && closeEdit()">
+    <div class="dw-dialog__header">
       <h3 id="editRoleTitle">تعديل صلاحية الموظف</h3>
     </div>
 
-    <div class="modal__body">
+    <div class="dw-dialog__body">
       <app-feedback *ngIf="editLoading()" kind="loading">
         جارٍ تحميل الأدوار…
       </app-feedback>
@@ -346,21 +310,18 @@
       </div>
     </div>
 
-    <div class="modal__footer">
-      <button
-        class="btn btn-ghost"
+    <div class="dw-dialog__footer">
+      <button type="button"
         (click)="closeEdit()"
         [disabled]="editSaving()"
-      >
+       class="dw-button dw-button--outline" data-dialog-cancel>
         إلغاء
       </button>
-      <button
-        class="btn btn-primary"
+      <button type="button"
         (click)="saveEdit()"
         [disabled]="editSaving() || !editRoleId()"
-      >
+       class="dw-button dw-button--primary">
         {{ editSaving() ? 'جارٍ الحفظ…' : 'حفظ' }}
       </button>
     </div>
-  </div>
-</div>
+  </app-dialog>

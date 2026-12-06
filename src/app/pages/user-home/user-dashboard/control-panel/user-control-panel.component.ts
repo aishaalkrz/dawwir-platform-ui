@@ -1,3 +1,6 @@
+import { DialogComponent } from 'libs/shared/ui/dialog/dialog.component';
+import { PaginationComponent } from 'libs/shared/ui/pagination/pagination.component';
+import { TableComponent } from 'libs/shared/ui/table/table.component';
 import { FeedbackComponent } from 'libs/shared/ui/feedback/feedback.component';
 import { IconComponent } from 'libs/shared/ui/icons/icon.component';
 import { filter } from 'rxjs';
@@ -19,7 +22,7 @@ import { takeUntilDestroyed, toObservable } from '@angular/core/rxjs-interop'; /
 @Component({
   selector: 'app-user-control-panel',
   standalone: true,
-  imports: [FeedbackComponent, IconComponent, CommonModule],
+  imports: [DialogComponent, PaginationComponent, TableComponent, FeedbackComponent, IconComponent, CommonModule],
   templateUrl: './user-control-panel.component.html',
   changeDetection: ChangeDetectionStrategy.Eager,
   styleUrls: ['./user-control-panel.component.scss'],

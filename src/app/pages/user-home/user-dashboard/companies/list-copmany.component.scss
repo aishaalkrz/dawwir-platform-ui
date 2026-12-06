@@ -352,38 +352,7 @@ $transition-normal: 0.25s ease;
 
 
 /* ===== pagination ===== */
-.pagination {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 14px;
-  margin-top: 18px;
 
-  .pagination-btn {
-    appearance: none;
-    border: 1px solid #e5e7eb;
-    background: #fff;
-    border-radius: 10px;
-    padding: 8px 12px;
-    cursor: pointer;
-    transition: all .2s ease;
-
-    &:hover:not(:disabled) {
-      border-color: #d1d5db;
-      box-shadow: 0 2px 8px rgba(0, 0, 0, .06);
-    }
-
-    &:disabled {
-      opacity: .5;
-      cursor: not-allowed;
-    }
-  }
-
-  .pagination-info {
-    color: #374151;
-    font-weight: 700;
-  }
-}
 
 
 

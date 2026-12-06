@@ -54,18 +54,18 @@
   </app-feedback>
 
   <!-- الجدول -->
-  <div class="tableWrap" *ngIf="!loading()">
+  <app-table class="tableWrap" *ngIf="!loading()" label="جدول البيانات">
     <table *ngIf="jobs().length > 0" class="jobsTable">
       <thead>
         <tr>
-          <th>العنوان</th>
-          <th>المدينة</th>
-          <th>الراتب</th>
-          <th>النوع</th>
-          <th>الحالة</th>
-          <th>المتقدمون</th>
-          <th>النمط</th>
-          <th>إجراءات</th>
+          <th scope="col">العنوان</th>
+          <th scope="col">المدينة</th>
+          <th scope="col">الراتب</th>
+          <th scope="col">النوع</th>
+          <th scope="col">الحالة</th>
+          <th scope="col">المتقدمون</th>
+          <th scope="col">النمط</th>
+          <th scope="col">إجراءات</th>
         </tr>
       </thead>
 <tbody>
@@ -91,7 +91,7 @@
     <td>{{ toArType(j.jobType) }}</td>
 
     <td>
-      <span class="badge" [attr.data-variant]="statusKey(j.jobStatus)"> <!-- CHANGED -->
+      <span class="badge dw-data-table__status-badge" [attr.data-variant]="statusKey(j.jobStatus)"> <!-- CHANGED -->
         {{ toArStatus(j.jobStatus) }}
       </span>
     </td>
@@ -99,7 +99,7 @@
     <td class="center">{{ j.ordersCount ?? '—' }}</td>
     <td class="center">{{ j.isRemote ? 'عن بُعد' : 'مكتبي' }}</td>
 
-    <td class="actions">
+    <td class="actions dw-data-table__actions">
       <button class="btn sm btn-edit"
               [routerLink]="['/company', companyId, 'dashboard', 'jobs', j.jobId, 'edit']">
         تعديل
@@ -116,33 +116,10 @@
     </table>
 
     <app-feedback *ngIf="!loading() && !error() && jobs().length === 0" kind="empty">لا توجد وظائف.</app-feedback>
-  </div>
+  </app-table>
 
   <!-- Pager -->
 <!-- Pagination -->
-<footer class="pagination" *ngIf="pages().length > 1">
-  <div class="pagination__info">
-    عرض
-    <strong>{{ ((pageIndex() - 1) * PageSize()) + 1 }}-{{ Math.min(pageIndex() * PageSize(), totalCount()) }}</strong>
-    من
-    <strong>{{ totalCount() }}</strong>
-    وظائف
-  </div>
-
-  <div class="pagination__controls">
-    <button class="pagination__btn" (click)="prevPage()" [disabled]="pageIndex() === 1" aria-label="رجوع"><app-icon color="primary" name="chevronLeft" [size]="18"></app-icon></button>
-
-    <button
-      class="pagination__btn"
-      *ngFor="let p of pages()"
-      [class.pagination__btn--active]="p === pageIndex()"
-      (click)="goToPage(p)"
-    >
-      {{ p }}
-    </button>
-
-    <button class="pagination__btn" (click)="nextPage()" [disabled]="pageIndex() === pages().length" aria-label="التالي"><app-icon name="chevronRight" [size]="18"></app-icon></button>
-  </div>
-</footer>
+<app-pagination *ngIf="pages().length > 1" [page]="pageIndex()" [pageCount]="pages().length" [total]="totalCount()" [pageSize]="PageSize()" (pageChange)="goToPage($event)"/>
 
 </section>

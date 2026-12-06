@@ -74,17 +74,17 @@ describe('DW-7.2.1 migrated selection controls (mocked HTTP only)',()=>{
   cy.visit('/company/987654/dashboard',{onBeforeLoad:session721});
   cy.window().then(w=>Object.defineProperty(w.HTMLElement.prototype,'showPopover',{value:undefined,configurable:true}));
   consumer721<{editOpen:{set(v:boolean):void};editLoading:{set(v:boolean):void};roleOptions:{set(v:unknown[]):void};editRoleId():number}>('app-company-control-panel').then(c=>{c.roleOptions.set([{id:987655,name:'HR',scope:'Company'}]);c.editLoading.set(false);c.editOpen.set(true);});
-  cy.get('.modal app-custom-select .dropdown__trigger').click();cy.get('.dropdown__option').first().click();
+  cy.get('app-dialog app-custom-select .dropdown__trigger').click();cy.get('.dropdown__option').first().click();
   consumer721<{editRoleId():number}>('app-company-control-panel').then(c=>expect(c.editRoleId()).to.equal(987655));
  });
  it('preserves application status restrictions and the interview dialog workflow',()=>{
   cy.visit('/company/987654/dashboard/orders',{onBeforeLoad:session721});
   consumer721<{orders:{set(v:unknown[]):void};loading:{set(v:boolean):void}}>('app-company-orders').then(c=>{c.orders.set([{orderId:987655,userId:987654,applicantFullName:'Synthetic applicant',jobTitle:'Synthetic job',submittedAt:'2026-12-01',orderStatus:'UnderReview'}]);c.loading.set(false);});
-  cy.get('.tbl-wrap').then(wrap=>{wrap[0].scrollLeft=-wrap[0].scrollWidth;});
+  cy.get('.tbl-wrap .dw-data-table__scroll').then(wrap=>{wrap[0].scrollLeft=-wrap[0].scrollWidth;});
   cy.get('td.status-cell app-custom-select .dropdown__trigger').then(button=>button[0].scrollIntoView({behavior:'instant',block:'center',inline:'center'}));
   cy.get('td.status-cell app-custom-select .dropdown__trigger').should(button=>{
    const b=button[0],r=b.getBoundingClientRect(),td=b.closest('td')!.getBoundingClientRect();
-   const wrap=b.closest('.tbl-wrap')!;const wr=wrap.getBoundingClientRect();
+   const wrap=b.closest('.dw-data-table__scroll')!;const wr=wrap.getBoundingClientRect();
    const hit=b.ownerDocument.elementFromPoint(r.x+r.width/2,r.y+r.height/2);
    expect(hit===b || (hit && b.contains(hit)),JSON.stringify({button:{x:r.x,y:r.y,w:r.width,h:r.height},cell:{x:td.x,y:td.y,w:td.width,h:td.height},hit:hit?.tagName,wrap:{x:wr.x,w:wr.width,cw:wrap.clientWidth,sw:wrap.scrollWidth,sl:wrap.scrollLeft}})).to.equal(true);
   });

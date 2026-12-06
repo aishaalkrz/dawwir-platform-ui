@@ -1,5 +1,3 @@
-<!-- eslint-disable @angular-eslint/template/interactive-supports-focus -->
-<!-- eslint-disable @angular-eslint/template/click-events-have-key-events -->
 <!-- eslint-disable @angular-eslint/template/eqeqeq -->
 <section class="team" dir="rtl" aria-label="فريق الشركة">
   <!-- شريط الأدوات -->
@@ -97,36 +95,27 @@
   </div>
 
   <!-- ترقيم -->
-  <nav class="pager" *ngIf="pages().length > 1">
-    <button class="pager__btn" (click)="goToPage(pageIndex() - 1)" aria-label="السابق"><app-icon name="chevronLeft" size="md"></app-icon></button>
-    <button class="pager__page"
-            *ngFor="let p of pages()"
-            [class.pager__page--current]="p === pageIndex()"
-            (click)="goToPage(p)">
-      {{ p }}
-    </button>
-    <button class="pager__btn" (click)="goToPage(pageIndex() + 1)" aria-label="التالي"><app-icon name="chevronRight" size="md"></app-icon></button>
-  </nav>
+  <app-pagination class="pager" *ngIf="pages().length > 1" [page]="pageIndex()" [pageCount]="pages().length" [total]="total()" [pageSize]="pageSize()" (pageChange)="goToPage($event)"/>
 
  <!-- Backdrop -->
-<div class="drawer-backdrop" [class.drawer-backdrop--visible]="profileOpen()" (click)="closeProfile()"></div>
+
 
 <!-- Drawer -->
-<aside class="drawer" [class.drawer--open]="profileOpen()" role="dialog" aria-modal="true" aria-labelledby="drawerTitle">
+<app-dialog [open]="profileOpen()" [drawer]="true" [wide]="true" label="تفاصيل" (dismissed)="closeProfile()">
   <!-- شريط السحب للأجهزة اللمسية (جمالي) -->
   <div class="drawer__grip" aria-hidden="true"></div>
 
   <!-- Header -->
-  <div class="drawer__header">
+  <div class="dw-dialog__header">
     <div class="drawer__titlewrap">
-      <h3 id="drawerTitle" class="drawer__title">بروفايل الموظف</h3>
+      <h3 id="drawerTitle" class="dw-dialog__title">بروفايل الموظف</h3>
       <p class="drawer__subtitle" *ngIf="profile() as u">{{ u?.fullName || '—' }}</p>
     </div>
     <button class="btn btn-icon btn-plain" type="button" (click)="closeProfile()" aria-label="إغلاق"><app-icon name="close" size="md"></app-icon></button>
   </div>
 
   <!-- Body -->
-  <div class="drawer__body" *ngIf="!loadingProfile(); else loadingProfileTpl">
+  <div class="dw-dialog__body" *ngIf="!loadingProfile(); else loadingProfileTpl">
     <ng-container *ngIf="profile() as u; else emptyProfileTpl">
       <header class="profile-head profile-head--rich">
         <img class="avatar avatar--xl" [src]="fileUrl(u.profilePhoto)" [alt]="u.fullName" (error)="onImgError($event)" />
@@ -231,4 +220,4 @@
   <app-feedback style="padding: 16px;" kind="empty" [compact]="true">لا توجد بيانات للعرض.</app-feedback>
 </ng-template>
 
-</aside>
+</app-dialog>

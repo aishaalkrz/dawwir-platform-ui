@@ -500,51 +500,7 @@ $transition-normal: 0.25s ease;
 }
 
 /* ================== الترقيم ================== */
-.pagination {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 1rem;
-  margin-top: 2.5rem;
-  padding: 1.5rem;
-  background: $white;
-  border-radius: 16px;
-  box-shadow: $shadow-md;
 
-  .pagination-btn {
-    border: 2px solid #E5E7EB;
-    border-radius: 10px;
-    padding: 0.75rem 1.25rem;
-    background: $white;
-    color: $primary;
-    font-weight: 700;
-    cursor: pointer;
-    transition: all $transition-normal;
-
-    &:hover:not(:disabled) {
-      border-color: $secondary;
-      background: rgba(6, 163, 225, 0.05);
-      transform: translateY(-2px);
-    }
-
-    &:disabled {
-      opacity: 0.4;
-      cursor: not-allowed;
-    }
-  }
-
-  .pagination-info {
-    background: $light-gray;
-    border-radius: 10px;
-    padding: 0.5rem 1rem;
-    font-weight: 600;
-
-    .current-page {
-      font-size: 1.25rem;
-      color: $primary;
-    }
-  }
-}
 
 /* ================== التجاوب ================== */
 @media (max-width: 992px) {

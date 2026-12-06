@@ -1,3 +1,4 @@
+import { DialogComponent } from 'libs/shared/ui/dialog/dialog.component';
 import { FeedbackComponent } from 'libs/shared/ui/feedback/feedback.component';
 import { IconComponent } from 'libs/shared/ui/icons/icon.component';
 import type { OnInit } from '@angular/core';
@@ -10,7 +11,7 @@ import { NotificationService } from 'libs/shared/ui/notification';
 
 @Component({
   selector: 'app-user-settings',
-  imports: [FeedbackComponent, IconComponent, RouterLink, FormsModule, CommonModule],
+  imports: [DialogComponent, FeedbackComponent, IconComponent, RouterLink, FormsModule, CommonModule],
   templateUrl: './user-settings.component.html',
   changeDetection: ChangeDetectionStrategy.Eager,
   styleUrls: ['./user-settings.component.scss'],

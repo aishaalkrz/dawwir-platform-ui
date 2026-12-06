@@ -380,42 +380,7 @@ $transition-smooth: .32s cubic-bezier(.25, .46, .45, .94);
 }
 
 // ===== Pager =====
-.pager {
-  display: flex;
-  gap: 8px;
-  justify-content: center;
-  align-items: center;
-  padding: 12px 0;
 
-  &__btn,
-  &__page {
-    min-width: 40px;
-    height: 40px;
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    border-radius: 10px;
-    border: 1px solid rgba(2, 6, 23, .1);
-    background: #fff;
-    color: #0f172a;
-    font-weight: 600;
-    cursor: pointer;
-    transition: all .15s ease;
-    font-size: 14px;
-
-    &:hover:not(.pager__page--current) {
-      background: #f8fafc;
-      border-color: rgba(2, 6, 23, .16);
-    }
-  }
-
-  &__page--current {
-    background: $secondry-color;
-    color: #fff;
-    border-color: $secondry-color;
-    box-shadow: 0 2px 8px rgba($secondry-color, .3);
-  }
-}
 
 // ===== Backdrop =====
 .drawer-backdrop {

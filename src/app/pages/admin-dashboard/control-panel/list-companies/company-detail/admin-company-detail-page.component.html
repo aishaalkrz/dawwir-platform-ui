@@ -92,13 +92,13 @@
 
     <article class="cv__card">
       <h3>الأعضاء</h3>
-      <div class="tableWrap" *ngIf="d.members?.length; else noMembers">
+      <app-table class="tableWrap" *ngIf="d.members?.length; else noMembers" label="جدول البيانات">
         <table class="miniTable">
           <thead>
             <tr>
-              <th>الاسم</th>
-              <th>البريد</th>
-              <th>الدور</th>
+              <th scope="col">الاسم</th>
+              <th scope="col">البريد</th>
+              <th scope="col">الدور</th>
             </tr>
           </thead>
           <tbody>
@@ -108,14 +108,14 @@
       <a [href]="'mailto:' + m.email">{{ m.email }}</a>
     </td>
     <td>
-      <span class="role-badge" [ngClass]="getRoleBadgeClass(m.roleName)">
+      <span class="role-badge dw-data-table__status-badge" [ngClass]="getRoleBadgeClass(m.roleName)">
         {{ translateRole(m.roleName) }}
       </span>
     </td>
   </tr>
 </tbody>
         </table>
-      </div>
+      </app-table>
       <ng-template #noMembers>
         <app-feedback kind="empty" [compact]="true">لا يوجد أعضاء مسجلون.</app-feedback>
       </ng-template>

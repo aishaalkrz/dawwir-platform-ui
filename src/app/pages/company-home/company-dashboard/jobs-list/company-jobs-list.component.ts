@@ -1,3 +1,5 @@
+import { PaginationComponent } from 'libs/shared/ui/pagination/pagination.component';
+import { TableComponent } from 'libs/shared/ui/table/table.component';
 import { FeedbackComponent } from 'libs/shared/ui/feedback/feedback.component';
 import { IconComponent } from 'libs/shared/ui/icons/icon.component';
 import { CustomSelectComponent } from 'libs/shared/ui/drop-down/app-custom-select.component';
@@ -20,7 +22,7 @@ import {
 @Component({
   selector: 'app-company-jobs-list',
   standalone: true,
-  imports: [FeedbackComponent, IconComponent, CustomSelectComponent,CommonModule, FormsModule, RouterLink],
+  imports: [PaginationComponent, TableComponent, FeedbackComponent, IconComponent, CustomSelectComponent,CommonModule, FormsModule, RouterLink],
   templateUrl: './company-jobs-list.component.html',
   changeDetection: ChangeDetectionStrategy.Eager,
   styleUrls: ['./company-jobs-list.component.scss']

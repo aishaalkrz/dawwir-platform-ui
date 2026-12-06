@@ -1,6 +1,3 @@
-<!-- eslint-disable @angular-eslint/template/interactive-supports-focus -->
-<!-- eslint-disable @angular-eslint/template/click-events-have-key-events -->
-
 <section class="saved-jobs" dir="rtl" aria-label="الوظائف المحفوظة">
   <div class="list-head">
     <h2 class="section-title">الوظائف المحفوظة</h2>
@@ -25,7 +22,7 @@
     <a [routerLink]="['/user','jobs']" feedbackAction class="dw-button dw-button--outline dw-button--sm">استكشاف الوظائف</a>
   </app-feedback>
 
-  <div class="table-wrapper" *ngIf="!loading() && !error() && items().length">
+  <app-table class="table-wrapper" *ngIf="!loading() && !error() && items().length" label="جدول البيانات">
     <table class="jobs-table" role="table">
       <thead>
         <tr>
@@ -67,42 +64,39 @@
           <td class="col-city" title="{{ j.locationCity }}">{{ j.locationCity || '—' }}</td>
 
           <td class="col-status">
-            <span class="status-badge" [attr.data-status]="statusKey(j.jobStatus)">
+            <span class="status-badge dw-data-table__status-badge" [attr.data-status]="statusKey(j.jobStatus)">
               {{ statusLabel(j.jobStatus) }}
             </span>
           </td>
 
           <td class="col-actions">
-            <a class="empBtn empBtn--info empBtn--sm"
+            <button type="button" class="empBtn empBtn--info empBtn--sm"
                [attr.aria-label]="'تفاصيل الوظيفة ' + j.title"
                (click)="openDetail(j)">
               تفاصيل
-            </a>
+            </button>
           </td>
         </tr>
       </tbody>
     </table>
-  </div>
+  </app-table>
 </section>
 
 <!-- Backdrop -->
-<div class="drawer-backdrop"
-     [class.drawer-backdrop--visible]="drawerOpen()"
-     (click)="backdropClick($event)">
-</div>
+
 
 <!-- Drawer -->
-<aside class="drawer" [class.drawer--open]="drawerOpen()">
-  <div class="drawer__panel">
-    <div class="drawer__header">
+<app-dialog [open]="drawerOpen()" [drawer]="true" [wide]="true" label="تفاصيل" (dismissed)="closeDetail()">
+  <div class="dw-dialog__panel">
+    <div class="dw-dialog__header">
       <div class="drawer__titlewrap">
-        <h3 class="drawer__title">تفاصيل الوظيفة</h3>
+        <h3 class="dw-dialog__title">تفاصيل الوظيفة</h3>
         <p class="drawer__subtitle" *ngIf="jobDetail() as d">{{ d.companyName || '—' }}</p>
       </div>
       <button class="btn-plain" (click)="closeDetail()" aria-label="إغلاق"><app-icon name="close" size="md"></app-icon></button>
     </div>
 
-    <div class="drawer__body" *ngIf="!loadingDetail(); else loadingDetailTpl">
+    <div class="dw-dialog__body" *ngIf="!loadingDetail(); else loadingDetailTpl">
       <ng-container *ngIf="jobDetail() as j; else noDetail">
         <div class="profile-grid">
           <div><div class="label">العنوان</div><div class="value">{{ j.title }}</div></div>
@@ -137,7 +131,7 @@
           <div *ngIf="j.description"><div class="label">الوصف</div><div class="value" [innerHTML]="j.description"></div></div>
         </div>
 
-        <div class="drawer__footer" style="margin-top:12px">
+        <div class="dw-dialog__footer" style="margin-top:12px">
           <a class="empBtn empBtn--info" [routerLink]="['/user','jobs', j.jobId]">فتح صفحة الوظيفة</a>
         </div>
       </ng-container>
@@ -150,4 +144,4 @@
       <app-feedback style="padding:16px" kind="empty" [compact]="true">لا توجد بيانات.</app-feedback>
     </ng-template>
   </div>
-</aside>
+</app-dialog>

@@ -1,3 +1,4 @@
+import { PaginationComponent } from 'libs/shared/ui/pagination/pagination.component';
 import { FeedbackComponent } from 'libs/shared/ui/feedback/feedback.component';
 import { IconComponent } from 'libs/shared/ui/icons/icon.component';
 /* eslint-disable @typescript-eslint/no-non-null-assertion */
@@ -17,7 +18,7 @@ import { JobQuery, JobSummaryDto} from 'src/app/models/jobs.model';
 @Component({
   selector: 'app-user-jobs',
   standalone: true,
-  imports: [FeedbackComponent, IconComponent, CommonModule, FormsModule, RouterLink],
+  imports: [PaginationComponent, FeedbackComponent, IconComponent, CommonModule, FormsModule, RouterLink],
   templateUrl: './user-jobs.component.html',
   changeDetection: ChangeDetectionStrategy.Eager,
   styleUrls: ['./user-jobs.component.scss'],

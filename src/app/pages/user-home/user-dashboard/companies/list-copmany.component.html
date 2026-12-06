@@ -112,29 +112,7 @@
 
     <!-- Pagination -->
     @if (totalPages() > 1) {
-      <div class="pagination">
-        <button
-          (click)="previousPage()"
-          [disabled]="currentPage() === 1"
-          class="pagination-btn"
-          type="button"
-        >
-          السابق
-        </button>
-
-        <span class="pagination-info">
-          صفحة {{ currentPage() }} من {{ totalPages() }}
-        </span>
-
-        <button
-          (click)="nextPage()"
-          [disabled]="currentPage() === totalPages()"
-          class="pagination-btn"
-          type="button"
-        >
-          التالي
-        </button>
-      </div>
+      <app-pagination [page]="currentPage()" [pageCount]="totalPages()" [showNumbers]="false" (pageChange)="$event < currentPage() ? previousPage() : nextPage()"/>
     }
   }
 </div>

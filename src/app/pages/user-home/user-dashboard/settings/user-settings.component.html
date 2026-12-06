@@ -21,33 +21,28 @@
   <span class="tile__title">إجراءات خطيرة</span>
 </a>
 
-<div class="modal" *ngIf="dangerOpen" id="dangerDialog">
-  <div class="modal__backdrop" (click)="closeDangerDialog()" aria-hidden="true"></div>
-
-  <div class="modal__panel" role="dialog" aria-modal="true" aria-labelledby="dangerTitle">
-    <header class="modal__header">
-      <h3 id="dangerTitle" class="modal__title">إدارة الحساب</h3>
-      <button class="icon-btn" type="button" (click)="closeDangerDialog()" aria-label="إغلاق"><app-icon name="close" size="md"></app-icon></button>
+<app-dialog *ngIf="dangerOpen" labelledBy="dangerTitle" [busy]="dangerBusy" tone="danger" (dismissed)="closeDangerDialog()">
+    <header class="dw-dialog__header">
+      <h3 id="dangerTitle" class="dw-dialog__title">إدارة الحساب</h3>
+      <button type="button" (click)="closeDangerDialog()" aria-label="إغلاق" class="dw-dialog__close" data-dialog-cancel><app-icon name="close" size="md"></app-icon></button>
     </header>
 
-    <section class="modal__body">
+    <section class="dw-dialog__body">
       <p class="muted">اختر إجراءً:</p>
 
       <div class="segmented" role="tablist" aria-label="اختيار الإجراء">
         <button type="button"
-                class="segmented__btn"
                 role="tab"
                 [attr.aria-selected]="dangerChoice==='deactivate'"
                 [class.is-active]="dangerChoice==='deactivate'"
-                (click)="dangerChoice='deactivate'">
+                (click)="dangerChoice='deactivate'" class="segmented__btn">
           تعطيل مؤقت
         </button>
         <button type="button"
-                class="segmented__btn segmented__btn--danger"
                 role="tab"
                 [attr.aria-selected]="dangerChoice==='delete'"
                 [class.is-active]="dangerChoice==='delete'"
-                (click)="dangerChoice='delete'">
+                (click)="dangerChoice='delete'" class="segmented__btn segmented__btn--danger">
           حذف نهائي
         </button>
       </div>
@@ -86,29 +81,28 @@
       </div>
     </section>
 
-    <footer class="modal__footer">
+    <footer class="dw-dialog__footer">
 
 
-      <button class="btn"
+      <button
               type="button"
               *ngIf="dangerChoice==='deactivate'"
               (click)="submitDeactivate()"
-              [disabled]="dangerBusy">
+              [disabled]="dangerBusy" class="dw-button dw-button--danger">
         {{ dangerBusy ? 'جارٍ التعطيل…' : 'تعطيل الحساب' }}
       </button>
 
-      <button class="btn btn-danger"
+      <button
               type="button"
               *ngIf="dangerChoice==='delete'"
               (click)="submitDelete()"
-              [disabled]="dangerBusy || deleteConfirmText.trim()!=='أوافق' || !deleteAcknowledge">
+              [disabled]="dangerBusy || deleteConfirmText.trim()!=='أوافق' || !deleteAcknowledge" class="dw-button dw-button--danger">
         {{ dangerBusy ? 'جارٍ الحذف…' : 'حذف نهائي' }}
       </button>
 
-       <button class="btn btn-ghost" type="button" (click)="closeDangerDialog()" [disabled]="dangerBusy">إلغاء</button>
+       <button type="button" (click)="closeDangerDialog()" [disabled]="dangerBusy" class="dw-button dw-button--outline" data-dialog-cancel>إلغاء</button>
     </footer>
-  </div>
-</div>
+  </app-dialog>
 
   </div>
 </section>

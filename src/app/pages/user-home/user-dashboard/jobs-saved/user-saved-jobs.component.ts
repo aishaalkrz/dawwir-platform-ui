@@ -1,3 +1,5 @@
+import { DialogComponent } from 'libs/shared/ui/dialog/dialog.component';
+import { TableComponent } from 'libs/shared/ui/table/table.component';
 import { FeedbackComponent } from 'libs/shared/ui/feedback/feedback.component';
 import { IconComponent } from 'libs/shared/ui/icons/icon.component';
 import type { OnInit } from '@angular/core';
@@ -12,7 +14,7 @@ import { EDU_LABELS, LEVEL_LABELS, STATUS_LABELS, TYPE_LABELS } from 'src/app/mo
 @Component({
   selector: 'app-user-saved-jobs',
   standalone: true,
-  imports: [FeedbackComponent, IconComponent, CommonModule, RouterLink],
+  imports: [DialogComponent, TableComponent, FeedbackComponent, IconComponent, CommonModule, RouterLink],
   templateUrl: './user-saved-jobs.component.html',
   changeDetection: ChangeDetectionStrategy.Eager,
   styleUrls: ['./user-saved-jobs.component.scss'],

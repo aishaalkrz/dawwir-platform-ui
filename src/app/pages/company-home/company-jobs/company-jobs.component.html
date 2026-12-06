@@ -94,9 +94,5 @@
   </div>
 
   <!-- الترقيم -->
-  <div class="pagination" *ngIf="totalPages() > 1">
-    <button class="pg" [disabled]="page()===1" (click)="page.set(page()-1); fetch()">السابق</button>
-    <span class="pg__info">صفحة {{ page() }} من {{ totalPages() }}</span>
-    <button class="pg" [disabled]="page()===totalPages()" (click)="page.set(page()+1); fetch()">التالي</button>
-  </div>
+  <app-pagination *ngIf="totalPages() > 1" [page]="page()" [pageCount]="totalPages()" [showNumbers]="false" (pageChange)="page.set($event); fetch()"/>
 </section>

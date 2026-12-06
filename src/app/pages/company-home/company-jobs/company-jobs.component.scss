@@ -261,28 +261,7 @@ $transition-normal: 0.25s ease;
 }
 
 /* ============== الترقيم ============== */
-.pagination {
-  display: flex; align-items: center; justify-content: center;
-  gap: 1rem; margin-top: 2rem; padding: 1.25rem;
-  background: $white; border-radius: 16px; box-shadow: $shadow-md;
 
-  .pg {
-    border: 2px solid #E5E7EB; border-radius: 10px;
-    padding: .7rem 1.15rem; background: $white;
-    color: $primary; font-weight: 800; cursor: pointer;
-    transition: all $transition-normal;
-
-    &:hover:not(:disabled) {
-      border-color: $secondary; background: rgba(6,163,225,.05); transform: translateY(-2px);
-    }
-    &:disabled { opacity: .45; cursor: not-allowed; }
-  }
-
-  .pg__info {
-    background: $light-gray; border-radius: 10px; padding: .5rem 1rem;
-    font-weight: 700;
-  }
-}
 
 /* ============== تجاوب ============== */
 @media (max-width: 992px) {

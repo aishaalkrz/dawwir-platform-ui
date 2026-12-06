@@ -1,6 +1,4 @@
 <!-- eslint-disable @angular-eslint/template/label-has-associated-control -->
-<!-- eslint-disable @angular-eslint/template/click-events-have-key-events -->
-<!-- eslint-disable @angular-eslint/template/interactive-supports-focus -->
 <section class="adminCompanies" dir="rtl">
   <div class="adminCompanies__container">
 
@@ -51,16 +49,16 @@
         <p>{{ errorMsg() }}</p>
       </app-feedback>
 
-      <div class="tableWrap" *ngIf="!loading() && !errorMsg()">
+      <app-table class="tableWrap" *ngIf="!loading() && !errorMsg()" label="جدول البيانات">
         <table class="companiesTable">
           <thead>
             <tr>
-              <th (click)="changeSort('CompanyName')">اسم الشركة</th>
-              <th (click)="changeSort('Industry')">المجال</th>
-              <th (click)="changeSort('Country')" class="text-center">الموقع</th>
-              <th (click)="changeSort('JobsCount')" class="text-center">الوظائف</th>
-              <th (click)="changeSort('AverageRating')" class="text-center">التقييم</th>
-              <th class="text-center">الإجراءات</th>
+              <th  scope="col" [attr.aria-sort]="sortBy()==='CompanyName'?(sortDir()==='asc'?'ascending':'descending'):'none'"><button type="button" class="dw-table-sort" (click)="changeSort('CompanyName')">اسم الشركة@if(sortBy()==='CompanyName'){<app-icon name="chevronDown" [style.rotate]="sortDir()==='asc'?'180deg':null" size="sm"/>}</button></th>
+              <th  scope="col" [attr.aria-sort]="sortBy()==='Industry'?(sortDir()==='asc'?'ascending':'descending'):'none'"><button type="button" class="dw-table-sort" (click)="changeSort('Industry')">المجال@if(sortBy()==='Industry'){<app-icon name="chevronDown" [style.rotate]="sortDir()==='asc'?'180deg':null" size="sm"/>}</button></th>
+              <th  class="text-center" scope="col" [attr.aria-sort]="sortBy()==='Country'?(sortDir()==='asc'?'ascending':'descending'):'none'"><button type="button" class="dw-table-sort" (click)="changeSort('Country')">الموقع@if(sortBy()==='Country'){<app-icon name="chevronDown" [style.rotate]="sortDir()==='asc'?'180deg':null" size="sm"/>}</button></th>
+              <th  class="text-center" scope="col" [attr.aria-sort]="sortBy()==='JobsCount'?(sortDir()==='asc'?'ascending':'descending'):'none'"><button type="button" class="dw-table-sort" (click)="changeSort('JobsCount')">الوظائف@if(sortBy()==='JobsCount'){<app-icon name="chevronDown" [style.rotate]="sortDir()==='asc'?'180deg':null" size="sm"/>}</button></th>
+              <th  class="text-center" scope="col" [attr.aria-sort]="sortBy()==='AverageRating'?(sortDir()==='asc'?'ascending':'descending'):'none'"><button type="button" class="dw-table-sort" (click)="changeSort('AverageRating')">التقييم@if(sortBy()==='AverageRating'){<app-icon name="chevronDown" [style.rotate]="sortDir()==='asc'?'180deg':null" size="sm"/>}</button></th>
+              <th class="text-center" scope="col">الإجراءات</th>
             </tr>
           </thead>
           <tbody>
@@ -97,7 +95,7 @@
               </td>
 
               <td>
-                <div class="actions">
+                <div class="actions dw-data-table__actions">
                   <button class="actionBtn actionBtn--info" (click)="viewDetails(c)">
 
                     تفاصيل
@@ -114,45 +112,28 @@
             </tr>
           </tbody>
         </table>
-      </div>
+      </app-table>
 
       <!-- Pagination -->
-      <footer class="pagination" *ngIf="pages().length > 1">
-        <div class="pagination__info">
-          عرض <strong>{{ displayRange().start }}-{{ displayRange().end }}</strong> من <strong>{{ totalCount() }}</strong> شركة
-        </div>
-        <div class="pagination__controls">
-          <button class="pagination__btn" (click)="prevPage()" [disabled]="pageIndex() === 1" aria-label="رجوع"><app-icon color="primary" name="chevronLeft" [size]="18"></app-icon></button>
-          <button
-            class="pagination__btn"
-            *ngFor="let p of pages()"
-            [class.pagination__btn--active]="p === pageIndex()"
-            (click)="goToPage(p)"
-          >
-            {{ p }}
-          </button>
-          <button class="pagination__btn" (click)="nextPage()" [disabled]="pageIndex() === pages().length" aria-label="التالي"><app-icon name="chevronRight" [size]="18"></app-icon></button>
-        </div>
-      </footer>
+      <app-pagination *ngIf="pages().length > 1" [page]="pageIndex()" [pageCount]="pages().length" [total]="totalCount()" [pageSize]="pageSize()" (pageChange)="goToPage($event)"/>
     </div>
 
   </div>
 </section>
 
 <!-- Confirmation Modal -->
-<div class="modal" *ngIf="confirmModal().show" (click)="closeConfirmModal()">
-  <div class="modal__panel" (click)="$event.stopPropagation()">
-    <div class="modal__icon" [ngClass]="{
-      'modal__icon--warning': confirmModal().type === 'suspend',
-      'modal__icon--success': confirmModal().type === 'activate'
+<app-dialog *ngIf="confirmModal().show" [label]="confirmModal().title" [tone]="confirmModal().type==='activate'?'success':'warning'" (dismissed)="closeConfirmModal()">
+    <div class="dw-dialog__icon" [ngClass]="{
+      'dw-dialog-icon--warning': confirmModal().type === 'suspend',
+      'dw-dialog-icon--success': confirmModal().type === 'activate'
     }">
       <app-icon name="warning" [size]="32" *ngIf="confirmModal().type === 'suspend'"></app-icon>
       <app-icon name="check" [size]="32" *ngIf="confirmModal().type === 'activate'"></app-icon>
     </div>
 
-    <div class="modal__content">
-      <h3 class="modal__title">{{ confirmModal().title }}</h3>
-      <p class="modal__message">{{ confirmModal().message }}</p>
+    <div class="dw-dialog__body">
+      <h3 class="dw-dialog__title">{{ confirmModal().title }}</h3>
+      <p class="dw-dialog__message">{{ confirmModal().message }}</p>
       <div class="modal__companyInfo" *ngIf="confirmModal().company">
         <div class="modal__companyLogo">
           <img *ngIf="confirmModal().company?.logoUrl"
@@ -179,20 +160,18 @@
       </div>
     </div>
 
-    <div class="modal__actions">
-      <button class="modal__btn modal__btn--cancel" (click)="closeConfirmModal()">
+    <div class="dw-dialog__footer">
+      <button type="button" (click)="closeConfirmModal()" class="dw-button dw-button--outline" data-dialog-cancel>
         إلغاء
       </button>
-      <button
-        class="modal__btn modal__btn--confirm"
+      <button type="button"
         [ngClass]="{
-          'modal__btn--warning': confirmModal().type === 'suspend',
-          'modal__btn--success': confirmModal().type === 'activate'
+          'dw-dialog-confirm--warning': confirmModal().type === 'suspend',
+          'dw-dialog-confirm--success': confirmModal().type === 'activate'
         }"
         (click)="confirmAction()"
-      >
+       class="dw-button dw-button--danger">
         {{ confirmModal().confirmText }}
       </button>
     </div>
-  </div>
-</div>
+  </app-dialog>

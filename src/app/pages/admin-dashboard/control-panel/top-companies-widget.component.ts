@@ -1,3 +1,4 @@
+import { TableComponent } from 'libs/shared/ui/table/table.component';
 // src/app/pages/admin-dashboard/control-panel/top-companies-widget.component.ts
 import { CommonModule } from '@angular/common';
 import { Component, Input, ChangeDetectionStrategy } from '@angular/core';
@@ -7,7 +8,7 @@ import { AdminTopCompanyDto } from 'src/app/models/admin.models';
 @Component({
   selector: 'app-top-companies-widget',
   standalone: true,
-  imports: [CommonModule],
+  imports: [TableComponent, CommonModule],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
   <article class="topCard" dir="rtl">
@@ -16,7 +17,7 @@ import { AdminTopCompanyDto } from 'src/app/models/admin.models';
       <div class="sub">الملاك / الموظفون / الوظائف المفتوحة</div>
     </header>
 
-    <div class="tableWrap" *ngIf="data?.length; else empty">
+    <app-table *ngIf="data?.length; else empty" label="الشركات الأكثر نشاطًا">
       <table class="tbl">
         <thead>
           <tr>
@@ -42,7 +43,7 @@ import { AdminTopCompanyDto } from 'src/app/models/admin.models';
           </tr>
         </tbody>
       </table>
-    </div>
+    </app-table>
 
     <ng-template #empty>
       <div class="empty">لا توجد بيانات للعرض.</div>
@@ -54,11 +55,9 @@ import { AdminTopCompanyDto } from 'src/app/models/admin.models';
     .head{display:flex;align-items:center;justify-content:space-between}
     .title{font-weight:800}
     .sub{font-size:12px;color:#64748b}
-    .tableWrap{overflow:auto}
-    .tbl{width:100%;border-collapse:separate;border-spacing:0}
-    th,td{padding:10px 12px;border-bottom:1px solid rgba(0,0,0,.06);text-align:right;white-space:nowrap}
-    thead th{background:#f8fafc;font-weight:800}
-    tbody tr:last-child td{border-bottom:0}
+
+    .tbl{width:100%}
+    th,td{white-space:nowrap}
     .link{color:#2563eb;text-decoration:none;font-weight:700}
     .link:hover{text-decoration:underline}
     .muted{color:#94a3b8}

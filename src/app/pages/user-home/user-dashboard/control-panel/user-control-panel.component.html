@@ -1,6 +1,3 @@
-<!-- eslint-disable @angular-eslint/template/interactive-supports-focus -->
-<!-- eslint-disable @angular-eslint/template/click-events-have-key-events -->
-
 <section class="sumSection" dir="rtl" aria-label="احصائيات سريعة">
   <div class="sumSection__top"></div>
 
@@ -63,7 +60,7 @@
     <app-feedback *ngIf="loading()" kind="loading" [compact]="true" layout="table">جارٍ التحميل…</app-feedback>
     <app-feedback *ngIf="!loading() && errorMsg()" kind="error" [compact]="true">{{ errorMsg() }}</app-feedback>
 
-    <div class="empTable__scroll" *ngIf="!loading()">
+    <app-table class="empTable__scroll" *ngIf="!loading()" label="جدول البيانات">
       <table class="empTable" role="table">
         <thead>
           <tr>
@@ -79,7 +76,7 @@
             <td data-label="الوظيفة">{{ o.jobTitle }}</td>
             <td data-label="التاريخ">{{ o.submittedAt | date:'yyyy/MM/dd - h:mm a' }}</td>
             <td data-label="الحالة">
-              <span class="empChip" [ngClass]="chipClass(o.orderStatus)">
+              <span class="empChip dw-data-table__status-badge" [ngClass]="chipClass(o.orderStatus)">
                 {{ arStatus(o.orderStatus) }}
               </span>
             </td>
@@ -94,43 +91,27 @@
           </tr>
         </tbody>
       </table>
-    </div>
+    </app-table>
 
-    <nav class="empPager" role="navigation" aria-label="ترقيم الصفحات" *ngIf="pages().length > 1">
-      <button class="empPager__page empPager__page--nav" aria-label="السابق" (click)="prevPage()"><app-icon name="chevronLeft"></app-icon></button>
-
-      <button
-        class="empPager__page"
-        *ngFor="let p of pages()"
-        [class.empPager__page--current]="p === pageIndex()"
-        (click)="goToPage(p)"
-      >
-        {{ p }}
-      </button>
-
-      <button class="empPager__page empPager__page--nav" aria-label="التالي" (click)="nextPage()"><app-icon name="chevronRight" size="md"></app-icon></button>
-    </nav>
+    <app-pagination *ngIf="pages().length > 1" [page]="pageIndex()" [pageCount]="pages().length" [total]="totalCount()" [pageSize]="pageSize()" (pageChange)="goToPage($event)"/>
   </div>
 </section>
 
 <!-- Backdrop -->
-<div class="drawer-backdrop"
-     [class.drawer-backdrop--visible]="drawerOpen()"
-     (click)="backdropClick($event)">
-</div>
+
 
 <!-- Drawer -->
-<aside class="drawer" [class.drawer--open]="drawerOpen()">
-  <div class="drawer__panel">
-    <div class="drawer__header">
+<app-dialog [open]="drawerOpen()" [drawer]="true" [wide]="true" label="تفاصيل" (dismissed)="closeDetail()">
+  <div class="dw-dialog__panel">
+    <div class="dw-dialog__header">
       <div class="drawer__titlewrap">
-        <h3 class="drawer__title">تفاصيل الوظيفة</h3>
+        <h3 class="dw-dialog__title">تفاصيل الوظيفة</h3>
         <p class="drawer__subtitle" *ngIf="jobDetail()?.companyName as c">{{ c }}</p>
       </div>
       <button class="btn-plain" (click)="closeDetail()" aria-label="إغلاق"><app-icon name="close" size="md"></app-icon></button>
     </div>
 
-    <div class="drawer__body" *ngIf="!loadingDetail(); else loadingDetailTpl">
+    <div class="dw-dialog__body" *ngIf="!loadingDetail(); else loadingDetailTpl">
       <ng-container *ngIf="jobDetail() as j; else noDetail">
         <div class="profile-grid">
           <div><div class="label">العنوان</div><div class="value">{{ j.title }}</div></div>
@@ -174,4 +155,4 @@
   <ng-template #noDetail>
     <app-feedback style="padding:16px" kind="empty" [compact]="true">لا توجد بيانات.</app-feedback>
   </ng-template>
-</aside>
+</app-dialog>

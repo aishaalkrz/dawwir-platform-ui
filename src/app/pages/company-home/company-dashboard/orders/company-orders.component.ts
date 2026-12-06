@@ -1,3 +1,6 @@
+import { DialogComponent } from 'libs/shared/ui/dialog/dialog.component';
+import { PaginationComponent } from 'libs/shared/ui/pagination/pagination.component';
+import { TableComponent } from 'libs/shared/ui/table/table.component';
 import { FeedbackComponent } from 'libs/shared/ui/feedback/feedback.component';
 import { IconComponent } from 'libs/shared/ui/icons/icon.component';
 import type { OnInit } from '@angular/core';
@@ -47,7 +50,7 @@ interface NewOrderSubmittedPayload {
 
 @Component({
   selector: 'app-company-orders.component',
-  imports: [FeedbackComponent, IconComponent, SecureResumeDirective, CommonModule, FormsModule, ReactiveFormsModule, CustomSelectComponent],
+  imports: [DialogComponent, PaginationComponent, TableComponent, FeedbackComponent, IconComponent, SecureResumeDirective, CommonModule, FormsModule, ReactiveFormsModule, CustomSelectComponent],
   templateUrl: './company-orders.component.html',
   changeDetection: ChangeDetectionStrategy.Eager,
   styleUrls: ['./company-orders.component.scss'],

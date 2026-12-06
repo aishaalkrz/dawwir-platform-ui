@@ -1,3 +1,4 @@
+import { TableComponent } from 'libs/shared/ui/table/table.component';
 import { FeedbackComponent } from 'libs/shared/ui/feedback/feedback.component';
 import { IconComponent } from 'libs/shared/ui/icons/icon.component';
 import type { OnInit } from '@angular/core';
@@ -11,7 +12,7 @@ import { fileUrl } from 'src/environments/environment';
 @Component({
   selector: 'app-admin-company-detail',
   standalone: true,
-  imports: [FeedbackComponent, IconComponent, CommonModule],
+  imports: [TableComponent, FeedbackComponent, IconComponent, CommonModule],
   templateUrl: './admin-company-detail-page.component.html',
   changeDetection: ChangeDetectionStrategy.Eager,
   styleUrls: ['./admin-company-detail-page.component.scss'],

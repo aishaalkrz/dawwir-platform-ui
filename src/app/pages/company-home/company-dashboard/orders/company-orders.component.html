@@ -1,6 +1,4 @@
 <!-- eslint-disable @angular-eslint/template/label-has-associated-control -->
-<!-- eslint-disable @angular-eslint/template/interactive-supports-focus -->
-<!-- eslint-disable @angular-eslint/template/click-events-have-key-events -->
 <section class="orders" dir="rtl" aria-label="طلبات التوظيف">
   <!-- أعلى: فلاتر + عدادات -->
   <header class="orders__head">
@@ -40,16 +38,16 @@
   <app-feedback *ngIf="!loading() && errorMsg()" kind="error">{{ errorMsg() }}</app-feedback>
 
   <!-- الجدول -->
-  <div class="tbl-wrap" *ngIf="!loading()">
+  <app-table class="tbl-wrap" *ngIf="!loading()" label="جدول البيانات">
     <table class="tbl">
       <thead>
         <tr>
-          <th>المتقدم</th>
-          <th>الوظيفة</th>
-          <th>التاريخ</th>
-          <th>السيرة</th>
-          <th>الحالة</th>
-          <th>تفاصيل</th>
+          <th scope="col">المتقدم</th>
+          <th scope="col">الوظيفة</th>
+          <th scope="col">التاريخ</th>
+          <th scope="col">السيرة</th>
+          <th scope="col">الحالة</th>
+          <th scope="col">تفاصيل</th>
         </tr>
       </thead>
       <tbody>
@@ -95,47 +93,20 @@
         </tr>
       </tbody>
     </table>
-  </div>
+  </app-table>
 
   <!-- Pagination -->
-<footer class="pagination" *ngIf="pages().length > 1">
-  <div class="pagination__info">
-    عرض
-    <strong>
-      {{ ((pageIndex() - 1) * pageSize()) + 1 }}-{{ Math.min(pageIndex() * pageSize(), totalCount()) }}
-    </strong>
-    من
-    <strong>{{ totalCount() }}</strong>
-    طلبات
-  </div>
-
-  <div class="pagination__controls">
-    <button class="pagination__btn" (click)="prevPage()" [disabled]="pageIndex() === 1" aria-label="رجوع"><app-icon color="primary" name="chevronLeft" [size]="18"></app-icon></button>
-
-    <button
-      class="pagination__btn"
-      *ngFor="let p of pages()"
-      [class.pagination__btn--active]="p === pageIndex()"
-      (click)="goToPage(p)"
-    >
-      {{ p }}
-    </button>
-
-    <button class="pagination__btn" (click)="nextPage()" [disabled]="pageIndex() === pages().length" aria-label="التالي"><app-icon name="chevronRight" [size]="18"></app-icon></button>
-  </div>
-</footer>
+<app-pagination *ngIf="pages().length > 1" [page]="pageIndex()" [pageCount]="pages().length" [total]="totalCount()" [pageSize]="pageSize()" (pageChange)="goToPage($event)"/>
 
 </section>
 
 <!-- مودال المقابلة -->
-<div class="modal" *ngIf="interviewModalOpen()">
-  <div class="modal__backdrop" (click)="cancelInterviewModal()"></div>
-  <div class="modal__panel" role="dialog" aria-label="جدولة مقابلة">
-    <div class="modal__header">
+<app-dialog *ngIf="interviewModalOpen()" label="جدولة مقابلة" (dismissed)="cancelInterviewModal()">
+    <div class="dw-dialog__header">
       <h3>جدولة مقابلة</h3>
-      <button class="btn-plain" (click)="cancelInterviewModal()" aria-label="إغلاق"><app-icon name="close" size="md"></app-icon></button>
+      <button type="button" (click)="cancelInterviewModal()" aria-label="إغلاق" class="dw-dialog__close" data-dialog-cancel><app-icon name="close" size="md"></app-icon></button>
     </div>
-    <div class="modal__body">
+    <div class="dw-dialog__body">
       <div class="formRow">
         <label class="formLabel">موعد المقابلة (ISO)</label>
         <input type="datetime-local" class="f-input" [(ngModel)]="interviewAt" />
@@ -145,22 +116,19 @@
         <textarea class="f-input" rows="3" [(ngModel)]="interviewNote"></textarea>
       </div>
     </div>
-    <div class="modal__footer">
-      <button class="btn" (click)="cancelInterviewModal()">إلغاء</button>
-      <button class="btn btn-primary" (click)="confirmInterview()">تأكيد</button>
+    <div class="dw-dialog__footer">
+      <button type="button" (click)="cancelInterviewModal()" class="dw-button dw-button--outline" data-dialog-cancel>إلغاء</button>
+      <button type="button" (click)="confirmInterview()" class="dw-button dw-button--primary">تأكيد</button>
     </div>
-  </div>
-</div>
+  </app-dialog>
 
 <!-- مودال التوظيف -->
-<div class="modal" *ngIf="hireModalOpen()">
-  <div class="modal__backdrop" (click)="cancelHireModal()"></div>
-  <div class="modal__panel" role="dialog" aria-label="تأكيد التوظيف">
-    <div class="modal__header">
+<app-dialog *ngIf="hireModalOpen()" label="تأكيد التوظيف" (dismissed)="cancelHireModal()">
+    <div class="dw-dialog__header">
       <h3>تأكيد التوظيف</h3>
-      <button class="btn-plain" (click)="cancelHireModal()" aria-label="إغلاق"><app-icon name="close" size="md"></app-icon></button>
+      <button type="button" (click)="cancelHireModal()" aria-label="إغلاق" class="dw-dialog__close" data-dialog-cancel><app-icon name="close" size="md"></app-icon></button>
     </div>
-    <div class="modal__body">
+    <div class="dw-dialog__body">
       <div class="formRow">
         <label class="formLabel">ID الوظيفة</label>
         <input type="number" class="f-input" [(ngModel)]="hireJobId" />
@@ -173,22 +141,19 @@
         عند التوظيف، يقوم الخادم بتحديث صلاحيات اليوزر وضمّه لشركتكم.
       </app-feedback>
     </div>
-    <div class="modal__footer">
-      <button class="btn" (click)="cancelHireModal()">إلغاء</button>
-      <button class="btn btn-primary" (click)="confirmHire()">توظيف</button>
+    <div class="dw-dialog__footer">
+      <button type="button" (click)="cancelHireModal()" class="dw-button dw-button--outline" data-dialog-cancel>إلغاء</button>
+      <button type="button" (click)="confirmHire()" class="dw-button dw-button--primary">توظيف</button>
     </div>
-  </div>
-</div>
+  </app-dialog>
 
 <!-- مودال الملف الشخصي -->
-<div class="modal modal--large" *ngIf="profileModalOpen()">
-  <div class="modal__backdrop" (click)="closeProfileModal()"></div>
-  <div class="modal__panel" role="dialog" aria-label="الملف الشخصي للمتقدم">
-    <div class="modal__header">
+<app-dialog *ngIf="profileModalOpen()" label="الملف الشخصي للمتقدم" [wide]="true" (dismissed)="closeProfileModal()">
+    <div class="dw-dialog__header">
       <h3>الملف الشخصي</h3>
-      <button class="btn-plain" (click)="closeProfileModal()" aria-label="إغلاق"><app-icon name="close" size="md"></app-icon></button>
+      <button type="button" (click)="closeProfileModal()" aria-label="إغلاق" class="dw-dialog__close"><app-icon name="close" size="md"></app-icon></button>
     </div>
-    <div class="modal__body">
+    <div class="dw-dialog__body">
       <!-- حالة التحميل -->
       <app-feedback *ngIf="profileLoading()" kind="loading" layout="table">جارٍ التحميل…</app-feedback>
 
@@ -330,31 +295,24 @@
         </div>
       </ng-container>
     </div>
-    <div class="modal__footer">
-      <button class="btn" (click)="closeProfileModal()">إغلاق</button>
+    <div class="dw-dialog__footer">
+      <button type="button" (click)="closeProfileModal()" class="dw-button dw-button--primary">إغلاق</button>
     </div>
-  </div>
-</div>
+  </app-dialog>
 
 <!-- ===== Backdrop (خلفية الدُّرَاور) ===== -->
-<div class="drawer-backdrop"
-     [class.drawer-backdrop--visible]="detailOpen()"
-     (click)="closeDetail()"></div>
+
 
 <!-- ===== Drawer: تفاصيل الطلب ===== -->
-<aside class="drawer"
-       dir="rtl"
-       role="dialog"
-       aria-label="تفاصيل الطلب"
-       [class.drawer--open]="detailOpen()">
+<app-dialog dir="rtl" [open]="detailOpen()" [drawer]="true" [wide]="true" label="تفاصيل الطلب" (dismissed)="closeDetail()">
 
   <!-- قبضة للموبايل (اختياري) -->
-  <div class="drawer__grip"></div>
+
 
   <!-- رأس -->
-  <header class="drawer__header">
+  <header class="dw-dialog__header">
     <div class="drawer__titlewrap">
-      <h2 class="drawer__title">تفاصيل الطلب</h2>
+      <h2 class="dw-dialog__title">تفاصيل الطلب</h2>
       <p class="drawer__subtitle" *ngIf="selected() as s">
         {{ s.applicantFullName }} · {{ s.jobTitle }}
       </p>
@@ -363,7 +321,7 @@
   </header>
 
   <!-- جسم -->
-  <div class="drawer__body">
+  <div class="dw-dialog__body">
     <!-- تحميل / خطأ -->
     <app-feedback *ngIf="detailLoad()" kind="loading" layout="table">جارٍ تحميل التفاصيل…</app-feedback>
     <app-feedback *ngIf="!detailLoad() && detailError()" kind="error">{{ detailError() }}</app-feedback>
@@ -438,4 +396,4 @@
     </ng-container>
   </div>
 
-</aside>
+</app-dialog>

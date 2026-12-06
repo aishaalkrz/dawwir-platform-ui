@@ -466,65 +466,37 @@ $transition-bounce: .4s cubic-bezier(.68, -.55, .265, 1.55);
 // Table Styles
 // ═══════════════════════════════════════════════════════════
 .tableWrap {
-  overflow-x: auto;
-  border-radius: 12px;
-  border: 1px solid rgba(0, 0, 0, .06);
   margin-top: 12px;
-  box-shadow: $shadow-sm;
 
   scrollbar-width: thin;
   scrollbar-color: rgba(2, 6, 23, .2) transparent;
 
-  &::-webkit-scrollbar {
-    height: 8px;
-  }
 
-  &::-webkit-scrollbar-track {
-    background: transparent;
-  }
 
-  &::-webkit-scrollbar-thumb {
-    background: rgba(2, 6, 23, .14);
-    border-radius: 999px;
 
-    &:hover {
-      background: rgba(2, 6, 23, .24);
-    }
-  }
+
+
 }
 
 .miniTable {
   width: 100%;
-  border-collapse: collapse;
-  background: $white-color;
 
   thead {
-    background: linear-gradient(180deg, #f8fafc 0%, #f1f5f9 100%);
     position: sticky;
     top: 0;
     z-index: 1;
 
     th {
-      padding: 14px 16px;
-      text-align: right;
-      color: #0f172a;
-      font-weight: 800;
-      font-size: 13px;
       text-transform: uppercase;
       letter-spacing: .06em;
-      border-bottom: 2px solid #e2e8f0;
       white-space: nowrap;
-      transition: background $transition-base;
 
-      &:hover {
-        background: rgba(0, 0, 0, .02);
-      }
+
     }
   }
 
   tbody {
     tr {
-      transition: all $transition-base;
       position: relative;
 
       &::after {
@@ -534,41 +506,19 @@ $transition-bounce: .4s cubic-bezier(.68, -.55, .265, 1.55);
         top: 50%;
         transform: translateY(-50%);
         width: 3px;
-        height: 0;
-        background: $secondry-color;
-        border-radius: 999px;
-        transition: height $transition-base;
       }
 
-      &:hover {
-        background: linear-gradient(90deg, rgba($secondry-color, .05) 0%, transparent 100%);
 
-        &::after {
-          height: 60%;
-        }
-      }
 
-      &:last-child td {
-        border-bottom: none;
-      }
+
     }
 
     td {
-      padding: 14px 16px;
-      border-bottom: 1px solid #f1f5f9;
-      color: #475569;
-      font-size: 14px;
-      font-weight: 500;
-      vertical-align: middle;
 
       // تنسيق خاص للبريد الإلكتروني في الجدول
       &[dir="ltr"] {
         direction: ltr;
-        text-align: right;
-        font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
         font-style: normal !important;
-        color: #3b82f6;
-        font-weight: 600;
       }
     }
   }
@@ -670,13 +620,7 @@ $transition-bounce: .4s cubic-bezier(.68, -.55, .265, 1.55);
     gap: 16px;
   }
 
-  .miniTable {
-    thead th,
-    tbody td {
-      padding: 10px 12px;
-      font-size: 13px;
-    }
-  }
+
 
 
 }
@@ -700,7 +644,6 @@ $transition-bounce: .4s cubic-bezier(.68, -.55, .265, 1.55);
   }
 
   .miniTable {
-    font-size: 12px;
 
     thead {
       display: none;
@@ -710,9 +653,6 @@ $transition-bounce: .4s cubic-bezier(.68, -.55, .265, 1.55);
       tr {
         display: block;
         margin-bottom: 12px;
-        border: 1px solid rgba(0, 0, 0, .08);
-        border-radius: 12px;
-        overflow: hidden;
 
         &::after {
           display: none;
@@ -721,22 +661,15 @@ $transition-bounce: .4s cubic-bezier(.68, -.55, .265, 1.55);
 
       td {
         display: block;
-        text-align: right;
-        border-bottom: 1px solid rgba(0, 0, 0, .04);
         position: relative;
         padding-left: 50%;
 
-        &:last-child {
-          border-bottom: none;
-        }
+
 
         &::before {
           content: attr(data-label);
           position: absolute;
           left: 12px;
-          font-size: 11px;
-          font-weight: 800;
-          color: $secondry-color;
           text-transform: uppercase;
           letter-spacing: .04em;
         }
@@ -772,7 +705,5 @@ $transition-bounce: .4s cubic-bezier(.68, -.55, .265, 1.55);
     page-break-inside: avoid;
   }
 
-  .miniTable {
-    font-size: 10pt;
-  }
+
 }
