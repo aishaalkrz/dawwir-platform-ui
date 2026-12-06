@@ -11,12 +11,23 @@ app-header.public-header {
     display: grid;
     grid-template-columns: auto minmax(0, 1fr) auto;
     align-items: center;
-    gap: var(--dw-space-6);
+    gap: clamp(var(--dw-space-3), 2vw, var(--dw-space-6));
     padding-block: var(--dw-space-3);
   }
-  .logo-header { color: var(--dw-color-public-action); font-size: var(--dw-font-xl); font-weight: var(--dw-weight-bold); white-space: nowrap; }
+  .logo-header {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--dw-space-2);
+    color: var(--dw-color-primary);
+    font-size: var(--dw-font-2xl);
+    font-weight: var(--dw-weight-bold);
+    white-space: nowrap;
+    text-decoration: none;
+  }
+  .logo-header img { display: block; inline-size: 64px; block-size: 64px; object-fit: contain; flex: 0 0 auto; }
+  .logo-header:focus-visible { outline: 2px solid var(--dw-color-primary); outline-offset: 2px; border-radius: var(--dw-radius-sm); }
   .menu-container { justify-self: center; min-inline-size: 0; }
-  .menu-header { display: flex; align-items: center; gap: var(--dw-space-3); list-style: none; margin: 0; padding: 0; }
+  .menu-header { display: flex; align-items: center; gap: clamp(0px, 0.6vw, var(--dw-space-3)); list-style: none; margin: 0; padding: 0; }
   .public-nav-link {
     position: relative;
     box-sizing: border-box;
@@ -51,7 +62,8 @@ app-header.public-header {
   .auth-buttons-header .dw-button { white-space: nowrap; box-shadow: none; }
   .desktop { display: flex; }
   .hamburger, .mobile-menu { display: none; }
-  @media (max-width: 1023px) {
+  @media (max-width: 1199px) {
+    .logo-header img { inline-size: 48px; block-size: 48px; }
     .header-inner { grid-template-columns: minmax(0, 1fr) auto; gap: var(--dw-space-4); }
     .desktop { display: none; }
     .hamburger { display: inline-flex; inline-size: var(--dw-control-md); block-size: var(--dw-control-md); }
@@ -63,7 +75,7 @@ app-header.public-header {
       inset-block-start: 100%;
       inset-inline: 0;
       z-index: var(--dw-layer-dropdown);
-      max-block-size: calc(100dvh - 70px);
+      max-block-size: calc(100dvh - 72px);
       overflow-y: auto;
       padding: var(--dw-space-4);
       background: var(--dw-color-surface);
