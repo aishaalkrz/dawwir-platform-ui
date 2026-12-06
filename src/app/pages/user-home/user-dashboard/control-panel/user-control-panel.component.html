@@ -80,10 +80,10 @@
                 {{ arStatus(o.orderStatus) }}
               </span>
             </td>
-            <td class="empActions" data-label="الإجراءات" (click)="$event.stopPropagation()">
+            <td  data-label="الإجراءات" (click)="$event.stopPropagation()"><div class="empActions dw-table-action-group">
               <button class="empBtn empBtn--info" (click)="openDetail(o)">تفاصيل</button>
               <button class="empBtn empBtn--danger" (click)="cancel(o)">إلغاء الطلب</button>
-            </td>
+            </div></td>
           </tr>
 
           <tr *ngIf="!errorMsg() && items().length === 0">

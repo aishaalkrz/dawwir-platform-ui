@@ -102,9 +102,9 @@
 
     <td data-label="الاسم">{{ m.fullName }}</td>
     <td data-label="الصلاحية">{{ toArRole(m.roleName) }}</td>
-    <td data-label="الإجراءات" class="empActions" (click)="$event.stopPropagation()">
+    <td data-label="الإجراءات"  (click)="$event.stopPropagation()"><div class="empActions dw-table-action-group">
       <button class="empBtn empBtn--info" type="button" (click)="onView(m)">تفاصيل</button>
-    </td>
+    </div></td>
   </tr>
 
   <!-- ثانياً: بقية الأعضاء (غير المالك) -->
@@ -128,7 +128,7 @@
     <td data-label="الاسم">{{ m.fullName }}</td>
     <td data-label="الصلاحية">{{ toArRole(m.roleName) }}</td>
 
-    <td data-label="الإجراءات" class="empActions" (click)="$event.stopPropagation()">
+    <td data-label="الإجراءات"  (click)="$event.stopPropagation()"><div class="empActions dw-table-action-group">
       <ng-container *ngIf="isOwnerRow(m); else nonOwnerActions">
         <button class="empBtn empBtn--info" type="button" (click)="onView(m)">تفاصيل</button>
       </ng-container>
@@ -146,7 +146,7 @@
         </button>
         <button class="empBtn empBtn--info" type="button" (click)="onView(m)">تفاصيل</button>
       </ng-template>
-    </td>
+    </div></td>
   </tr>
 
   <tr *ngIf="teamItems().length === 0">

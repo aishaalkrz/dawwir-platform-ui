@@ -91,7 +91,7 @@
   opacity: 0.72;
 }
 
-.dw-data-table__actions {
+.dw-data-table__actions:not(td):not(th) {
   display: flex;
   min-width: 0;
   align-items: center;
@@ -202,4 +202,12 @@
 .dw-table-sort:focus-visible {
   outline: 2px solid var(--dw-color-primary);
   outline-offset: 2px;
+}
+
+// Action layout never changes a native cell into a flex box.
+.dw-data-table .dw-table-action-group {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--dw-space-2);
 }

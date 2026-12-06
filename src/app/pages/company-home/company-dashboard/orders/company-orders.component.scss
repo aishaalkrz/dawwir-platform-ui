@@ -348,7 +348,7 @@ $col6: 120px;
 }
 
 /* خانة الحالة */
-.status-cell {
+.status-cell > .dw-table-cell-content {
   display: flex;
   align-items: center;
   gap: 8px;

@@ -68,7 +68,7 @@
                rel="noopener noreferrer">السيرة الذاتية</a>
             <span *ngIf="!resumeHref(o)" class="muted">—</span>
           </td>
-        <td class="status-cell">
+        <td  class="status-cell"><div class="dw-table-cell-content">
   <!-- قبل التوظيف: اعرض الـselect -->
   <ng-container *ngIf="o.orderStatus !== 'Hired'; else hiredBadge">
     <app-custom-select size="sm" placeholder="حالة الطلب" [options]="dwOrderStatusOptions(o.orderStatus)" [ngModel]="o.orderStatus" (ngModelChange)="onUpdateStatus(o, $event)"></app-custom-select>
@@ -81,7 +81,7 @@
       {{ toArStatus(o.orderStatus) }}
     </span>
   </ng-template>
-</td>
+</div></td>
 
           <td class="empTable__colActions">
             <button type="button" class="btn btn--link" (click)="openDetail(o)">تفاصيل</button>
