@@ -1,0 +1,273 @@
+@use '../styles/abstracts' as dw;
+
+.dw-dialog {
+  box-sizing: border-box;
+  width: min(var(--dw-dialog-width), calc(100vw - var(--dw-space-8)));
+  max-height: calc(100dvh - var(--dw-space-8));
+  margin: auto;
+  padding: var(--dw-space-0);
+  overflow-y: auto;
+  color: var(--dw-color-text);
+  background: var(--dw-color-surface);
+  border: var(--dw-border-thin) solid var(--dw-color-divider);
+  border-radius: var(--dw-radius-large);
+  box-shadow: var(--dw-shadow-floating);
+
+  &::backdrop {
+    background: color-mix(in srgb, var(--dw-color-black) 50%, transparent);
+    backdrop-filter: blur(var(--dw-space-1));
+  }
+}
+
+/* Warning tone: same layout, amber instead of red (icon tile, warning box, outline buttons). */
+
+.dw-dialog__header {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--dw-space-3);
+  padding: var(--dw-space-5);
+  border-block-end: var(--dw-border-thin) solid var(--dw-color-divider);
+}
+
+.dw-dialog__icon {
+  display: inline-flex;
+  flex: 0 0 var(--dw-dialog-icon);
+  align-items: center;
+  justify-content: center;
+  width: var(--dw-dialog-icon);
+  height: var(--dw-dialog-icon);
+  color: var(--dw-dialog-tone);
+  background: var(--dw-dialog-soft);
+  border-radius: var(--dw-radius-control);
+}
+
+.dw-dialog__heading {
+  flex: 1;
+  min-width: 0;
+
+  :is(h2, h3) {
+    margin: var(--dw-space-0);
+    color: var(--dw-color-text);
+    font-size: var(--dw-font-lg);
+    font-weight: var(--dw-weight-bold);
+    line-height: var(--dw-leading-tight);
+  }
+
+  p {
+    margin: var(--dw-space-1) 0 0;
+    color: var(--dw-color-muted);
+    font-size: var(--dw-font-sm);
+    line-height: var(--dw-leading-relaxed);
+  }
+}
+
+.dw-dialog__close {
+  display: inline-flex;
+  flex: 0 0 var(--dw-dialog-close);
+  align-items: center;
+  justify-content: center;
+  width: var(--dw-dialog-close);
+  height: var(--dw-dialog-close);
+  padding: var(--dw-space-0);
+  color: var(--dw-color-muted);
+  background: transparent;
+  border: 0;
+  border-radius: var(--dw-radius-control);
+  cursor: pointer;
+  transition: color 140ms ease, background-color 140ms ease, opacity 140ms ease;
+
+  &:hover:not(:disabled) {
+    color: var(--dw-color-text);
+    background: var(--dw-color-surface-muted);
+  }
+
+  &:focus-visible {
+    outline: none;
+    @include dw.focus-ring;
+  }
+
+  &:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+  }
+}
+
+.dw-dialog__body {
+  display: flex;
+  flex-direction: column;
+  gap: var(--dw-space-4);
+  padding: var(--dw-space-5);
+}
+
+.dw-dialog__warning {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--dw-space-2);
+  padding: var(--dw-space-3);
+  color: var(--dw-dialog-tone);
+  background: var(--dw-dialog-soft);
+  border: var(--dw-border-thin) solid var(--dw-dialog-tone);
+  border-radius: var(--dw-radius-control);
+  font-size: var(--dw-font-xs);
+  line-height: var(--dw-leading-relaxed);
+
+  > app-icon {
+    flex: 0 0 auto;
+    margin-block-start: var(--dw-space-1);
+  }
+
+  p {
+    margin: var(--dw-space-0);
+  }
+}
+
+.dw-dialog__footer {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-end;
+  gap: var(--dw-space-3);
+  padding: var(--dw-space-4) var(--dw-space-5);
+  background: var(--dw-color-surface-muted);
+  border-block-start: var(--dw-border-thin) solid var(--dw-color-divider);
+
+  > .dw-button {
+    display: block;
+    flex: 0 0 auto;
+    width: auto;
+    min-width: 0;
+    margin: var(--dw-space-0);
+  }
+}
+
+@media (max-width: 639.98px) {
+  .dw-dialog {
+    width: calc(100vw - var(--dw-space-5));
+    max-height: calc(100dvh - var(--dw-space-5));
+  }
+
+  .dw-dialog__header,
+  .dw-dialog__body {
+    padding: var(--dw-space-4);
+  }
+
+  .dw-dialog__footer {
+    flex-direction: column;
+    align-items: stretch;
+    padding: var(--dw-space-4);
+
+    > .dw-button {
+      width: 100%;
+      min-width: 0;
+    }
+  }
+}
+
+.dw-dialog__footer--compact {
+  flex-direction: row;
+  align-items: center;
+  gap: var(--dw-space-2);
+  padding: var(--dw-space-3);
+
+  /* Buttons share the row; if the text cannot fit, each wraps to its own full-width line. */
+  > .dw-button {
+    flex: 1 1 auto;
+    width: auto;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .dw-dialog__close {
+    transition: none;
+  }
+}
+// Edit-specification dialog uses the same header/body/footer shell. Column/form content stays local.
+.dw-dialog {
+  --dw-dialog-tone: var(--dw-color-primary);
+  --dw-dialog-soft: var(--dw-color-selection);
+  font-family: var(--dw-font-family);
+  overscroll-behavior: contain;
+  overflow-wrap: anywhere;
+}
+dialog.dw-dialog:not([open]) {
+  display: none;
+}
+.dw-dialog--wide {
+  width: min(var(--dw-dialog-wide), calc(100vw - var(--dw-space-8)));
+}
+.dw-dialog--drawer {
+  inset-block: 0;
+  inset-inline-start: 0;
+  inset-inline-end: auto;
+  margin: 0;
+  block-size: 100dvh;
+  max-block-size: 100dvh;
+  border-start-end-radius: 0;
+  border-end-end-radius: 0;
+}
+@each $tone in (danger, warning, success) {
+  .dw-dialog[data-tone='#{$tone}'] {
+    --dw-dialog-tone: var(--dw-color-#{$tone}-text);
+    --dw-dialog-soft: var(--dw-color-#{$tone}-surface);
+  }
+}
+.dw-dialog__header {
+  justify-content: space-between;
+}
+.dw-dialog__header :is(h2, h3),
+.dw-dialog__title {
+  margin: 0;
+  font-size: var(--dw-font-lg);
+  font-weight: var(--dw-weight-bold);
+  color: var(--dw-color-text);
+}
+.dw-dialog__message {
+  margin: 0;
+  color: var(--dw-color-muted);
+  line-height: var(--dw-leading-relaxed);
+}
+.dw-dialog__body {
+  min-inline-size: 0;
+  overflow-y: auto;
+}
+.dw-dialog__footer .dw-button {
+  max-inline-size: 100%;
+}
+.dw-dialog__footer .dw-button--danger {
+  background: var(--dw-color-danger);
+  color: var(--dw-color-on-primary);
+  border-color: var(--dw-color-danger);
+}
+.dw-dialog__footer .dw-button--warning {
+  background: var(--dw-color-warning-surface);
+  color: var(--dw-color-warning-text);
+  border-color: var(--dw-color-warning);
+}
+.dw-dialog__footer .dw-button--success {
+  background: var(--dw-color-success-surface);
+  color: var(--dw-color-success-text);
+  border-color: var(--dw-color-success);
+}
+.dw-dialog :is(input, textarea) {
+  max-inline-size: 100%;
+  box-sizing: border-box;
+}
+
+.dw-dialog-host {
+  display: contents;
+}
+.dw-dialog-confirm--danger {
+  background: var(--dw-color-danger-surface);
+  color: var(--dw-color-danger-text);
+  border-color: var(--dw-color-danger);
+}
+.dw-dialog-confirm--warning {
+  background: var(--dw-color-warning-surface);
+  color: var(--dw-color-warning-text);
+  border-color: var(--dw-color-warning);
+}
+.dw-dialog-confirm--success {
+  background: var(--dw-color-success-surface);
+  color: var(--dw-color-success-text);
+  border-color: var(--dw-color-success);
+}

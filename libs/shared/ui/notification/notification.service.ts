@@ -3,7 +3,7 @@ import { ApplicationRef, ComponentRef, createComponent, DestroyRef, DOCUMENT, En
 import { ToastContainerComponent, type NotificationToast } from './toast-container.component';
 import type { IndividualConfig } from 'ngx-toastr';
 import Swal from 'sweetalert2/dist/sweetalert2.esm.all.js';
-import type { SweetAlertIcon } from 'sweetalert2';
+import type { SweetAlertIcon, SweetAlertOptions } from 'sweetalert2';
 
 export type ToastPosition =
   | 'toast-top-right'
@@ -68,7 +68,12 @@ export class NotificationService {
 
   private render() {
     // The view is created programmatically and can receive notifications outside the Angular zone.
-    if (this.view && !this.view.hostView.destroyed) this.view.changeDetectorRef.detectChanges();
+    if (this.view && !this.view.hostView.destroyed) {
+      const element = this.view.location.nativeElement as HTMLElement;
+      const target = this.overlayTarget();
+      if (element.parentElement !== target) target.append(element);
+      this.view.changeDetectorRef.detectChanges();
+    }
   }
 
   private patch(id: number, changes: Partial<NotificationToast>) {
@@ -155,8 +160,19 @@ export class NotificationService {
     this.show('info', message, title || '', this.buildOptions(options, 3000));
   }
 
+  private overlayTarget(): HTMLElement {
+    return this.document.activeElement?.closest<HTMLElement>('dialog[open]') ??
+      Array.from(this.document.querySelectorAll<HTMLDialogElement>('dialog[open]')).at(-1) ?? this.document.body;
+  }
+
+  private modalPresentation(): SweetAlertOptions {
+    return {target: this.overlayTarget(),
+      buttonsStyling: false, customClass: {popup: 'dw-dialog', confirmButton: 'dw-button dw-button--primary', cancelButton: 'dw-button dw-button--outline'}};
+  }
+
   async confirm(message: string, title: string = 'تأكيد'): Promise<boolean> {
     const result = await Swal.fire({
+      ...this.modalPresentation(),
       title,
       text: message,
       icon: 'question',
@@ -186,6 +202,7 @@ export class NotificationService {
 
   private fireModal(message: string, title: string, icon: SweetAlertIcon) {
     Swal.fire({
+      ...this.modalPresentation(),
       icon,
       title,
       text: message,
