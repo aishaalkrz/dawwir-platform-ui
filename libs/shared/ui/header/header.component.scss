@@ -59,7 +59,7 @@ app-header.public-header {
   }
   .public-nav-link:focus-visible { outline: 2px solid var(--dw-color-primary); outline-offset: 2px; border-radius: var(--dw-radius-sm); }
   .auth-buttons-header { display: flex; align-items: center; gap: var(--dw-space-3); }
-  .auth-buttons-header .dw-button { white-space: nowrap; box-shadow: none; font-size: var(--dw-font-md); }
+  .auth-buttons-header .dw-button { white-space: nowrap; box-shadow: none; }
   .desktop { display: flex; }
   .hamburger, .mobile-menu { display: none; }
   @media (max-width: 1199px) {
