@@ -12,6 +12,10 @@ describe('DW-7.6.1 public header only',()=>{
     const img=logo.querySelector<HTMLImageElement>('img')!;expect(img.getAttribute('src')).equal('/icons/logo.svg');expect(img.complete && img.naturalWidth>0,'original logo loaded').equal(true);expect(el.getBoundingClientRect().right).at.most(width+1);expect(el.getBoundingClientRect().left).at.least(-1);
     expect(el.scrollWidth).at.most(width);expect(w.getComputedStyle(inner).direction).equal(direction);
     expect(w.getComputedStyle(el.querySelector('.site-header')!).backgroundImage).contain('linear-gradient');
+    expect(img.getBoundingClientRect().height).equal(width<1200?40:48);
+    expect(el.querySelector('.site-header')!.getBoundingClientRect().height,'compact header').at.most(66);
+    expect(inner.getBoundingClientRect().width).at.most(1600);
+    if(width>=1600)expect(inner.getBoundingClientRect().width).at.least(1599);
     const other=el.querySelector<HTMLElement>(width<1200?'.hamburger':'.auth-container')!.getBoundingClientRect();const brand=logo.getBoundingClientRect();
     if(direction==='rtl')expect(brand.left).to.be.greaterThan(other.right);else expect(brand.right).to.be.lessThan(other.left);
     const boxes=(width<1200?[logo,toggle]:[logo,el.querySelector<HTMLElement>('.menu-container')!,el.querySelector<HTMLElement>('.auth-container')!]).map(n=>n.getBoundingClientRect()).sort((a,b)=>a.left-b.left);
@@ -29,8 +33,8 @@ describe('DW-7.6.1 public header only',()=>{
     cy.get(`${header} .hamburger`).click();cy.get(`${header} .mobile-menu`).should('not.be.visible');
    }else{
     cy.get(`${header} .hamburger`).should('not.be.visible');
-    cy.get(`${header} .auth-container .signup`).should(el=>{const w=el[0].ownerDocument.defaultView!;expect(w.getComputedStyle(el[0]).backgroundColor).equal(color761(w,'--dw-color-primary'));expect(w.getComputedStyle(el[0]).boxShadow).equal('none');expect(el[0].getBoundingClientRect().height).at.least(52);expect(w.getComputedStyle(el[0]).fontSize).equal('16px');});
-    cy.get(`${header} .auth-container .login`).should(el=>{const w=el[0].ownerDocument.defaultView!;expect(w.getComputedStyle(el[0]).borderColor).equal(color761(w,'--dw-color-primary'));expect(w.getComputedStyle(el[0]).backgroundColor).equal('rgba(0, 0, 0, 0)');});
+    cy.get(`${header} .auth-container .signup`).should(el=>{const w=el[0].ownerDocument.defaultView!;expect(w.getComputedStyle(el[0]).backgroundColor).equal(color761(w,'--dw-color-primary'));expect(w.getComputedStyle(el[0]).boxShadow).equal('none');expect(el[0].getBoundingClientRect().height).equal(44);expect(w.getComputedStyle(el[0]).fontSize).equal('16px');});
+    cy.get(`${header} .auth-container .login`).should(el=>{const w=el[0].ownerDocument.defaultView!;expect(w.getComputedStyle(el[0]).borderColor).equal(color761(w,'--dw-color-primary'));expect(w.getComputedStyle(el[0]).backgroundColor).equal('rgba(0, 0, 0, 0)');expect(el[0].getBoundingClientRect().height).equal(44);});
    }
    if([320,768,1366,1920].includes(width))cy.get(`${header} .site-header`).screenshot(`dw761-${direction}-${width}`);
   }
