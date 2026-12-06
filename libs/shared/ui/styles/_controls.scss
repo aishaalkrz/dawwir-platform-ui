@@ -52,7 +52,6 @@
   --dw-button-hover: var(--dw-color-danger-hover);
 }
 .dw-button--sm { min-block-size: var(--dw-control-sm); padding: var(--dw-space-1) var(--dw-space-3); font-size: var(--dw-font-xs); }
-.dw-button--compact { min-block-size: #{map.get(dw.$dw-dropdown-metrics, 'size-40px')}; padding-block: var(--dw-space-1); font-size: var(--dw-font-sm); }
 .dw-button--lg { min-block-size: var(--dw-control-lg); padding-inline: var(--dw-space-6); font-size: var(--dw-font-md); }
 .dw-button--icon { inline-size: var(--dw-control-md); block-size: var(--dw-control-md); padding: 0; flex-shrink: 0; }
 .dw-button--icon.dw-button--sm { inline-size: var(--dw-control-sm); block-size: var(--dw-control-sm); }
