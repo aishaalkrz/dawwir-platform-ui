@@ -1,0 +1,982 @@
+export {};
+interface Debug75 extends Window {
+  ng: { getComponent(el: Element): unknown; applyChanges(c: unknown): void };
+}
+function consumer75<T extends object>(selector: string): Cypress.Chainable<T> {
+  return cy
+    .get(selector)
+    .then(
+      (el) =>
+        (
+          el[0].ownerDocument.defaultView! as unknown as Debug75
+        ).ng.getComponent(el[0]) as T
+    ) as Cypress.Chainable<T>;
+}
+function session75(w: Window) {
+  w.sessionStorage.setItem(
+    'authToken',
+    `${btoa('{}')}.${btoa(
+      JSON.stringify({
+        sub: '987654',
+        exp: Math.floor(Date.now() / 1000) + 600,
+      })
+    )}.fixture`
+  );
+  w.sessionStorage.setItem(
+    'roles',
+    JSON.stringify([
+      { roleName: 'User', roleScope: 'System' },
+      { roleName: 'Admin', roleScope: 'System' },
+      { roleName: 'Owner', roleScope: 'Company', companyId: 987654 },
+    ])
+  );
+}
+const user75 = {
+  userId: 987655,
+  fullName:
+    'اسم تجريبي طويل للتحقق من قراءة النص العربي Synthetic long English content',
+  email: 'synthetic-long-address@example.invalid',
+  isActive: true,
+  createdAt: '2026-12-01',
+};
+const company75 = {
+  companyId: 987654,
+  companyName: 'شركة تجريبية Synthetic company',
+  industry: 'Software',
+  sizeRange: '1-10',
+  members: [{ ...user75, roleName: 'Owner' }],
+  averageRating: 4,
+  reviewsCount: 1,
+  jobsCount: 1,
+};
+const job75 = {
+  jobId: 987655,
+  title: 'وظيفة تجريبية طويلة Synthetic job title',
+  companyName: company75.companyName,
+  jobType: 'Full Time',
+  jobStatus: 'Open',
+  locationCity: 'دمشق',
+  postedAt: '2026-12-01',
+  isSaved: true,
+};
+const order75 = {
+  orderId: 987655,
+  jobId: 987655,
+  userId: 987655,
+  applicantFullName: user75.fullName,
+  jobTitle: job75.title,
+  submittedAt: '2026-12-01',
+  orderStatus: 'UnderReview',
+};
+const member75 = {
+  companyUserId: 987656,
+  ...user75,
+  companyId: 987654,
+  roleName: 'HR',
+  roleId: 987656,
+  joinedAt: '2026-12-01',
+};
+function fixtures75() {
+  cy.intercept('https://localhost:7160/**', { statusCode: 503, body: {} });
+  cy.intercept('**/api/**', { data: [], items: [], totalCount: 0 });
+  cy.intercept('**/hubs/**', { statusCode: 503, body: {} });
+  cy.intercept('GET', '**/api/notifications*', []);
+  cy.intercept('GET', '**/api/profiles/me', {
+    data: {
+      userId: 987654,
+      fullName: 'Synthetic profile',
+      skills: [],
+      languages: [],
+    },
+  });
+  cy.intercept('POST', '**/api/admin/users/list', {
+    items: [user75],
+    totalCount: 200,
+  });
+  cy.intercept('POST', '**/api/admin/companies/list', {
+    items: [company75],
+    totalCount: 40,
+  });
+  cy.intercept('GET', '**/api/admin/companies/987654', company75);
+  cy.intercept('GET', '**/api/admin/dashboard/summary', {});
+  cy.intercept('GET', '**/api/admin/dashboard/top-companies*', [
+    { ...company75, ownersCount: 1, employeesCount: 1, openJobsCount: 1 },
+  ]);
+  cy.intercept('GET', '**/api/companie/987654', { data: company75 });
+  cy.intercept('GET', '**/api/companie/987654/team/paged*', {
+    data: { items: [member75], totalCount: 200 },
+  });
+  cy.intercept('GET', '**/api/companie/987654/roles', {
+    data: [{ id: 987656, name: 'HR', scope: 'Company' }],
+  });
+  cy.intercept('GET', '**/api/companies/987654/jobs*', {
+    data: { items: [job75], totalCount: 40 },
+  });
+  cy.intercept('GET', '**/api/jobs/987655', { data: job75 });
+  cy.intercept('GET', '**/api/users/me/saved-jobs', { data: [job75] });
+  cy.intercept('GET', '**/api/users/me/saved-ids', { data: [987655] });
+  cy.intercept(
+    'GET',
+    '**/api/orders/company/987654/summaries*',
+    Array.from({ length: 25 }, (_, i) => ({ ...order75, orderId: 987655 + i }))
+  );
+  cy.intercept('GET', '**/api/orders/me/summaries', [order75]);
+}
+function bounds75(el: HTMLElement) {
+  const r = el.getBoundingClientRect();
+  expect(r.width).greaterThan(0);
+  expect(r.left).at.least(-1);
+  expect(r.right).at.most(el.ownerDocument.defaultView!.innerWidth + 1);
+}
+
+const observations751: unknown[] = [];
+function color751(w: Window, token: string) {
+  const el = w.document.createElement('span');
+  el.style.color = `var(${token})`;
+  w.document.body.append(el);
+  const color = w.getComputedStyle(el).color;
+  el.remove();
+  return color;
+}
+interface Confirmation751 {
+  confirm(
+    message: string,
+    title?: string,
+    options?: {
+      variant?: 'default' | 'danger' | 'warning' | 'success';
+      confirmLabel?: string;
+    }
+  ): Promise<boolean>;
+}
+describe('DW-7.5.1 native row dividers and reference semantic confirmations', () => {
+  beforeEach(() => {
+    fixtures75();
+    const secondUser = {
+      ...user75,
+      userId: 987658,
+      fullName: 'Synthetic second row',
+      email: 'second@example.invalid',
+    };
+    const secondJob = {
+      ...job75,
+      jobId: 987658,
+      title: 'Synthetic second job',
+    };
+    const secondCompany = {
+      ...company75,
+      companyId: 987658,
+      companyName: 'Synthetic second company',
+    };
+    cy.intercept('POST', '**/api/admin/users/list', {
+      items: [user75, secondUser],
+      totalCount: 200,
+    });
+    cy.intercept('POST', '**/api/admin/companies/list', {
+      items: [company75, secondCompany],
+      totalCount: 40,
+    });
+    cy.intercept('GET', '**/api/companies/987654/jobs*', {
+      data: { items: [job75, secondJob], totalCount: 40 },
+    });
+    cy.intercept('GET', '**/api/users/me/saved-jobs', {
+      data: [job75, secondJob],
+    });
+    cy.intercept('GET', '**/api/orders/me/summaries', [
+      order75,
+      { ...order75, orderId: 987658 },
+    ]);
+    cy.intercept('GET', '**/api/companie/987654/team/paged*', {
+      data: {
+        items: [
+          member75,
+          { ...member75, companyUserId: 987659, userId: 987658 },
+        ],
+        totalCount: 200,
+      },
+    });
+    cy.intercept('GET', '**/api/admin/companies/987654', {
+      ...company75,
+      members: [...company75.members, { ...secondUser, roleName: 'User' }],
+    });
+    cy.intercept('GET', '**/api/admin/dashboard/top-companies*', [
+      { ...company75, ownersCount: 1, employeesCount: 1, openJobsCount: 1 },
+      { ...secondCompany, ownersCount: 1, employeesCount: 1, openJobsCount: 1 },
+    ]);
+  });
+  it('aligns admin users dividers through native cells in RTL/LTR and responsive layouts', () => {
+    cy.visit('/admin/users', { onBeforeLoad: session75 });
+    cy.get('app-table tbody tr').should('have.length.at.least', 2);
+    for (const width of [320, 768, 1366]) {
+      cy.viewport(width, 900);
+      for (const direction of ['rtl', 'ltr']) {
+        cy.get('app-table').invoke('css', 'direction', direction);
+        cy.get('app-table tbody tr')
+          .filter(':visible')
+          .first()
+          .should((row) => {
+            const tr = row[0],
+              r = tr.getBoundingClientRect(),
+              cells = [...tr.querySelectorAll('td')].filter(
+                (td) => td.getClientRects().length > 0
+              );
+            expect(cells.length).greaterThan(0);
+            for (const td of cells) {
+              const style = getComputedStyle(td);
+              expect(style.display, 'native cell ' + td.className).not.match(
+                /flex/
+              );
+              if (getComputedStyle(tr).display === 'table-row') {
+                expect(style.display).equal('table-cell');
+                expect(
+                  Math.abs(td.getBoundingClientRect().bottom - r.bottom),
+                  'continuous bottom border ' + td.className
+                ).at.most(0.75);
+                expect(
+                  Math.abs(td.getBoundingClientRect().top - r.top)
+                ).at.most(0.75);
+              }
+            }
+            const widths = cells.map(
+              (td) => getComputedStyle(td).borderBottomWidth
+            );
+            if (getComputedStyle(tr).display === 'table-row') {
+              expect(new Set(widths).size, 'same border width').equal(1);
+              expect(widths[0], 'visible inter-row divider').equal('1px');
+            }
+            observations751.push({
+              table: 'admin users',
+              width,
+              direction,
+              displays: cells.map((td) => getComputedStyle(td).display),
+              bottoms: cells.map((td) => td.getBoundingClientRect().bottom),
+            });
+          });
+        cy.get('app-table').should((table) => {
+          for (const group of table[0].querySelectorAll<HTMLElement>(
+            '.dw-table-action-group,div.dw-data-table__actions'
+          )) {
+            expect(getComputedStyle(group).display).equal('flex');
+            expect(getComputedStyle(group).alignItems).equal('center');
+            const td = group.closest('td')!,
+              r = td.getBoundingClientRect(),
+              g = group.getBoundingClientRect();
+            if (getComputedStyle(td).display === 'table-cell')
+              expect(
+                Math.abs((r.top + r.bottom - g.top - g.bottom) / 2),
+                'vertically centered actions'
+              ).at.most(1);
+          }
+        });
+      }
+    }
+    cy.get('app-table').scrollIntoView();
+    cy.screenshot('dw751-admin users', { capture: 'viewport' });
+  });
+  it('aligns admin companies dividers through native cells in RTL/LTR and responsive layouts', () => {
+    cy.visit('/admin/companies', { onBeforeLoad: session75 });
+    cy.get('app-table tbody tr').should('have.length.at.least', 2);
+    for (const width of [320, 768, 1366]) {
+      cy.viewport(width, 900);
+      for (const direction of ['rtl', 'ltr']) {
+        cy.get('app-table').invoke('css', 'direction', direction);
+        cy.get('app-table tbody tr')
+          .filter(':visible')
+          .first()
+          .should((row) => {
+            const tr = row[0],
+              r = tr.getBoundingClientRect(),
+              cells = [...tr.querySelectorAll('td')].filter(
+                (td) => td.getClientRects().length > 0
+              );
+            expect(cells.length).greaterThan(0);
+            for (const td of cells) {
+              const style = getComputedStyle(td);
+              expect(style.display, 'native cell ' + td.className).not.match(
+                /flex/
+              );
+              if (getComputedStyle(tr).display === 'table-row') {
+                expect(style.display).equal('table-cell');
+                expect(
+                  Math.abs(td.getBoundingClientRect().bottom - r.bottom),
+                  'continuous bottom border ' + td.className
+                ).at.most(0.75);
+                expect(
+                  Math.abs(td.getBoundingClientRect().top - r.top)
+                ).at.most(0.75);
+              }
+            }
+            const widths = cells.map(
+              (td) => getComputedStyle(td).borderBottomWidth
+            );
+            if (getComputedStyle(tr).display === 'table-row') {
+              expect(new Set(widths).size, 'same border width').equal(1);
+              expect(widths[0], 'visible inter-row divider').equal('1px');
+            }
+            observations751.push({
+              table: 'admin companies',
+              width,
+              direction,
+              displays: cells.map((td) => getComputedStyle(td).display),
+              bottoms: cells.map((td) => td.getBoundingClientRect().bottom),
+            });
+          });
+        cy.get('app-table').should((table) => {
+          for (const group of table[0].querySelectorAll<HTMLElement>(
+            '.dw-table-action-group,div.dw-data-table__actions'
+          )) {
+            expect(getComputedStyle(group).display).equal('flex');
+            expect(getComputedStyle(group).alignItems).equal('center');
+            const td = group.closest('td')!,
+              r = td.getBoundingClientRect(),
+              g = group.getBoundingClientRect();
+            if (getComputedStyle(td).display === 'table-cell')
+              expect(
+                Math.abs((r.top + r.bottom - g.top - g.bottom) / 2),
+                'vertically centered actions'
+              ).at.most(1);
+          }
+        });
+      }
+    }
+    cy.get('app-table').scrollIntoView();
+    cy.screenshot('dw751-admin companies', { capture: 'viewport' });
+  });
+  it('aligns company jobs dividers through native cells in RTL/LTR and responsive layouts', () => {
+    cy.visit('/company/987654/dashboard/jobs', { onBeforeLoad: session75 });
+    cy.get('app-table tbody tr').should('have.length.at.least', 2);
+    for (const width of [320, 768, 1366]) {
+      cy.viewport(width, 900);
+      for (const direction of ['rtl', 'ltr']) {
+        cy.get('app-table').invoke('css', 'direction', direction);
+        cy.get('app-table tbody tr')
+          .filter(':visible')
+          .first()
+          .should((row) => {
+            const tr = row[0],
+              r = tr.getBoundingClientRect(),
+              cells = [...tr.querySelectorAll('td')].filter(
+                (td) => td.getClientRects().length > 0
+              );
+            expect(cells.length).greaterThan(0);
+            for (const td of cells) {
+              const style = getComputedStyle(td);
+              expect(style.display, 'native cell ' + td.className).not.match(
+                /flex/
+              );
+              if (getComputedStyle(tr).display === 'table-row') {
+                expect(style.display).equal('table-cell');
+                expect(
+                  Math.abs(td.getBoundingClientRect().bottom - r.bottom),
+                  'continuous bottom border ' + td.className
+                ).at.most(0.75);
+                expect(
+                  Math.abs(td.getBoundingClientRect().top - r.top)
+                ).at.most(0.75);
+              }
+            }
+            const widths = cells.map(
+              (td) => getComputedStyle(td).borderBottomWidth
+            );
+            if (getComputedStyle(tr).display === 'table-row') {
+              expect(new Set(widths).size, 'same border width').equal(1);
+              expect(widths[0], 'visible inter-row divider').equal('1px');
+            }
+            observations751.push({
+              table: 'company jobs',
+              width,
+              direction,
+              displays: cells.map((td) => getComputedStyle(td).display),
+              bottoms: cells.map((td) => td.getBoundingClientRect().bottom),
+            });
+          });
+        cy.get('app-table').should((table) => {
+          for (const group of table[0].querySelectorAll<HTMLElement>(
+            '.dw-table-action-group,div.dw-data-table__actions'
+          )) {
+            expect(getComputedStyle(group).display).equal('flex');
+            expect(getComputedStyle(group).alignItems).equal('center');
+            const td = group.closest('td')!,
+              r = td.getBoundingClientRect(),
+              g = group.getBoundingClientRect();
+            if (getComputedStyle(td).display === 'table-cell')
+              expect(
+                Math.abs((r.top + r.bottom - g.top - g.bottom) / 2),
+                'vertically centered actions'
+              ).at.most(1);
+          }
+        });
+      }
+    }
+    cy.get('app-table').scrollIntoView();
+    cy.screenshot('dw751-company jobs', { capture: 'viewport' });
+  });
+  it('aligns applications dividers through native cells in RTL/LTR and responsive layouts', () => {
+    cy.visit('/company/987654/dashboard/orders', { onBeforeLoad: session75 });
+    cy.get('app-table tbody tr').should('have.length.at.least', 2);
+    for (const width of [320, 768, 1366]) {
+      cy.viewport(width, 900);
+      for (const direction of ['rtl', 'ltr']) {
+        cy.get('app-table').invoke('css', 'direction', direction);
+        cy.get('app-table tbody tr')
+          .filter(':visible')
+          .first()
+          .should((row) => {
+            const tr = row[0],
+              r = tr.getBoundingClientRect(),
+              cells = [...tr.querySelectorAll('td')].filter(
+                (td) => td.getClientRects().length > 0
+              );
+            expect(cells.length).greaterThan(0);
+            for (const td of cells) {
+              const style = getComputedStyle(td);
+              expect(style.display, 'native cell ' + td.className).not.match(
+                /flex/
+              );
+              if (getComputedStyle(tr).display === 'table-row') {
+                expect(style.display).equal('table-cell');
+                expect(
+                  Math.abs(td.getBoundingClientRect().bottom - r.bottom),
+                  'continuous bottom border ' + td.className
+                ).at.most(0.75);
+                expect(
+                  Math.abs(td.getBoundingClientRect().top - r.top)
+                ).at.most(0.75);
+              }
+            }
+            const widths = cells.map(
+              (td) => getComputedStyle(td).borderBottomWidth
+            );
+            if (getComputedStyle(tr).display === 'table-row') {
+              expect(new Set(widths).size, 'same border width').equal(1);
+              expect(widths[0], 'visible inter-row divider').equal('1px');
+            }
+            observations751.push({
+              table: 'applications',
+              width,
+              direction,
+              displays: cells.map((td) => getComputedStyle(td).display),
+              bottoms: cells.map((td) => td.getBoundingClientRect().bottom),
+            });
+          });
+        cy.get('app-table').should((table) => {
+          for (const group of table[0].querySelectorAll<HTMLElement>(
+            '.dw-table-action-group,div.dw-data-table__actions'
+          )) {
+            expect(getComputedStyle(group).display).equal('flex');
+            expect(getComputedStyle(group).alignItems).equal('center');
+            const td = group.closest('td')!,
+              r = td.getBoundingClientRect(),
+              g = group.getBoundingClientRect();
+            if (getComputedStyle(td).display === 'table-cell')
+              expect(
+                Math.abs((r.top + r.bottom - g.top - g.bottom) / 2),
+                'vertically centered actions'
+              ).at.most(1);
+          }
+        });
+      }
+    }
+    cy.get('app-table').scrollIntoView();
+    cy.screenshot('dw751-applications', { capture: 'viewport' });
+  });
+  it('aligns members dividers through native cells in RTL/LTR and responsive layouts', () => {
+    cy.visit('/company/987654/dashboard/control-panel', {
+      onBeforeLoad: session75,
+    });
+    cy.get('app-table tbody tr').should('have.length.at.least', 2);
+    for (const width of [320, 768, 1366]) {
+      cy.viewport(width, 900);
+      for (const direction of ['rtl', 'ltr']) {
+        cy.get('app-table').invoke('css', 'direction', direction);
+        cy.get('app-table tbody tr')
+          .filter(':visible')
+          .first()
+          .should((row) => {
+            const tr = row[0],
+              r = tr.getBoundingClientRect(),
+              cells = [...tr.querySelectorAll('td')].filter(
+                (td) => td.getClientRects().length > 0
+              );
+            expect(cells.length).greaterThan(0);
+            for (const td of cells) {
+              const style = getComputedStyle(td);
+              expect(style.display, 'native cell ' + td.className).not.match(
+                /flex/
+              );
+              if (getComputedStyle(tr).display === 'table-row') {
+                expect(style.display).equal('table-cell');
+                expect(
+                  Math.abs(td.getBoundingClientRect().bottom - r.bottom),
+                  'continuous bottom border ' + td.className
+                ).at.most(0.75);
+                expect(
+                  Math.abs(td.getBoundingClientRect().top - r.top)
+                ).at.most(0.75);
+              }
+            }
+            const widths = cells.map(
+              (td) => getComputedStyle(td).borderBottomWidth
+            );
+            if (getComputedStyle(tr).display === 'table-row') {
+              expect(new Set(widths).size, 'same border width').equal(1);
+              expect(widths[0], 'visible inter-row divider').equal('1px');
+            }
+            observations751.push({
+              table: 'members',
+              width,
+              direction,
+              displays: cells.map((td) => getComputedStyle(td).display),
+              bottoms: cells.map((td) => td.getBoundingClientRect().bottom),
+            });
+          });
+        cy.get('app-table').should((table) => {
+          for (const group of table[0].querySelectorAll<HTMLElement>(
+            '.dw-table-action-group,div.dw-data-table__actions'
+          )) {
+            expect(getComputedStyle(group).display).equal('flex');
+            expect(getComputedStyle(group).alignItems).equal('center');
+            const td = group.closest('td')!,
+              r = td.getBoundingClientRect(),
+              g = group.getBoundingClientRect();
+            if (getComputedStyle(td).display === 'table-cell')
+              expect(
+                Math.abs((r.top + r.bottom - g.top - g.bottom) / 2),
+                'vertically centered actions'
+              ).at.most(1);
+          }
+        });
+      }
+    }
+    cy.get('app-table').scrollIntoView();
+    cy.screenshot('dw751-members', { capture: 'viewport' });
+  });
+  it('aligns seeker applications dividers through native cells in RTL/LTR and responsive layouts', () => {
+    cy.visit('/user/987654/dashboard/control-panel', {
+      onBeforeLoad: session75,
+    });
+    cy.get('app-table tbody tr').should('have.length.at.least', 2);
+    for (const width of [320, 768, 1366]) {
+      cy.viewport(width, 900);
+      for (const direction of ['rtl', 'ltr']) {
+        cy.get('app-table').invoke('css', 'direction', direction);
+        cy.get('app-table tbody tr')
+          .filter(':visible')
+          .first()
+          .should((row) => {
+            const tr = row[0],
+              r = tr.getBoundingClientRect(),
+              cells = [...tr.querySelectorAll('td')].filter(
+                (td) => td.getClientRects().length > 0
+              );
+            expect(cells.length).greaterThan(0);
+            for (const td of cells) {
+              const style = getComputedStyle(td);
+              expect(style.display, 'native cell ' + td.className).not.match(
+                /flex/
+              );
+              if (getComputedStyle(tr).display === 'table-row') {
+                expect(style.display).equal('table-cell');
+                expect(
+                  Math.abs(td.getBoundingClientRect().bottom - r.bottom),
+                  'continuous bottom border ' + td.className
+                ).at.most(0.75);
+                expect(
+                  Math.abs(td.getBoundingClientRect().top - r.top)
+                ).at.most(0.75);
+              }
+            }
+            const widths = cells.map(
+              (td) => getComputedStyle(td).borderBottomWidth
+            );
+            if (getComputedStyle(tr).display === 'table-row') {
+              expect(new Set(widths).size, 'same border width').equal(1);
+              expect(widths[0], 'visible inter-row divider').equal('1px');
+            }
+            observations751.push({
+              table: 'seeker applications',
+              width,
+              direction,
+              displays: cells.map((td) => getComputedStyle(td).display),
+              bottoms: cells.map((td) => td.getBoundingClientRect().bottom),
+            });
+          });
+        cy.get('app-table').should((table) => {
+          for (const group of table[0].querySelectorAll<HTMLElement>(
+            '.dw-table-action-group,div.dw-data-table__actions'
+          )) {
+            expect(getComputedStyle(group).display).equal('flex');
+            expect(getComputedStyle(group).alignItems).equal('center');
+            const td = group.closest('td')!,
+              r = td.getBoundingClientRect(),
+              g = group.getBoundingClientRect();
+            if (getComputedStyle(td).display === 'table-cell')
+              expect(
+                Math.abs((r.top + r.bottom - g.top - g.bottom) / 2),
+                'vertically centered actions'
+              ).at.most(1);
+          }
+        });
+      }
+    }
+    cy.get('app-table').scrollIntoView();
+    cy.screenshot('dw751-seeker applications', { capture: 'viewport' });
+  });
+  it('aligns saved dividers through native cells in RTL/LTR and responsive layouts', () => {
+    cy.visit('/user/987654/dashboard/jobs-saved', { onBeforeLoad: session75 });
+    cy.get('app-table tbody tr').should('have.length.at.least', 2);
+    for (const width of [320, 768, 1366]) {
+      cy.viewport(width, 900);
+      for (const direction of ['rtl', 'ltr']) {
+        cy.get('app-table').invoke('css', 'direction', direction);
+        cy.get('app-table tbody tr')
+          .filter(':visible')
+          .first()
+          .should((row) => {
+            const tr = row[0],
+              r = tr.getBoundingClientRect(),
+              cells = [...tr.querySelectorAll('td')].filter(
+                (td) => td.getClientRects().length > 0
+              );
+            expect(cells.length).greaterThan(0);
+            for (const td of cells) {
+              const style = getComputedStyle(td);
+              expect(style.display, 'native cell ' + td.className).not.match(
+                /flex/
+              );
+              if (getComputedStyle(tr).display === 'table-row') {
+                expect(style.display).equal('table-cell');
+                expect(
+                  Math.abs(td.getBoundingClientRect().bottom - r.bottom),
+                  'continuous bottom border ' + td.className
+                ).at.most(0.75);
+                expect(
+                  Math.abs(td.getBoundingClientRect().top - r.top)
+                ).at.most(0.75);
+              }
+            }
+            const widths = cells.map(
+              (td) => getComputedStyle(td).borderBottomWidth
+            );
+            if (getComputedStyle(tr).display === 'table-row') {
+              expect(new Set(widths).size, 'same border width').equal(1);
+              expect(widths[0], 'visible inter-row divider').equal('1px');
+            }
+            observations751.push({
+              table: 'saved',
+              width,
+              direction,
+              displays: cells.map((td) => getComputedStyle(td).display),
+              bottoms: cells.map((td) => td.getBoundingClientRect().bottom),
+            });
+          });
+        cy.get('app-table').should((table) => {
+          for (const group of table[0].querySelectorAll<HTMLElement>(
+            '.dw-table-action-group,div.dw-data-table__actions'
+          )) {
+            expect(getComputedStyle(group).display).equal('flex');
+            expect(getComputedStyle(group).alignItems).equal('center');
+            const td = group.closest('td')!,
+              r = td.getBoundingClientRect(),
+              g = group.getBoundingClientRect();
+            if (getComputedStyle(td).display === 'table-cell')
+              expect(
+                Math.abs((r.top + r.bottom - g.top - g.bottom) / 2),
+                'vertically centered actions'
+              ).at.most(1);
+          }
+        });
+      }
+    }
+    cy.get('app-table').scrollIntoView();
+    cy.screenshot('dw751-saved', { capture: 'viewport' });
+  });
+  it('aligns admin members dividers through native cells in RTL/LTR and responsive layouts', () => {
+    cy.visit('/admin/companies/987654', { onBeforeLoad: session75 });
+    cy.get('app-table tbody tr').should('have.length.at.least', 2);
+    for (const width of [320, 768, 1366]) {
+      cy.viewport(width, 900);
+      for (const direction of ['rtl', 'ltr']) {
+        cy.get('app-table').invoke('css', 'direction', direction);
+        cy.get('app-table tbody tr')
+          .filter(':visible')
+          .first()
+          .should((row) => {
+            const tr = row[0],
+              r = tr.getBoundingClientRect(),
+              cells = [...tr.querySelectorAll('td')].filter(
+                (td) => td.getClientRects().length > 0
+              );
+            expect(cells.length).greaterThan(0);
+            for (const td of cells) {
+              const style = getComputedStyle(td);
+              expect(style.display, 'native cell ' + td.className).not.match(
+                /flex/
+              );
+              if (getComputedStyle(tr).display === 'table-row') {
+                expect(style.display).equal('table-cell');
+                expect(
+                  Math.abs(td.getBoundingClientRect().bottom - r.bottom),
+                  'continuous bottom border ' + td.className
+                ).at.most(0.75);
+                expect(
+                  Math.abs(td.getBoundingClientRect().top - r.top)
+                ).at.most(0.75);
+              }
+            }
+            const widths = cells.map(
+              (td) => getComputedStyle(td).borderBottomWidth
+            );
+            if (getComputedStyle(tr).display === 'table-row') {
+              expect(new Set(widths).size, 'same border width').equal(1);
+              expect(widths[0], 'visible inter-row divider').equal('1px');
+            }
+            observations751.push({
+              table: 'admin members',
+              width,
+              direction,
+              displays: cells.map((td) => getComputedStyle(td).display),
+              bottoms: cells.map((td) => td.getBoundingClientRect().bottom),
+            });
+          });
+        cy.get('app-table').should((table) => {
+          for (const group of table[0].querySelectorAll<HTMLElement>(
+            '.dw-table-action-group,div.dw-data-table__actions'
+          )) {
+            expect(getComputedStyle(group).display).equal('flex');
+            expect(getComputedStyle(group).alignItems).equal('center');
+            const td = group.closest('td')!,
+              r = td.getBoundingClientRect(),
+              g = group.getBoundingClientRect();
+            if (getComputedStyle(td).display === 'table-cell')
+              expect(
+                Math.abs((r.top + r.bottom - g.top - g.bottom) / 2),
+                'vertically centered actions'
+              ).at.most(1);
+          }
+        });
+      }
+    }
+    cy.get('app-table').scrollIntoView();
+    cy.screenshot('dw751-admin members', { capture: 'viewport' });
+  });
+  it('aligns widget dividers through native cells in RTL/LTR and responsive layouts', () => {
+    cy.visit('/admin/control-panel', { onBeforeLoad: session75 });
+    cy.get('app-table tbody tr').should('have.length.at.least', 2);
+    for (const width of [320, 768, 1366]) {
+      cy.viewport(width, 900);
+      for (const direction of ['rtl', 'ltr']) {
+        cy.get('app-table').invoke('css', 'direction', direction);
+        cy.get('app-table tbody tr')
+          .filter(':visible')
+          .first()
+          .should((row) => {
+            const tr = row[0],
+              r = tr.getBoundingClientRect(),
+              cells = [...tr.querySelectorAll('td')].filter(
+                (td) => td.getClientRects().length > 0
+              );
+            expect(cells.length).greaterThan(0);
+            for (const td of cells) {
+              const style = getComputedStyle(td);
+              expect(style.display, 'native cell ' + td.className).not.match(
+                /flex/
+              );
+              if (getComputedStyle(tr).display === 'table-row') {
+                expect(style.display).equal('table-cell');
+                expect(
+                  Math.abs(td.getBoundingClientRect().bottom - r.bottom),
+                  'continuous bottom border ' + td.className
+                ).at.most(0.75);
+                expect(
+                  Math.abs(td.getBoundingClientRect().top - r.top)
+                ).at.most(0.75);
+              }
+            }
+            const widths = cells.map(
+              (td) => getComputedStyle(td).borderBottomWidth
+            );
+            if (getComputedStyle(tr).display === 'table-row') {
+              expect(new Set(widths).size, 'same border width').equal(1);
+              expect(widths[0], 'visible inter-row divider').equal('1px');
+            }
+            observations751.push({
+              table: 'widget',
+              width,
+              direction,
+              displays: cells.map((td) => getComputedStyle(td).display),
+              bottoms: cells.map((td) => td.getBoundingClientRect().bottom),
+            });
+          });
+        cy.get('app-table').should((table) => {
+          for (const group of table[0].querySelectorAll<HTMLElement>(
+            '.dw-table-action-group,div.dw-data-table__actions'
+          )) {
+            expect(getComputedStyle(group).display).equal('flex');
+            expect(getComputedStyle(group).alignItems).equal('center');
+            const td = group.closest('td')!,
+              r = td.getBoundingClientRect(),
+              g = group.getBoundingClientRect();
+            if (getComputedStyle(td).display === 'table-cell')
+              expect(
+                Math.abs((r.top + r.bottom - g.top - g.bottom) / 2),
+                'vertically centered actions'
+              ).at.most(1);
+          }
+        });
+      }
+    }
+    cy.get('app-table').scrollIntoView();
+    cy.screenshot('dw751-widget', { capture: 'viewport' });
+  });
+
+  for (const [variant, background, ink, icon] of [
+    ['default', '--dw-color-primary', '--dw-color-primary', 'info'],
+    ['danger', '--dw-color-danger', '--dw-color-danger', 'trash'],
+    [
+      'warning',
+      '--dw-color-warning-surface',
+      '--dw-color-warning-text',
+      'warning',
+    ],
+    [
+      'success',
+      '--dw-color-success-surface',
+      '--dw-color-success-text',
+      'check',
+    ],
+  ] as const)
+    it(`uses reference ${variant} button/icon colors, dimensions and neutral cancellation`, () => {
+      cy.visit('/forget-password');
+      let result: boolean | undefined;
+      for (const [direction, width] of [['rtl',320],['ltr',320],['rtl',1366],['ltr',1366]] as const) {
+      cy.viewport(width, 800);
+        cy.document().then((d) => {
+          d.documentElement.dir = direction;
+        });
+        consumer75<{ notify: Confirmation751 }>('app-forgot-password').then(
+          (c) => {
+            void c.notify
+              .confirm(
+                variant === 'default'
+                  ? 'DELETE حذف is only message text'
+                  : 'Synthetic neutral message',
+                'Synthetic title',
+                {
+                  variant,
+                  confirmLabel: variant === 'danger' ? 'حذف تجريبي' : undefined,
+                }
+              )
+              .then((v) => {
+                result = v;
+              });
+          }
+        );
+        cy.get('.swal2-cancel').should('be.focused');
+        cy.get('.swal2-title').click();
+        cy.get('.dw-confirmation')
+          .should('have.attr', 'dir', direction)
+          .should((el) => {
+            bounds75(el[0]);
+            const w = el[0].ownerDocument.defaultView!;
+            expect(
+              w.getComputedStyle(el.find('.swal2-confirm')[0]).backgroundColor
+            ).equal(color751(w, background));
+            expect(w.getComputedStyle(el.find('.swal2-icon')[0]).color).equal(
+              color751(w, ink)
+            );
+            expect(
+              w.getComputedStyle(el.find('.swal2-cancel')[0]).backgroundColor
+            ).equal(color751(w, '--dw-color-surface'));
+            expect(w.getComputedStyle(el.find('.swal2-cancel')[0]).color).equal(
+              color751(w, '--dw-color-text')
+            );
+            expect(
+              el.find('.swal2-icon')[0].getBoundingClientRect().width
+            ).equal(42);
+            expect(
+              el.find('.dw-confirmation__glyph')[0].getBoundingClientRect()
+                .width
+            ).equal(20);
+            expect(
+              w.getComputedStyle(el.find('.dw-confirmation__glyph')[0])
+                .maskImage
+            ).contain('/' + icon + '.svg');
+          });
+        if (variant === 'danger')
+          cy.get('.swal2-confirm').should('have.text', 'حذف تجريبي');
+        cy.get('.swal2-cancel').focus().type(' ');
+        cy.then(() => expect(result).equal(false));
+        cy.get('.swal2-popup').should('not.exist');
+      }
+    });
+  for (const [name, route] of [
+    ['team', '/company/987654/dashboard/team'],
+    ['members', '/company/987654/dashboard/control-panel'],
+  ])
+    it(`marks the actual ${name} delete caller danger and preserves cancel/confirm requests`, () => {
+      let removals = 0;
+      cy.intercept('DELETE', '**/api/companie/987654/team/987656', (req) => {
+        removals++;
+        req.reply({ statusCode: 204 });
+      }).as('remove751');
+      cy.visit(route, { onBeforeLoad: session75 });
+      cy.contains('button', 'حذف').click();
+      cy.get('.dw-confirmation').should('have.attr', 'data-variant', 'danger');
+      cy.get('.swal2-confirm').should('have.text', 'حذف العضو');
+      cy.get('.swal2-cancel').should('be.focused').click();
+      cy.then(() => expect(removals).equal(0));
+      cy.contains('button', 'حذف').should('be.focused').click();
+      cy.get('.swal2-confirm').click();
+      cy.wait('@remove751');
+      cy.then(() => expect(removals).equal(1));
+    });
+
+  for (const [variant, buttonSelector, background, ink] of [
+    ['danger', '.actionBtn--danger', '--dw-color-danger', '--dw-color-danger'],
+    [
+      'warning',
+      '.actionBtn--warning',
+      '--dw-color-warning-surface',
+      '--dw-color-warning-text',
+    ],
+    [
+      'success',
+      '.actionBtn--success',
+      '--dw-color-success-surface',
+      '--dw-color-success-text',
+    ],
+  ] as const)
+    it(`preserves explicit native ${variant} identity without a destructive red override on other variants`, () => {
+      cy.intercept('POST', '**/api/admin/users/list', {
+        items: [{ ...user75, isActive: variant !== 'success' }],
+        totalCount: 1,
+      });
+      cy.visit('/admin/users', { onBeforeLoad: session75 });
+      cy.get(buttonSelector).first().click();
+      cy.get('dialog[open]').should('have.attr', 'data-tone', variant);
+      cy.get('dialog[open] .dw-dialog__title').click();
+      cy.get('dialog[open]').should((el) => {
+        const w = el[0].ownerDocument.defaultView!,
+          confirm = el.find(
+            '.dw-dialog__footer button:not([data-dialog-cancel])'
+          )[0];
+        expect(w.getComputedStyle(confirm).backgroundColor).equal(
+          color751(w, background)
+        );
+        expect(w.getComputedStyle(el.find('.dw-dialog__icon')[0]).color).equal(
+          color751(w, ink)
+        );
+        expect(
+          w.getComputedStyle(el.find('[data-dialog-cancel]')[0]).color
+        ).equal(color751(w, '--dw-color-text'));
+      });
+      cy.get('dialog[open] [data-dialog-cancel]').click();
+      cy.get('dialog[open]').should('not.exist');
+    });
+  after(() =>
+    cy.writeFile(
+      'C:/Users/aisha/OneDrive/Documents/ChatGPT/Dawwir Platform/dw751-stage/geometry-after.json',
+      observations751
+    )
+  );
+});
