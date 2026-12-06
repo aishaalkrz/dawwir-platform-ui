@@ -19,7 +19,7 @@ import { JobSearchDto } from 'src/app/models/jobs.model';
 export class HomePageComponent {
 
 
-    activeHeaderSection = 'search-job-sec';
+    activeHeaderSection = 'home-top';
     private headerOffset = 80; 
 
   constructor(private router: Router , @Inject(DOCUMENT) private document: Document) {}
