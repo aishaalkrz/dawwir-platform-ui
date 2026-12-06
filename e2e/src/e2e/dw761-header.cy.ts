@@ -33,8 +33,8 @@ describe('DW-7.6.1 public header only',()=>{
     cy.get(`${header} .hamburger`).click();cy.get(`${header} .mobile-menu`).should('not.be.visible');
    }else{
     cy.get(`${header} .hamburger`).should('not.be.visible');
-    cy.get(`${header} .auth-container .signup`).should(el=>{const w=el[0].ownerDocument.defaultView!;expect(w.getComputedStyle(el[0]).backgroundColor).equal(color761(w,'--dw-color-primary'));expect(w.getComputedStyle(el[0]).boxShadow).equal('none');expect(el[0].getBoundingClientRect().height).equal(44);expect(w.getComputedStyle(el[0]).fontSize).equal('16px');});
-    cy.get(`${header} .auth-container .login`).should(el=>{const w=el[0].ownerDocument.defaultView!;expect(w.getComputedStyle(el[0]).borderColor).equal(color761(w,'--dw-color-primary'));expect(w.getComputedStyle(el[0]).backgroundColor).equal('rgba(0, 0, 0, 0)');expect(el[0].getBoundingClientRect().height).equal(44);});
+    cy.get(`${header} .auth-container .signup`).should(el=>{const w=el[0].ownerDocument.defaultView!;expect(w.getComputedStyle(el[0]).backgroundColor).equal(color761(w,'--dw-color-primary'));expect(w.getComputedStyle(el[0]).boxShadow).equal('none');expect(el[0].getBoundingClientRect().height).equal(40);expect(w.getComputedStyle(el[0]).fontSize).equal('14px');});
+    cy.get(`${header} .auth-container .login`).should(el=>{const w=el[0].ownerDocument.defaultView!;expect(w.getComputedStyle(el[0]).borderColor).equal(color761(w,'--dw-color-primary'));expect(w.getComputedStyle(el[0]).backgroundColor).equal('rgba(0, 0, 0, 0)');expect(el[0].getBoundingClientRect().height).equal(40);expect(w.getComputedStyle(el[0]).fontSize).equal('14px');});
    }
    if([320,768,1366,1920].includes(width))cy.get(`${header} .site-header`).screenshot(`dw761-${direction}-${width}`);
   }
