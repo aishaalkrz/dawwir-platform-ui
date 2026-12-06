@@ -1,0 +1,205 @@
+/* Common table presentation, taken from the category table. Column geometry stays local. */
+.dw-data-table {
+  width: 100%;
+  min-width: 0;
+  overflow: hidden;
+  background: var(--dw-color-surface);
+  border: var(--dw-border-thin) solid var(--dw-color-divider);
+  border-radius: var(--dw-radius-large);
+  box-shadow: var(--dw-shadow-card);
+}
+
+.dw-data-table--grid,
+.dw-data-table__scroll {
+  width: 100%;
+  overflow-x: auto;
+}
+
+.dw-data-table table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.dw-data-table th,
+.dw-data-table td {
+  box-sizing: border-box;
+  padding: var(--dw-space-3) var(--dw-space-5);
+  text-align: center;
+  vertical-align: middle;
+  border-block-end: var(--dw-border-thin) solid var(--dw-color-divider);
+}
+
+.dw-data-table th:first-child,
+.dw-data-table td:first-child {
+  text-align: start;
+}
+
+.dw-data-table th,
+.dw-data-table__header {
+  height: var(--dw-table-head);
+  color: var(--dw-color-muted);
+  background: var(--dw-color-surface-muted);
+  font-size: var(--dw-font-xs);
+  font-weight: var(--dw-weight-bold);
+}
+
+.dw-data-table__header,
+.dw-data-table__row {
+  box-sizing: border-box;
+  align-items: center;
+  padding-inline: var(--dw-space-5);
+}
+
+.dw-data-table__header {
+  min-height: var(--dw-table-head);
+  border-block-end: var(--dw-border-thin) solid var(--dw-color-divider);
+
+  > :first-child {
+    text-align: start;
+  }
+  > :not(:first-child) {
+    text-align: center;
+  }
+}
+
+.dw-data-table tbody tr,
+.dw-data-table__row {
+  background: var(--dw-color-surface);
+  transition: background-color 140ms ease, opacity 140ms ease;
+
+  &:hover {
+    background: var(--dw-color-selection);
+  }
+}
+
+.dw-data-table tbody tr {
+  height: var(--dw-table-row);
+}
+
+.dw-data-table__row {
+  min-height: var(--dw-table-row);
+  padding-block: var(--dw-space-3);
+  border-block-end: var(--dw-border-thin) solid var(--dw-color-divider);
+}
+
+.dw-data-table tbody tr:last-child td,
+.dw-data-table__row:last-child {
+  border-block-end: 0;
+}
+
+.dw-data-table__row--inactive {
+  opacity: 0.72;
+}
+
+.dw-data-table__actions {
+  display: flex;
+  min-width: 0;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: nowrap;
+  gap: var(--dw-space-2);
+
+  .dw-button {
+    display: inline-flex;
+    flex: 0 0 auto;
+  }
+}
+
+.dw-data-table__title {
+  color: var(--dw-color-text);
+  font-size: var(--dw-font-sm);
+  font-weight: var(--dw-weight-semibold);
+  line-height: var(--dw-leading-normal);
+}
+
+.dw-data-table__hint {
+  color: var(--dw-color-muted);
+  font-size: var(--dw-font-xs);
+  line-height: var(--dw-leading-normal);
+}
+
+.dw-data-table__status-badge {
+  display: inline-flex;
+  min-height: var(--dw-table-badge);
+  align-items: center;
+  justify-content: center;
+  gap: var(--dw-space-2);
+  padding-inline: var(--dw-space-3);
+  border-radius: var(--dw-radius-control);
+  font-size: var(--dw-font-xs);
+  font-weight: var(--dw-weight-semibold);
+  white-space: nowrap;
+}
+
+.dw-data-table__status-badge--active {
+  color: var(--dw-color-success-text);
+  background: var(--dw-color-success-surface);
+}
+
+.dw-data-table__status-badge--hidden {
+  color: var(--dw-color-muted);
+  background: var(--dw-color-surface-muted);
+}
+
+.dw-data-table__status-dot {
+  width: var(--dw-table-dot);
+  height: var(--dw-table-dot);
+  flex: 0 0 var(--dw-table-dot);
+  background: currentColor;
+  border-radius: var(--dw-radius-pill);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .dw-data-table tbody tr,
+  .dw-data-table__row {
+    transition: none;
+  }
+}
+
+.dw-data-table {
+  display: block;
+  max-inline-size: 100%;
+  min-inline-size: 0;
+  box-sizing: border-box;
+}
+.dw-data-table__scroll {
+  box-sizing: border-box;
+  min-inline-size: 0;
+  max-inline-size: 100%;
+  overscroll-behavior-inline: contain;
+}
+.dw-data-table__scroll:focus-visible {
+  outline: 2px solid var(--dw-color-primary);
+  outline-offset: -2px;
+}
+.dw-data-table :is(th, td) {
+  overflow-wrap: anywhere;
+}
+.dw-data-table tr:is(.is-selected, [aria-selected='true']) {
+  background: var(--dw-color-selection);
+}
+.dw-data-table th[scope='col'] button {
+  font: inherit;
+  color: inherit;
+}
+
+.dw-data-table {
+  font-family: var(--dw-font-family);
+  font-size: var(--dw-font-sm);
+}
+.dw-table-sort {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--dw-space-2);
+  padding: 0;
+  border: 0;
+  background: transparent;
+  font: inherit;
+  color: inherit;
+  cursor: pointer;
+}
+.dw-table-sort:focus-visible {
+  outline: 2px solid var(--dw-color-primary);
+  outline-offset: 2px;
+}

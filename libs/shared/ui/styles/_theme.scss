@@ -1,6 +1,8 @@
 @use 'tokens' as t;
 
 :root {
+  @each $name,$value in t.$dw-collection-metrics {--dw-#{$name}:#{$value};}
+  --dw-color-black:#{t.$dw-color-black};
   @each $name, $value in t.$dw-feedback-metrics { --dw-feedback-#{$name}: #{$value}; }
   @each $name, $size in t.$dw-icon-sizes { --dw-icon-size-#{$name}: #{$size}; }
   --dw-color-primary: #{t.$dw-color-primary};

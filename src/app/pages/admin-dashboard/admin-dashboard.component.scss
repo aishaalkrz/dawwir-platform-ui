@@ -100,6 +100,8 @@ $danger: #ef4444;
 }
 
 .dashMain {
+    min-inline-size: 0;
+    grid-template-columns: minmax(0, 1fr);
   grid-column: 2;
   display: grid;
   align-content: start;

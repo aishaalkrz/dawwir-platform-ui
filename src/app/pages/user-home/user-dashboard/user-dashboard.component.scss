@@ -85,6 +85,8 @@
 }
 
 .dashMain {
+    min-inline-size: 0;
+    grid-template-columns: minmax(0, 1fr);
     grid-column: 2 / -1;
     display: grid;
     gap: 16px;

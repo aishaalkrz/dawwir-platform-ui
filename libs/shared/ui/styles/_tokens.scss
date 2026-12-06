@@ -96,3 +96,6 @@ $dw-icon-sizes: (xs: 12px, sm: 14px, md: 16px, lg: 18px, xl: 20px, 2xl: 24px, 3x
 
 // Feedback dimensions retained from Almohtaref toast/PublicState, plus existing card reservation.
 $dw-feedback-metrics: (border:1px,toast-width:360px,toast-column:26px,toast-icon:25px,toast-mobile-icon:21px,toast-mobile-height:50px,copy-width:420px,card-width:260px,card-height:260px);
+
+// Shared table and dialog geometry retained from the reference.
+$dw-collection-metrics: (border-thin:1px,table-head:50px,table-row:68px,table-badge:28px,table-dot:7px,dialog-width:520px,dialog-wide:960px,dialog-icon:42px,dialog-close:34px);
