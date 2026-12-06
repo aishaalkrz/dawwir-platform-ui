@@ -1,5 +1,5 @@
 <header class="site-header" (keydown)="keyboardDown = true" (keydown.escape)="onEscape($event, menuToggle)">
-  <div class="header-inner" [class.dw-page]="publicHeader" [class.dw-page--fluid]="publicHeader">
+  <div class="header-inner" [class.dw-page]="publicHeader">
   <!-- Logo -->
   <div class="logo-container">
     <ng-container *ngTemplateOutlet="logoTemplate"></ng-container>
