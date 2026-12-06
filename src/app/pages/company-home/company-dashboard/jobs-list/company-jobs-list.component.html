@@ -100,15 +100,11 @@
     <td class="center">{{ j.isRemote ? 'عن بُعد' : 'مكتبي' }}</td>
 
     <td ><div class="actions dw-data-table__actions dw-table-action-group">
-      <button class="btn sm btn-edit"
-              [routerLink]="['/company', companyId, 'dashboard', 'jobs', j.jobId, 'edit']">
-        تعديل
-      </button>
-      <button class="btn sm btn-danger" type="button" (click)="confirmDelete(j)">حذف</button>
-      <button class="btn sm btn-info"
-              [routerLink]="['/company', companyId, 'dashboard', 'jobs', j.jobId]">
-        تفاصيل
-      </button>
+      <button class="dw-button dw-button--table dw-button--success-outline"
+              [routerLink]="['/company', companyId, 'dashboard', 'jobs', j.jobId, 'edit']" type="button" aria-label="تعديل" data-action="edit"><app-icon name="edit" size="md" color="current"/><span class="dw-button__responsive-label">تعديل</span></button>
+      <button class="dw-button dw-button--table dw-button--danger-outline" type="button" (click)="confirmDelete(j)" aria-label="حذف" data-action="delete"><app-icon name="trash" size="md" color="current"/><span class="dw-button__responsive-label">حذف</span></button>
+      <button class="dw-button dw-button--table dw-button--primary-outline"
+              [routerLink]="['/company', companyId, 'dashboard', 'jobs', j.jobId]" type="button" aria-label="تفاصيل" data-action="details"><app-icon name="eye" size="md" color="current"/><span class="dw-button__responsive-label">تفاصيل</span></button>
     </div></td>
   </tr>
 </tbody>

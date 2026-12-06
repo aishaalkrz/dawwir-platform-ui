@@ -81,8 +81,8 @@
               </span>
             </td>
             <td  data-label="الإجراءات" (click)="$event.stopPropagation()"><div class="empActions dw-table-action-group">
-              <button class="empBtn empBtn--info" (click)="openDetail(o)">تفاصيل</button>
-              <button class="empBtn empBtn--danger" (click)="cancel(o)">إلغاء الطلب</button>
+              <button class="dw-button dw-button--table dw-button--primary-outline" (click)="openDetail(o)" type="button" aria-label="تفاصيل" data-action="details"><app-icon name="eye" size="md" color="current"/><span class="dw-button__responsive-label">تفاصيل</span></button>
+              <button class="dw-button dw-button--table dw-button--danger-outline" (click)="cancel(o)" type="button" aria-label="إلغاء الطلب" data-action="delete"><app-icon name="trash" size="md" color="current"/><span class="dw-button__responsive-label">إلغاء الطلب</span></button>
             </div></td>
           </tr>
 

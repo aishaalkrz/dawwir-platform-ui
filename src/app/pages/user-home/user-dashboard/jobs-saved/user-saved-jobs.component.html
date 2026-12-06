@@ -39,12 +39,12 @@
         <tr *ngFor="let j of items(); trackBy: trackById" [attr.aria-label]="'وظيفة: ' + j.title">
           <td class="col-save">
             <button type="button"
-                    class="save-btn"
+                    class="dw-button dw-button--table dw-button--table-icon dw-button--primary-outline" data-action="save"
                     [class.active]="j.isSaved"
                     [attr.aria-pressed]="j.isSaved"
                     (click)="toggleSave(j, $event)"
                     [attr.aria-label]="j.isSaved ? 'إزالة من المحفوظة' : 'حفظ الوظيفة'"
-                    [attr.title]="j.isSaved ? 'إزالة من المحفوظة' : 'حفظ الوظيفة'"><app-icon [name]="j.isSaved ? 'bookmarkFilled' : 'bookmark'" size="xl"></app-icon></button>
+                    [attr.title]="j.isSaved ? 'إزالة من المحفوظة' : 'حفظ الوظيفة'"><app-icon [name]="j.isSaved ? 'bookmarkFilled' : 'bookmark'" size="md"></app-icon></button>
           </td>
 
           <td class="col-title" (click)="openDetail(j)" style="cursor:pointer">
@@ -70,11 +70,9 @@
           </td>
 
           <td class="col-actions">
-            <button type="button" class="empBtn empBtn--info empBtn--sm"
+            <button type="button" class="dw-button dw-button--table dw-button--primary-outline"
                [attr.aria-label]="'تفاصيل الوظيفة ' + j.title"
-               (click)="openDetail(j)">
-              تفاصيل
-            </button>
+               (click)="openDetail(j)" data-action="details"><app-icon name="eye" size="md" color="current"/><span class="dw-button__responsive-label">تفاصيل</span></button>
           </td>
         </tr>
       </tbody>

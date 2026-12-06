@@ -93,16 +93,9 @@
               </td>
               <td>
                 <div class="actions dw-data-table__actions">
-                  <button class="actionBtn actionBtn--warning" *ngIf="u.isActive" (click)="deactivate(u)">
-                    تعطيل
-                  </button>
-                  <button class="actionBtn actionBtn--success" *ngIf="!u.isActive" (click)="activate(u)">
-                    تفعيل
-                  </button>
-                  <button class="actionBtn actionBtn--danger" (click)="hardDelete(u)">
-                    <app-icon name="trash" [size]="14"></app-icon>
-                    حذف
-                  </button>
+                  <button class="dw-button dw-button--table dw-button--warning-outline actionBtn--warning" *ngIf="u.isActive" (click)="deactivate(u)" type="button" aria-label="تعطيل" data-action="deactivate"><app-icon name="ban" size="md" color="current"/><span class="dw-button__responsive-label">تعطيل</span></button>
+                  <button class="dw-button dw-button--table dw-button--success-outline actionBtn--success" *ngIf="!u.isActive" (click)="activate(u)" type="button" aria-label="تفعيل" data-action="activate"><app-icon name="check" size="md" color="current"/><span class="dw-button__responsive-label">تفعيل</span></button>
+                  <button class="dw-button dw-button--table dw-button--danger-outline actionBtn--danger" (click)="hardDelete(u)" type="button" aria-label="حذف" data-action="delete"><app-icon name="trash" size="md" color="current"/><span class="dw-button__responsive-label">حذف</span></button>
                 </div>
               </td>
             </tr>

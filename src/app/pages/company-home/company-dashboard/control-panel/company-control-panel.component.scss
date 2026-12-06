@@ -283,57 +283,7 @@ $transition-smooth: .32s cubic-bezier(.25, .46, .45, .94);
   }
 }
 
-.empActions {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  white-space: nowrap;
-}
 
-.empBtn {
-  height: 36px;
-  padding: 0 12px;
-  border-radius: 10px;
-  border: 1px solid transparent;
-  font-size: 12px;
-  font-weight: 800;
-  cursor: pointer;
-  transition: background .18s ease, box-shadow .18s ease, transform .1s ease;
-
-  &:hover {
-    transform: translateY(-1px);
-    box-shadow: 0 6px 14px rgba(0, 0, 0, .08);
-  }
-
-  &:focus-visible {
-    outline: 2px solid $secondry-color;
-    outline-offset: 2px;
-  }
-
-  &:disabled {
-    opacity: .5;
-    cursor: not-allowed;
-    pointer-events: none;
-  }
-
-  &--success {
-    background: rgba($green-color, .14);
-    color: $green-color;
-    border-color: rgba($green-color, .22);
-  }
-
-  &--danger {
-    background: rgba($red-color, .14);
-    color: $red-color;
-    border-color: rgba($red-color, .22);
-  }
-
-  &--info {
-    background: rgba($light-blue-color, .14);
-    color: $light-blue-color;
-    border-color: rgba($light-blue-color, .22);
-  }
-}
 
 
 
@@ -981,11 +931,6 @@ $transition-smooth: .32s cubic-bezier(.25, .46, .45, .94);
     }
   }
 
-  .empActions {
-    justify-content: flex-start;
-    gap: 6px;
-    margin-top: 6px;
-  }
 
   .sumGrid {
     grid-template-columns: 1fr;

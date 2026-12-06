@@ -182,35 +182,16 @@
 }
 
 /* ===== soft color button mixin ===== */
-@mixin soft-btn($color) {
-    background: rgba($color, .14);
-    color: $color;
-    border-color: rgba($color, .22);
 
-    &:hover {
-        background: rgba($color, .22);
-    }
-
-    &:focus-visible {
-        outline: none;
-        box-shadow: 0 0 0 4px rgba($color, .26);
-    }
-}
 
 /* إجراءات – نفس لوحتك اللونية */
-.btn-info {
-    @include soft-btn($light-blue-color);
-}
+
 
 // تفاصيل
-.btn-edit {
-    @include soft-btn($green-color);
-}
+
 
 // تعديل
-.btn-danger {
-    @include soft-btn($red-color);
-}
+
 
 @keyframes ddIn {
     from {
@@ -327,13 +308,7 @@
 }
 
 /* ================= Actions (row buttons) ================= */
-.actions {
-    display: inline-flex;
-    gap: 10px;
-    align-items: center;
-    flex-wrap: wrap;
-    min-width: 260px;
-}
+
 
 /* ================= Responsive ================= */
 @media (max-width: 992px) {
@@ -355,13 +330,6 @@
         height: 40px;
     }
 
-
-
-
-
-    .actions {
-        gap: 6px;
-    }
 
     .btn.sm {
         --h: 30px;

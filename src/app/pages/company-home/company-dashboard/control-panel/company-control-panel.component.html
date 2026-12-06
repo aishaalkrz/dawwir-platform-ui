@@ -103,7 +103,7 @@
     <td data-label="الاسم">{{ m.fullName }}</td>
     <td data-label="الصلاحية">{{ toArRole(m.roleName) }}</td>
     <td data-label="الإجراءات"  (click)="$event.stopPropagation()"><div class="empActions dw-table-action-group">
-      <button class="empBtn empBtn--info" type="button" (click)="onView(m)">تفاصيل</button>
+      <button class="dw-button dw-button--table dw-button--primary-outline" type="button" (click)="onView(m)" aria-label="تفاصيل" data-action="details"><app-icon name="eye" size="md" color="current"/><span class="dw-button__responsive-label">تفاصيل</span></button>
     </div></td>
   </tr>
 
@@ -130,21 +130,19 @@
 
     <td data-label="الإجراءات"  (click)="$event.stopPropagation()"><div class="empActions dw-table-action-group">
       <ng-container *ngIf="isOwnerRow(m); else nonOwnerActions">
-        <button class="empBtn empBtn--info" type="button" (click)="onView(m)">تفاصيل</button>
+        <button class="dw-button dw-button--table dw-button--primary-outline" type="button" (click)="onView(m)" aria-label="تفاصيل" data-action="details"><app-icon name="eye" size="md" color="current"/><span class="dw-button__responsive-label">تفاصيل</span></button>
       </ng-container>
 
       <ng-template #nonOwnerActions>
-        <button class="empBtn empBtn--success" *ngIf="canEdit(m)" type="button" (click)="onEdit(m)">تعديل</button>
+        <button class="dw-button dw-button--table dw-button--success-outline" *ngIf="canEdit(m)" type="button" (click)="onEdit(m)" aria-label="تعديل" data-action="edit"><app-icon name="edit" size="md" color="current"/><span class="dw-button__responsive-label">تعديل</span></button>
         <button
-          class="empBtn empBtn--danger"
+          class="dw-button dw-button--table dw-button--danger-outline"
           *ngIf="canRemove(m)"
           type="button"
           (click)="onDeleteMember(m)"
           [disabled]="deletingId() === m.companyUserId || !canRemove(m)"
-        >
-          حذف
-        </button>
-        <button class="empBtn empBtn--info" type="button" (click)="onView(m)">تفاصيل</button>
+         aria-label="حذف" data-action="delete" [attr.aria-busy]="deletingId() === m.companyUserId ? 'true' : null"><app-icon name="trash" size="md" color="current"/><span class="dw-button__responsive-label">حذف</span></button>
+        <button class="dw-button dw-button--table dw-button--primary-outline" type="button" (click)="onView(m)" aria-label="تفاصيل" data-action="details"><app-icon name="eye" size="md" color="current"/><span class="dw-button__responsive-label">تفاصيل</span></button>
       </ng-template>
     </div></td>
   </tr>

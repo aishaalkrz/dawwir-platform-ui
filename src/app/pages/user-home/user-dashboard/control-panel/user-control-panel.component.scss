@@ -346,12 +346,6 @@ $status-hired: #10b981; // أخضر
   border-color: rgba($secondry-color, .18);
 }
 
-.empActions {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  white-space: nowrap;
-}
 
 .empDotBtn {
   width: 34px;
@@ -378,44 +372,9 @@ $status-hired: #10b981; // أخضر
   }
 }
 
-.empBtn {
-  height: 36px;
-  padding: 0 12px;
-  border-radius: 10px;
-  border: 1px solid transparent;
-  font-size: 12px;
-  font-weight: 800;
-  cursor: pointer;
-  transition: background .18s, box-shadow .18s, transform .1s;
 
-  &:hover {
-    transform: translateY(-1px);
-    box-shadow: 0 6px 14px rgba(0, 0, 0, .08);
-  }
 
-  &:focus-visible {
-    outline: 2px solid $secondry-color;
-    outline-offset: 2px;
-  }
-}
 
-.empBtn--success {
-  background: rgba($green-color, .14);
-  color: $green-color;
-  border-color: rgba($green-color, .22);
-}
-
-.empBtn--danger {
-  background: rgba($red-color, .14);
-  color: $red-color;
-  border-color: rgba($red-color, .22);
-}
-
-.empBtn--info {
-  background: rgba($light-blue-color, .14);
-  color: $light-blue-color;
-  border-color: rgba($light-blue-color, .22);
-}
 
 .empBtn-close {
   background: rgba($gray-color, .7);
@@ -482,11 +441,6 @@ $status-hired: #10b981; // أخضر
     opacity: .9;
   }
 
-  .empActions {
-    justify-content: flex-start;
-    gap: 6px;
-    margin-top: 6px;
-  }
 
 
 }

@@ -1,4 +1,5 @@
 @use 'abstracts' as dw;
+@use 'sass:map';
 
 // Native elements retain their keyboard, form, validation and Angular accessor semantics.
 // Use real disabled buttons; aria-busy is a visual state, never a substitute for disabling submission.
@@ -100,3 +101,59 @@
 // Native icon-only controls retain their existing page geometry.
 .dw-icon-button {display:inline-flex;align-items:center;justify-content:center;padding:0;border:0;background:transparent;color:inherit;line-height:0;cursor:pointer}
 .dw-icon-button:focus-visible {outline:dw.$dw-focus-width solid var(--dw-color-primary);outline-offset:dw.$dw-focus-offset}
+
+// Almohtaref table consumers use small outline buttons with 16px logical-start icons.
+// Extend the existing native .dw-button contract; events/disabled state stay on the caller.
+.dw-button--primary-outline { --dw-button-action-ink: var(--dw-color-primary); }
+.dw-button--success-outline { --dw-button-action-ink: var(--dw-color-success); }
+.dw-button--danger-outline { --dw-button-action-ink: var(--dw-color-danger); }
+.dw-button--warning-outline { --dw-button-action-ink: var(--dw-color-warning-text); }
+.dw-button--primary-outline, .dw-button--success-outline,
+.dw-button--danger-outline, .dw-button--warning-outline {
+  --dw-button-bg: transparent;
+  --dw-button-fg: var(--dw-button-action-ink);
+  --dw-button-border: var(--dw-button-action-ink);
+  --dw-button-hover: var(--dw-button-action-ink);
+}
+.dw-button--table {
+  min-block-size: #{map.get(dw.$dw-dropdown-metrics, 'size-34px')};
+  padding: 0 var(--dw-space-3);
+  border-radius: #{map.get(dw.$dw-dropdown-metrics, 'radius-control')};
+  line-height: 1;
+  gap: var(--dw-space-2);
+  white-space: nowrap;
+  flex: 0 0 auto;
+  transition: none;
+  box-shadow: none;
+}
+.dw-button--table > app-icon { flex: 0 0 auto; }
+.dw-button--table:not(:disabled):not([aria-busy='true']):active {
+  color: var(--dw-color-on-primary);
+  background: var(--dw-button-action-ink);
+  border-color: var(--dw-button-action-ink);
+  box-shadow: var(--dw-shadow-card);
+}
+@media (hover: hover) and (pointer: fine) {
+  .dw-button--table:not(:disabled):not([aria-busy='true']):hover {
+    color: var(--dw-color-on-primary);
+    background: var(--dw-button-action-ink);
+    border-color: var(--dw-button-action-ink);
+    box-shadow: var(--dw-shadow-card);
+  }
+}
+@media (max-width: 639px) {
+  .dw-button--table {
+    inline-size: #{map.get(dw.$dw-dropdown-metrics, 'size-34px')};
+    block-size: #{map.get(dw.$dw-dropdown-metrics, 'size-34px')};
+    padding: 0;
+  }
+  .dw-button--table .dw-button__responsive-label { display: none; }
+}
+
+.dw-button--table-icon { inline-size: 34px; block-size: 34px; padding: 0; }
+.dw-button--table[aria-pressed='true'] { background: var(--dw-color-selection); }
+.dw-button--table[aria-busy='true'] { position: relative; }
+.dw-button--table[aria-busy='true'] > app-icon { visibility: hidden; }
+@media (max-width: 639px) {
+  .dw-button--table[aria-busy='true']::after { position: absolute; inset: 0; margin: auto; }
+}

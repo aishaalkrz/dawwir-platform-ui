@@ -129,6 +129,28 @@ function bounds75(el: HTMLElement) {
   expect(r.right).at.most(el.ownerDocument.defaultView!.innerWidth + 1);
 }
 
+
+function actionGeometry752(table: HTMLElement, width: number, direction: string) {
+  const expected:Record<string,[string,string]>={details:['eye','--dw-color-primary'],edit:['edit','--dw-color-success'],delete:['trash','--dw-color-danger'],deactivate:['ban','--dw-color-warning-text'],activate:['check','--dw-color-success']};
+  for(const button of table.querySelectorAll<HTMLButtonElement>('button[data-action]')) {
+    if(!button.getClientRects().length)continue;
+    const [name,token]=button.dataset['action']==='save'?[button.getAttribute('aria-pressed')==='true'?'bookmarkFilled':'bookmark','--dw-color-primary']:expected[button.dataset['action']!];
+    const icon=button.querySelector<HTMLElement>('app-icon')!,label=button.querySelector<HTMLElement>('.dw-button__responsive-label')!;
+    const w=button.ownerDocument.defaultView!,style=w.getComputedStyle(button),b=button.getBoundingClientRect(),i=icon.getBoundingClientRect();
+    expect(button.classList.contains('dw-button--table')).equal(true);
+    expect(button.getAttribute('aria-label')?.trim()).not.equal('');
+    expect(w.getComputedStyle(icon).maskImage).contain('/'+name+'.svg');
+    expect(style.color).equal(color751(w,token));
+    expect(style.borderColor).equal(color751(w,token));
+    expect(style.borderRadius).equal('8px');
+    expect(b.height).equal(34);expect(i.width).equal(16);
+    expect(Math.abs((i.top+i.bottom-b.top-b.bottom)/2),'centered action icon').at.most(1);
+    expect(getComputedStyle(button.closest('td')!).display).not.match(/flex/);
+    if(width<640 || button.dataset['action']==='save'){expect(b.width).equal(34);if(label)expect(w.getComputedStyle(label).display).equal('none');expect(Math.abs((i.left+i.right-b.left-b.right)/2)).at.most(1);}
+    else {expect(w.getComputedStyle(label).display).not.equal('none');const l=label.getBoundingClientRect();expect(direction==='rtl'?i.left-l.right:l.left-i.right,'logical-start icon gap').closeTo(8,1);}
+  }
+}
+
 const observations751: unknown[] = [];
 function color751(w: Window, token: string) {
   const el = w.document.createElement('span');
@@ -254,6 +276,7 @@ describe('DW-7.5.1 native row dividers and reference semantic confirmations', ()
             });
           });
         cy.get('app-table').should((table) => {
+          actionGeometry752(table[0],width,direction);
           for (const group of table[0].querySelectorAll<HTMLElement>(
             '.dw-table-action-group,div.dw-data-table__actions'
           )) {
@@ -323,6 +346,7 @@ describe('DW-7.5.1 native row dividers and reference semantic confirmations', ()
             });
           });
         cy.get('app-table').should((table) => {
+          actionGeometry752(table[0],width,direction);
           for (const group of table[0].querySelectorAll<HTMLElement>(
             '.dw-table-action-group,div.dw-data-table__actions'
           )) {
@@ -392,6 +416,7 @@ describe('DW-7.5.1 native row dividers and reference semantic confirmations', ()
             });
           });
         cy.get('app-table').should((table) => {
+          actionGeometry752(table[0],width,direction);
           for (const group of table[0].querySelectorAll<HTMLElement>(
             '.dw-table-action-group,div.dw-data-table__actions'
           )) {
@@ -461,6 +486,7 @@ describe('DW-7.5.1 native row dividers and reference semantic confirmations', ()
             });
           });
         cy.get('app-table').should((table) => {
+          actionGeometry752(table[0],width,direction);
           for (const group of table[0].querySelectorAll<HTMLElement>(
             '.dw-table-action-group,div.dw-data-table__actions'
           )) {
@@ -532,6 +558,7 @@ describe('DW-7.5.1 native row dividers and reference semantic confirmations', ()
             });
           });
         cy.get('app-table').should((table) => {
+          actionGeometry752(table[0],width,direction);
           for (const group of table[0].querySelectorAll<HTMLElement>(
             '.dw-table-action-group,div.dw-data-table__actions'
           )) {
@@ -603,6 +630,7 @@ describe('DW-7.5.1 native row dividers and reference semantic confirmations', ()
             });
           });
         cy.get('app-table').should((table) => {
+          actionGeometry752(table[0],width,direction);
           for (const group of table[0].querySelectorAll<HTMLElement>(
             '.dw-table-action-group,div.dw-data-table__actions'
           )) {
@@ -672,6 +700,7 @@ describe('DW-7.5.1 native row dividers and reference semantic confirmations', ()
             });
           });
         cy.get('app-table').should((table) => {
+          actionGeometry752(table[0],width,direction);
           for (const group of table[0].querySelectorAll<HTMLElement>(
             '.dw-table-action-group,div.dw-data-table__actions'
           )) {
@@ -741,6 +770,7 @@ describe('DW-7.5.1 native row dividers and reference semantic confirmations', ()
             });
           });
         cy.get('app-table').should((table) => {
+          actionGeometry752(table[0],width,direction);
           for (const group of table[0].querySelectorAll<HTMLElement>(
             '.dw-table-action-group,div.dw-data-table__actions'
           )) {
@@ -810,6 +840,7 @@ describe('DW-7.5.1 native row dividers and reference semantic confirmations', ()
             });
           });
         cy.get('app-table').should((table) => {
+          actionGeometry752(table[0],width,direction);
           for (const group of table[0].querySelectorAll<HTMLElement>(
             '.dw-table-action-group,div.dw-data-table__actions'
           )) {
@@ -1007,6 +1038,39 @@ describe('DW-7.5.1 native row dividers and reference semantic confirmations', ()
       cy.get('dialog[open] [data-dialog-cancel]').click();
       cy.get('dialog[open]').should('not.exist');
     });
+
+  it('keeps shared action hover, keyboard focus and native disabled/loading behavior',()=>{
+    cy.visit('/company/987654/dashboard/jobs',{onBeforeLoad:session75});cy.viewport(1366,900);
+    for(const action of ['details','edit','delete']) {
+      const selector=`.dw-button--table[data-action="${action}"]`;
+      cy.get(selector).first().focus().should('be.focused');
+      cy.then(async()=>{
+        await Cypress.automation('remote:debugger:protocol',{command:'DOM.enable'});
+        await Cypress.automation('remote:debugger:protocol',{command:'CSS.enable'});
+        const doc=await Cypress.automation('remote:debugger:protocol',{command:'DOM.getFlattenedDocument',params:{depth:-1,pierce:true}});
+        const node=doc.nodes.find((n:{nodeName:string;attributes?:string[]})=>n.nodeName==='BUTTON' && n.attributes?.some((v,i)=>v==='data-action' && n.attributes![i+1]===action));
+        expect(node,'rendered action node for Chrome pseudo-state').not.equal(undefined);
+        await Cypress.automation('remote:debugger:protocol',{command:'CSS.forcePseudoState',params:{nodeId:node.nodeId,forcedPseudoClasses:['hover','focus-visible']}});
+      });
+      cy.get(selector).first().should(button=>{
+        const w=button[0].ownerDocument.defaultView!,style=w.getComputedStyle(button[0]);
+        expect(style.color).equal(color751(w,'--dw-color-on-primary'));
+        expect(style.backgroundColor).equal(color751(w,action==='details'?'--dw-color-primary':action==='edit'?'--dw-color-success':'--dw-color-danger'));
+        expect(style.outlineStyle).equal('solid');expect(parseFloat(style.outlineWidth)).at.least(2);
+      });
+      cy.then(async()=>{
+        const doc=await Cypress.automation('remote:debugger:protocol',{command:'DOM.getFlattenedDocument',params:{depth:-1,pierce:true}});
+        const node=doc.nodes.find((n:{nodeName:string;attributes?:string[]})=>n.nodeName==='BUTTON' && n.attributes?.some((v,i)=>v==='data-action' && n.attributes![i+1]===action));
+        expect(node,'rendered action node for Chrome pseudo-state').not.equal(undefined);
+        await Cypress.automation('remote:debugger:protocol',{command:'CSS.forcePseudoState',params:{nodeId:node.nodeId,forcedPseudoClasses:[]}});
+      });
+    }
+    cy.get('.dw-button--table[data-action="delete"]').first().then(el=>{el[0].setAttribute('disabled','');el[0].setAttribute('aria-busy','true');});
+    cy.get('.dw-button--table[data-action="delete"]').first().should('be.disabled').should(el=>{
+      const style=getComputedStyle(el[0]),spinner=getComputedStyle(el[0],'::after');expect(style.cursor).equal('progress');expect(Number(style.opacity)).lessThan(1);expect(spinner.animationName).equal('dw-control-spin');
+    });
+  });
+
   after(() =>
     cy.writeFile(
       'C:/Users/aisha/OneDrive/Documents/ChatGPT/Dawwir Platform/dw751-stage/geometry-after.json',

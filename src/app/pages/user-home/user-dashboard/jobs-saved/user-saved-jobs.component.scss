@@ -77,36 +77,6 @@ $info: #3b82f6;
       inline-size: 56px;
     }
 
-    .save-btn {
-      inline-size: 34px;
-      block-size: 34px;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      cursor: pointer;
-
-      img {
-        inline-size: 18px;
-        block-size: 18px;
-        display: block;
-      }
-
-      &:hover {
-        transform: translateY(-2px);
-      }
-
-      &:focus-visible {
-        outline: none;
-      }
-
-      &.active {
-        border-color: rgba($primary, .35);
-      }
-
-      &:active {
-        transform: translateY(0);
-      }
-    }
 
     /* العنوان + ميتا */
     .col-title {
@@ -187,37 +157,7 @@ $info: #3b82f6;
 
 
 
-    .empBtn {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      cursor: pointer;
-      text-decoration: none;
 
-      &:hover {
-        transform: translateY(-1px);
-      }
-
-      &:active {
-        transform: translateY(0);
-      }
-
-      &:focus-visible {
-        outline: none;
-      }
-    }
-
-    .empBtn--info {
-      border-color: rgba($light-blue-color, .22);
-    }
-
-    .empBtn--ghost {
-      border-color: rgba($gray-color, .22);
-    }
-
-    .empBtn--sm {
-      margin-inline-start: 12px;
-    }
 
     tbody tr:last-child td:first-child {
       border-bottom-right-radius: 16px;
