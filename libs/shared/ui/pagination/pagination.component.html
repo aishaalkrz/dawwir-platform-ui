@@ -1,0 +1,44 @@
+<nav [attr.aria-label]="label()">
+  @if(total()!==null){
+  <p class="dw-pagination__info">
+    عرض <strong>{{ start() }}–{{ end() }}</strong> من
+    <strong>{{ total() }}</strong>
+  </p>
+  }
+  <div class="dw-pagination__controls">
+    <button
+      type="button"
+      class="dw-pagination__button"
+      aria-label="السابق"
+      [disabled]="page() <= 1"
+      (click)="go(page() - 1)"
+    >
+      <app-icon name="chevronLeft" size="md" />
+    </button>
+    @if(showNumbers()){@for(item of range();track $index){@if(item==='…'){<span
+      class="dw-pagination__ellipsis"
+      aria-hidden="true"
+      >…</span
+    >}@else{<button
+      type="button"
+      class="dw-pagination__button"
+      [class.dw-pagination__button--active]="item === page()"
+      [attr.aria-current]="item === page() ? 'page' : null"
+      [attr.aria-label]="'الصفحة ' + item"
+      (click)="go(item)"
+    >
+      {{ item }}</button
+    >}}} @else{<span class="dw-pagination__info"
+      >صفحة {{ page() }} من {{ pageCount() }}</span
+    >}
+    <button
+      type="button"
+      class="dw-pagination__button"
+      aria-label="التالي"
+      [disabled]="page() >= pageCount()"
+      (click)="go(page() + 1)"
+    >
+      <app-icon name="chevronRight" size="md" />
+    </button>
+  </div>
+</nav>

@@ -1,0 +1,71 @@
+@use '../styles/abstracts' as dw;
+:host {
+  display: block;
+  max-inline-size: 100%;
+  min-inline-size: 0;
+}
+nav {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: var(--dw-space-3);
+  padding-block: var(--dw-space-4);
+  font-family: var(--dw-font-family);
+}
+.dw-pagination__info {
+  margin: 0;
+  color: var(--dw-color-muted);
+  font-size: var(--dw-font-sm);
+  overflow-wrap: anywhere;
+}
+.dw-pagination__controls {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: var(--dw-space-1);
+  max-inline-size: 100%;
+}
+.dw-pagination__button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  min-inline-size: var(--dw-control-sm);
+  min-block-size: var(--dw-control-sm);
+  padding: var(--dw-space-2);
+  border: 1px solid var(--dw-color-divider);
+  border-radius: var(--dw-radius-action);
+  background: var(--dw-color-surface);
+  color: var(--dw-color-primary);
+  font: inherit;
+  cursor: pointer;
+}
+.dw-pagination__button:hover:not(:disabled) {
+  background: var(--dw-color-selection);
+}
+.dw-pagination__button--active {
+  background: var(--dw-color-primary);
+  color: var(--dw-color-on-primary);
+  border-color: var(--dw-color-primary);
+}
+.dw-pagination__button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+.dw-pagination__button:focus-visible {
+  @include dw.focus-ring;
+}
+.dw-pagination__ellipsis {
+  color: var(--dw-color-muted);
+  padding-inline: var(--dw-space-1);
+}
+@media (max-width: 639.98px) {
+  nav {
+    justify-content: center;
+  }
+  .dw-pagination__controls {
+    gap: var(--dw-space-1);
+  }
+}
