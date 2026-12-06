@@ -4,20 +4,22 @@ function color761(w:Window, token:string){const el=w.document.createElement('spa
 describe('DW-7.6.1 public header only',()=>{
  beforeEach(()=>{cy.intercept('**/api/**',{success:true,data:[],items:[],totalCount:0});cy.intercept('**/hubs/**',{statusCode:503});cy.visit('/');});
  for(const direction of ['rtl','ltr'])it(`fits 320–1920px in ${direction} without header overlap or overflow`,()=>{
-  cy.document().then(d=>d.documentElement.dir=direction);
-  for(const width of [320,375,640,768,1024,1366,1920]){
+  cy.get(header).should('have.attr','dir','rtl').then(el=>el[0].setAttribute('dir',direction));
+  for(const width of [320,375,640,768,1024,1199,1200,1366,1920]){
    cy.viewport(width,900);
    cy.get(header).should(root=>{
     const el=root[0],w=el.ownerDocument.defaultView!,inner=el.querySelector<HTMLElement>('.header-inner')!,logo=el.querySelector<HTMLElement>('.logo-container')!,toggle=el.querySelector<HTMLElement>('.hamburger')!;
-    expect(el.textContent).contain('منصة توظيف');expect(el.getBoundingClientRect().right).at.most(width+1);expect(el.getBoundingClientRect().left).at.least(-1);
+    const img=logo.querySelector<HTMLImageElement>('img')!;expect(img.getAttribute('src')).equal('/icons/logo.svg');expect(img.complete && img.naturalWidth>0,'original logo loaded').equal(true);expect(el.getBoundingClientRect().right).at.most(width+1);expect(el.getBoundingClientRect().left).at.least(-1);
     expect(el.scrollWidth).at.most(width);expect(w.getComputedStyle(inner).direction).equal(direction);
     expect(w.getComputedStyle(el.querySelector('.site-header')!).backgroundImage).contain('linear-gradient');
-    const boxes=(width<1024?[logo,toggle]:[logo,el.querySelector<HTMLElement>('.menu-container')!,el.querySelector<HTMLElement>('.auth-container')!]).map(n=>n.getBoundingClientRect()).sort((a,b)=>a.left-b.left);
+    const other=el.querySelector<HTMLElement>(width<1200?'.hamburger':'.auth-container')!.getBoundingClientRect();const brand=logo.getBoundingClientRect();
+    if(direction==='rtl')expect(brand.left).to.be.greaterThan(other.right);else expect(brand.right).to.be.lessThan(other.left);
+    const boxes=(width<1200?[logo,toggle]:[logo,el.querySelector<HTMLElement>('.menu-container')!,el.querySelector<HTMLElement>('.auth-container')!]).map(n=>n.getBoundingClientRect()).sort((a,b)=>a.left-b.left);
     for(let i=1;i<boxes.length;i++){expect(boxes[i].left-boxes[i-1].right,'non-overlapping header groups').at.least(12);expect(Math.abs((boxes[i].top+boxes[i].bottom-boxes[0].top-boxes[0].bottom)/2),'vertical alignment').at.most(1);}
-    if(width>=1024){for(const link of el.querySelectorAll<HTMLElement>('.desktop .public-nav-link'))expect(link.getBoundingClientRect().height,'consistent navigation target height').equal(44);}
+    if(width>=1200){for(const link of el.querySelectorAll<HTMLElement>('.desktop .public-nav-link'))expect(link.getBoundingClientRect().height,'consistent navigation target height').equal(44);}
     if(width>=1280){expect(parseFloat(w.getComputedStyle(inner).paddingInlineStart)).equal(32);}
    });
-   if(width<1024){
+   if(width<1200){
     cy.get(`${header} .hamburger`).should('be.visible').and('have.attr','aria-expanded','false').click();
     cy.get(`${header} .mobile-menu`).should('be.visible').should(menu=>{
      const r=menu[0].getBoundingClientRect();expect(r.left).at.least(-1);expect(r.right).at.most(width+1);expect(menu[0].scrollWidth).at.most(menu[0].clientWidth);
@@ -27,14 +29,14 @@ describe('DW-7.6.1 public header only',()=>{
     cy.get(`${header} .hamburger`).click();cy.get(`${header} .mobile-menu`).should('not.be.visible');
    }else{
     cy.get(`${header} .hamburger`).should('not.be.visible');
-    cy.get(`${header} .auth-container .signup`).should(el=>{const w=el[0].ownerDocument.defaultView!;expect(w.getComputedStyle(el[0]).backgroundColor).equal(color761(w,'--dw-color-primary'));expect(w.getComputedStyle(el[0]).boxShadow).equal('none');});
+    cy.get(`${header} .auth-container .signup`).should(el=>{const w=el[0].ownerDocument.defaultView!;expect(w.getComputedStyle(el[0]).backgroundColor).equal(color761(w,'--dw-color-primary'));expect(w.getComputedStyle(el[0]).boxShadow).equal('none');expect(el[0].getBoundingClientRect().height).at.least(52);expect(w.getComputedStyle(el[0]).fontSize).equal('16px');});
     cy.get(`${header} .auth-container .login`).should(el=>{const w=el[0].ownerDocument.defaultView!;expect(w.getComputedStyle(el[0]).borderColor).equal(color761(w,'--dw-color-primary'));expect(w.getComputedStyle(el[0]).backgroundColor).equal('rgba(0, 0, 0, 0)');});
    }
    if([320,768,1366,1920].includes(width))cy.get(`${header} .site-header`).screenshot(`dw761-${direction}-${width}`);
   }
  });
  it('keeps a short blue underline on the selected section',()=>{
-  cy.viewport(1366,900);cy.contains(`${header} .desktop button`,'أحدث الوظائف').click();
+  cy.viewport(1366,900);cy.contains(`${header} .desktop button`,'الرئيسية').should('have.attr','aria-current','location');cy.contains(`${header} .desktop button`,'أحدث الوظائف').click();
   cy.contains(`${header} .desktop button`,'أحدث الوظائف').should('have.attr','aria-current','location').should(el=>{const w=el[0].ownerDocument.defaultView!,style=w.getComputedStyle(el[0],'::after');expect(style.width).equal('24px');expect(style.height).equal('2px');expect(style.backgroundColor).equal(color761(w,'--dw-color-primary'));});
   cy.contains(`${header} .desktop button`,'تبحث عن عمل').should('not.have.class','is-active').click().should('have.class','is-active');
  });
