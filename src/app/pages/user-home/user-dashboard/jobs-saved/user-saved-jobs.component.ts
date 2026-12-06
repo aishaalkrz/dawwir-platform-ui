@@ -63,7 +63,7 @@ async toggleSave(j: JobSummaryDto & { isSaved?: boolean }, ev?: Event) {
 
     // عند إزالة الحفظ: اسأل المستخدم أولًا
     if (isSaved) {
-      const ok = await this.notify.confirm('هل تريد إزالة الحفظ لهذه الوظيفة؟', 'تأكيد');
+      const ok = await this.notify.confirm('هل تريد إزالة الحفظ لهذه الوظيفة؟', 'تأكيد', {variant:'warning', confirmLabel:'إزالة الحفظ'});
       if (!ok) return; // المستخدم ألغى
     }
 

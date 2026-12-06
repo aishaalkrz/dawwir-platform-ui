@@ -129,14 +129,14 @@ export class CompanyJobDetailsComponent implements OnInit {
     if (this.isExpired()) {
       const goEdit = await this.notify.confirm(
         'لا يمكن تغيير الحالة لأن آخر موعد قد انتهى. هل تريد تعديل التاريخ الآن؟',
-        'لا يمكن تغيير الحالة'
+        'لا يمكن تغيير الحالة', {variant:'default', confirmLabel:'تعديل التاريخ'}
       );
       if (goEdit) this.edit();
       return;
     }
 
     const ar = this.toArStat(status);
-    const ok = await this.notify.confirm(`هل تريد تغيير حالة الوظيفة إلى «${ar}»؟`, 'تأكيد تغيير الحالة');
+    const ok = await this.notify.confirm(`هل تريد تغيير حالة الوظيفة إلى «${ar}»؟`, 'تأكيد تغيير الحالة', {variant:'warning', confirmLabel:'تغيير الحالة'});
     if (!ok) return;
 
     this.statusBusy.set(true);
@@ -155,7 +155,7 @@ export class CompanyJobDetailsComponent implements OnInit {
 
   // حذف
   async onDelete() {
-    const ok = await this.notify.confirm('هل تريد حذف هذه الوظيفة؟', 'تأكيد الحذف');
+    const ok = await this.notify.confirm('هل تريد حذف هذه الوظيفة؟', 'تأكيد الحذف', {variant:'danger', confirmLabel:'حذف الوظيفة'});
     if (!ok) return;
     this.api.deleteJob(this.jobId).subscribe({
       next: () => {

@@ -149,7 +149,7 @@ load(page: number) {
 
   // حذف (تأكيد + توست)
   async confirmDelete(job: JobSummaryDto) {
-    const ok = await this.notify.confirm(`هل تريد حذف وظيفة "${job.title}"؟`, 'تأكيد الحذف');
+    const ok = await this.notify.confirm(`هل تريد حذف وظيفة "${job.title}"؟`, 'تأكيد الحذف', {variant:'danger', confirmLabel:'حذف الوظيفة'});
     if (!ok) return;
 
     this.jobApi.deleteJob(job.jobId).subscribe({

@@ -1,9 +1,15 @@
+import { ICONS, IconName } from '../icons/icons';
 /* eslint-disable @typescript-eslint/no-inferrable-types */
 import { ApplicationRef, ComponentRef, createComponent, DestroyRef, DOCUMENT, EnvironmentInjector, inject, Injectable, signal } from '@angular/core';
 import { ToastContainerComponent, type NotificationToast } from './toast-container.component';
 import type { IndividualConfig } from 'ngx-toastr';
 import Swal from 'sweetalert2/dist/sweetalert2.esm.all.js';
 import type { SweetAlertIcon, SweetAlertOptions } from 'sweetalert2';
+
+export interface ConfirmationOptions {
+  variant?: 'default' | 'danger' | 'warning' | 'success';
+  confirmLabel?: string;
+}
 
 export type ToastPosition =
   | 'toast-top-right'
@@ -170,14 +176,32 @@ export class NotificationService {
       buttonsStyling: false, customClass: {popup: 'dw-dialog', confirmButton: 'dw-button dw-button--primary', cancelButton: 'dw-button dw-button--outline'}};
   }
 
-  async confirm(message: string, title: string = 'تأكيد'): Promise<boolean> {
+  async confirm(message: string, title: string = 'تأكيد', options: ConfirmationOptions = {}): Promise<boolean> {
+    const variant = options.variant ?? 'default';
+    const direction = this.document.defaultView?.getComputedStyle(this.document.activeElement ?? this.document.body).direction ?? 'rtl';
+    const icons: Record<NonNullable<ConfirmationOptions['variant']>, IconName> = {default:'info', danger:'trash', warning:'warning', success:'check'};
     const result = await Swal.fire({
       ...this.modalPresentation(),
       title,
       text: message,
-      icon: 'question',
+      icon: 'info',
+      iconHtml: '<span class="dw-confirmation__glyph" aria-hidden="true"></span>',
+      customClass: {popup:'dw-dialog dw-confirmation dw-confirmation--'+variant, confirmButton:'dw-button', cancelButton:'dw-button'},
+      didOpen: popup => {
+        popup.dataset['variant'] = variant; popup.dir = direction;
+        // Port the reference header/icon/heading structure; SweetAlert retains focus and Promise handling.
+        popup.style.display = 'flex'; popup.style.flexDirection = 'column';
+        const header = this.document.createElement('header'); header.className = 'dw-confirmation__header';
+        const heading = this.document.createElement('div'); heading.className = 'dw-confirmation__heading';
+        const icon = popup.querySelector<HTMLElement>('.swal2-icon');
+        const titleElement = popup.querySelector<HTMLElement>('.swal2-title');
+        const glyph = popup.querySelector<HTMLElement>('.dw-confirmation__glyph');
+        if (icon) header.append(icon); if (titleElement) heading.append(titleElement);
+        header.append(heading); popup.prepend(header);
+        if (glyph) glyph.style.maskImage = `url("${new URL(ICONS[icons[variant]], this.document.baseURI).href}")`;
+      },
       showCancelButton: true,
-      confirmButtonText: 'نعم',
+      confirmButtonText: options.confirmLabel ?? (variant === 'danger' ? 'حذف' : 'نعم'),
       cancelButtonText: 'إلغاء',
       focusCancel: true,
     });

@@ -41,3 +41,79 @@
   flex-direction: column;
   min-block-size: 100%;
 }
+
+// Confirm-delete-dialog reference: 42px semantic tile, 20px glyph, header/heading and neutral cancel.
+.swal2-popup.dw-confirmation {
+  --dw-confirm-ink: var(--dw-color-primary);
+  --dw-confirm-soft: var(--dw-color-selection);
+  --dw-confirm-action: var(--dw-color-primary);
+  --dw-confirm-action-text: var(--dw-color-on-primary);
+}
+.swal2-popup.dw-confirmation[data-variant='danger'] {
+  --dw-confirm-ink: var(--dw-color-danger);
+  --dw-confirm-soft: var(--dw-color-danger-surface);
+  --dw-confirm-action: var(--dw-color-danger);
+}
+.swal2-popup.dw-confirmation[data-variant='warning'] {
+  --dw-confirm-ink: var(--dw-color-warning-text);
+  --dw-confirm-soft: var(--dw-color-warning-surface);
+  --dw-confirm-action: var(--dw-color-warning-surface);
+  --dw-confirm-action-text: var(--dw-color-warning-text);
+}
+.swal2-popup.dw-confirmation[data-variant='success'] {
+  --dw-confirm-ink: var(--dw-color-success-text);
+  --dw-confirm-soft: var(--dw-color-success-surface);
+  --dw-confirm-action: var(--dw-color-success-surface);
+  --dw-confirm-action-text: var(--dw-color-success-text);
+}
+.dw-confirmation__header {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--dw-space-3);
+  padding: var(--dw-space-5);
+  border-block-end: var(--dw-border-thin) solid var(--dw-color-divider);
+}
+.dw-confirmation__heading {
+  flex: 1;
+  min-inline-size: 0;
+}
+.swal2-popup.dw-confirmation .swal2-title {
+  margin: 0;
+  padding: 0;
+  text-align: start;
+  line-height: var(--dw-leading-tight);
+}
+.swal2-popup.dw-confirmation .swal2-icon {
+  margin: 0;
+  width: var(--dw-dialog-icon);
+  height: var(--dw-dialog-icon);
+  flex: 0 0 var(--dw-dialog-icon);
+  border: 0;
+  border-radius: var(--dw-radius-control);
+  color: var(--dw-confirm-ink);
+  background: var(--dw-confirm-soft);
+}
+.dw-confirmation__glyph {
+  display: block;
+  inline-size: var(--dw-icon-size-xl);
+  block-size: var(--dw-icon-size-xl);
+  background: currentColor;
+  mask-position: center;
+  mask-size: contain;
+  mask-repeat: no-repeat;
+}
+.swal2-popup.dw-confirmation .swal2-confirm {
+  --dw-button-bg: var(--dw-confirm-action);
+  --dw-button-fg: var(--dw-confirm-action-text);
+  --dw-button-border: var(--dw-confirm-action);
+  --dw-button-hover: var(--dw-confirm-ink);
+}
+.swal2-popup.dw-confirmation .swal2-confirm:hover {
+  color: var(--dw-color-on-primary);
+}
+.swal2-popup.dw-confirmation .swal2-cancel {
+  --dw-button-bg: var(--dw-color-surface);
+  --dw-button-fg: var(--dw-color-text);
+  --dw-button-border: var(--dw-color-divider);
+  --dw-button-hover: var(--dw-color-surface-muted);
+}

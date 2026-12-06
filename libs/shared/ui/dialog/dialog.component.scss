@@ -256,18 +256,30 @@ dialog.dw-dialog:not([open]) {
 .dw-dialog-host {
   display: contents;
 }
-.dw-dialog-confirm--danger {
-  background: var(--dw-color-danger-surface);
-  color: var(--dw-color-danger-text);
+.dw-dialog__footer .dw-dialog-confirm--danger {
+  background: var(--dw-color-danger);
+  color: var(--dw-color-on-primary);
   border-color: var(--dw-color-danger);
 }
-.dw-dialog-confirm--warning {
+.dw-dialog__footer .dw-dialog-confirm--warning {
   background: var(--dw-color-warning-surface);
   color: var(--dw-color-warning-text);
   border-color: var(--dw-color-warning);
 }
-.dw-dialog-confirm--success {
+.dw-dialog__footer .dw-dialog-confirm--success {
   background: var(--dw-color-success-surface);
   color: var(--dw-color-success-text);
   border-color: var(--dw-color-success);
+}
+
+// Reference neutral cancel; focus treatment remains the existing shared focus ring.
+.dw-dialog__footer [data-dialog-cancel] {
+  --dw-button-bg: var(--dw-color-surface);
+  --dw-button-fg: var(--dw-color-text);
+  --dw-button-border: var(--dw-color-divider);
+  --dw-button-hover: var(--dw-color-surface-muted);
+}
+
+.dw-dialog[data-tone='danger'] {
+  --dw-dialog-tone: var(--dw-color-danger);
 }
