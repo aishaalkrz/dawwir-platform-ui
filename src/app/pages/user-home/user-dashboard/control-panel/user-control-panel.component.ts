@@ -172,7 +172,7 @@ export class UserControlPanelComponent implements OnInit {
   }
 
   async cancel(o: OrderSummaryDto) {
-    const ok = await this.notify.confirm('هل تريد إلغاء هذا الطلب؟ سيتم حذفه نهائيًا.', 'تأكيد الحذف', {variant:'danger', confirmLabel:'حذف الطلب'});
+    const ok = await this.notify.confirm('هل تريد إلغاء هذا الطلب؟', 'تأكيد الحذف', {variant:'danger', confirmLabel:'حذف الطلب', entity:{name:o.jobTitle, icon:'documentCheck'}, warning:'سيتم حذف طلب التقديم المحدد.'});
     if (!ok) return;
 
     this.ordersSvc.deleteMyOrder(o.orderId).subscribe({

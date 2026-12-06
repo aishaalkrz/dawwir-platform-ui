@@ -385,7 +385,7 @@ export class UserCompanyDetailComponent implements OnInit {
     const mine = this.myReview();
     if (!mine) return;
 
-    const ok = await this.notify.confirm?.('هل تريد حذف تقييمك؟', 'تأكيد الحذف');
+    const ok = await this.notify.confirm?.('هل تريد حذف تقييمك؟', 'تأكيد الحذف', {variant:'danger', confirmLabel:'حذف التقييم', warning:'سيتم حذف تقييمك لهذه الشركة.'});
     if (!ok) return;
 
     this.companyService.deleteReview(mine.reviewId).subscribe({

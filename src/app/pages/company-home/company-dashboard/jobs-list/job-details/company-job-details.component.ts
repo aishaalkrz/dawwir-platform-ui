@@ -155,7 +155,7 @@ export class CompanyJobDetailsComponent implements OnInit {
 
   // حذف
   async onDelete() {
-    const ok = await this.notify.confirm('هل تريد حذف هذه الوظيفة؟', 'تأكيد الحذف', {variant:'danger', confirmLabel:'حذف الوظيفة'});
+    const ok = await this.notify.confirm('هل تريد حذف هذه الوظيفة؟', 'تأكيد الحذف', {variant:'danger', confirmLabel:'حذف الوظيفة', entity:this.job() ? {name:this.job()!.title, icon:'briefcase'} : undefined, warning:'سيتم حذف الوظيفة المحددة.'});
     if (!ok) return;
     this.api.deleteJob(this.jobId).subscribe({
       next: () => {

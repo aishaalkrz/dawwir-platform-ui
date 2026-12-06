@@ -52,7 +52,8 @@
 .swal2-popup.dw-confirmation[data-variant='danger'] {
   --dw-confirm-ink: var(--dw-color-danger);
   --dw-confirm-soft: var(--dw-color-danger-surface);
-  --dw-confirm-action: var(--dw-color-danger);
+  --dw-confirm-action: var(--dw-color-surface);
+  --dw-confirm-action-text: var(--dw-color-danger);
 }
 .swal2-popup.dw-confirmation[data-variant='warning'] {
   --dw-confirm-ink: var(--dw-color-warning-text);
@@ -88,6 +89,8 @@
   width: var(--dw-dialog-icon);
   height: var(--dw-dialog-icon);
   flex: 0 0 var(--dw-dialog-icon);
+  align-items: center;
+  justify-content: center;
   border: 0;
   border-radius: var(--dw-radius-control);
   color: var(--dw-confirm-ink);
@@ -116,4 +119,87 @@
   --dw-button-fg: var(--dw-color-text);
   --dw-button-border: var(--dw-color-divider);
   --dw-button-hover: var(--dw-color-surface-muted);
+}
+
+// Reference header description, entity summary, warning and logical-end footer.
+.swal2-popup.dw-confirmation {
+  width: min(520px, calc(100vw - 32px));
+  border-radius: var(--dw-radius-action);
+  max-height: calc(100dvh - 32px);
+  overflow-y: auto;
+}
+.swal2-popup.dw-confirmation .dw-confirmation__heading { text-align: start; }
+.swal2-popup.dw-confirmation .dw-confirmation__heading .swal2-html-container {
+  margin: var(--dw-space-1) 0 0;
+  padding: 0;
+  font-size: var(--dw-font-sm);
+  line-height: 1.6;
+  text-align: start;
+}
+.swal2-popup.dw-confirmation .swal2-close {
+  position: static;
+  display: inline-flex;
+  flex: 0 0 34px;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
+  height: 34px;
+  margin: 0;
+  padding: 0;
+  color: var(--dw-color-muted);
+  border-radius: var(--dw-radius-control);
+}
+.dw-confirmation__body {
+  display: flex;
+  flex-direction: column;
+  gap: var(--dw-space-4);
+  padding: var(--dw-space-5);
+  text-align: start;
+}
+.dw-confirmation__entity, .dw-confirmation__warning {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--dw-space-3);
+  padding: var(--dw-space-3);
+  border: var(--dw-border-thin) solid var(--dw-color-divider);
+  border-radius: var(--dw-radius-control);
+}
+.dw-confirmation__entity { background: var(--dw-color-surface-muted); }
+.dw-confirmation__entity-text { min-inline-size: 0; overflow-wrap: anywhere; }
+.dw-confirmation__entity-detail { margin: var(--dw-space-1) 0 0; color: var(--dw-color-muted); font-size: var(--dw-font-sm); }
+.dw-confirmation__entity > .dw-confirmation__glyph,
+.dw-confirmation__warning > .dw-confirmation__glyph { flex: 0 0 var(--dw-icon-size-xl); }
+.dw-confirmation__warning {
+  color: var(--dw-confirm-ink);
+  background: var(--dw-confirm-soft);
+  border-color: var(--dw-confirm-ink);
+  font-size: var(--dw-font-xs);
+  line-height: 1.6;
+  gap: var(--dw-space-2);
+}
+.dw-confirmation__warning p { margin: 0; }
+.swal2-popup.dw-confirmation .dw-confirmation__footer {
+  display: flex;
+  flex-direction: row;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-end;
+}
+.swal2-popup.dw-confirmation .swal2-confirm,
+.swal2-popup.dw-confirmation .swal2-cancel {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--dw-space-2);
+  min-inline-size: 0;
+  min-block-size: var(--dw-space-10);
+  width: auto;
+}
+.swal2-popup.dw-confirmation[data-variant='danger'] .swal2-confirm { --dw-button-border: var(--dw-color-danger); }
+.swal2-popup.dw-confirmation .swal2-confirm .dw-confirmation__glyph { inline-size: 16px; block-size: 16px; }
+@media (max-width: 639px) {
+  .swal2-popup.dw-confirmation { width: calc(100vw - 20px); max-height: calc(100dvh - 20px); }
+  .dw-confirmation__header, .dw-confirmation__body { padding: var(--dw-space-4); }
+  .swal2-popup.dw-confirmation .dw-confirmation__footer { flex-direction: column; align-items: stretch; padding: var(--dw-space-4); }
+  .swal2-popup.dw-confirmation .dw-confirmation__footer .dw-button { width: 100%; }
 }

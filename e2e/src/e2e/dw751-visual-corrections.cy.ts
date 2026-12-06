@@ -145,6 +145,8 @@ interface Confirmation751 {
     options?: {
       variant?: 'default' | 'danger' | 'warning' | 'success';
       confirmLabel?: string;
+      entity?: {name:string; details?:string[]; icon?:'user'};
+      warning?:string;
     }
   ): Promise<boolean>;
 }
@@ -831,7 +833,7 @@ describe('DW-7.5.1 native row dividers and reference semantic confirmations', ()
 
   for (const [variant, background, ink, icon] of [
     ['default', '--dw-color-primary', '--dw-color-primary', 'info'],
-    ['danger', '--dw-color-danger', '--dw-color-danger', 'trash'],
+    ['danger', '--dw-color-surface', '--dw-color-danger', 'trash'],
     [
       'warning',
       '--dw-color-warning-surface',
@@ -863,6 +865,8 @@ describe('DW-7.5.1 native row dividers and reference semantic confirmations', ()
                 'Synthetic title',
                 {
                   variant,
+                  entity:{name:'Selected synthetic entity',details:['selected@example.invalid','Selected role'],icon:'user'},
+                  warning:'Only this selected entity is affected.',
                   confirmLabel: variant === 'danger' ? 'حذف تجريبي' : undefined,
                 }
               )
@@ -877,6 +881,7 @@ describe('DW-7.5.1 native row dividers and reference semantic confirmations', ()
           .should('have.attr', 'dir', direction)
           .should((el) => {
             bounds75(el[0]);
+            expect(getComputedStyle(el[0]).borderRadius).equal('10px');
             const w = el[0].ownerDocument.defaultView!;
             expect(
               w.getComputedStyle(el.find('.swal2-confirm')[0]).backgroundColor
@@ -902,6 +907,28 @@ describe('DW-7.5.1 native row dividers and reference semantic confirmations', ()
                 .maskImage
             ).contain('/' + icon + '.svg');
           });
+        cy.get('.dw-confirmation__header').should((header) => {
+          const root=header[0], icon=root.querySelector<HTMLElement>('.swal2-icon')!, heading=root.querySelector<HTMLElement>('.dw-confirmation__heading')!, close=root.querySelector<HTMLElement>('.swal2-close')!;
+          const title=heading.querySelector<HTMLElement>('.swal2-title')!, subtitle=heading.querySelector<HTMLElement>('.swal2-html-container')!;
+          expect(getComputedStyle(heading).textAlign).equal('start');
+          expect(subtitle.textContent).contain(variant==='default'?'DELETE حذف':'Synthetic neutral');
+          expect(subtitle.getBoundingClientRect().top).at.least(title.getBoundingClientRect().bottom);
+          expect(Math.abs(title.getBoundingClientRect()[direction==='rtl'?'right':'left']-subtitle.getBoundingClientRect()[direction==='rtl'?'right':'left'])).at.most(1);
+          if(direction==='rtl'){expect(icon.getBoundingClientRect().left).greaterThan(heading.getBoundingClientRect().left);expect(close.getBoundingClientRect().right).lessThan(heading.getBoundingClientRect().right);}
+          else {expect(icon.getBoundingClientRect().right).lessThan(heading.getBoundingClientRect().right);expect(close.getBoundingClientRect().left).greaterThan(heading.getBoundingClientRect().left);}
+        });
+        cy.get('.dw-confirmation__entity').should('contain.text','Selected synthetic entity').and('contain.text','selected@example.invalid').and('contain.text','Selected role');
+        cy.get('.dw-confirmation__warning').should('contain.text','Only this selected entity is affected.');
+        cy.get('.dw-confirmation__footer').should((footer)=>{
+          const el=footer[0], cancel=el.querySelector<HTMLElement>('.swal2-cancel')!, confirm=el.querySelector<HTMLElement>('.swal2-confirm')!;
+          expect(cancel.compareDocumentPosition(confirm)&Node.DOCUMENT_POSITION_FOLLOWING).not.equal(0);
+          expect(getComputedStyle(el).justifyContent).oneOf(['flex-end','flow-end']);
+          if(width>639){expect(Math.abs(confirm.getBoundingClientRect()[direction==='rtl'?'left':'right']-el.getBoundingClientRect()[direction==='rtl'?'left':'right'])).closeTo(20,1);}
+          else {expect(getComputedStyle(el).flexDirection).equal('column');expect(Math.abs(cancel.getBoundingClientRect().width-confirm.getBoundingClientRect().width)).at.most(1);}
+          expect(getComputedStyle(confirm).display).oneOf(['flex','inline-flex']);expect(confirm.getBoundingClientRect().height).equal(40);expect(Math.abs(cancel.getBoundingClientRect().height-confirm.getBoundingClientRect().height)).at.most(1);
+          if(variant==='danger'){const glyph=confirm.querySelector<HTMLElement>('.dw-confirmation__glyph')!;expect(Math.abs((glyph.getBoundingClientRect().top+glyph.getBoundingClientRect().bottom-confirm.getBoundingClientRect().top-confirm.getBoundingClientRect().bottom)/2)).at.most(1);expect(getComputedStyle(confirm).color).equal(color751(el.ownerDocument.defaultView!,'--dw-color-danger'));expect(getComputedStyle(confirm).borderColor).equal(color751(el.ownerDocument.defaultView!,'--dw-color-danger'));expect(confirm.querySelector('.dw-confirmation__glyph')).not.equal(null);}
+        });
+        cy.screenshot(`dw752-${variant}-${direction}-${width}`,{capture:'viewport'});
         if (variant === 'danger')
           cy.get('.swal2-confirm').should('have.text', 'حذف تجريبي');
         cy.get('.swal2-cancel').focus().type(' ');
@@ -923,6 +950,13 @@ describe('DW-7.5.1 native row dividers and reference semantic confirmations', ()
       cy.contains('button', 'حذف').click();
       cy.get('.dw-confirmation').should('have.attr', 'data-variant', 'danger');
       cy.get('.swal2-confirm').should('have.text', 'حذف العضو');
+      cy.get('.dw-confirmation__entity').should('contain.text',member75.fullName).and('contain.text',member75.email).and('contain.text','الموارد البشرية');
+      cy.get('.dw-confirmation__warning').should('contain.text','إزالة عضوية').and('not.contain.text','نهائي');
+      cy.get('.dw-confirmation__header .swal2-html-container').should('contain.text','هل تريد حذف هذا العضو');
+      cy.get('.swal2-close').click();
+      cy.get('.swal2-popup').should('not.exist');
+      cy.then(()=>expect(removals).equal(0));
+      cy.contains('button','حذف').should('be.focused').click();
       cy.get('.swal2-cancel').should('be.focused').click();
       cy.then(() => expect(removals).equal(0));
       cy.contains('button', 'حذف').should('be.focused').click();

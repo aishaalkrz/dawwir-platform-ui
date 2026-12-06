@@ -130,7 +130,7 @@ selectedMember  = signal<CompanyTeamMemberDto | null>(null);
   }
 
   async onDelete(m: CompanyTeamMemberDto) {
-    const ok = await this.notify.confirm('هل تريد حذف هذا العضو من الشركة؟', 'تأكيد الحذف', {variant:'danger', confirmLabel:'حذف العضو'});
+    const ok = await this.notify.confirm('هل تريد حذف هذا العضو من الشركة؟', 'تأكيد الحذف', {variant:'danger', confirmLabel:'حذف العضو', entity:{name:m.fullName, details:[m.email, this.toArRole(m.roleName)], icon:'user'}, warning:'سيتم إزالة عضوية هذا الشخص في الشركة.'});
     if (!ok) return;
 
     this.deletingId.set(m.companyUserId);
