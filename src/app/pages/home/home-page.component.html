@@ -1,6 +1,6 @@
 <!-- eslint-disable @angular-eslint/template/interactive-supports-focus -->
 <!-- eslint-disable @angular-eslint/template/click-events-have-key-events -->
-<app-header [publicHeader]="true"
+<app-header id="home-top" dir="rtl" lang="ar" [publicHeader]="true"
   [logoTemplate]="logoTpl"
   [menuTemplate]="menuTpl"
   [authTemplate]="authTpl">
@@ -8,12 +8,16 @@
 
 <!-- Logo Template -->
 <ng-template #logoTpl>
-  <div class="logo-header">منصة توظيف</div>
+  <a class="logo-header" href="#home-top" aria-label="دوّر - الرئيسية" (click)="$event.preventDefault(); scrollTo('home-top')">
+    <img src="/icons/logo.svg" alt="دوّر" width="64" height="64" />
+    <span aria-hidden="true">دوّر</span>
+  </a>
 </ng-template>
 
 <!-- Menu Template -->
 <ng-template #menuTpl>
   <ul class="menu-header">
+    <li><button type="button" class="public-nav-link" [class.is-active]="activeHeaderSection === 'home-top'" [attr.aria-current]="activeHeaderSection === 'home-top' ? 'location' : null" (click)="scrollTo('home-top')">الرئيسية</button></li>
     <li><button type="button" class="public-nav-link" [class.is-active]="activeHeaderSection === 'search-job-sec'" [attr.aria-current]="activeHeaderSection === 'search-job-sec' ? 'location' : null" (click)="scrollTo('search-job-sec')">تبحث عن عمل ؟</button></li>
     <li><button type="button" class="public-nav-link" [class.is-active]="activeHeaderSection === 'latest-jobs-sec'" [attr.aria-current]="activeHeaderSection === 'latest-jobs-sec' ? 'location' : null" (click)="scrollTo('latest-jobs-sec')">أحدث الوظائف</button></li>
     <li><a routerLink="about-platform" routerLinkActive="is-active" ariaCurrentWhenActive="page" class="public-nav-link">عن منصة دوّر</a></li>
@@ -24,8 +28,8 @@
 <!-- Auth Buttons Template -->
 <ng-template #authTpl>
   <div class="auth-buttons-header">
-    <button (click)="goToLogin()" type="button" class="login dw-button dw-button--outline dw-button--sm">تسجيل دخول</button>
-    <button (click)="goToRegister()" type="button" class="signup dw-button dw-button--primary dw-button--sm">تسجيل جديد</button>
+    <button (click)="goToRegister()" type="button" class="signup dw-button dw-button--primary dw-button--lg">تسجيل جديد</button>
+    <button (click)="goToLogin()" type="button" class="login dw-button dw-button--outline dw-button--lg">تسجيل دخول</button>
   </div>
 </ng-template>
 
