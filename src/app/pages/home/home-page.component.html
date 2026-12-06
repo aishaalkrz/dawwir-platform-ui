@@ -9,7 +9,7 @@
 <!-- Logo Template -->
 <ng-template #logoTpl>
   <a class="logo-header" href="#home-top" aria-label="دوّر - الرئيسية" (click)="$event.preventDefault(); scrollTo('home-top')">
-    <img src="/icons/logo.svg" alt="دوّر" width="64" height="64" />
+    <img src="/icons/logo.svg" alt="دوّر" width="48" height="48" />
     <span aria-hidden="true">دوّر</span>
   </a>
 </ng-template>
@@ -28,8 +28,8 @@
 <!-- Auth Buttons Template -->
 <ng-template #authTpl>
   <div class="auth-buttons-header">
-    <button (click)="goToRegister()" type="button" class="signup dw-button dw-button--primary dw-button--lg">تسجيل جديد</button>
-    <button (click)="goToLogin()" type="button" class="login dw-button dw-button--outline dw-button--lg">تسجيل دخول</button>
+    <button (click)="goToRegister()" type="button" class="signup dw-button dw-button--primary">تسجيل جديد</button>
+    <button (click)="goToLogin()" type="button" class="login dw-button dw-button--outline">تسجيل دخول</button>
   </div>
 </ng-template>
 
